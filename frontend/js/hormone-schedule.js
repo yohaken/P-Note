@@ -427,7 +427,8 @@ export function stockStatus(logbook, type, opts = {}) {
       return (Number(a.at) || 0) - (Number(b.at) || 0);
     });
 
-  const stockEntries = entries.filter((e) => e.kind === 'stock');
+  const stockEntries = entries.filter((e) => e.kind === 'stock'
+    && (e.v?.amps != null || e.v?.qty != null || e.v?.recount));
   const qtyTracked = stockEntries.length > 0;
   if (!qtyTracked) {
     return {

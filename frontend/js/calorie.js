@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=368';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=369';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,12 +20,12 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=368';
+} from './muscle-tree.js?v=369';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=368';
+} from './logbook.js?v=369';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -33,7 +33,7 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=368';
+} from './body-stats.js?v=369';
 
 export { parseMealCell };
 
@@ -1066,7 +1066,7 @@ function normalizeFreqList(raw) {
     seen.add(text);
     const label = String(item.label || text).trim().slice(0, 28);
     const count = Math.max(1, Math.round(Number(item.count) || 1));
-    const lastAt = String(item.lastAt || nowIso()).slice(0, 40);
+    const lastAt = String(item.lastAt || '').slice(0, 40);
     out.push({ text, label, count, lastAt });
   }
   out.sort((a, b) => {
@@ -1074,6 +1074,73 @@ function normalizeFreqList(raw) {
     return String(b.lastAt || '').localeCompare(String(a.lastAt || ''));
   });
   return out.slice(0, FREQ_TOP);
+}
+
+function newestFreqLastAtMs(list) {
+  let max = 0;
+  for (const item of list || []) {
+    const t = stampMs(item?.lastAt);
+    if (t > max) max = t;
+  }
+  return max;
+}
+
+/**
+ * Union freqMeals / freqMus by text. Keep the higher count and newer lastAt.
+ * A newer explicit clear stamp drops items whose lastAt is not after the clear.
+ */
+export function mergeFreqLists(aRaw, bRaw, aClearedAt = '', bClearedAt = '') {
+  const a = normalizeFreqList(aRaw);
+  const b = normalizeFreqList(bRaw);
+  const clearMs = Math.max(stampMs(aClearedAt), stampMs(bClearedAt));
+  const byText = new Map();
+  for (const item of [...a, ...b]) {
+    const prev = byText.get(item.text);
+    if (!prev) {
+      byText.set(item.text, { ...item });
+      continue;
+    }
+    const newer = compareStamp(item.lastAt, prev.lastAt) >= 0 ? item : prev;
+    byText.set(item.text, {
+      text: item.text,
+      label: newer.label || prev.label || item.text,
+      count: Math.max(prev.count || 0, item.count || 0),
+      lastAt: newer.lastAt || prev.lastAt || '',
+    });
+  }
+  let out = [...byText.values()];
+  if (clearMs > 0) {
+    out = out.filter((item) => stampMs(item.lastAt) > clearMs);
+  }
+  const clearedAt = stampMs(aClearedAt) >= stampMs(bClearedAt)
+    ? (aClearedAt || bClearedAt || '')
+    : (bClearedAt || aClearedAt || '');
+  return {
+    list: normalizeFreqList(out),
+    clearedAt,
+  };
+}
+
+/**
+ * Do not let an incoming [] wipe a populated list unless a newer clear stamp
+ * says the user cleared it.
+ */
+export function guardFreqList(prevList, nextList, nextClearedAt = '') {
+  const prev = normalizeFreqList(prevList);
+  const next = normalizeFreqList(nextList);
+  if (next.length) return next;
+  if (!prev.length) return next;
+  const clearMs = stampMs(nextClearedAt);
+  if (clearMs > 0 && clearMs >= newestFreqLastAtMs(prev)) return next;
+  return prev;
+}
+
+export function withLogbook(calorie, nextLogbook) {
+  const sheet = normalizeCalorie(calorie);
+  return {
+    ...sheet,
+    logbook: normalizeLogbook(nextLogbook),
+  };
 }
 
 /** Record a successful quick-add; keep only top FREQ_TOP by count then recency. */
@@ -1499,7 +1566,7 @@ export function lastKnownBody(calorie) {
 export function createEmptyCalorie(overrides = {}) {
   return normalizeCalorie({
     version: CALORIE_PAYLOAD_VERSION,
-    updatedAt: nowIso(),
+    updatedAt: '',
     proteinFactor: DEFAULT_PROTEIN_FACTOR,
     kcalPerKg: DEFAULT_KCAL_PER_KG,
     defaultBase: DEFAULT_BASE_KCAL,
@@ -1746,8 +1813,10 @@ export function compactCalorieForStorage(calorie) {
     ? calorie.days.map((d) => compactDayRowForStorage(d, { treeLabels }))
     : [];
   const out = { ...calorie, days, compactV: 1 };
-  if (calorie.bodyFatEst != null) {
+  if (hasMeaningfulBodyFatEst(calorie.bodyFatEst)) {
     out.bodyFatEst = calorieBodyFatEstCompact(calorie.bodyFatEst);
+  } else {
+    delete out.bodyFatEst;
   }
   const logbook = compactLogbookForStorage(calorie.logbook);
   if (logbook) out.logbook = logbook;
@@ -1881,6 +1950,8 @@ export function normalizeCalorie(raw) {
     fixedFatG: normalizeOptionalGoal(src.fixedFatG, 0, 300),
     freqMeals: normalizeFreqList(src.freqMeals),
     freqMus: normalizeFreqList(src.freqMus),
+    freqMealsClearedAt: String(src.freqMealsClearedAt || '').slice(0, 40),
+    freqMusClearedAt: String(src.freqMusClearedAt || '').slice(0, 40),
     /** Pinned health widgets on home dash — synced via Firestore with calorie payload */
     homePins: normalizeHomePins(src.homePins),
     /**
@@ -1902,9 +1973,30 @@ export function normalizeCalorie(raw) {
     /** Applied pending-op ids (ring) — skips replays on flush. Older clients ignore. */
     opLog: normalizeOpLog(src.opLog),
     /** RFM / Navy body-fat estimate multipliers + calibrations (inside calorie). */
-    bodyFatEst: normalizeBodyFatEst(src.bodyFatEst),
+    bodyFatEst: src.bodyFatEst != null && src.bodyFatEst !== ''
+      ? normalizeBodyFatEst(src.bodyFatEst)
+      : undefined,
     days,
   };
+}
+
+export function hasMeaningfulBodyFatEst(raw) {
+  if (raw == null || raw === '') return false;
+  const n = normalizeBodyFatEst(raw);
+  return n.rfmMult !== 1 || n.navyMult !== 1 || n.calibrations.length > 0;
+}
+
+/** True when a day is an auto-created blank shell (inherited body ok). */
+export function isBlankPlaceholderDay(day) {
+  if (!day || typeof day !== 'object') return true;
+  const meals = Array.isArray(day.meals) ? day.meals : [];
+  if (meals.some((c) => String(c || '').trim())) return false;
+  if (normalizeExercises(day.exercises).length) return false;
+  if (String(day.note || '').trim()) return false;
+  if (day.mus != null && day.mus !== '' && Number.isFinite(Number(day.mus))) return false;
+  if (day.bodyFat != null && day.bodyFat !== '' && Number.isFinite(Number(day.bodyFat))) return false;
+  if (day.neck != null && day.neck !== '' && Number.isFinite(Number(day.neck))) return false;
+  return true;
 }
 
 /** Day-cell label → tree leaves using it (see muscleLeafIndex). */
@@ -2970,7 +3062,8 @@ export function pruneFrequentMus(calorie) {
   const sheet = normalizeCalorie(calorie);
   if (sheet.days.some(dayHasExercise)) return sheet;
   if (!(sheet.freqMus || []).length) return sheet;
-  return { ...sheet, freqMus: [], updatedAt: nowIso() };
+  const now = nowIso();
+  return { ...sheet, freqMus: [], freqMusClearedAt: now, updatedAt: now };
 }
 
 /** Preset ranges for health trend charts (days back, inclusive). */
@@ -3016,11 +3109,14 @@ function niceNum(range, roundUp) {
  * Axis scale from data min/max. Signed series always include 0.
  * @returns {{ min: number, max: number, ticks: number[] }}
  */
-export function niceAxisScale(minV, maxV, { signed = false, tickTarget = 3 } = {}) {
+export function niceAxisScale(minV, maxV, { signed = false, tickTarget = 3, yFloor = null } = {}) {
   let lo = Number(minV);
   let hi = Number(maxV);
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
     return { min: signed ? -1 : 0, max: 1, ticks: signed ? [-1, 0, 1] : [0, 1] };
+  }
+  if (yFloor != null && Number.isFinite(Number(yFloor))) {
+    lo = Number(yFloor);
   }
   if (signed) {
     lo = Math.min(lo, 0);
@@ -3051,6 +3147,10 @@ export function niceAxisScale(minV, maxV, { signed = false, tickTarget = 3 } = {
   if (signed) {
     niceMin = Math.min(niceMin, 0);
     niceMax = Math.max(niceMax, 0);
+  }
+  if (yFloor != null && Number.isFinite(Number(yFloor))) {
+    niceMin = Math.max(niceMin, Number(yFloor));
+    if (niceMax <= niceMin) niceMax = niceMin + (step || 1);
   }
   if (niceMin === niceMax) {
     niceMin -= step;
@@ -3237,6 +3337,8 @@ export function renderSeriesChartSvg(
     enlarged = false,
     /** Tiny numbers above sparse data points. */
     valueLabels = true,
+    yFloor = null,
+    bands = null,
   } = {},
 ) {
   const pts = [];
@@ -3260,7 +3362,7 @@ export function renderSeriesChartSvg(
   const rawMin = Math.min(...allV);
   const rawMax = Math.max(...allV);
   const tickTarget = compact ? 2 : enlarged ? 5 : 3;
-  const scale = niceAxisScale(rawMin, rawMax, { signed, tickTarget });
+  const scale = niceAxisScale(rawMin, rawMax, { signed, tickTarget, yFloor });
   let { min, max, ticks: yTicks } = scale;
   if (compact && yTicks.length > 2) {
     yTicks = [yTicks[0], yTicks[yTicks.length - 1]];
@@ -3284,6 +3386,15 @@ export function renderSeriesChartSvg(
   const coords = pts.map((p) => `${xAt(p.i).toFixed(1)},${yAt(p.v).toFixed(1)}`);
   const last = pts[pts.length - 1];
 
+  const bandRects = Array.isArray(bands) && bands.length && n > 1
+    ? bands.map((b) => {
+      const from = Math.max(0, Number(b.fromIdx) || 0);
+      const to = Math.max(from, Number(b.toIdx) || from);
+      const x = xAt(from);
+      const wBand = Math.max(4, xAt(to) - xAt(from) + (plotW / (n - 1)) * 0.6);
+      return `<rect class="chs-chart-band" x="${x.toFixed(1)}" y="${padT}" width="${wBand.toFixed(1)}" height="${plotH.toFixed(1)}" />`;
+    }).join('')
+    : '';
   const grid = compact
     ? ''
     : yTicks
@@ -3463,7 +3574,7 @@ export function renderSeriesChartSvg(
   const goalZeroAttr = refsAreFlatZero ? ' data-chs-goal-zero="1"' : '';
   const metaAttr = ` data-chs-digits="${digits}" data-chs-signed="${signed ? '1' : '0'}" data-chs-unit="${esc(unit || yAxisName || '')}" data-chs-points="${esc(JSON.stringify(scrubPts))}" data-chs-geom="${esc(JSON.stringify(geom))}" data-chs-series="${esc(JSON.stringify(seriesPayload))}"${goalZeroAttr}`;
   return `<div class="${wrapClass}" data-chs-chart="1"${metaAttr}>
-    <svg class="${esc(className)} is-interactive${signed ? ' is-signed' : ''}${refPts.length ? ' has-refline' : ''}${refsAreFlatZero ? ' has-goal-zero' : ''}${compact ? ' is-compact' : axesClass}${enlarged ? ' is-enlarged' : ''}" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(scaleHint)}">${yTitle}${grid}${axisLines}${zeroLine}${area}${refLine}${refLabelHtml}${line}${dots}${valLabels}${yTickLabels}${xTickLabels}${cross}${hit}</svg>
+    <svg class="${esc(className)} is-interactive${signed ? ' is-signed' : ''}${refPts.length ? ' has-refline' : ''}${refsAreFlatZero ? ' has-goal-zero' : ''}${compact ? ' is-compact' : axesClass}${enlarged ? ' is-enlarged' : ''}" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${esc(scaleHint)}">${yTitle}${bandRects}${grid}${axisLines}${zeroLine}${area}${refLine}${refLabelHtml}${line}${dots}${valLabels}${yTickLabels}${xTickLabels}${cross}${hit}</svg>
     <div class="chs-chart-tip" hidden></div>
     ${scaleBlock}
   </div>`;
@@ -4924,21 +5035,26 @@ export function totalsForMonth(calorie, monthKey) {
   };
 }
 
-export function upsertDay(calorie, dayPartial) {
+export function upsertDay(calorie, dayPartial, opts = {}) {
   const sheet = normalizeCalorie(calorie);
-  const now = nowIso();
+  const blank = isBlankPlaceholderDay(dayPartial);
+  const stampSheet = opts.stamp !== false && !blank;
+  const now = stampSheet ? nowIso() : '';
   const next = normalizeDayRow(
-    { ...dayPartial, updatedAt: dayPartial.updatedAt || now },
+    { ...dayPartial, updatedAt: dayPartial.updatedAt || (stampSheet ? now : '') },
     sheet.defaultBase,
   );
   // Stamp per-field edit times for anything with content lacking a stamp.
-  next.mealsAt = normalizeMealsAt(next.mealsAt, next.meals, next.updatedAt || now);
-  if (hasValue(next.waist) && !next.waistAt) next.waistAt = next.updatedAt || now;
-  if (hasValue(next.weight) && !next.weightAt) next.weightAt = next.updatedAt || now;
-  if (hasValue(next.bodyFat) && !next.bodyFatAt) next.bodyFatAt = next.updatedAt || now;
-  if (hasValue(next.neck) && !next.neckAt) next.neckAt = next.updatedAt || now;
-  if (next.mus != null && !next.musAt) next.musAt = next.updatedAt || now;
-  if (String(next.note || '').trim() && !next.noteAt) next.noteAt = next.updatedAt || now;
+  if (stampSheet || next.updatedAt) {
+    const fb = next.updatedAt || now;
+    next.mealsAt = normalizeMealsAt(next.mealsAt, next.meals, fb);
+    if (hasValue(next.waist) && !next.waistAt) next.waistAt = fb;
+    if (hasValue(next.weight) && !next.weightAt) next.weightAt = fb;
+    if (hasValue(next.bodyFat) && !next.bodyFatAt) next.bodyFatAt = fb;
+    if (hasValue(next.neck) && !next.neckAt) next.neckAt = fb;
+    if (next.mus != null && !next.musAt) next.musAt = fb;
+    if (String(next.note || '').trim() && !next.noteAt) next.noteAt = fb;
+  }
   // Fill missing freeform exAt stamps from musAt/updatedAt (legacy rows).
   if (next.exercises.length && !normalizeExAt(next.exAt).length) {
     const treeLabels = new Set(treeMoveIndex(sheet.muscleTree).keys());
@@ -4958,6 +5074,7 @@ export function upsertDay(calorie, dayPartial) {
     days.push(next);
   }
   days.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (!stampSheet) return { ...sheet, days };
   return { ...sheet, days, updatedAt: now };
 }
 
@@ -5153,8 +5270,18 @@ export function mergeCalorieByUpdatedAt(localRaw, remoteRaw) {
   const meta = pickMeta(local, remote);
   const pinField = mergeHomePinsField(local, remote);
   const muscleField = mergeMuscleTreeField(local, remote);
+  const mealsFreq = mergeFreqLists(
+    local.freqMeals, remote.freqMeals, local.freqMealsClearedAt, remote.freqMealsClearedAt,
+  );
+  const musFreq = mergeFreqLists(
+    local.freqMus, remote.freqMus, local.freqMusClearedAt, remote.freqMusClearedAt,
+  );
   return normalizeCalorie({
     ...meta,
+    freqMeals: mealsFreq.list,
+    freqMus: musFreq.list,
+    freqMealsClearedAt: mealsFreq.clearedAt,
+    freqMusClearedAt: musFreq.clearedAt,
     homePins: pinField.homePins,
     homePinsAt: pinField.homePinsAt,
     muscleTree: muscleField.muscleTree,
@@ -5454,10 +5581,10 @@ function pickMeta(local, remote) {
   const lAt = Date.parse(String(local.profileAt || '').trim()) || 0;
   const rAt = Date.parse(String(remote.profileAt || '').trim()) || 0;
   const profile = rAt > lAt ? remote : local;
-  // Frequent lists follow meal/exercise activity (sheet updatedAt), not profile.
-  const lUp = Date.parse(String(local.updatedAt || '').trim()) || 0;
-  const rUp = Date.parse(String(remote.updatedAt || '').trim()) || 0;
-  const freqSrc = rUp > lUp ? remote : local;
+  const other = profile === local ? remote : local;
+  const profileBf = hasMeaningfulBodyFatEst(profile.bodyFatEst)
+    ? normalizeBodyFatEst(profile.bodyFatEst)
+    : (hasMeaningfulBodyFatEst(other.bodyFatEst) ? normalizeBodyFatEst(other.bodyFatEst) : undefined);
   return {
     ...profile,
     proteinFactor: profile.proteinFactor,
@@ -5478,10 +5605,8 @@ function pickMeta(local, remote) {
     fixedProtG: profile.fixedProtG,
     fixedCarbG: profile.fixedCarbG,
     fixedFatG: profile.fixedFatG,
-    bodyFatEst: normalizeBodyFatEst(profile.bodyFatEst),
+    bodyFatEst: profileBf,
     profileAt: newerStampIso(local.profileAt, remote.profileAt) || profile.profileAt || '',
-    freqMeals: freqSrc.freqMeals,
-    freqMus: freqSrc.freqMus,
   };
 }
 

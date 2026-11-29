@@ -7157,6 +7157,7 @@ body.calorie-hormone-pane .calorie-muscle-sheet {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
+  scroll-margin-top: 88px;
 }
 
 .hormone-field input {
@@ -13613,4 +13614,359 @@ body.light .bm-halo {
     transition: none;
     animation: none;
   }
+}
+
+/* Hidden attribute must win over display:flex/inline-block helpers */
+.hormone-warn-chip[hidden],
+.hormone-chip-row[hidden],
+.hormone-every-wrap[hidden],
+.hormone-days-wrap[hidden],
+.hormone-sites-wrap[hidden],
+.hormone-remind-fallback[hidden] {
+  display: none !important;
+}
+
+.hormone-chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.chs-chart-band {
+  fill: color-mix(in srgb, #6b4f8a 16%, transparent);
+}
+
+/* Hormone calendar (ปฏิทิน) — 33a */
+.hcal-wrap {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.hcal-card {
+  background: #f7f8f4;
+  color: #243028;
+  border: 1px solid rgba(36, 48, 40, 0.12);
+  border-radius: 14px;
+  padding: 0.45rem 0.4rem 0.55rem;
+}
+.hcal-month-row {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 0.25rem;
+}
+.hcal-nav {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #243028;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.hcal-nav:disabled {
+  opacity: 0.35;
+}
+.hcal-title-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.hcal-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #243028;
+}
+.hcal-today-chip {
+  appearance: none;
+  margin-top: 0.1rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.1rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: #3d5a4c;
+  color: #fff;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hcal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 24px;
+  align-items: center;
+  margin: 0.1rem 0 0.15rem;
+}
+.hcal-wd {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b7a70;
+}
+.hcal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  touch-action: pan-y;
+}
+.hcal-cell {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  height: 48px;
+  padding: 2px 0 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #243028;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hcal-cell.is-sel {
+  border-color: #3d5a4c;
+}
+.hcal-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.hcal-cell.is-today .hcal-num {
+  background: #3d5a4c;
+  color: #fff;
+}
+.hcal-cell.is-out .hcal-num {
+  color: #6b7a70;
+  opacity: 0.55;
+}
+.hcal-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 9px;
+}
+.hcal-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+}
+.hcal-dot-done {
+  border-radius: 50%;
+  background: #3d5a4c;
+}
+.hcal-dot-due {
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 1.5px solid #0072B2;
+  background: transparent;
+  position: relative;
+}
+.hcal-dot-due.is-overdue .hcal-bang {
+  position: absolute;
+  right: -5px;
+  top: -7px;
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: #D55E00;
+  line-height: 1;
+}
+.hcal-dot-blood {
+  width: 7px;
+  height: 7px;
+  background: #D55E00;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.hcal-dot-oral {
+  width: 8px;
+  height: 3px;
+  border-radius: 1px;
+  background: #CC79A7;
+}
+.hcal-more {
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: #6b7a70;
+}
+.hcal-legend {
+  margin: 0.45rem 0.15rem 0.1rem;
+  font-size: 0.72rem;
+  color: #6b7a70;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hcal-day-sheet {
+  position: fixed;
+  left: 0.45rem;
+  right: 0.45rem;
+  bottom: calc(4.6rem * var(--dock-scale, 1) + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #243028;
+  border: 1px solid rgba(36, 48, 40, 0.12);
+  border-radius: 14px 14px 10px 10px;
+  box-shadow: 0 8px 28px rgba(36, 48, 40, 0.16);
+  overflow: hidden;
+}
+.hcal-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem 0.35rem;
+}
+.hcal-sheet-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.hcal-rel {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7a70;
+}
+.hcal-sheet-body {
+  overflow: auto;
+  padding: 0.2rem 0.7rem 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+.hcal-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  border-top: 1px solid rgba(36, 48, 40, 0.08);
+}
+.hcal-sheet-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.78rem;
+  min-width: 0;
+}
+.hcal-overdue-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: #ffedd5;
+  color: #D55E00;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+.hcal-future-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6b7a70;
+}
+.hcal-sheet-empty {
+  padding: 0.4rem 0 0.6rem;
+}
+.hcal-sheet-add {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem 0.65rem;
+}
+.hcal-sheet-add .btn {
+  flex: 1;
+}
+.hcal-toast {
+  position: fixed;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: calc(5.4rem * var(--dock-scale, 1) + env(safe-area-inset-bottom, 0px));
+  z-index: 52;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  background: #243028;
+  color: #f7f8f4;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.hcal-undo {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hormone-stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+.hormone-choice-dlg {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(20, 28, 24, 0.45);
+  box-sizing: border-box;
+}
+.hormone-choice-card {
+  width: min(100%, 320px);
+  max-width: 100%;
+  padding: 1rem 0.9rem 0.85rem;
+  border-radius: 16px;
+  background: #f7f8f4;
+  color: #243028;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+.hormone-choice-msg {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.hormone-choice-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.hormone-choice-actions .btn {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
 }

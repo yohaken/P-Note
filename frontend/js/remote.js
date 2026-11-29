@@ -1,9 +1,9 @@
-import { STORAGE_KEYS } from './config.js?v=368';
-import { initFirebase, getDb, auth } from './firebase.js?v=368';
-import { nowIso, setClockOffset } from './clock.js?v=368';
-import { emptyDeletions, normalizeDeletions } from './deletions.js?v=368';
-import { notesDataForCloudPush } from './import-data.js?v=368';
-import { compactCalorieForStorage } from './calorie.js?v=368';
+import { STORAGE_KEYS } from './config.js?v=369';
+import { initFirebase, getDb, auth } from './firebase.js?v=369';
+import { nowIso, setClockOffset } from './clock.js?v=369';
+import { emptyDeletions, normalizeDeletions } from './deletions.js?v=369';
+import { notesDataForCloudPush } from './import-data.js?v=369';
+import { compactCalorieForStorage } from './calorie.js?v=369';
 import {
   doc,
   getDoc,
@@ -75,7 +75,7 @@ export function clearPreviousSpaceId() {
 function emptyPayload() {
   return {
     version: 10,
-    updatedAt: nowIso(),
+    updatedAt: '',
     tags: [],
     notes: [],
     workspaces: [],
@@ -163,6 +163,7 @@ function spaceRef(spaceId) {
 
 /** Attach a serverTimestamp sentinel outside toFirestorePayload (keeps test hook JSON-clean). */
 function withClockStamp(payload) {
+  if (clockAnchored) return payload;
   lastClockWriteAt = Date.now();
   return { ...payload, [CLOCK_FIELD]: serverTimestamp() };
 }

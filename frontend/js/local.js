@@ -1,12 +1,12 @@
-import { STORAGE_KEYS } from './config.js?v=368';
-import { normalizeNotesData } from './notes.js?v=368';
+import { STORAGE_KEYS } from './config.js?v=369';
+import { normalizeNotesData } from './notes.js?v=369';
 
 export const LOCAL_DATA_KEY = STORAGE_KEYS.LOCAL_DATA;
 
 function emptyPayload() {
   return normalizeNotesData({
-    version: 5,
-    updatedAt: new Date().toISOString(),
+    version: 9,
+    updatedAt: '',
     tags: [],
     notes: [],
   });

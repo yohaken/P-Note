@@ -6,11 +6,11 @@
  * Deletes are tombstones (`del: 1`). Upserts only — never append-to-slot.
  */
 
-import { nowMs } from './clock.js?v=368';
+import { nowMs } from './clock.js?v=369';
 import {
   defaultMinGapFromDays,
   dueItems as dueItemsFromSchedule,
-} from './hormone-schedule.js?v=368';
+} from './hormone-schedule.js?v=369';
 
 export const LOGBOOK_V = 1;
 
@@ -785,10 +785,12 @@ export function upsertStockEntry(logbook, {
   const d = String(dateKey || '').slice(0, 10);
   if (!tid || !d) return lb;
   const id = entryId || newLogbookId('k');
-  const v = { amps: Number(amps) || 0 };
+  const v = {};
+  if (amps != null && amps !== '' && Number.isFinite(Number(amps))) v.amps = Number(amps);
   if (recount) v.recount = true;
   if (priceThb != null && Number.isFinite(Number(priceThb))) v.priceThb = Number(priceThb);
   if (note) v.note = String(note).slice(0, 200);
+  if (!Object.keys(v).length) return lb;
   return upsertLogbookEntry(lb, {
     id,
     at,

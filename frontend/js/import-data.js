@@ -1,14 +1,14 @@
-import { normalizeNotesData, stripInlineAttachmentsForCloud } from './notes.js?v=368';
-import { calorieDayFingerprint, mergeCalorieByUpdatedAt, normalizeHomePins } from './calorie.js?v=368';
-import { compareStamp, newerStampIso } from './clock.js?v=368';
-import { muscleTreeNeedsPush } from './muscle-tree.js?v=368';
-import { logbookHasContent, logbookNeedsPush } from './logbook.js?v=368';
+import { normalizeNotesData, stripInlineAttachmentsForCloud } from './notes.js?v=369';
+import { calorieDayFingerprint, isBlankPlaceholderDay, mergeCalorieByUpdatedAt, normalizeHomePins } from './calorie.js?v=369';
+import { compareStamp, newerStampIso } from './clock.js?v=369';
+import { muscleTreeNeedsPush } from './muscle-tree.js?v=369';
+import { logbookHasContent, logbookNeedsPush } from './logbook.js?v=369';
 import {
   applyDeletionFilter,
   isEntityTombstoned,
   mergeDeletions,
   normalizeDeletions,
-} from './deletions.js?v=368';
+} from './deletions.js?v=369';
 
 const LEGACY_STORAGE_KEYS = [
   'pnote_local_data',
@@ -46,7 +46,7 @@ export function hasCloudContent(data) {
   return hasAnyNotes(data)
     || (Array.isArray(data?.notepads) && data.notepads.length > 0)
     || (Array.isArray(data?.tags) && data.tags.length > 0)
-    || (Array.isArray(data?.calorie?.days) && data.calorie.days.length > 0)
+    || (Array.isArray(data?.calorie?.days) && data.calorie.days.some((d) => !isBlankPlaceholderDay(d)))
     || (Array.isArray(data?.homePins) && data.homePins.length > 0)
     || (Array.isArray(data?.calorie?.homePins) && data.calorie.homePins.length > 0)
     || logbookHasContent(data?.calorie?.logbook);
@@ -180,7 +180,10 @@ export function calorieDaysNeedPush(localDays, remoteDays) {
   const remoteByDate = new Map(remoteDays.map((d) => [d.date, d]));
   for (const d of localDays) {
     const r = remoteByDate.get(d.date);
-    if (!r) return true;
+    if (!r) {
+      if (isBlankPlaceholderDay(d)) continue;
+      return true;
+    }
     if (compareStamp(d.updatedAt, r.updatedAt) > 0) return true;
     if (d.id !== r.id) return true;
     if (calorieDayFingerprint(d) !== calorieDayFingerprint(r)) return true;

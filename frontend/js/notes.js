@@ -1,13 +1,13 @@
-import { normalizeNotifyRepeat, normalizeRecurrence, normalizeCycleAnchor } from './schedule-normalize.js?v=368';
-import { bestIconForLabel, normalizeIconId } from './icons.js?v=368';
-import { createEmptyCalorie, normalizeCalorie, normalizeHomePins } from './calorie.js?v=368';
-import { nowIso } from './clock.js?v=368';
+import { normalizeNotifyRepeat, normalizeRecurrence, normalizeCycleAnchor } from './schedule-normalize.js?v=369';
+import { bestIconForLabel, normalizeIconId } from './icons.js?v=369';
+import { createEmptyCalorie, normalizeCalorie, normalizeHomePins } from './calorie.js?v=369';
+import { nowIso } from './clock.js?v=369';
 import {
   applyDeletionFilter,
   emptyDeletions,
   normalizeDeletions,
   recordHardDelete,
-} from './deletions.js?v=368';
+} from './deletions.js?v=369';
 
 /** Lite notepad helpers — keep notes.js free of sheet.js / note-text.js on boot. */
 function normalizeTextPrefs(raw) {
@@ -210,13 +210,12 @@ export function createWorkspace(name = DEFAULT_WORKSPACE_NAME, order = Date.now(
 }
 
 export function defaultWorkspace() {
-  const now = nowIso();
   return {
     id: DEFAULT_WORKSPACE_ID,
     name: DEFAULT_WORKSPACE_NAME,
     order: 0,
-    createdAt: now,
-    updatedAt: now,
+    createdAt: '',
+    updatedAt: '',
   };
 }
 
