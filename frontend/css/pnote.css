@@ -13809,14 +13809,57 @@ body.light .bm-halo {
   font-weight: 800;
   color: #6b7a70;
 }
+.hcal-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 1.2rem 0.8rem;
+}
+.hcal-loading-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6b7a70;
+}
 .hcal-legend {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.55rem;
   margin: 0.45rem 0.15rem 0.1rem;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
+  font-weight: 600;
   color: #6b7a70;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+.hcal-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+/* Parent legend color must not wash out glyph backgrounds / borders. */
+.hcal-legend .hcal-dot {
+  color: transparent;
+  flex-shrink: 0;
+}
+.hcal-legend .hcal-dot-done {
+  background: #3d5a4c;
+}
+.hcal-legend .hcal-dot-due {
+  border-color: #0072B2;
+  background: transparent;
+}
+.hcal-legend .hcal-dot-blood {
+  background: #D55E00;
+}
+.hcal-legend .hcal-dot-oral {
+  background: #CC79A7;
 }
 .hcal-day-sheet {
   position: fixed;

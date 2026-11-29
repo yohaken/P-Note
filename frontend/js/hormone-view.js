@@ -20,6 +20,7 @@ import {
   listLiveEntriesForType,
   listLiveMedTypes,
   listLiveTypesByTpl,
+  logbookHasContent,
   newLogbookId,
   normalizeLogbook,
   recordAt,
@@ -34,7 +35,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=369';
+} from './logbook.js?v=370';
 import {
   activeDoseMg,
   activePhase,
@@ -59,9 +60,9 @@ import {
   tickLabel,
   troughDate,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=369';
-import { nowMs } from './clock.js?v=369';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=369';
+} from './hormone-schedule.js?v=370';
+import { nowMs } from './clock.js?v=370';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=370';
 import {
   buildMonthModel,
   canShiftMonth,
@@ -70,8 +71,8 @@ import {
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=369';
-import { STORAGE_KEYS } from './config.js?v=369';
+} from './hormone-calendar.js?v=370';
+import { STORAGE_KEYS } from './config.js?v=370';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -79,13 +80,15 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=369';
+} from './note-notify.js?v=370';
 
 /** @type {null | {
  *   getLogbook: () => object,
  *   persistLogbook: (lb: object, opts?: object) => boolean | void,
  *   getCalorieDays?: () => array,
  *   setStatus?: (msg: string, opts?: object) => void,
+ *   isCloudHydrated?: () => boolean,
+ *   isAwaitingFirstSnapshot?: () => boolean,
  *   sheetEl: HTMLElement | null,
  *   dockBtn: HTMLElement | null,
  *   todayChipEl?: HTMLElement | null,
@@ -135,6 +138,12 @@ const SITE_OPTS = [
 ];
 
 let bangkokMidnightTimer = null;
+
+/** Empty-shell calendar loading: fall back to local grid if snapshot is slow. */
+const CALENDAR_LOADING_TIMEOUT_MS = 8000;
+let calendarLoadingTimer = null;
+/** After timeout, keep showing the (possibly empty) grid until snapshot / leave. */
+let calendarLoadingTimedOut = false;
 
 export function initHormoneView(bindings) {
   api = bindings || null;
@@ -189,11 +198,61 @@ export function paintHormoneSheet({ force = false } = {}) {
     return;
   }
   const lb = normalizeLogbook(api.getLogbook?.());
+  syncCalendarLoadingFallback(lb, sheet);
   sheet.innerHTML = renderShell(lb);
   afterPaint(sheet);
   refreshHormoneDueBadge();
   refreshTodayHormoneChip();
   syncHormoneLocalReminders();
+}
+
+/** Clear loading fallback timer (and timed-out flag) when hormone pane closes. */
+export function clearHormoneCalendarLoadingFallback() {
+  clearCalendarLoadingTimer();
+  calendarLoadingTimedOut = false;
+}
+
+function clearCalendarLoadingTimer() {
+  if (calendarLoadingTimer != null) {
+    clearTimeout(calendarLoadingTimer);
+    calendarLoadingTimer = null;
+  }
+}
+
+function armCalendarLoadingFallback() {
+  if (calendarLoadingTimer != null || calendarLoadingTimedOut) return;
+  calendarLoadingTimer = setTimeout(() => {
+    calendarLoadingTimer = null;
+    calendarLoadingTimedOut = true;
+    const sheet = api?.sheetEl;
+    if (segment === 'calendar' && sheet && !sheet.hidden) {
+      paintHormoneSheet({ force: true });
+    }
+  }, CALENDAR_LOADING_TIMEOUT_MS);
+}
+
+/**
+ * Arm timer while the loading card is shown; clear on snapshot / leave calendar /
+ * leave pane so it cannot leak or fire after the user has moved on.
+ */
+function syncCalendarLoadingFallback(lb, sheet) {
+  const wantLoading = segment === 'calendar'
+    && sheet
+    && !sheet.hidden
+    && shouldShowCalendarLoading(lb);
+  if (wantLoading) {
+    armCalendarLoadingFallback();
+    return;
+  }
+  clearCalendarLoadingTimer();
+  if (
+    segment !== 'calendar'
+    || sheet?.hidden
+    || logbookHasContent(lb)
+    || !isAwaitingFirstSnapshot()
+  ) {
+    calendarLoadingTimedOut = false;
+  }
 }
 
 function afterPaint(sheet) {
@@ -385,9 +444,45 @@ function renderCalDots(dots) {
   }).join('');
 }
 
+function renderCalendarLegend() {
+  return `<p class="hcal-legend" aria-label="สัญลักษณ์ปฏิทิน">
+    <span class="hcal-leg-item"><span class="hcal-dot hcal-dot-done" aria-hidden="true"></span> ทำแล้ว</span>
+    <span class="hcal-leg-item"><span class="hcal-dot hcal-dot-due" aria-hidden="true"></span> ถึงกำหนด</span>
+    <span class="hcal-leg-item"><span class="hcal-dot hcal-dot-blood" aria-hidden="true"></span> ตรวจเลือด</span>
+    <span class="hcal-leg-item"><span class="hcal-dot hcal-dot-oral" aria-hidden="true"></span> ยากิน/วิตามิน</span>
+  </p>`;
+}
+
+/** True only while online+signed-in and the first cloud snapshot has not landed. */
+function isAwaitingFirstSnapshot() {
+  if (typeof api?.isAwaitingFirstSnapshot === 'function') {
+    return Boolean(api.isAwaitingFirstSnapshot());
+  }
+  return false;
+}
+
+/**
+ * Loading card only for the empty-shell race: no local live types/entries yet,
+ * and a snapshot is actually expected. Never hide real local dots; never stick
+ * forever when offline / signed out / watch never fires. After the 8s fallback,
+ * show the (empty) grid even while still awaiting a snapshot.
+ */
+function shouldShowCalendarLoading(lb) {
+  if (logbookHasContent(lb)) return false;
+  if (calendarLoadingTimedOut) return false;
+  return isAwaitingFirstSnapshot();
+}
+
 function renderCalendarPane(lb) {
   const todayKey = bangkokDateKey();
   const view = ensureCalView(todayKey);
+  if (shouldShowCalendarLoading(lb)) {
+    return `<div class="hcal-wrap">
+      <div class="hcal-card hcal-loading" role="status" aria-live="polite">
+        <p class="hcal-loading-msg">กำลังโหลด…</p>
+      </div>
+    </div>`;
+  }
   const model = buildMonthModel(lb, view.year, view.month, { todayKey });
   const canPrev = canShiftMonth(view.year, view.month, -1, todayKey);
   const canNext = canShiftMonth(view.year, view.month, 1, todayKey);
@@ -425,7 +520,7 @@ function renderCalendarPane(lb) {
       </div>
       <div class="hcal-weekdays" aria-hidden="true">${weekdays}</div>
       <div class="hcal-grid" role="grid">${cells}</div>
-      <p class="hcal-legend">● ทำแล้ว  ○ ถึงกำหนด  ◆ ตรวจเลือด  = ยากิน/วิตามิน</p>
+      ${renderCalendarLegend()}
     </div>
     ${sheet}
     ${toast}
@@ -1710,6 +1805,9 @@ function onSheetClick(e) {
     const next = t.getAttribute('data-hormone-seg') || 'meds';
     if (next === 'calendar' && segment !== 'calendar') {
       resetCalView(bangkokDateKey());
+    }
+    if (segment === 'calendar' && next !== 'calendar') {
+      clearHormoneCalendarLoadingFallback();
     }
     segment = next;
     uiMode = 'list';

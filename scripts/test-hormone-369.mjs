@@ -1,5 +1,6 @@
 /**
- * Build 369 — Playwright 390×844. Fake remote only. Never live cloud.
+ * Build 370 — Playwright 390×844. Fake remote only. Never live cloud.
+ * Keeps Build 369 regression cases; adds live-shaped logbook + hydrate race.
  *
  *   node scripts/test-hormone-369.mjs
  */
@@ -31,7 +32,7 @@ const DATE_KEY = '2026-11-29';
 const PINNED_ISO = '2026-11-29T05:00:00.000Z';
 const HTTP_DATE = 'Sun, 29 Nov 2026 05:00:00 GMT';
 const BUILD = (fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8')
-  .match(/pnote-build" content="(\d+)"/) || [])[1] || '369';
+  .match(/pnote-build" content="(\d+)"/) || [])[1] || '370';
 
 const nineMeals = Array.from({ length: 9 }, (_, i) => ({
   text: `freq-${i + 1} ${200 + i},20`,
@@ -39,6 +40,103 @@ const nineMeals = Array.from({ length: 9 }, (_, i) => ({
   count: 9 - i,
   lastAt: `2026-10-0${(i % 9) + 1}T08:00:00.000Z`,
 }));
+
+/** Live-shaped logbook only (pre-restore calorie.logbook). No other user data. */
+function liveShapedLogbook() {
+  return {
+    v: 1,
+    types: {
+      lab_mx1ufrp9_1gua2y: {
+        at: 1795957017804,
+        fields: [{ k: 'note', label: 'โน้ต', type: 'text' }],
+        icon: 'lab',
+        id: 'lab_mx1ufrp9_1gua2y',
+        lab: {
+          linkType: 't_mx1uffq7_qiq3m9',
+          markers: [
+            { hi: null, k: 'tt', label: 'Total T', lo: null, unit: 'ng/dL' },
+            { hi: null, k: 'ft', label: 'Free T', lo: null, unit: 'pg/mL' },
+            { hi: null, k: 'e2', label: 'E2', lo: null, unit: 'pg/mL' },
+            { hi: null, k: 'hct', label: 'Hct', lo: null, unit: '%' },
+            { hi: null, k: 'psa', label: 'PSA', lo: null, unit: 'ng/mL' },
+            { hi: null, k: 'ldl', label: 'LDL', lo: null, unit: 'mg/dL' },
+          ],
+          trough: 'dayBefore',
+        },
+        name: 'ตรวจเลือด',
+        order: 0,
+        tpl: 'lab',
+      },
+      t_mx1uffq7_qiq3m9: {
+        at: 1795957307905,
+        fields: [
+          { k: 'dose', label: 'โดส', step: 25, type: 'number', unit: 'mg' },
+          { k: 'site', label: 'ที่ฉีด', options: ['glute-L', 'glute-R'], type: 'select' },
+          { k: 'note', label: 'โน้ต', type: 'text' },
+        ],
+        icon: 'syringe',
+        id: 't_mx1uffq7_qiq3m9',
+        med: {
+          ampMg: 250,
+          doseMg: 250,
+          every: 6,
+          form: 'inject',
+          note: 'IM ก้น · ยังไม่นับจำนวนแอมป์',
+          phases: [],
+          qtyOptional: true,
+          rotate: 'alternate',
+          route: 'IM',
+          sites: ['glute-L', 'glute-R'],
+        },
+        name: 'Testoviron',
+        order: 0,
+        tpl: 'med',
+      },
+    },
+    entries: {
+      d_t_mx1uffq7_qiq3m9_20260920: {
+        at: 1795957004553,
+        d: '2026-09-20',
+        id: 'd_t_mx1uffq7_qiq3m9_20260920',
+        t: 't_mx1uffq7_qiq3m9',
+        tm: '10:00',
+        v: { dose: 250, note: 'คลินิก', site: 'glute-L' },
+      },
+      d_t_mx1uffq7_qiq3m9_20261121: {
+        at: 1795957038238,
+        del: 1,
+        id: 'd_t_mx1uffq7_qiq3m9_20261121',
+      },
+      d_t_mx1uffq7_qiq3m9_20261122: {
+        at: 1795957031918,
+        del: 1,
+        id: 'd_t_mx1uffq7_qiq3m9_20261122',
+      },
+      d_t_mx1uffq7_qiq3m9_20261127: {
+        at: 1795957007972,
+        d: '2026-11-27',
+        id: 'd_t_mx1uffq7_qiq3m9_20261127',
+        t: 't_mx1uffq7_qiq3m9',
+        tm: '18:00',
+        v: { dose: 250, site: 'glute-R' },
+      },
+      d_t_mx1uffq7_qiq3m9_20261220: {
+        at: 1795957042116,
+        del: 1,
+        id: 'd_t_mx1uffq7_qiq3m9_20261220',
+      },
+      s_mx1ufl8u_fw36nn: {
+        at: 1795957009449,
+        d: '2026-11-27',
+        id: 's_mx1ufl8u_fw36nn',
+        kind: 'symptom',
+        ref: 'd_t_mx1uffq7_qiq3m9_20261127',
+        t: 't_mx1uffq7_qiq3m9',
+        v: { note: 'ทดสอบลบ', sev: 1, tags: ['injection_pain'] },
+      },
+    },
+  };
+}
 
 function exampleLocalData() {
   return {
@@ -95,6 +193,33 @@ function exampleRemoteData() {
   };
 }
 
+function liveShapedRemoteData() {
+  const local = exampleLocalData();
+  return {
+    ...local,
+    updatedAt: '2026-11-01T00:00:00.000Z',
+    calorie: {
+      ...local.calorie,
+      updatedAt: '2026-11-01T00:00:00.000Z',
+      freqMeals: [],
+      logbook: liveShapedLogbook(),
+    },
+  };
+}
+
+function rgbClose(a, b, tol = 2) {
+  if (!a || !b || a.length < 3 || b.length < 3) return false;
+  return Math.abs(a[0] - b[0]) <= tol
+    && Math.abs(a[1] - b[1]) <= tol
+    && Math.abs(a[2] - b[2]) <= tol;
+}
+
+function parseCssRgb(str) {
+  const m = String(str || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+
 function contentType(p) {
   if (p.endsWith('.html')) return 'text/html; charset=utf-8';
   if (p.endsWith('.js')) return 'text/javascript; charset=utf-8';
@@ -132,7 +257,10 @@ function startServer() {
   });
 }
 
-async function installSyncHook(context, localData, remoteData) {
+async function installSyncHook(context, localData, remoteData, opts = {}) {
+  const delayMs = Number.isFinite(opts.snapshotDelayMs) ? opts.snapshotDelayMs : 60;
+  const manualSnapshot = Boolean(opts.manualSnapshot);
+  const online = opts.online !== false;
   await context.addInitScript((defaults) => {
     const PIN = Date.parse(defaults.pinnedIso);
     if (Math.abs(Date.now() - PIN) > 24 * 3600 * 1000) {
@@ -149,7 +277,7 @@ async function installSyncHook(context, localData, remoteData) {
     let commitCount = 0;
     window.__PNOTE_SYNC_TEST__ = {
       skipAuth: true,
-      online: true,
+      online: defaults.online !== false,
       commitCount: () => commitCount,
       getUser: () => ({ uid: 'sync-test-user', isAnonymous: true }),
       getRemote: () => {
@@ -172,11 +300,19 @@ async function installSyncHook(context, localData, remoteData) {
           remoteStore.settingsSync = settingsSync ? JSON.parse(JSON.stringify(settingsSync)) : null;
         }
       },
+      deliverSnapshot: () => {
+        const data = JSON.parse(JSON.stringify(window.__PNOTE_SYNC_TEST__.getRemote()));
+        watchers.forEach((cb) => {
+          try { cb(data); } catch { /* ignore */ }
+        });
+      },
       watchRemoteNotes: (_spaceId, onData) => {
         watchers.push(onData);
-        deliverTimer = setTimeout(() => {
-          onData(JSON.parse(JSON.stringify(window.__PNOTE_SYNC_TEST__.getRemote())));
-        }, 60);
+        if (!defaults.manualSnapshot) {
+          deliverTimer = setTimeout(() => {
+            onData(JSON.parse(JSON.stringify(window.__PNOTE_SYNC_TEST__.getRemote())));
+          }, defaults.delayMs);
+        }
         return () => { if (deliverTimer) clearTimeout(deliverTimer); };
       },
       pushRemoteNotesMerged: async (spaceId, resolveMerged) => {
@@ -206,7 +342,15 @@ async function installSyncHook(context, localData, remoteData) {
       localStorage.removeItem('pnote_cloud_pending');
       localStorage.removeItem('pnote_logbook_shadow');
     } catch { /* ignore */ }
-  }, { localData, remoteData, build: BUILD, pinnedIso: PINNED_ISO });
+  }, {
+    localData,
+    remoteData,
+    build: BUILD,
+    pinnedIso: PINNED_ISO,
+    delayMs,
+    manualSnapshot,
+    online,
+  });
 }
 
 const results = { build: Number(BUILD), viewport: '390x844', cases: {}, screenshots: [], dialogs: [], ok: true };
@@ -362,7 +506,7 @@ try {
   record('clock-pinned', todayPinned === DATE_KEY, { todayPinned });
 
   const build = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  record('build-369', String(build) === '369', { build });
+  record('build-370', String(build) === '370', { build });
 
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
   await page.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
@@ -713,6 +857,395 @@ try {
       && noSymptom
       && afterDup.length === beforeDup.length + 1,
     { msgCancel, msgConfirm, beforeDup, midDup, afterDup });
+
+  // --- Build 370: live-shaped logbook fixture (hydrated) ---
+  const liveCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'th-TH',
+    colorScheme: 'light',
+    timezoneId: 'Asia/Bangkok',
+  });
+  const liveLocal = exampleLocalData();
+  liveLocal.calorie.logbook = liveShapedLogbook();
+  const liveRemote = liveShapedRemoteData();
+  await installSyncHook(liveCtx, liveLocal, liveRemote);
+  const livePage = await liveCtx.newPage();
+  try {
+    if (livePage.clock?.install) {
+      await livePage.clock.install({ time: new Date(PINNED_ISO) });
+      if (typeof livePage.clock.resume === 'function') await livePage.clock.resume();
+    }
+  } catch { /* init Date.now pin */ }
+  await livePage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await livePage.waitForFunction(
+    () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    { timeout: 20000 },
+  );
+  await livePage.waitForFunction(() => window.__PNOTE_SYNC_TEST__.app.cloudHydrated(), { timeout: 15000 });
+
+  const symptomKept = await livePage.evaluate(() => {
+    const lb = window.__PNOTE_SYNC_TEST__.app.getLogbook();
+    return Object.values(lb.entries || {}).some((e) => e && !e.del && e.kind === 'symptom'
+      && String(e.v?.note || '') === 'ทดสอบลบ');
+  });
+  record('live-fixture-symptom-kept', symptomKept, {});
+
+  await livePage.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
+  await livePage.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
+  await livePage.click('[data-hormone-seg="calendar"]');
+  await livePage.waitForSelector('.hcal-grid');
+  const liveTitle = await livePage.textContent('.hcal-title');
+  record('live-cal-nov', /พฤศจิกายน\s*2569/.test(liveTitle || ''), { liveTitle });
+
+  const liveMarks = await livePage.evaluate(() => {
+    const done = !!document.querySelector('[data-cal-day="2026-11-27"] .hcal-dot-done');
+    const blood = !!document.querySelector('[data-cal-day="2026-12-02"] .hcal-dot-blood');
+    const due = !!document.querySelector('[data-cal-day="2026-12-03"] .hcal-dot-due');
+    return { done, blood, due };
+  });
+  record('live-marks', liveMarks.done && liveMarks.blood && liveMarks.due, liveMarks);
+
+  const legendColors = await livePage.evaluate(() => {
+    const pick = (sel) => {
+      const el = document.querySelector(`.hcal-legend ${sel}`);
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return { bg: cs.backgroundColor, border: cs.borderColor, tag: el.tagName };
+    };
+    return {
+      done: pick('.hcal-dot-done'),
+      due: pick('.hcal-dot-due'),
+      blood: pick('.hcal-dot-blood'),
+      oral: pick('.hcal-dot-oral'),
+      textOnly: (() => {
+        const leg = document.querySelector('.hcal-legend');
+        if (!leg) return true;
+        return !leg.querySelector('.hcal-dot');
+      })(),
+    };
+  });
+  const doneRgb = parseCssRgb(legendColors.done?.bg);
+  const dueBorder = parseCssRgb(legendColors.due?.border);
+  const bloodRgb = parseCssRgb(legendColors.blood?.bg);
+  const oralRgb = parseCssRgb(legendColors.oral?.bg);
+  record('live-legend-glyphs',
+    !legendColors.textOnly
+      && rgbClose(doneRgb, [61, 90, 76])
+      && rgbClose(dueBorder, [0, 114, 178])
+      && rgbClose(bloodRgb, [213, 94, 0])
+      && rgbClose(oralRgb, [204, 121, 167]),
+    { legendColors, doneRgb, dueBorder, bloodRgb, oralRgb });
+
+  const liveOverflow = await livePage.evaluate(
+    () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+  );
+  const liveHit = await livePage.evaluate(() => {
+    const cell = document.querySelector('.hcal-cell');
+    return cell ? cell.getBoundingClientRect().height : 0;
+  });
+  record('live-layout-390', liveOverflow && liveHit >= 44, { liveOverflow, liveHit });
+
+  await waitToastsGone(livePage);
+  await shot(livePage, '35x-after.png');
+  await liveCtx.close();
+
+  // --- Build 370: empty-shell race → snapshot paints without re-click ---
+  const raceCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'th-TH',
+    colorScheme: 'light',
+    timezoneId: 'Asia/Bangkok',
+  });
+  const raceLocal = exampleLocalData(); // empty logbook shell
+  const raceRemote = liveShapedRemoteData();
+  await installSyncHook(raceCtx, raceLocal, raceRemote, { manualSnapshot: true });
+  const racePage = await raceCtx.newPage();
+  try {
+    if (racePage.clock?.install) {
+      await racePage.clock.install({ time: new Date(PINNED_ISO) });
+      if (typeof racePage.clock.resume === 'function') await racePage.clock.resume();
+    }
+  } catch { /* init Date.now pin */ }
+  await racePage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await racePage.waitForFunction(
+    () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    { timeout: 20000 },
+  );
+
+  await racePage.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
+  await racePage.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
+  await racePage.click('[data-hormone-seg="calendar"]');
+  await racePage.waitForSelector('.hcal-loading, .hcal-loading-msg', { timeout: 8000 });
+  const preSnap = await racePage.evaluate(() => {
+    const loading = !!document.querySelector('.hcal-loading, .hcal-loading-msg');
+    const loadingTxt = document.querySelector('.hcal-loading-msg')?.textContent || '';
+    const falseEmpty = !!document.querySelector('.hcal-grid')
+      && !document.querySelector('.hcal-dot')
+      && !document.querySelector('.hcal-loading');
+    return {
+      cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),
+      loading,
+      loadingTxt,
+      falseEmpty,
+    };
+  });
+  record('race-pre-snapshot-loading',
+    preSnap.cloudHydrated === false && preSnap.loading && /กำลังโหลด/.test(preSnap.loadingTxt) && !preSnap.falseEmpty,
+    preSnap);
+
+  await racePage.evaluate(() => window.__PNOTE_SYNC_TEST__.deliverSnapshot());
+  await racePage.waitForFunction(() => window.__PNOTE_SYNC_TEST__.app.cloudHydrated(), { timeout: 15000 });
+  await racePage.waitForSelector('.hcal-grid', { timeout: 8000 });
+  const postSnap = await racePage.evaluate(() => ({
+    done: !!document.querySelector('[data-cal-day="2026-11-27"] .hcal-dot-done'),
+    blood: !!document.querySelector('[data-cal-day="2026-12-02"] .hcal-dot-blood'),
+    due: !!document.querySelector('[data-cal-day="2026-12-03"] .hcal-dot-due'),
+    loadingGone: !document.querySelector('.hcal-loading'),
+  }));
+  record('race-post-snapshot-dots',
+    postSnap.done && postSnap.blood && postSnap.due && postSnap.loadingGone,
+    postSnap);
+
+  await raceCtx.close();
+
+  // --- Build 370 delta: non-empty local before snapshot → paint dots, no loading ---
+  const localDotsCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'th-TH',
+    colorScheme: 'light',
+    timezoneId: 'Asia/Bangkok',
+  });
+  const localDotsData = exampleLocalData();
+  localDotsData.calorie.logbook = liveShapedLogbook();
+  const localDotsRemote = liveShapedRemoteData();
+  await installSyncHook(localDotsCtx, localDotsData, localDotsRemote, { manualSnapshot: true });
+  const localDotsPage = await localDotsCtx.newPage();
+  try {
+    if (localDotsPage.clock?.install) {
+      await localDotsPage.clock.install({ time: new Date(PINNED_ISO) });
+      if (typeof localDotsPage.clock.resume === 'function') await localDotsPage.clock.resume();
+    }
+  } catch { /* init Date.now pin */ }
+  await localDotsPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await localDotsPage.waitForFunction(
+    () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    { timeout: 20000 },
+  );
+  await localDotsPage.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
+  await localDotsPage.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
+  await localDotsPage.click('[data-hormone-seg="calendar"]');
+  await localDotsPage.waitForSelector('.hcal-grid', { timeout: 8000 });
+  const localPre = await localDotsPage.evaluate(() => ({
+    cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),
+    awaiting: window.__PNOTE_SYNC_TEST__.app.isAwaitingFirstSnapshot(),
+    hasContent: window.__PNOTE_SYNC_TEST__.app.logbookHasContent(),
+    counts: window.__PNOTE_SYNC_TEST__.app.logbookLiveCounts(),
+    loading: !!document.querySelector('.hcal-loading, .hcal-loading-msg'),
+    done: !!document.querySelector('[data-cal-day="2026-11-27"] .hcal-dot-done'),
+    blood: !!document.querySelector('[data-cal-day="2026-12-02"] .hcal-dot-blood'),
+    due: !!document.querySelector('[data-cal-day="2026-12-03"] .hcal-dot-due'),
+  }));
+  record('local-content-pre-snapshot-dots',
+    localPre.cloudHydrated === false
+      && localPre.awaiting === true
+      && localPre.hasContent === true
+      && localPre.counts.types > 0
+      && !localPre.loading
+      && localPre.done && localPre.blood && localPre.due,
+    localPre);
+  await localDotsCtx.close();
+
+  // --- Offline / no snapshot: empty local → grid, never stuck loading ---
+  const offlineEmptyCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'th-TH',
+    colorScheme: 'light',
+    timezoneId: 'Asia/Bangkok',
+  });
+  await installSyncHook(
+    offlineEmptyCtx,
+    exampleLocalData(),
+    liveShapedRemoteData(),
+    { manualSnapshot: true, online: false },
+  );
+  const offlineEmptyPage = await offlineEmptyCtx.newPage();
+  try {
+    if (offlineEmptyPage.clock?.install) {
+      await offlineEmptyPage.clock.install({ time: new Date(PINNED_ISO) });
+      if (typeof offlineEmptyPage.clock.resume === 'function') await offlineEmptyPage.clock.resume();
+    }
+  } catch { /* init Date.now pin */ }
+  await offlineEmptyPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await offlineEmptyPage.waitForFunction(
+    () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    { timeout: 20000 },
+  );
+  await offlineEmptyPage.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
+  await offlineEmptyPage.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
+  await offlineEmptyPage.click('[data-hormone-seg="calendar"]');
+  await offlineEmptyPage.waitForSelector('.hcal-grid', { timeout: 8000 });
+  const offlineEmpty = await offlineEmptyPage.evaluate(() => ({
+    online: window.__PNOTE_SYNC_TEST__.online,
+    cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),
+    awaiting: window.__PNOTE_SYNC_TEST__.app.isAwaitingFirstSnapshot(),
+    hasContent: window.__PNOTE_SYNC_TEST__.app.logbookHasContent(),
+    loading: !!document.querySelector('.hcal-loading, .hcal-loading-msg'),
+    grid: !!document.querySelector('.hcal-grid'),
+  }));
+  record('offline-empty-no-stuck-loading',
+    offlineEmpty.online === false
+      && offlineEmpty.cloudHydrated === false
+      && offlineEmpty.awaiting === false
+      && offlineEmpty.hasContent === false
+      && offlineEmpty.grid
+      && !offlineEmpty.loading,
+    offlineEmpty);
+  await offlineEmptyCtx.close();
+
+  // --- Offline with local content → dots, not loading ---
+  const offlineDotsCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'th-TH',
+    colorScheme: 'light',
+    timezoneId: 'Asia/Bangkok',
+  });
+  const offlineDotsLocal = exampleLocalData();
+  offlineDotsLocal.calorie.logbook = liveShapedLogbook();
+  await installSyncHook(
+    offlineDotsCtx,
+    offlineDotsLocal,
+    liveShapedRemoteData(),
+    { manualSnapshot: true, online: false },
+  );
+  const offlineDotsPage = await offlineDotsCtx.newPage();
+  try {
+    if (offlineDotsPage.clock?.install) {
+      await offlineDotsPage.clock.install({ time: new Date(PINNED_ISO) });
+      if (typeof offlineDotsPage.clock.resume === 'function') await offlineDotsPage.clock.resume();
+    }
+  } catch { /* init Date.now pin */ }
+  await offlineDotsPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await offlineDotsPage.waitForFunction(
+    () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    { timeout: 20000 },
+  );
+  await offlineDotsPage.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
+  await offlineDotsPage.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
+  await offlineDotsPage.click('[data-hormone-seg="calendar"]');
+  await offlineDotsPage.waitForSelector('.hcal-grid', { timeout: 8000 });
+  const offlineDots = await offlineDotsPage.evaluate(() => ({
+    online: window.__PNOTE_SYNC_TEST__.online,
+    cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),
+    awaiting: window.__PNOTE_SYNC_TEST__.app.isAwaitingFirstSnapshot(),
+    loading: !!document.querySelector('.hcal-loading, .hcal-loading-msg'),
+    done: !!document.querySelector('[data-cal-day="2026-11-27"] .hcal-dot-done'),
+    blood: !!document.querySelector('[data-cal-day="2026-12-02"] .hcal-dot-blood'),
+    due: !!document.querySelector('[data-cal-day="2026-12-03"] .hcal-dot-due'),
+  }));
+  record('offline-local-dots-no-stuck-loading',
+    offlineDots.online === false
+      && offlineDots.cloudHydrated === false
+      && offlineDots.awaiting === false
+      && !offlineDots.loading
+      && offlineDots.done && offlineDots.blood && offlineDots.due,
+    offlineDots);
+  await offlineDotsCtx.close();
+
+  // --- Build 370 delta: 8s loading fallback → empty grid, then late snapshot dots ---
+  const fallbackCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'th-TH',
+    colorScheme: 'light',
+    timezoneId: 'Asia/Bangkok',
+  });
+  const fallbackLocal = exampleLocalData(); // empty logbook shell
+  const fallbackRemote = liveShapedRemoteData();
+  await installSyncHook(fallbackCtx, fallbackLocal, fallbackRemote, { manualSnapshot: true });
+  const fallbackPage = await fallbackCtx.newPage();
+  try {
+    if (fallbackPage.clock?.install) {
+      await fallbackPage.clock.install({ time: new Date(PINNED_ISO) });
+      if (typeof fallbackPage.clock.resume === 'function') await fallbackPage.clock.resume();
+    }
+  } catch { /* init Date.now pin */ }
+  await fallbackPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await fallbackPage.waitForFunction(
+    () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    { timeout: 20000 },
+  );
+  await fallbackPage.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
+  await fallbackPage.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
+  await fallbackPage.click('[data-hormone-seg="calendar"]');
+  await fallbackPage.waitForSelector('.hcal-loading, .hcal-loading-msg', { timeout: 8000 });
+  const fallbackPre = await fallbackPage.evaluate(() => ({
+    cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),
+    awaiting: window.__PNOTE_SYNC_TEST__.app.isAwaitingFirstSnapshot(),
+    loading: !!document.querySelector('.hcal-loading, .hcal-loading-msg'),
+    loadingTxt: document.querySelector('.hcal-loading-msg')?.textContent || '',
+  }));
+  if (!(fallbackPre.loading && /กำลังโหลด/.test(fallbackPre.loadingTxt) && fallbackPre.awaiting)) {
+    record('race-8s-fallback-then-late-snapshot', false, { stage: 'pre', ...fallbackPre });
+  } else {
+    // Advance the installed Playwright clock by the real app timeout (8000 ms).
+    if (typeof fallbackPage.clock?.fastForward === 'function') {
+      await fallbackPage.clock.fastForward(8000);
+    } else if (typeof fallbackPage.clock?.runFor === 'function') {
+      await fallbackPage.clock.runFor(8000);
+    } else {
+      await fallbackPage.waitForTimeout(8500);
+    }
+    await fallbackPage.waitForSelector('.hcal-grid', { timeout: 5000 });
+    const afterTimeout = await fallbackPage.evaluate(() => ({
+      cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),
+      awaiting: window.__PNOTE_SYNC_TEST__.app.isAwaitingFirstSnapshot(),
+      loading: !!document.querySelector('.hcal-loading, .hcal-loading-msg'),
+      grid: !!document.querySelector('.hcal-grid'),
+      dayDotsYet: !!document.querySelector('[data-cal-day] .hcal-dot'),
+    }));
+    if (
+      afterTimeout.loading
+      || !afterTimeout.grid
+      || afterTimeout.cloudHydrated
+      || afterTimeout.awaiting !== true
+      || afterTimeout.dayDotsYet
+    ) {
+      record('race-8s-fallback-then-late-snapshot', false, { stage: 'timeout', ...afterTimeout });
+    } else {
+      await fallbackPage.evaluate(() => window.__PNOTE_SYNC_TEST__.deliverSnapshot());
+      await fallbackPage.waitForFunction(() => window.__PNOTE_SYNC_TEST__.app.cloudHydrated(), { timeout: 15000 });
+      await fallbackPage.waitForSelector('.hcal-grid', { timeout: 8000 });
+      const lateSnap = await fallbackPage.evaluate(() => ({
+        done: !!document.querySelector('[data-cal-day="2026-11-27"] .hcal-dot-done'),
+        blood: !!document.querySelector('[data-cal-day="2026-12-02"] .hcal-dot-blood'),
+        due: !!document.querySelector('[data-cal-day="2026-12-03"] .hcal-dot-due'),
+        loadingGone: !document.querySelector('.hcal-loading'),
+      }));
+      record('race-8s-fallback-then-late-snapshot',
+        lateSnap.done && lateSnap.blood && lateSnap.due && lateSnap.loadingGone
+          && afterTimeout.grid && !afterTimeout.loading && afterTimeout.awaiting === true
+          && !afterTimeout.dayDotsYet,
+        { afterTimeout, lateSnap });
+    }
+  }
+  await fallbackCtx.close();
 } catch (err) {
   results.ok = false;
   results.error = String(err && err.stack || err);
