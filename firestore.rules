@@ -40,15 +40,28 @@ service cloud.firestore {
       allow list: if false;
     }
 
-    // iRich iLucky vault — doc id = sha256("irich:"+accessCode)[:32]
+    // iRich iLucky — Google account yohaken@gmail.com only
     match /irichIlucky/{docId} {
-      allow read: if docId == '9bdec800cbc33f09bfe2e362c324cf57';
-      allow create, update: if docId == '9bdec800cbc33f09bfe2e362c324cf57'
+      allow read: if request.auth != null
+        && request.auth.token.email == 'yohaken@gmail.com'
+        && request.auth.token.email_verified == true
+        && docId == '9bdec800cbc33f09bfe2e362c324cf57';
+      allow create, update: if request.auth != null
+        && request.auth.token.email == 'yohaken@gmail.com'
+        && request.auth.token.email_verified == true
+        && docId == '9bdec800cbc33f09bfe2e362c324cf57'
         && request.resource.data.keys().hasOnly(['state', 'updatedAt', 'version'])
         && request.resource.data.state is map
         && request.resource.data.updatedAt is string
         && request.resource.data.version is string;
       allow delete: if false;
+
+      match /snapshots/{snapId} {
+        allow read, create, update, delete: if request.auth != null
+          && request.auth.token.email == 'yohaken@gmail.com'
+          && request.auth.token.email_verified == true
+          && docId == '9bdec800cbc33f09bfe2e362c324cf57';
+      }
     }
 
     // TL-Chart device unlock — cloud-first remember (phone allowlist)
@@ -107,14 +120,14 @@ service cloud.firestore {
     match /led_deeds/{id} { allow read, write: if isLedOwner(); }
     match /led_notes/{id} { allow read, write: if isLedOwner(); }
 
-    // Easy IPO (site easy-ipo-app) — public read, owner write (Google sign-in)
+    // Easy IPO (site easy-ipo-app) — owner only (yohaken@gmail.com, Google sign-in), read + write
     function isEasyIpoOwner() {
       return request.auth != null
         && request.auth.token.email == 'yohaken@gmail.com'
         && request.auth.token.email_verified == true
         && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
-    match /easyipo_ipos/{id} { allow read: if true; allow write: if isEasyIpoOwner(); }
+    match /easyipo_ipos/{id} { allow read, write: if isEasyIpoOwner(); }
     match /easyipo_tracking/{id} { allow read, write: if isEasyIpoOwner(); }
     match /easyipo_requests/{id} { allow read, write: if isEasyIpoOwner(); }
 
