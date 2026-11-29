@@ -536,6 +536,7 @@ try {
     const sheet = document.getElementById('calorie-hormone-sheet');
     const buttons = [...sheet.querySelectorAll('button')];
     const small = buttons
+      .filter((b) => b.offsetParent !== null && !b.disabled && getComputedStyle(b).visibility !== 'hidden')
       .map((b) => {
         const r = b.getBoundingClientRect();
         return { text: (b.textContent || '').trim().slice(0, 20), w: r.width, h: r.height };

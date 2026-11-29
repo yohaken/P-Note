@@ -532,19 +532,29 @@ try {
   await page.click('#hormone-form-back');
 
   // Offline → online no dup (dose)
+  // Build 369+: tick opens one-tap choice (วันนี้/วันกำหนด) when not due today;
+  // if already due, may open dose form instead.
   await page.click('[data-hormone-seg="meds"]');
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.setOnline(false));
   const commitsBefore = await page.evaluate(() => window.__PNOTE_SYNC_TEST__.commitCount());
   await page.locator('[data-hormone-tick]').first().click();
-  await page.waitForSelector('#hormone-dose-form');
-  await page.fill('#hormone-dose-date', DATE_KEY);
-  await page.fill('#hormone-dose-time', '10:00');
-  await page.evaluate(() => {
-    document.querySelector('[data-dose-site]')?.click();
-  });
-  await page.click('#hormone-dose-form button[type="submit"]');
-  await page.waitForSelector('#hormone-symptom-form, .hormone-med-card', { timeout: 8000 });
-  if (await page.locator('#hormone-sym-skip').count()) await page.click('#hormone-sym-skip');
+  await page.waitForSelector('#hormone-choice-dlg, #hormone-dose-form', { timeout: 8000 });
+  if (await page.locator('[data-hormone-choice="today"]').count()) {
+    // One-tap path — logs exactly one dose (วันนี้), then optional symptom sheet
+    await page.click('[data-hormone-choice="today"]');
+    await page.waitForSelector('#hormone-symptom-form, .hormone-med-card', { timeout: 8000 });
+    if (await page.locator('#hormone-sym-skip').count()) await page.click('#hormone-sym-skip');
+  } else {
+    await page.waitForSelector('#hormone-dose-form');
+    await page.fill('#hormone-dose-date', DATE_KEY);
+    await page.fill('#hormone-dose-time', '10:00');
+    await page.evaluate(() => {
+      document.querySelector('[data-dose-site]')?.click();
+    });
+    await page.click('#hormone-dose-form button[type="submit"]');
+    await page.waitForSelector('#hormone-symptom-form, .hormone-med-card', { timeout: 8000 });
+    if (await page.locator('#hormone-sym-skip').count()) await page.click('#hormone-sym-skip');
+  }
   await page.waitForTimeout(300);
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.setOnline(true));
   await page.waitForFunction(

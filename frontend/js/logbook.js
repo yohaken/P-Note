@@ -6,15 +6,15 @@
  * Deletes are tombstones (`del: 1`). Upserts only — never append-to-slot.
  */
 
-import { nowMs } from './clock.js?v=370';
+import { nowMs } from './clock.js?v=371';
 import {
   defaultMinGapFromDays,
   dueItems as dueItemsFromSchedule,
-} from './hormone-schedule.js?v=370';
+} from './hormone-schedule.js?v=371';
 
 export const LOGBOOK_V = 1;
 
-/** Default lab markers (user can tick a subset). */
+/** Default lab markers (legacy 13; createLabType({markers:null}) still uses these). */
 export const DEFAULT_LAB_MARKERS = [
   { k: 'tt', label: 'Total T', unit: 'ng/dL' },
   { k: 'ft', label: 'Free T', unit: 'pg/mL' },
@@ -30,6 +30,75 @@ export const DEFAULT_LAB_MARKERS = [
   { k: 'cr', label: 'Creatinine', unit: 'mg/dL' },
   { k: 'shbg', label: 'SHBG', unit: 'nmol/L' },
 ];
+
+/** Fixed category order for lab table / form grouping. */
+export const LAB_CATS = ['horm', 'cbc', 'lipid', 'organ', 'glu', 'other', 'body'];
+
+export const LAB_CAT_LABELS = {
+  horm: 'ฮอร์โมน',
+  cbc: 'เม็ดเลือด',
+  lipid: 'ไขมัน',
+  organ: 'ตับ/ไต',
+  glu: 'น้ำตาล',
+  other: 'อื่นๆ',
+  body: 'ร่างกาย',
+};
+
+/**
+ * Full catalog offered via + เพิ่มค่า (never auto-added to existing types).
+ * Whitelist grows explicitly — unknown marker fields are still dropped in normalizeLab.
+ */
+export const LAB_CATALOG = [
+  { k: 'tt', label: 'Total T', unit: 'ng/dL', cat: 'horm' },
+  { k: 'ft', label: 'Free T', unit: 'pg/mL', cat: 'horm' },
+  { k: 'e2', label: 'E2', unit: 'pg/mL', cat: 'horm' },
+  { k: 'shbg', label: 'SHBG', unit: 'nmol/L', cat: 'horm' },
+  { k: 'lh', label: 'LH', unit: 'mIU/mL', cat: 'horm' },
+  { k: 'fsh', label: 'FSH', unit: 'mIU/mL', cat: 'horm' },
+  { k: 'prl', label: 'Prolactin', unit: 'ng/mL', cat: 'horm' },
+  { k: 'hct', label: 'Hct', unit: '%', cat: 'cbc' },
+  { k: 'hb', label: 'Hb', unit: 'g/dL', cat: 'cbc' },
+  { k: 'rbc', label: 'RBC', unit: '10^6/uL', cat: 'cbc' },
+  { k: 'plt', label: 'PLT', unit: '10^3/uL', cat: 'cbc' },
+  { k: 'ldl', label: 'LDL', unit: 'mg/dL', cat: 'lipid' },
+  { k: 'hdl', label: 'HDL', unit: 'mg/dL', cat: 'lipid' },
+  { k: 'tg', label: 'TG', unit: 'mg/dL', cat: 'lipid' },
+  { k: 'tc', label: 'TC', unit: 'mg/dL', cat: 'lipid' },
+  { k: 'alt', label: 'ALT', unit: 'U/L', cat: 'organ' },
+  { k: 'ast', label: 'AST', unit: 'U/L', cat: 'organ' },
+  { k: 'cr', label: 'Creatinine', unit: 'mg/dL', cat: 'organ' },
+  { k: 'egfr', label: 'eGFR', unit: 'mL/min/1.73m2', cat: 'organ' },
+  { k: 'fbs', label: 'FBS', unit: 'mg/dL', cat: 'glu' },
+  { k: 'hba1c', label: 'HbA1c', unit: '%', cat: 'glu' },
+  { k: 'psa', label: 'PSA', unit: 'ng/mL', cat: 'other' },
+  { k: 'tsh', label: 'TSH', unit: 'mIU/L', cat: 'other' },
+  { k: 'bp_sys', label: 'ความดันตัวบน', unit: 'mmHg', cat: 'body' },
+  { k: 'bp_dia', label: 'ความดันตัวล่าง', unit: 'mmHg', cat: 'body' },
+  { k: 'pulse', label: 'ชีพจร', unit: 'bpm', cat: 'body' },
+  { k: 'wt', label: 'น้ำหนัก', unit: 'kg', cat: 'body' },
+];
+
+/** Alias used in plan docs. */
+export const LAB_MARKER_CATALOG = LAB_CATALOG;
+
+export const LAB_CATALOG_BY_K = Object.fromEntries(LAB_CATALOG.map((m) => [m.k, m]));
+
+/** Live hormone-basics preset (same 6 keys as lab_mx1ufrp9_1gua2y). */
+export const LAB_PRESET_HORMONE_BASIC = ['tt', 'ft', 'e2', 'hct', 'psa', 'ldl'];
+
+/** Marker list cap (371). Stale 370 clients still slice to 40. */
+export const LAB_MARKERS_MAX = 60;
+
+/** Derive category at read time — catalog markers need no persisted `cat`. */
+export function markerCat(m) {
+  if (m && typeof m === 'object' && LAB_CATS.includes(m.cat)) return m.cat;
+  const k = m && typeof m === 'object' ? String(m.k || '') : '';
+  return LAB_CATALOG_BY_K[k]?.cat || 'other';
+}
+
+export function newCustomMarkerId() {
+  return `c_${rand6()}`;
+}
 
 export const DEFAULT_SYMPTOM_TAGS = [
   { k: 'low_energy', label: 'พลังงานตก' },
@@ -223,20 +292,39 @@ function normalizeMed(raw) {
   return out;
 }
 
+function finiteOrNull(v) {
+  if (v == null || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Lab type blob. Legacy 5-key markers stay byte-identical when cat/off absent.
+ * Whitelist grows explicitly (cat, off) — arbitrary keys are still dropped.
+ */
 function normalizeLab(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const markers = Array.isArray(raw.markers)
-    ? raw.markers
-      .filter((m) => m && typeof m === 'object' && String(m.k || '').trim())
-      .map((m) => ({
-        k: String(m.k).trim().slice(0, 24),
+  const seen = new Set();
+  const markers = [];
+  if (Array.isArray(raw.markers)) {
+    for (const m of raw.markers) {
+      if (!m || typeof m !== 'object') continue;
+      const k = String(m.k || '').trim().slice(0, 24);
+      if (!k || k === 'note' || k.startsWith('_') || seen.has(k)) continue;
+      seen.add(k);
+      const out = {
+        k,
         label: String(m.label || m.k).slice(0, 40),
         unit: String(m.unit || '').slice(0, 16),
-        lo: m.lo == null || m.lo === '' ? null : Number(m.lo),
-        hi: m.hi == null || m.hi === '' ? null : Number(m.hi),
-      }))
-      .slice(0, 40)
-    : [];
+        lo: finiteOrNull(m.lo),
+        hi: finiteOrNull(m.hi),
+      };
+      if (LAB_CATS.includes(m.cat)) out.cat = m.cat;
+      if (m.off === 1 || m.off === true) out.off = 1;
+      markers.push(out);
+      if (markers.length >= LAB_MARKERS_MAX) break;
+    }
+  }
   return {
     trough: raw.trough === 'morningOf' ? 'morningOf' : 'dayBefore',
     linkType: String(raw.linkType || '').slice(0, 40),
@@ -544,9 +632,11 @@ export function createLabType({
   order = 0,
   at = nowMs(),
   id = null,
+  sched = null,
 } = {}) {
   const tid = id || newLogbookId('lab');
-  const marks = Array.isArray(markers) && markers.length
+  // Explicit [] stays empty; null/undefined → legacy defaults. Never expand [].
+  const marks = Array.isArray(markers)
     ? markers
     : DEFAULT_LAB_MARKERS.map((m) => ({ ...m }));
   return normalizeTypeRecord({
@@ -558,6 +648,93 @@ export function createLabType({
     order,
     fields: defaultFieldsForTpl('lab'),
     lab: { trough, linkType, markers: marks },
+    ...(sched ? { sched } : {}),
+  });
+}
+
+/** Append a marker to a lab type (catalog chip or custom). */
+export function addLabMarker(logbook, typeId, marker, at = nowMs()) {
+  const lb = normalizeLogbook(logbook);
+  const tid = String(typeId || '').trim();
+  const prev = lb.types[tid];
+  if (!prev || prev.del || prev.tpl !== 'lab') return lb;
+  const lab = prev.lab || normalizeLab({});
+  const marks = [...(lab.markers || [])];
+  if (marks.length >= LAB_MARKERS_MAX) return lb;
+  const raw = marker && typeof marker === 'object' ? marker : {};
+  let k = String(raw.k || '').trim().slice(0, 24);
+  if (!k) k = newCustomMarkerId();
+  if (k === 'note' || k.startsWith('_')) return lb;
+  if (marks.some((m) => m.k === k)) return lb;
+  const label = String(raw.label || '').trim().slice(0, 40);
+  if (!label) return lb;
+  const nextMark = {
+    k,
+    label,
+    unit: String(raw.unit || '').slice(0, 16),
+    lo: finiteOrNull(raw.lo),
+    hi: finiteOrNull(raw.hi),
+  };
+  if (LAB_CATS.includes(raw.cat)) nextMark.cat = raw.cat;
+  else if (!LAB_CATALOG_BY_K[k]) nextMark.cat = 'other';
+  if (raw.off === 1) nextMark.off = 1;
+  marks.push(nextMark);
+  const stamp = Math.max(at, recordAt(prev) + 1);
+  return upsertLogbookType(lb, {
+    ...prev,
+    at: stamp,
+    lab: { ...lab, markers: marks },
+  });
+}
+
+/** Patch one marker by k (unit/range/label/cat/off). */
+export function updateLabMarker(logbook, typeId, markerK, patch = {}, at = nowMs()) {
+  const lb = normalizeLogbook(logbook);
+  const tid = String(typeId || '').trim();
+  const key = String(markerK || '').trim();
+  const prev = lb.types[tid];
+  if (!prev || prev.del || prev.tpl !== 'lab' || !key) return lb;
+  const lab = prev.lab || normalizeLab({});
+  const marks = (lab.markers || []).map((m) => {
+    if (m.k !== key) return m;
+    const next = { ...m };
+    if (patch.label != null) next.label = String(patch.label).trim().slice(0, 40) || next.label;
+    if (patch.unit != null) next.unit = String(patch.unit).slice(0, 16);
+    if ('lo' in patch) next.lo = finiteOrNull(patch.lo);
+    if ('hi' in patch) next.hi = finiteOrNull(patch.hi);
+    if ('cat' in patch) {
+      if (LAB_CATS.includes(patch.cat)) next.cat = patch.cat;
+      else delete next.cat;
+    }
+    if ('off' in patch) {
+      if (patch.off === 1 || patch.off === true) next.off = 1;
+      else delete next.off;
+    }
+    return next;
+  });
+  const stamp = Math.max(at, recordAt(prev) + 1);
+  return upsertLogbookType(lb, {
+    ...prev,
+    at: stamp,
+    lab: { ...lab, markers: marks },
+  });
+}
+
+/** Remove marker definition only — entry values are kept. */
+export function removeLabMarker(logbook, typeId, markerK, at = nowMs()) {
+  const lb = normalizeLogbook(logbook);
+  const tid = String(typeId || '').trim();
+  const key = String(markerK || '').trim();
+  const prev = lb.types[tid];
+  if (!prev || prev.del || prev.tpl !== 'lab' || !key) return lb;
+  const lab = prev.lab || normalizeLab({});
+  const marks = (lab.markers || []).filter((m) => m.k !== key);
+  if (marks.length === (lab.markers || []).length) return lb;
+  const stamp = Math.max(at, recordAt(prev) + 1);
+  return upsertLogbookType(lb, {
+    ...prev,
+    at: stamp,
+    lab: { ...lab, markers: marks },
   });
 }
 
@@ -801,10 +978,17 @@ export function upsertStockEntry(logbook, {
   });
 }
 
+/**
+ * Upsert a lab result. Merges into previous `v`; `clearKeys` removes blanks
+ * the user explicitly cleared. Keys not on the form survive edits.
+ * Values: finite Number, or trimmed string (max 16) for qualifiers like `<0.1`.
+ * Entries stay kind-less for back-compat with 370 readers.
+ */
 export function upsertLabEntry(logbook, {
   typeId,
   dateKey,
   values = {},
+  clearKeys = [],
   note = '',
   at = nowMs(),
   entryId = null,
@@ -816,8 +1000,27 @@ export function upsertLabEntry(logbook, {
   const id = entryId || newLogbookId('l');
   const prev = lb.entries[id];
   const stamp = prev && !prev.del ? Math.max(at, recordAt(prev) + 1) : at;
-  const v = { ...values };
+  const base = prev && !prev.del && prev.v && typeof prev.v === 'object' ? { ...prev.v } : {};
+  for (const ck of clearKeys || []) {
+    const key = String(ck || '').trim();
+    if (key) delete base[key];
+  }
+  const v = { ...base };
+  for (const [rawK, rawVal] of Object.entries(values || {})) {
+    const k = String(rawK || '').trim().slice(0, 24);
+    if (!k || k === 'note') continue;
+    if (rawVal == null || rawVal === '') continue;
+    if (typeof rawVal === 'number' && Number.isFinite(rawVal)) {
+      v[k] = rawVal;
+      continue;
+    }
+    const s = String(rawVal).trim().slice(0, 16);
+    if (!s) continue;
+    if (Number.isFinite(Number(s)) && !/^<|>/.test(s)) v[k] = Number(s);
+    else v[k] = s;
+  }
   if (note) v.note = String(note).slice(0, 200);
+  else delete v.note;
   return upsertLogbookEntry(lb, {
     id,
     at: stamp,

@@ -7052,11 +7052,19 @@ body.calorie-hormone-pane .calorie-muscle-sheet {
 }
 
 .calorie-hormone-sheet {
-  flex: 1 1 auto;
+  /* basis 0 so tall forms cannot inflate the sheet past the calorie-view slot. */
+  flex: 1 1 0;
   min-height: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 0.35rem 0.55rem calc(0.55rem + var(--filters-dock-h, 5.5rem));
+  /* #calorie-topnav is a flex sibling below this sheet — no dock padding needed. */
+  padding: 0.35rem 0.55rem 0.55rem;
+}
+/* Lab result form: sheet becomes a column so บันทึก stays pinned above the calorie dock. */
+.calorie-hormone-sheet.is-lab-result-form {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .calorie-hormone-sheet[hidden] {
@@ -14012,4 +14020,338 @@ body.light .bm-halo {
   width: 100%;
   min-height: 44px;
   box-sizing: border-box;
+}
+
+/* Lab results table / summary / forms — build 371 */
+.lab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.lab-type-chips {
+  margin-bottom: 0.1rem;
+}
+.lab-summary {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 14px;
+  background: var(--surface);
+}
+.lab-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.lab-summary-name {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+}
+.lab-summary-meta,
+.lab-summary-ctx {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.lab-summary-latest {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.lab-sugg {
+  margin: 0.5rem 0 0;
+  padding-left: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+.lab-summary-disc {
+  margin: 0.55rem 0 0;
+  font-size: 0.66rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.lab-delta-seg {
+  justify-content: flex-end;
+  margin-bottom: 0.35rem;
+}
+.lab-delta-seg .hormone-seg-btn {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.7rem;
+}
+.lab-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+}
+.lab-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%;
+  font-size: 0.8rem;
+}
+.lab-table th,
+.lab-table td {
+  padding: 0;
+  border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+  vertical-align: middle;
+}
+.lab-table th.lab-mk,
+.lab-table td.lab-mk {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg, #e8f0ea);
+  width: 108px;
+  min-width: 108px;
+  max-width: 108px;
+  border-right: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  text-align: left;
+}
+.lab-table thead th.lab-mk {
+  padding: 0 0.5rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.lab-table th.lab-col,
+.lab-table td.lab-cell {
+  min-width: 76px;
+}
+.lab-col-btn,
+.lab-cell-btn,
+.lab-mk-btn,
+.lab-cat-toggle {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.lab-col-btn {
+  align-items: center;
+  padding: 0.3rem 0.35rem;
+}
+.lab-col-d {
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lab-col-ctx {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.lab-mk-btn {
+  align-items: flex-start;
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+}
+.lab-mk-name {
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.lab-mk-unit {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+.lab-cell-btn {
+  align-items: center;
+  padding: 0.25rem 0.35rem;
+}
+.lab-cell-v {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.lab-cell-sub {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.lab-cell--blank .lab-cell-v,
+.lab-cell--cal .lab-cell-v {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.lab-from-cal {
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 0 0.3rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-muted) 15%, transparent);
+  color: var(--text-muted);
+}
+.lab-cell--hi {
+  background: color-mix(in srgb, #fdba74 35%, var(--bg));
+}
+.lab-cell--lo {
+  background: color-mix(in srgb, #93c5fd 35%, var(--bg));
+}
+.lab-cat-row .lab-cat-th {
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+}
+.lab-cat-toggle {
+  position: sticky;
+  left: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  width: auto;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.lab-cat-n {
+  font-weight: 600;
+  font-size: 0.66rem;
+}
+.lab-row.is-orphan .lab-mk-name {
+  color: var(--text-muted);
+}
+.lab-table-empty {
+  margin: 0.5rem 0.2rem 0;
+  text-align: center;
+}
+.lab-older-btn {
+  align-self: center;
+}
+.lab-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+.lab-foot-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.lab-form-ctx {
+  margin: -0.35rem 0.1rem 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.lab-form-cat {
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  padding: 0 0.65rem;
+}
+.lab-form-cat-head {
+  display: flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+  list-style-position: inside;
+}
+.lab-form-cat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-bottom: 0.65rem;
+}
+.lab-form-field small {
+  font-weight: 500;
+}
+.lab-form-range {
+  color: var(--text-muted);
+}
+.lab-form-field input::placeholder {
+  color: color-mix(in srgb, var(--text-muted) 75%, transparent);
+}
+/* Flex footer below the scrolling marker fields — always above #calorie-topnav. */
+.lab-result-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.lab-result-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.lab-save-bar {
+  flex: 0 0 auto;
+  position: static;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem 0 0.15rem;
+  background: var(--bg, #e8f0ea);
+  border-top: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+}
+.lab-trend-list {
+  margin-top: 0.55rem;
+}
+.lab-trend-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  text-align: left;
+}
+.lab-trend-d {
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.lab-trend-v {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.lab-trend-delta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.lab-trend-ctx {
+  grid-column: 1 / -1;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+.lab-trend-empty {
+  margin: 0.8rem 0;
+  text-align: center;
+}
+.lab-catalog-group .hormone-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lab-custom-form {
+  margin-top: 0.4rem;
+}
+.lab-range-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+.lab-range-warn {
+  margin: -0.3rem 0.1rem 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #b42318;
 }

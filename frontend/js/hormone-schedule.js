@@ -142,6 +142,29 @@ export function activeDoseMg(med, dateKey) {
   return Number(med?.doseMg) || 0;
 }
 
+/**
+ * Prefill mg for the dose form: saved entry dose wins; else phase at dateKey.
+ * @returns {number|string} number when known, '' when nothing to show
+ */
+export function doseFormPrefillMg(med, dateKey, existingDose) {
+  if (existingDose != null && existingDose !== '') {
+    const n = Number(existingDose);
+    if (Number.isFinite(n)) return n;
+  }
+  const phase = activeDoseMg(med, dateKey);
+  if (Number.isFinite(phase) && phase > 0) return phase;
+  const fallback = Number(med?.doseMg);
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : '';
+}
+
+/**
+ * Whether changing the dose-form date should refresh the mg field.
+ * New dose: refresh until the user edits mg. Existing edit: never auto-overwrite.
+ */
+export function shouldRefreshDoseMg({ editingExisting = false, mgManuallyEdited = false } = {}) {
+  return !editingExisting && !mgManuallyEdited;
+}
+
 function syntheticPhase(med) {
   if (!med) return { id: '_', label: '', from: '', every: 1, doseMg: 0 };
   const out = { id: '_', label: '', from: '', doseMg: Number(med.doseMg) || 0 };
@@ -747,6 +770,108 @@ export function troughDate(labType, logbook, opts = {}) {
   return mode === 'morningOf' ? next : addDays(next, -1);
 }
 
+/** Trough day for a concrete dose date (not "next" projection). */
+function troughForDoseDate(labType, doseDate) {
+  if (!doseDate) return null;
+  return labType?.lab?.trough === 'morningOf' ? doseDate : addDays(doseDate, -1);
+}
+
+/**
+ * Computed column header context — never stored.
+ * lastDose is strictly before dateKey so morningOf same-day uses previous dose.
+ */
+export function labColumnContext(labType, logbook, dateKey) {
+  const linkId = labType?.lab?.linkType || '';
+  if (!linkId || !dateKey) {
+    return { lastDose: null, daysSinceDose: null, doseMg: null };
+  }
+  const med = logbook?.types?.[linkId];
+  if (!med || med.del) {
+    return { lastDose: null, daysSinceDose: null, doseMg: null };
+  }
+  const doses = Object.values(logbook?.entries || {})
+    .filter((e) => e && !e.del && e.t === linkId && isDoseEntry(e) && String(e.d || '') < dateKey)
+    .sort((a, b) => String(b.d || '').localeCompare(String(a.d || ''))
+      || (Number(b.at) || 0) - (Number(a.at) || 0));
+  const lastDose = doses[0] || null;
+  if (!lastDose?.d) {
+    return { lastDose: null, daysSinceDose: null, doseMg: null };
+  }
+  const daysSinceDose = daysBetween(lastDose.d, dateKey);
+  const fromV = Number(lastDose.v?.dose);
+  const doseMg = Number.isFinite(fromV) && fromV > 0
+    ? fromV
+    : activeDoseMg(med, lastDose.d);
+  return { lastDose, daysSinceDose, doseMg };
+}
+
+function latestLabResultDate(labType, logbook) {
+  const tid = labType?.id || '';
+  if (!tid) return null;
+  const entries = Object.values(logbook?.entries || {})
+    .filter((e) => e && !e.del && e.t === tid && (!e.kind || e.kind === 'lab') && e.d)
+    .sort((a, b) => String(b.d || '').localeCompare(String(a.d || ''))
+      || (Number(b.at) || 0) - (Number(a.at) || 0));
+  return entries[0]?.d || null;
+}
+
+/**
+ * Next lab due date.
+ * Interval picks the week; trough picks the day (first trough on/after last+N).
+ * Trough-only = today's troughDate behavior. Neither = null.
+ * @returns {{ date: string, mode: string, target?: string, overdue?: boolean } | null}
+ */
+export function nextLabDue(labType, logbook, opts = {}) {
+  const todayKey = opts.todayKey || bangkokDateKey();
+  const everyRaw = Number(labType?.sched?.every);
+  const every = Number.isFinite(everyRaw) && everyRaw >= 1 ? Math.round(everyRaw) : null;
+  const linkId = labType?.lab?.linkType || '';
+  const med = linkId && logbook?.types?.[linkId] && !logbook.types[linkId].del
+    ? logbook.types[linkId]
+    : null;
+  const last = latestLabResultDate(labType, logbook);
+
+  if (!every && !med) return null;
+
+  if (med && !every) {
+    const date = troughDate(labType, logbook, { todayKey });
+    if (!date) return null;
+    return { date, mode: 'trough', overdue: date < todayKey };
+  }
+
+  const target = last ? addDays(last, every) : todayKey;
+
+  if (every && !med) {
+    return {
+      date: target,
+      mode: 'interval',
+      target,
+      overdue: target < todayKey,
+    };
+  }
+
+  // both: first trough on or after max(target, today)
+  const floor = target > todayKey ? target : todayKey;
+  const upcoming = nextDoses(med, logbook, { todayKey, count: 60, typeId: linkId });
+  for (const u of upcoming) {
+    const trough = troughForDoseDate(labType, u.date);
+    if (trough && trough >= floor) {
+      return {
+        date: trough,
+        mode: 'interval+trough',
+        target,
+        overdue: target < todayKey,
+      };
+    }
+  }
+  return {
+    date: target,
+    mode: 'interval',
+    target,
+    overdue: target < todayKey,
+  };
+}
+
 /** Rule object from a custom/measure `sched` blob. */
 export function schedRule(sched) {
   if (!sched || typeof sched !== 'object') return null;
@@ -822,24 +947,40 @@ export function dueItems(logbook, todayKey = bangkokDateKey()) {
       }
     }
     if (t.tpl === 'lab') {
-      const td = troughDate(t, lb, { todayKey: today });
-      if (td && td <= today) {
-        const labEntries = Object.values(lb.entries || {}).filter(
-          (e) => e && !e.del && e.t === t.id && (!e.kind || e.kind === 'lab'),
-        );
-        // Once any result exists (or one on/after this completed trough),
-        // do not re-badge every upcoming cycle.
-        const hasAny = labEntries.length > 0;
-        const covered = labEntries.some((e) => String(e.d || '') >= td);
-        if (!(hasAny || covered)) {
-          out.push({
-            kind: 'lab',
-            typeId: t.id,
-            name: t.name,
-            date: td,
-            label: `ตรวจเลือด ${t.name}`,
-          });
+      const due = nextLabDue(t, lb, { todayKey: today });
+      if (!due?.date) {
+        // no due
+      } else if (due.mode === 'trough') {
+        // Trough-only: badge only when no result has ever existed (370 behavior).
+        if (due.date <= today) {
+          const labEntries = Object.values(lb.entries || {}).filter(
+            (e) => e && !e.del && e.t === t.id && (!e.kind || e.kind === 'lab'),
+          );
+          const hasAny = labEntries.length > 0;
+          const covered = labEntries.some((e) => String(e.d || '') >= due.date);
+          if (!(hasAny || covered)) {
+            out.push({
+              kind: 'lab',
+              typeId: t.id,
+              name: t.name,
+              date: due.date,
+              label: `ตรวจเลือด ${t.name}`,
+            });
+          }
         }
+      } else if (due.date <= today || due.overdue) {
+        // Interval modes: badge when date <= today, or interval target already passed
+        // (next trough may still be in the future). A new result moves last forward.
+        out.push({
+          kind: 'lab',
+          typeId: t.id,
+          name: t.name,
+          date: due.date,
+          overdue: Boolean(due.overdue || due.date < today),
+          label: (due.overdue || due.date < today)
+            ? `ตรวจเลือด ${t.name} · ครบรอบแล้ว`
+            : `ตรวจเลือด ${t.name}`,
+        });
       }
     }
     if ((t.tpl === 'custom' || t.tpl === 'measure') && t.sched) {

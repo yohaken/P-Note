@@ -14,13 +14,16 @@ globalThis.localStorage = globalThis.localStorage || {
 };
 
 const {
+  activeDoseMg,
   activePhase,
   deletePhaseFromMed,
+  doseFormPrefillMg,
   finiteBodyMetric,
   nextDoses,
   nextScheduledAfter,
   overviewWeekly,
   reminderDueItems,
+  shouldRefreshDoseMg,
   sortPhases,
   upsertPhaseInMed,
   weeklyBodyMetrics,
@@ -207,6 +210,36 @@ function assert(cond, msg) {
   // p1 every3 from Nov 9 → Nov 12, but to=Nov10 so jump to synthetic after to
   assert(afterSolo?.date === '2026-11-20', `solo after to uses med.every10 (got ${afterSolo?.date})`);
   assert(afterSolo?.rule?.doseMg === 100, 'solo synthetic dose is med.doseMg');
+}
+
+// ── dose form prefill mg follows phase at date (not "today") ───────────────
+{
+  const type = createMedType({
+    id: 't_prefill',
+    name: 'Prefill',
+    doseMg: 250,
+    every: 4,
+    at: 1,
+    phases: [
+      { id: 'p1', label: 'โหลด', from: '2026-11-01', to: '2026-11-27', doseMg: 200, every: 4 },
+      { id: 'p2', label: 'คงที่', from: '2026-11-28', doseMg: 250, every: 4 },
+    ],
+  });
+  assert(activeDoseMg(type.med, '2026-11-25') === 200, 'activeDoseMg phase1 date → 200');
+  assert(activeDoseMg(type.med, '2026-11-27') === 200, 'activeDoseMg inclusive to → 200');
+  assert(activeDoseMg(type.med, '2026-11-29') === 250, 'activeDoseMg phase2 date → 250');
+  assert(activeDoseMg(type.med, '2026-10-15') === 250, 'activeDoseMg before first phase → med.doseMg');
+  assert(doseFormPrefillMg(type.med, '2026-11-25', null) === 200, 'form prefill phase1 → 200');
+  assert(doseFormPrefillMg(type.med, '2026-11-29', null) === 250, 'form prefill phase2 → 250');
+  assert(doseFormPrefillMg(type.med, '2026-11-25', 180) === 180, 'saved dose wins over phase');
+  assert(shouldRefreshDoseMg({ editingExisting: false, mgManuallyEdited: false }) === true,
+    'new dose refreshes mg on date change');
+  assert(shouldRefreshDoseMg({ editingExisting: false, mgManuallyEdited: true }) === false,
+    'manual mg edit blocks date refresh');
+  assert(shouldRefreshDoseMg({ editingExisting: true, mgManuallyEdited: false }) === false,
+    'edit existing never auto-refreshes mg');
+  assert(shouldRefreshDoseMg({ editingExisting: true, mgManuallyEdited: true }) === false,
+    'edit existing + touched still no refresh');
 }
 
 // ── 365 custom field keys stay stable across middle delete ────────────────

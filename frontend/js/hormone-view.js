@@ -12,11 +12,21 @@ import {
   createLabType,
   createMedType,
   createSupplementType,
-  DEFAULT_LAB_MARKERS,
   DEFAULT_SITES,
   DEFAULT_SYMPTOM_TAGS,
   doseEntryId,
   formatMedSchedule,
+  LAB_CATALOG,
+  LAB_CATALOG_BY_K,
+  LAB_CAT_LABELS,
+  LAB_CATS,
+  LAB_PRESET_HORMONE_BASIC,
+  LAB_MARKERS_MAX,
+  markerCat,
+  newCustomMarkerId,
+  addLabMarker,
+  updateLabMarker,
+  removeLabMarker,
   listLiveEntriesForType,
   listLiveMedTypes,
   listLiveTypesByTpl,
@@ -35,7 +45,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=370';
+} from './logbook.js?v=371';
 import {
   activeDoseMg,
   activePhase,
@@ -45,24 +55,35 @@ import {
   daysBetween,
   defaultMinGapFromDays,
   deletePhaseFromMed,
+  doseFormPrefillMg,
   formatThaiDate,
   isDoseEntry,
   isOralMed,
+  labColumnContext,
   latestDoseEntry,
   nextDoses,
+  nextLabDue,
   overviewWeekly,
   reminderDueItems,
   sameSiteWarning,
+  shouldRefreshDoseMg,
   sortPhases,
   stockOverview,
   stockStatus,
   suggestSite,
   tickLabel,
-  troughDate,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=370';
-import { nowMs } from './clock.js?v=370';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=370';
+} from './hormone-schedule.js?v=371';
+import {
+  buildLabTable,
+  compareToPrevious,
+  labSuggestions,
+  LAB_DISCLAIMER,
+  parseLabValue,
+  suggestedLabResultDate,
+} from './lab-results.js?v=371';
+import { nowMs } from './clock.js?v=371';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=371';
 import {
   buildMonthModel,
   canShiftMonth,
@@ -71,8 +92,8 @@ import {
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=370';
-import { STORAGE_KEYS } from './config.js?v=370';
+} from './hormone-calendar.js?v=371';
+import { STORAGE_KEYS } from './config.js?v=371';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -80,7 +101,7 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=370';
+} from './note-notify.js?v=371';
 
 /** @type {null | {
  *   getLogbook: () => object,
@@ -101,6 +122,8 @@ let segment = 'meds';
 let calView = null;
 let calToast = null;
 let dosePrefillDate = null;
+/** True after user edits #hormone-dose-mg, or when editing an existing dose entry. */
+let doseMgManuallyEdited = false;
 let labPrefillDate = null;
 let symptomEditId = null;
 let hormoneFormPushed = false;
@@ -108,13 +131,30 @@ let hormonePopBound = false;
 
 /** Blocking UI modes (skip external repaint while open). */
 let uiMode = 'list';
-// list | drug-form | dose | lab-form | lab-result | stock-form | symptom |
-// entry-edit | stock-all | phase-list | phase-form | type-form | custom-entry | remind
+// list | drug-form | dose | lab-form | lab-result | lab-trend | lab-marker | stock-form |
+// symptom | entry-edit | stock-all | phase-list | phase-form | type-form | custom-entry | remind
 let editId = null;
 let doseTypeId = null;
 let doseEntryIdEdit = null;
 let labTypeId = null;
 let labEntryIdEdit = null;
+/** Selected lab type on the เลือด pane when there are several. */
+let labActiveTypeId = '';
+/** `{ values, note, date }` kept while the result form hops to + เพิ่มค่า and back. */
+let labDraft = null;
+let labTrendKey = null;
+/** null = add mode on the marker sheet; string = edit that marker. */
+let labMarkerEditKey = null;
+/** 'list' | 'lab-result' | 'lab-trend' — where the marker sheet returns to. */
+let labMarkerFrom = null;
+let labFocusMarker = null;
+let labShowOlder = false;
+
+const LAB_UI_KEY = 'pnote_lab_ui';
+const LAB_COLS_DEFAULT = 6;
+const LAB_COLS_OLDER = 60;
+const LAB_INTERVAL_WEEKS = [4, 6, 8, 10, 12];
+const LAB_ORPHAN_CAT = '_orphan';
 let stockTypeId = null;
 let symptomRef = null;
 let symptomTypeId = null;
@@ -158,6 +198,7 @@ export function initHormoneView(bindings) {
       if (!id) return;
       if (id === 'hormone-drug-form' || id === 'hormone-dose-form'
         || id === 'hormone-lab-type-form' || id === 'hormone-lab-result-form'
+        || id === 'hormone-lab-marker-form'
         || id === 'hormone-stock-form' || id === 'hormone-symptom-form'
         || id === 'hormone-entry-edit-form'
         || id === 'hormone-phase-form'
@@ -168,6 +209,7 @@ export function initHormoneView(bindings) {
         else if (id === 'hormone-dose-form') saveDoseForm();
         else if (id === 'hormone-lab-type-form') saveLabTypeForm();
         else if (id === 'hormone-lab-result-form') saveLabResultForm();
+        else if (id === 'hormone-lab-marker-form') saveLabMarkerForm();
         else if (id === 'hormone-stock-form') saveStockForm();
         else if (id === 'hormone-symptom-form') saveSymptomForm();
         else if (id === 'hormone-entry-edit-form') saveEntryEditForm();
@@ -176,6 +218,27 @@ export function initHormoneView(bindings) {
         else if (id === 'hormone-custom-entry-form') saveCustomEntryForm();
       }
     });
+    // Enter on a marker input → next field (plan); never submit a half-filled form.
+    sheet.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const el = e.target;
+      if (!(el instanceof HTMLInputElement)) return;
+      if (!el.classList.contains('hormone-lab-val')) return;
+      const form = el.closest('#hormone-lab-result-form');
+      if (!form) return;
+      e.preventDefault();
+      const inputs = [...form.querySelectorAll('.hormone-lab-val')];
+      const i = inputs.indexOf(el);
+      if (i < 0) return;
+      if (i < inputs.length - 1) {
+        const next = inputs[i + 1];
+        const det = next.closest('details');
+        if (det) det.open = true;
+        next.focus();
+        return;
+      }
+      document.getElementById('hormone-lab-result-note')?.focus();
+    });
   }
   // Arm reminders on app start (not only when the ฮอร์โมน sheet paints).
   syncHormoneLocalReminders();
@@ -183,7 +246,7 @@ export function initHormoneView(bindings) {
   bindHormonePopstate();
 }
 
-/** True while any sheet/form is open (skip external repaints). */
+/** True while any sheet/form is open (skip external repaints) — incl. lab-trend / lab-marker. */
 export function isHormoneFormOpen() {
   return uiMode !== 'list' && uiMode !== 'stock-all';
 }
@@ -200,6 +263,8 @@ export function paintHormoneSheet({ force = false } = {}) {
   const lb = normalizeLogbook(api.getLogbook?.());
   syncCalendarLoadingFallback(lb, sheet);
   sheet.innerHTML = renderShell(lb);
+  sheet.classList.toggle('is-lab-result-form', uiMode === 'lab-result');
+  if (uiMode === 'lab-result') sheet.scrollTop = 0;
   afterPaint(sheet);
   refreshHormoneDueBadge();
   refreshTodayHormoneChip();
@@ -262,6 +327,7 @@ function afterPaint(sheet) {
   if (isHormoneFormOpen() || (segment === 'calendar' && calView?.sheetOpen)) {
     armHormoneHistory();
   }
+  if (uiMode === 'lab-result' && labFocusMarker) focusLabMarkerInput(sheet);
 }
 
 function loadHormoneRemindPrefs() {
@@ -371,6 +437,8 @@ function renderShell(lb) {
   if (uiMode === 'dose') return renderDoseSheet(lb);
   if (uiMode === 'lab-form') return renderLabTypeForm(lb);
   if (uiMode === 'lab-result') return renderLabResultForm(lb);
+  if (uiMode === 'lab-trend') return renderLabTrendSheet(lb);
+  if (uiMode === 'lab-marker') return renderLabMarkerSheet(lb);
   if (uiMode === 'stock-form') return renderStockForm(lb);
   if (uiMode === 'symptom') return renderSymptomSheet(lb);
   if (uiMode === 'entry-edit') return renderEntryEdit(lb);
@@ -683,83 +751,217 @@ function renderMedCard(lb, t) {
   </section>`;
 }
 
-function renderLabsPane(lb) {
+function loadLabUi() {
+  try {
+    const p = JSON.parse(localStorage.getItem(LAB_UI_KEY) || 'null');
+    const collapsed = {};
+    if (p?.collapsed && typeof p.collapsed === 'object') {
+      for (const [k, v] of Object.entries(p.collapsed)) if (v) collapsed[k] = true;
+    }
+    return { collapsed, deltaMode: p?.deltaMode === 'pct' ? 'pct' : 'abs' };
+  } catch {
+    return { collapsed: {}, deltaMode: 'abs' };
+  }
+}
+
+function saveLabUi(p) {
+  try {
+    localStorage.setItem(LAB_UI_KEY, JSON.stringify({
+      collapsed: p?.collapsed || {},
+      deltaMode: p?.deltaMode === 'pct' ? 'pct' : 'abs',
+    }));
+  } catch { /* ignore */ }
+}
+
+function isLabEntry(e) {
+  return Boolean(e) && !e.del && (!e.kind || e.kind === 'lab');
+}
+
+function liveLabType(lb, id) {
+  const t = id ? lb.types[id] : null;
+  return t && !t.del && t.tpl === 'lab' ? t : null;
+}
+
+function activeLabType(lb) {
   const labs = listLiveTypesByTpl(lb, 'lab');
-  const meds = listLiveMedTypes(lb);
-  if (!labs.length) {
+  const t = labs.find((x) => x.id === labActiveTypeId) || labs[0] || null;
+  return { labs, t };
+}
+
+function calorieDaysSafe() {
+  return typeof api?.getCalorieDays === 'function' ? (api.getCalorieDays() || []) : [];
+}
+
+/** Read-only weight from the calorie day (never written back). */
+function calorieWeightOn(days, dateKey) {
+  if (!Array.isArray(days) || !dateKey) return null;
+  const day = days.find((d) => d && String(d.date || d.d || '') === dateKey);
+  const w = Number(day?.weight);
+  return day && day.weight != null && day.weight !== '' && Number.isFinite(w) ? w : null;
+}
+
+function labCtxText(ctx) {
+  if (!ctx || ctx.daysSinceDose == null) return '';
+  const mg = Number(ctx.doseMg);
+  return `หลังฉีด ${ctx.daysSinceDose} วัน${Number.isFinite(mg) && mg > 0 ? ` · ${mg} mg` : ''}`;
+}
+
+function labRangeText(m) {
+  const lo = m?.lo == null ? null : Number(m.lo);
+  const hi = m?.hi == null ? null : Number(m.hi);
+  const hasLo = Number.isFinite(lo);
+  const hasHi = Number.isFinite(hi);
+  if (hasLo && hasHi) return `${lo}–${hi}`;
+  if (hasHi) return `≤${hi}`;
+  if (hasLo) return `≥${lo}`;
+  return '';
+}
+
+function renderLabsPane(lb) {
+  const { labs, t } = activeLabType(lb);
+  if (!t) {
     return `<p class="hormone-empty">ยังไม่มีรายการตรวจเลือด</p>
       <div class="hormone-actions">
         <button type="button" class="btn btn-primary hormone-hit" id="hormone-add-lab-btn">+ เพิ่มการตรวจ</button>
       </div>`;
   }
-  const cards = labs.map((t) => {
-    const td = troughDate(t, lb);
-    const linkName = t.lab?.linkType && lb.types[t.lab.linkType]
-      ? lb.types[t.lab.linkType].name
-      : '';
-    const markers = (t.lab?.markers || []).map((m) => m.label || m.k).join(' · ');
-    const results = listLiveEntriesForType(lb, t.id).filter((e) => !e.kind).slice(0, 5);
-    const charts = renderLabCharts(lb, t);
-    const hist = results.map((e) => {
-      const vals = Object.entries(e.v || {})
-        .filter(([k]) => k !== 'note')
-        .map(([k, v]) => `${k}:${v}`)
-        .slice(0, 4)
-        .join(' ');
-      return `<button type="button" class="hormone-hist-row hormone-hit" data-hormone-lab-entry="${escapeAttr(e.id)}" data-lab-type="${escapeAttr(t.id)}">
-        <span>${escapeHtml(formatThaiDate(e.d))} · ${escapeHtml(vals || 'ผล')}</span>
-      </button>`;
-    }).join('');
-    return `<section class="hormone-lab-card">
-      <div class="hormone-med-card-head">
-        <button type="button" class="hormone-drug-name-btn hormone-hit" data-hormone-edit-lab="${escapeAttr(t.id)}">${escapeHtml(t.name)}</button>
-        <span class="hormone-drug-meta">${escapeHtml(linkName ? `คู่กับ ${linkName}` : 'ไม่ผูกยา')}${td ? ` · นัด ~${formatThaiDate(td)}` : ''}</span>
-      </div>
-      <p class="hormone-markers-preview">${escapeHtml(markers || '—')}</p>
-      <button type="button" class="btn btn-primary hormone-hit" data-hormone-lab-result="${escapeAttr(t.id)}">บันทึกผล</button>
-      ${hist ? `<div class="hormone-hist">${hist}</div>` : ''}
-      ${charts}
-    </section>`;
-  }).join('');
-  return `${cards}
-    <div class="hormone-actions">
-      <button type="button" class="btn btn-primary hormone-hit" id="hormone-add-lab-btn">+ เพิ่มการตรวจ</button>
+  const ui = loadLabUi();
+  const todayKey = bangkokDateKey();
+  const totalCols = listLiveEntriesForType(lb, t.id).filter(isLabEntry).length;
+  const maxCols = labShowOlder ? LAB_COLS_OLDER : LAB_COLS_DEFAULT;
+  const table = buildLabTable(t, lb, {
+    calorieDays: calorieDaysSafe(),
+    todayKey,
+    maxCols,
+    deltaMode: ui.deltaMode,
+  });
+  const due = nextLabDue(t, lb, { todayKey });
+  const chips = labs.length > 1
+    ? `<div class="hormone-chip-row lab-type-chips" role="tablist" aria-label="เลือกการตรวจ">${labs.map((x) => {
+      const on = x.id === t.id;
+      return `<button type="button" class="hormone-chip${on ? ' is-on' : ''}" data-lab-active-type="${escapeAttr(x.id)}" role="tab" aria-selected="${on ? 'true' : 'false'}">${escapeHtml(x.name)}</button>`;
+    }).join('')}</div>`
+    : '';
+  const older = totalCols > LAB_COLS_DEFAULT
+    ? `<button type="button" class="hormone-link-btn hormone-hit lab-older-btn" data-lab-show-older>${labShowOlder ? 'แสดงเฉพาะล่าสุด' : `ดูผลเก่ากว่านี้ (${totalCols - LAB_COLS_DEFAULT})`}</button>`
+    : '';
+  return `<div class="lab-pane">
+    ${chips}
+    ${renderLabSummary(t, lb, table, due)}
+    ${renderLabTable(t, table, ui)}
+    ${older}
+    <div class="lab-actions-row">
+      <button type="button" class="btn btn-primary hormone-hit" data-lab-add-result>+ บันทึกผลตรวจ</button>
+      <button type="button" class="btn btn-secondary hormone-hit" data-lab-add-marker>+ เพิ่มค่า</button>
     </div>
-    ${!meds.length ? '<p class="hormone-empty-sm">เพิ่มยาก่อน เพื่อผูก trough</p>' : ''}`;
+    <div class="lab-foot-links">
+      <button type="button" class="hormone-link-btn hormone-hit" data-lab-edit-settings>⚙ แก้ไขการตรวจ</button>
+      <button type="button" class="hormone-link-btn hormone-hit" id="hormone-add-lab-btn">+ เพิ่มการตรวจ</button>
+    </div>
+  </div>`;
 }
 
-function renderLabCharts(lb, labType) {
-  const markers = labType.lab?.markers || [];
-  const entries = listLiveEntriesForType(lb, labType.id)
-    .filter((e) => !e.kind)
-    .slice()
-    .reverse();
-  if (!entries.length || !markers.length) return '';
-  const dates = entries.map((e) => e.d);
-  const labels = entries.map((e) => formatThaiDate(e.d, { withWeekday: false }));
-  return `<div class="hormone-lab-charts">
-    ${markers.slice(0, 8).map((m) => {
-      const values = entries.map((e) => {
-        const v = e.v?.[m.k];
-        return v != null && v !== '' && Number.isFinite(Number(v)) ? Number(v) : null;
-      });
-      if (!values.some((v) => v != null)) return '';
-      const svg = renderSeriesChartSvg(values, {
-        width: 300,
-        height: 88,
-        unit: m.unit || '',
-        labels,
-        dates,
-        yLabel: m.label || m.k,
-        title: m.label || m.k,
-        compact: true,
-      });
-      return `<div class="hormone-chart-block" data-chs-series="1">
-        <div class="hormone-chart-title">${escapeHtml(m.label || m.k)}</div>
-        ${svg}
-      </div>`;
+function renderLabSummary(t, lb, table, due) {
+  const latest = table.cols[0] || null;
+  const ctx = latest ? labCtxText(latest.ctx) : '';
+  const linkName = t.lab?.linkType && lb.types[t.lab.linkType] && !lb.types[t.lab.linkType].del
+    ? lb.types[t.lab.linkType].name
+    : '';
+  const tips = labSuggestions(table, due, { labType: t, lb, max: 4 })
+    .filter((s) => s.code !== 'disclaimer')
+    .slice(0, 4);
+  return `<section class="lab-summary" aria-label="สรุปผลตรวจ">
+    <div class="lab-summary-head">
+      <span class="lab-summary-name">${escapeHtml(t.name)}</span>
+      <span class="lab-summary-meta">${escapeHtml(linkName ? `คู่กับ ${linkName}` : 'ไม่ผูกยา')}</span>
+    </div>
+    <div class="lab-summary-latest">${latest
+      ? `ล่าสุด ${escapeHtml(formatThaiDate(latest.d))}${ctx ? ` <span class="lab-summary-ctx">· ${escapeHtml(ctx)}</span>` : ''}`
+      : 'ยังไม่มีผลตรวจ'}</div>
+    ${tips.length ? `<ul class="lab-sugg">${tips.map((s) => `<li data-lab-sugg="${escapeAttr(s.code)}">${escapeHtml(s.text)}</li>`).join('')}</ul>` : ''}
+    <p class="lab-summary-disc">${escapeHtml(LAB_DISCLAIMER)}</p>
+  </section>`;
+}
+
+function renderLabTable(t, table, ui) {
+  const cols = table.cols || [];
+  const nCols = cols.length;
+  const groups = [...(table.groups || [])];
+  if (table.orphanRows?.length) {
+    groups.push({ cat: LAB_ORPHAN_CAT, label: 'ไม่อยู่ในรายการ', rows: table.orphanRows });
+  }
+  if (!groups.length) {
+    return `<p class="hormone-empty-sm lab-table-empty">ยังไม่มีค่าที่ติดตาม · กด + เพิ่มค่า</p>`;
+  }
+  const deltaSeg = nCols > 1
+    ? `<div class="hormone-seg lab-delta-seg" role="group" aria-label="แสดงการเปลี่ยนแปลง">
+        <button type="button" class="hormone-seg-btn hormone-hit${ui.deltaMode === 'abs' ? ' is-on' : ''}" data-lab-delta-mode="abs" aria-pressed="${ui.deltaMode === 'abs' ? 'true' : 'false'}">Δ ค่า</button>
+        <button type="button" class="hormone-seg-btn hormone-hit${ui.deltaMode === 'pct' ? ' is-on' : ''}" data-lab-delta-mode="pct" aria-pressed="${ui.deltaMode === 'pct' ? 'true' : 'false'}">Δ %</button>
+      </div>`
+    : '';
+  const head = `<tr>
+    <th class="lab-mk" scope="col">ค่า</th>
+    ${cols.map((c) => {
+      const ctx = labCtxText(c.ctx);
+      return `<th class="lab-col" scope="col">
+        <button type="button" class="lab-col-btn hormone-hit" data-lab-col="${escapeAttr(c.entryId)}" aria-label="แก้ไขผล ${escapeAttr(formatThaiDate(c.d))}">
+          <span class="lab-col-d">${escapeHtml(formatThaiDate(c.d, { withWeekday: false }))}</span>
+          ${ctx ? `<span class="lab-col-ctx">${escapeHtml(ctx)}</span>` : ''}
+        </button>
+      </th>`;
     }).join('')}
-  </div>`;
+  </tr>`;
+  const body = groups.map((g) => {
+    const collapsed = Boolean(ui.collapsed[g.cat]);
+    const headRow = `<tr class="lab-cat-row">
+      <th class="lab-cat-th" colspan="${nCols + 1}" scope="colgroup">
+        <button type="button" class="lab-cat-toggle hormone-hit" data-lab-toggle-cat="${escapeAttr(g.cat)}" aria-expanded="${collapsed ? 'false' : 'true'}">
+          <span class="lab-cat-caret" aria-hidden="true">${collapsed ? '▸' : '▾'}</span>
+          ${escapeHtml(g.label)} <span class="lab-cat-n">${g.rows.length}</span>
+        </button>
+      </th>
+    </tr>`;
+    if (collapsed) return headRow;
+    const rows = g.rows.map((row) => {
+      const m = row.marker;
+      const range = labRangeText(m);
+      const unitBits = [m.unit, range].filter(Boolean).join(' · ');
+      const cells = row.cells.map((c) => {
+        const cls = ['lab-cell'];
+        if (c.status === 'hi') cls.push('lab-cell--hi');
+        else if (c.status === 'lo') cls.push('lab-cell--lo');
+        if (c.blank) cls.push(c.calFallback ? 'lab-cell--cal' : 'lab-cell--blank');
+        const aria = `${m.label || m.k} ${formatThaiDate(c.d, { withWeekday: false })} ${c.blank && !c.calFallback ? 'ว่าง' : c.display}${c.aria ? ` ${c.aria}` : ''}`;
+        return `<td class="${cls.join(' ')}">
+          <button type="button" class="lab-cell-btn hormone-hit" data-lab-cell="${escapeAttr(c.entryId)}" data-lab-mk="${escapeAttr(m.k)}" aria-label="${escapeAttr(aria)}">
+            <span class="lab-cell-v">${escapeHtml(c.display)}</span>
+            ${c.calFallback ? '<span class="lab-from-cal">จากแคล</span>' : ''}
+            ${!c.blank && c.sub ? `<span class="lab-cell-sub">${escapeHtml(c.sub)}</span>` : ''}
+          </button>
+        </td>`;
+      }).join('');
+      return `<tr class="lab-row${row.orphan ? ' is-orphan' : ''}">
+        <th class="lab-mk" scope="row">
+          <button type="button" class="lab-mk-btn hormone-hit" data-lab-mk-trend="${escapeAttr(m.k)}" aria-label="แนวโน้ม ${escapeAttr(m.label || m.k)}">
+            <span class="lab-mk-name">${escapeHtml(m.label || m.k)}</span>
+            ${unitBits ? `<span class="lab-mk-unit">${escapeHtml(unitBits)}</span>` : ''}
+          </button>
+        </th>
+        ${cells}
+      </tr>`;
+    }).join('');
+    return headRow + rows;
+  }).join('');
+  return `<section class="lab-table-wrap" aria-label="ตารางผลตรวจ">
+    ${deltaSeg}
+    <div class="lab-table-scroll">
+      <table class="lab-table">
+        <thead>${head}</thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+    ${!nCols ? '<p class="hormone-empty-sm lab-table-empty">ยังไม่มีผลตรวจ · กด + บันทึกผลตรวจ</p>' : ''}
+  </section>`;
 }
 
 function renderStockPane(lb) {
@@ -1198,10 +1400,11 @@ function renderDoseSheet(lb) {
   const last = latestDoseEntry(lb, t.id);
   const suggested = oral ? '' : suggestSite(t.med?.sites, last?.v?.site);
   const today = bangkokDateKey();
-  const dateVal = existing?.d || today;
+  const dateVal = existing?.d || dosePrefillDate || today;
   const timeVal = existing?.tm || bangkokTimeHM(new Date(nowMs()));
-  const phaseDose = activeDoseMg(t.med, dateVal);
-  const doseVal = existing?.v?.dose ?? (phaseDose || t.med?.doseMg || '');
+  // Saved dose is treated as already set — date changes must not overwrite it.
+  doseMgManuallyEdited = Boolean(existing);
+  const doseVal = doseFormPrefillMg(t.med, dateVal, existing?.v?.dose);
   const siteVal = existing?.v?.site || suggested;
   const noteVal = existing?.v?.note || '';
 
@@ -1218,15 +1421,16 @@ function renderDoseSheet(lb) {
     ? `<button type="button" class="btn btn-secondary hormone-hit hormone-danger" id="hormone-dose-delete">ลบรายการ</button>`
     : '';
 
+  const formTitle = existing ? 'แก้ไขโดส' : (oral ? 'บันทึกการกิน' : 'บันทึกโดส');
   return `<div class="hormone-pane hormone-form-pane">
     <header class="hormone-head">
       <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
-      <h2 class="hormone-title">${existing ? 'แก้ไขโดส' : tickLabel(t)}</h2>
+      <h2 class="hormone-title">${formTitle}</h2>
     </header>
     <form id="hormone-dose-form" class="hormone-form" autocomplete="off" novalidate>
       <label class="hormone-field">
         <span>วันที่ (เลือกได้ · อนาคตต้องยืนยัน)</span>
-        <input id="hormone-dose-date" type="date" required value="${escapeAttr(existing?.d || dosePrefillDate || today)}">
+        <input id="hormone-dose-date" type="date" required value="${escapeAttr(dateVal)}">
       </label>
       <label class="hormone-field">
         <span>เวลา</span>
@@ -1254,22 +1458,49 @@ function renderDoseSheet(lb) {
   </div>`;
 }
 
+function labIntervalMode(every) {
+  const n = Number(every);
+  if (!Number.isFinite(n) || n < 1) return '';
+  if (n % 7 === 0 && LAB_INTERVAL_WEEKS.includes(n / 7)) return String(n / 7);
+  return 'custom';
+}
+
 function renderLabTypeForm(lb) {
-  const existing = labTypeId && labTypeId !== '__new__' ? lb.types[labTypeId] : null;
+  const existing = labTypeId && labTypeId !== '__new__' ? liveLabType(lb, labTypeId) : null;
   const meds = listLiveMedTypes(lb);
-  const link = existing?.lab?.linkType || meds[0]?.id || '';
+  const link = existing ? String(existing.lab?.linkType || '') : (meds[0]?.id || '');
   const trough = existing?.lab?.trough || 'dayBefore';
-  // New labs start with nothing ticked — user picks a subset.
-  const selected = new Set(
-    existing?.lab?.markers?.length
-      ? existing.lab.markers.map((m) => m.k)
-      : [],
-  );
-  const marks = DEFAULT_LAB_MARKERS.map((m) => {
-    const on = selected.has(m.k);
-    return `<button type="button" class="hormone-chip${on ? ' is-on' : ''}" data-lab-marker="${escapeAttr(m.k)}" aria-pressed="${on ? 'true' : 'false'}">${escapeHtml(m.label)}</button>`;
+  const every = Number(existing?.sched?.every) || 0;
+  const imode = labIntervalMode(every);
+  const medOpts = [
+    `<option value=""${!link ? ' selected' : ''}>ไม่ผูกยา</option>`,
+    ...meds.map((m) => `<option value="${escapeAttr(m.id)}"${m.id === link ? ' selected' : ''}>${escapeHtml(m.name)}</option>`),
+    ...(link && !meds.some((m) => m.id === link)
+      ? [`<option value="${escapeAttr(link)}" selected>(ยาที่ลบแล้ว)</option>`]
+      : []),
+  ].join('');
+  const intervalChips = [
+    ['', 'ไม่ตั้ง'],
+    ...LAB_INTERVAL_WEEKS.map((w) => [String(w), `${w} สัปดาห์`]),
+    ['custom', 'กำหนดเอง'],
+  ].map(([v, label]) => {
+    const on = imode === v;
+    return `<button type="button" class="hormone-chip${on ? ' is-on' : ''}" data-lab-interval="${v}" aria-pressed="${on ? 'true' : 'false'}">${label}</button>`;
   }).join('');
-  const medOpts = meds.map((m) => `<option value="${escapeAttr(m.id)}"${m.id === link ? ' selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+  const basicLabels = LAB_PRESET_HORMONE_BASIC
+    .map((k) => LAB_CATALOG_BY_K[k]?.label || k)
+    .join(' · ');
+  const presets = existing
+    ? `<p class="hormone-empty-sm lab-type-markers-note">ค่าที่ติดตาม ${(existing.lab?.markers || []).length} รายการ · เพิ่ม/แก้ได้จาก + เพิ่มค่า ในหน้าเลือด</p>`
+    : `<fieldset class="hormone-fieldset">
+        <legend>เริ่มจาก</legend>
+        <div class="hormone-chip-row">
+          <button type="button" class="hormone-chip is-on" data-lab-preset="basic" aria-pressed="true">ฮอร์โมนพื้นฐาน</button>
+          <button type="button" class="hormone-chip" data-lab-preset="all" aria-pressed="false">ครบชุด (${LAB_CATALOG.length})</button>
+          <button type="button" class="hormone-chip" data-lab-preset="empty" aria-pressed="false">เริ่มว่าง</button>
+        </div>
+        <p class="hormone-empty-sm">ฮอร์โมนพื้นฐาน: ${escapeHtml(basicLabels)} · เพิ่มค่าอื่นได้ทีหลัง</p>
+      </fieldset>`;
   const delBtn = existing
     ? `<button type="button" class="btn btn-secondary hormone-hit hormone-danger" id="hormone-lab-delete">ลบการตรวจ</button>`
     : '';
@@ -1278,14 +1509,14 @@ function renderLabTypeForm(lb) {
       <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
       <h2 class="hormone-title">${existing ? 'แก้ไขการตรวจ' : 'เพิ่มการตรวจ'}</h2>
     </header>
-    <form id="hormone-lab-type-form" class="hormone-form">
+    <form id="hormone-lab-type-form" class="hormone-form" novalidate>
       <label class="hormone-field">
         <span>ชื่อ</span>
         <input id="hormone-lab-name" type="text" maxlength="80" required value="${escapeAttr(existing?.name || 'ตรวจเลือด')}">
       </label>
       <label class="hormone-field">
         <span>ผูกกับยา</span>
-        <select id="hormone-lab-link" class="hormone-select">${medOpts || '<option value="">—</option>'}</select>
+        <select id="hormone-lab-link" class="hormone-select">${medOpts}</select>
       </label>
       <label class="hormone-field">
         <span>นัดตรวจ (trough)</span>
@@ -1295,9 +1526,14 @@ function renderLabTypeForm(lb) {
         </select>
       </label>
       <fieldset class="hormone-fieldset">
-        <legend>ค่าที่ตรวจ</legend>
-        <div class="hormone-chip-row">${marks}</div>
+        <legend>ตรวจทุก</legend>
+        <div class="hormone-chip-row">${intervalChips}</div>
+        <label class="hormone-field lab-interval-custom"${imode === 'custom' ? '' : ' hidden'}>
+          <span>ทุกกี่วัน (7–365)</span>
+          <input id="hormone-lab-every" type="number" inputmode="numeric" min="7" max="365" step="1" value="${imode === 'custom' ? escapeAttr(every) : ''}">
+        </label>
       </fieldset>
+      ${presets}
       <div class="hormone-form-actions">
         <button type="submit" class="btn btn-primary hormone-hit">บันทึก</button>
         ${delBtn}
@@ -1306,47 +1542,333 @@ function renderLabTypeForm(lb) {
   </div>`;
 }
 
+function visibleLabMarkers(t) {
+  return (t?.lab?.markers || []).filter((m) => m && m.off !== 1);
+}
+
+/** Latest non-blank value per marker from entries strictly before dateKey. */
+function labPrevValues(lb, typeId, dateKey, excludeId) {
+  const out = {};
+  if (!dateKey) return out;
+  for (const e of listLiveEntriesForType(lb, typeId)) {
+    if (!isLabEntry(e) || e.id === excludeId || !(String(e.d || '') < dateKey)) continue;
+    for (const [k, v] of Object.entries(e.v || {})) {
+      if (k === 'note' || k in out || v == null || v === '') continue;
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+function labInputPlaceholder(k, prev, calW) {
+  if (k === 'wt' && calW != null) return `จากแคล ${calW}`;
+  if (prev[k] != null) return `ครั้งก่อน ${prev[k]}`;
+  return '';
+}
+
+function defaultLabResultDate(t, lb, todayKey) {
+  const due = nextLabDue(t, lb, { todayKey });
+  return suggestedLabResultDate(due, todayKey, labPrefillDate || '');
+}
+
 function renderLabResultForm(lb) {
-  const t = lb.types[labTypeId];
-  if (!t || t.del) {
+  const t = liveLabType(lb, labTypeId);
+  if (!t) {
     uiMode = 'list';
     return renderShell(lb);
   }
-  const existing = labEntryIdEdit ? lb.entries[labEntryIdEdit] : null;
-  const today = bangkokDateKey();
-  const td = troughDate(t, lb);
-  // Default to today, or last suggested trough that is not in the future.
-  const suggest = td && td <= today ? td : today;
-  const dateVal = existing?.d || suggest;
-  const markers = t.lab?.markers || [];
-  const fields = markers.map((m) => {
-    const val = existing?.v?.[m.k] ?? '';
-    return `<label class="hormone-field">
-      <span>${escapeHtml(m.label || m.k)}${m.unit ? ` (${escapeHtml(m.unit)})` : ''}</span>
-      <input class="hormone-lab-val" data-mk="${escapeAttr(m.k)}" type="number" inputmode="decimal" step="any" value="${escapeAttr(val)}">
-    </label>`;
+  const rawExisting = labEntryIdEdit ? lb.entries[labEntryIdEdit] : null;
+  const existing = isLabEntry(rawExisting) ? rawExisting : null;
+  const todayKey = bangkokDateKey();
+  const draft = labDraft;
+  const dateVal = draft?.date || existing?.d || defaultLabResultDate(t, lb, todayKey);
+  const noteVal = draft ? draft.note : (existing?.v?.note || '');
+  const prev = labPrevValues(lb, t.id, dateVal, existing?.id);
+  const calW = calorieWeightOn(calorieDaysSafe(), dateVal);
+  const ctx = labCtxText(labColumnContext(t, lb, dateVal));
+  const markers = visibleLabMarkers(t);
+  const byCat = new Map();
+  for (const m of markers) {
+    const cat = markerCat(m);
+    if (!byCat.has(cat)) byCat.set(cat, []);
+    byCat.get(cat).push(m);
+  }
+  const groups = LAB_CATS.filter((c) => byCat.has(c)).map((cat) => {
+    const fields = byCat.get(cat).map((m) => {
+      const liveVal = existing?.v?.[m.k];
+      const val = draft && m.k in draft.values ? draft.values[m.k] : (liveVal ?? '');
+      const range = labRangeText(m);
+      return `<label class="hormone-field lab-form-field">
+        <span>${escapeHtml(m.label || m.k)}${m.unit ? ` <small>(${escapeHtml(m.unit)})</small>` : ''}${range ? ` <small class="lab-form-range">${escapeHtml(range)}</small>` : ''}</span>
+        <input class="hormone-lab-val" data-mk="${escapeAttr(m.k)}" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="16"
+          value="${escapeAttr(val)}" placeholder="${escapeAttr(labInputPlaceholder(m.k, prev, calW))}">
+      </label>`;
+    }).join('');
+    return `<details class="lab-form-cat" open data-lab-form-cat="${escapeAttr(cat)}">
+      <summary class="lab-form-cat-head hormone-hit">${escapeHtml(LAB_CAT_LABELS[cat] || cat)}</summary>
+      <div class="lab-form-cat-body">${fields}</div>
+    </details>`;
   }).join('');
   const delBtn = existing
     ? `<button type="button" class="btn btn-secondary hormone-hit hormone-danger" id="hormone-lab-result-delete">ลบผล</button>`
     : '';
-  return `<div class="hormone-pane hormone-form-pane">
+  return `<div class="hormone-pane hormone-form-pane lab-result-wrap">
     <header class="hormone-head">
       <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
       <h2 class="hormone-title">${existing ? 'แก้ไขผลตรวจ' : 'บันทึกผลตรวจ'}</h2>
     </header>
-    <form id="hormone-lab-result-form" class="hormone-form">
+    <form id="hormone-lab-result-form" class="hormone-form lab-result-form lab-result-scroll" novalidate>
       <label class="hormone-field">
         <span>วันที่</span>
-        <input id="hormone-lab-result-date" type="date" required value="${escapeAttr(existing?.d || labPrefillDate || dateVal)}">
+        <input id="hormone-lab-result-date" type="date" required value="${escapeAttr(dateVal)}">
       </label>
-      ${fields}
+      <p class="lab-form-ctx" id="hormone-lab-result-ctx"${ctx ? '' : ' hidden'}>${escapeHtml(ctx)}</p>
+      <p class="hormone-empty-sm">เว้นว่างได้ · ใส่ <code>&lt;0.1</code> ได้ตามใบผล</p>
+      ${groups || '<p class="hormone-empty-sm">ยังไม่มีค่าที่ติดตาม</p>'}
+      <button type="button" class="btn btn-secondary hormone-hit" data-lab-add-marker>+ เพิ่มค่า</button>
       <label class="hormone-field">
         <span>โน้ต</span>
-        <input id="hormone-lab-result-note" type="text" maxlength="200" value="${escapeAttr(existing?.v?.note || '')}">
+        <input id="hormone-lab-result-note" type="text" maxlength="200" value="${escapeAttr(noteVal)}">
       </label>
+    </form>
+    <div class="lab-save-bar">
+      <button type="submit" form="hormone-lab-result-form" class="btn btn-primary hormone-hit">บันทึก</button>
+      ${delBtn}
+    </div>
+  </div>`;
+}
+
+/** Re-derive context line + placeholders after the date changes. */
+function refreshLabResultHints() {
+  const form = document.getElementById('hormone-lab-result-form');
+  if (!form || !labTypeId || !api?.getLogbook) return;
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = liveLabType(lb, labTypeId);
+  if (!t) return;
+  const d = String(document.getElementById('hormone-lab-result-date')?.value || '').slice(0, 10);
+  const ctxEl = document.getElementById('hormone-lab-result-ctx');
+  if (ctxEl) {
+    const txt = d ? labCtxText(labColumnContext(t, lb, d)) : '';
+    ctxEl.textContent = txt;
+    ctxEl.hidden = !txt;
+  }
+  const prev = labPrevValues(lb, t.id, d, labEntryIdEdit);
+  const calW = calorieWeightOn(calorieDaysSafe(), d);
+  form.querySelectorAll('.hormone-lab-val').forEach((inp) => {
+    inp.placeholder = labInputPlaceholder(inp.getAttribute('data-mk') || '', prev, calW);
+  });
+}
+
+function focusLabMarkerInput(sheet) {
+  const key = labFocusMarker;
+  labFocusMarker = null;
+  const inp = [...sheet.querySelectorAll('.hormone-lab-val')]
+    .find((el) => el.getAttribute('data-mk') === key);
+  if (!inp) return;
+  const det = inp.closest('details');
+  if (det) det.open = true;
+  queueMicrotask(() => {
+    try {
+      inp.focus({ preventScroll: true });
+    } catch {
+      inp.focus();
+    }
+    inp.scrollIntoView({ block: 'center' });
+  });
+}
+
+function readLabResultDraft() {
+  const values = {};
+  document.querySelectorAll('#hormone-lab-result-form .hormone-lab-val').forEach((inp) => {
+    const k = inp.getAttribute('data-mk');
+    if (k) values[k] = String(inp.value || '');
+  });
+  return {
+    values,
+    note: String(document.getElementById('hormone-lab-result-note')?.value || ''),
+    date: String(document.getElementById('hormone-lab-result-date')?.value || '').slice(0, 10),
+  };
+}
+
+function labDigits(nums) {
+  let d = 0;
+  for (const n of nums) {
+    const s = String(n);
+    const i = s.indexOf('.');
+    if (i >= 0) d = Math.max(d, s.length - i - 1);
+  }
+  return Math.min(2, d);
+}
+
+function renderLabTrendSheet(lb) {
+  const t = liveLabType(lb, labTypeId);
+  const k = labTrendKey;
+  if (!t || !k) {
+    uiMode = 'list';
+    return renderShell(lb);
+  }
+  const marker = (t.lab?.markers || []).find((m) => m.k === k) || null;
+  const m = marker || { k, label: k, unit: '', lo: null, hi: null };
+  const series = listLiveEntriesForType(lb, t.id)
+    .filter(isLabEntry)
+    .filter((e) => e.v?.[k] != null && e.v[k] !== '')
+    .reverse()
+    .map((e) => ({ d: e.d, raw: e.v[k], entryId: e.id }));
+  const pts = series
+    .map((s) => ({ ...s, p: parseLabValue(s.raw) }))
+    .filter((s) => s.p.num != null && !s.p.qual);
+  let chart = '<p class="hormone-empty-sm lab-trend-empty">ยังมีข้อมูลไม่พอสำหรับกราฟ</p>';
+  if (pts.length >= 2) {
+    const values = pts.map((s) => s.p.num);
+    const lo = m.lo == null ? null : Number(m.lo);
+    const hi = m.hi == null ? null : Number(m.hi);
+    const ref = Number.isFinite(hi) ? hi : (Number.isFinite(lo) ? lo : null);
+    const svg = renderSeriesChartSvg(values, {
+      width: Math.max(300, values.length * 44),
+      height: 120,
+      unit: m.unit || '',
+      digits: labDigits(values),
+      labels: pts.map((s) => formatThaiDate(s.d, { withWeekday: false })),
+      dates: pts.map((s) => s.d),
+      yLabel: m.label || m.k,
+      title: m.label || m.k,
+      ...(ref != null
+        ? {
+          referenceValues: values.map(() => ref),
+          referenceLegend: Number.isFinite(hi) ? `สูงสุดที่ตั้ง ${hi}` : `ต่ำสุดที่ตั้ง ${lo}`,
+        }
+        : {}),
+    });
+    chart = `<div class="hormone-chart-block" data-chs-series="1">
+      <div class="hormone-chart-scroll">${svg}</div>
+    </div>`;
+  }
+  const rows = series.map((s, i) => {
+    const cmp = compareToPrevious(series, i);
+    const ctx = labCtxText(labColumnContext(t, lb, s.d));
+    const delta = cmp.dir === 'eq'
+      ? '＝'
+      : cmp.dir ? `${cmp.dir === 'up' ? '▲' : '▼'} ${Math.abs(cmp.delta)}` : '';
+    const pct = cmp.pct != null && cmp.dir && cmp.dir !== 'eq' ? `${cmp.pct > 0 ? '+' : ''}${cmp.pct}%` : '';
+    return `<button type="button" class="hormone-hist-row hormone-hit lab-trend-row" data-lab-cell="${escapeAttr(s.entryId)}" data-lab-mk="${escapeAttr(k)}">
+      <span class="lab-trend-d">${escapeHtml(formatThaiDate(s.d, { withWeekday: false }))}</span>
+      <span class="lab-trend-v">${escapeHtml(String(s.raw))}${m.unit ? ` <small>${escapeHtml(m.unit)}</small>` : ''}</span>
+      <span class="lab-trend-delta">${escapeHtml([delta, pct].filter(Boolean).join(' · '))}</span>
+      ${ctx ? `<span class="lab-trend-ctx">${escapeHtml(ctx)}</span>` : ''}
+    </button>`;
+  }).reverse().join('');
+  const range = labRangeText(m);
+  const editBtn = marker
+    ? `<button type="button" class="btn btn-secondary hormone-hit" data-lab-marker-edit="${escapeAttr(k)}">แก้ไขค่า</button>`
+    : `<button type="button" class="btn btn-secondary hormone-hit" data-lab-adopt="${escapeAttr(k)}">เพิ่มกลับเข้ารายการ</button>`;
+  return `<div class="hormone-pane hormone-form-pane lab-trend-sheet">
+    <header class="hormone-head">
+      <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
+      <h2 class="hormone-title">${escapeHtml(m.label || m.k)}</h2>
+    </header>
+    <p class="hormone-empty-sm">${escapeHtml([m.unit, range ? `ช่วงที่ตั้ง ${range}` : '', marker ? '' : 'ไม่อยู่ในรายการ'].filter(Boolean).join(' · ') || t.name)}</p>
+    ${chart}
+    ${rows ? `<div class="hormone-hist lab-trend-list">${rows}</div>` : '<p class="hormone-empty-sm">ยังไม่มีค่าที่บันทึก</p>'}
+    <div class="hormone-form-actions">
+      ${editBtn}
+      <button type="button" class="btn btn-secondary hormone-hit" data-lab-back>ปิด</button>
+    </div>
+    <p class="lab-summary-disc">${escapeHtml(LAB_DISCLAIMER)}</p>
+  </div>`;
+}
+
+function renderLabMarkerSheet(lb) {
+  const t = liveLabType(lb, labTypeId);
+  if (!t) {
+    uiMode = 'list';
+    return renderShell(lb);
+  }
+  const marks = t.lab?.markers || [];
+  const editing = labMarkerEditKey ? marks.find((m) => m.k === labMarkerEditKey) || null : null;
+  if (labMarkerEditKey && !editing) labMarkerEditKey = null;
+  const full = !editing && marks.length >= LAB_MARKERS_MAX;
+  const onType = new Set(marks.map((m) => m.k));
+  const curCat = editing ? markerCat(editing) : 'other';
+  const catOpts = LAB_CATS
+    .map((c) => `<option value="${c}"${c === curCat ? ' selected' : ''}>${escapeHtml(LAB_CAT_LABELS[c] || c)}</option>`)
+    .join('');
+  const fmt = (v) => (v == null || !Number.isFinite(Number(v)) ? '' : String(v));
+  const fields = `
+    <label class="hormone-field">
+      <span>ชื่อค่า</span>
+      <input id="hormone-lab-mk-label" type="text" maxlength="40" required autocomplete="off"
+        value="${escapeAttr(editing?.label || '')}" placeholder="เช่น Vitamin D">
+    </label>
+    <label class="hormone-field">
+      <span>หน่วย</span>
+      <input id="hormone-lab-mk-unit" type="text" maxlength="16" autocomplete="off"
+        value="${escapeAttr(editing?.unit || '')}" placeholder="เช่น ng/mL">
+    </label>
+    <div class="lab-range-row">
+      <label class="hormone-field">
+        <span>ต่ำสุด</span>
+        <input id="hormone-lab-mk-lo" class="lab-range-inp" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${escapeAttr(fmt(editing?.lo))}">
+      </label>
+      <label class="hormone-field">
+        <span>สูงสุด</span>
+        <input id="hormone-lab-mk-hi" class="lab-range-inp" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${escapeAttr(fmt(editing?.hi))}">
+      </label>
+    </div>
+    <p class="lab-range-warn" id="hormone-lab-mk-range-warn" hidden>ต่ำสุดมากกว่าสูงสุด · ตรวจตัวเลขอีกครั้ง</p>
+    <label class="hormone-field">
+      <span>หมวด</span>
+      <select id="hormone-lab-mk-cat" class="hormone-select">${catOpts}</select>
+    </label>
+    <p class="hormone-empty-sm">เว้นว่างได้ · ใส่ตามใบผลแล็บถ้าต้องการ</p>`;
+
+  if (editing) {
+    return `<div class="hormone-pane hormone-form-pane lab-marker-sheet">
+      <header class="hormone-head">
+        <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
+        <h2 class="hormone-title">แก้ไขค่า · ${escapeHtml(editing.label || editing.k)}</h2>
+      </header>
+      <form id="hormone-lab-marker-form" class="hormone-form" novalidate>
+        ${fields}
+        <label class="hormone-toggle-row hormone-hit">
+          <span>ซ่อนจากตาราง</span>
+          <input id="hormone-lab-mk-off" type="checkbox"${editing.off === 1 ? ' checked' : ''}>
+        </label>
+        <div class="hormone-form-actions">
+          <button type="submit" class="btn btn-primary hormone-hit">บันทึก</button>
+          <button type="button" class="btn btn-secondary hormone-hit hormone-danger" id="hormone-lab-mk-remove">เอาออกจากรายการ</button>
+        </div>
+      </form>
+    </div>`;
+  }
+
+  const catalogGroups = LAB_CATS.map((cat) => {
+    const items = LAB_CATALOG.filter((c) => c.cat === cat && !onType.has(c.k));
+    if (!items.length) return '';
+    return `<div class="lab-catalog-group">
+      <div class="hormone-subh">${escapeHtml(LAB_CAT_LABELS[cat] || cat)}</div>
+      <div class="hormone-chip-row">${items.map((c) => `<button type="button" class="hormone-chip" data-lab-catalog-add="${escapeAttr(c.k)}"${full ? ' disabled' : ''}>+ ${escapeHtml(c.label)}</button>`).join('')}</div>
+    </div>`;
+  }).join('');
+  const hidden = marks.filter((m) => m.off === 1);
+  const hiddenRow = hidden.length
+    ? `<div class="lab-catalog-group">
+        <div class="hormone-subh">ซ่อนอยู่ (แตะเพื่อแก้ไข)</div>
+        <div class="hormone-chip-row">${hidden.map((m) => `<button type="button" class="hormone-chip" data-lab-marker-edit="${escapeAttr(m.k)}">${escapeHtml(m.label || m.k)}</button>`).join('')}</div>
+      </div>`
+    : '';
+  return `<div class="hormone-pane hormone-form-pane lab-marker-sheet">
+    <header class="hormone-head">
+      <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
+      <h2 class="hormone-title">เพิ่มค่า · ${escapeHtml(t.name)}</h2>
+    </header>
+    <p class="hormone-empty-sm">${marks.length}/${LAB_MARKERS_MAX} ค่า${full ? ' · ครบจำนวนสูงสุดแล้ว' : ''}</p>
+    ${catalogGroups ? `<section class="lab-catalog">${catalogGroups}</section>` : '<p class="hormone-empty-sm">เพิ่มจากรายการครบแล้ว</p>'}
+    ${hiddenRow}
+    <form id="hormone-lab-marker-form" class="hormone-form lab-custom-form" novalidate>
+      <div class="hormone-subh">ค่าใหม่ของฉัน</div>
+      ${fields}
       <div class="hormone-form-actions">
-        <button type="submit" class="btn btn-primary hormone-hit">บันทึก</button>
-        ${delBtn}
+        <button type="submit" class="btn btn-primary hormone-hit"${full ? ' disabled' : ''}>เพิ่มค่า</button>
       </div>
     </form>
   </div>`;
@@ -1720,6 +2242,11 @@ function closeToList({ fromPopstate = false } = {}) {
   doseEntryIdEdit = null;
   labTypeId = null;
   labEntryIdEdit = null;
+  labDraft = null;
+  labTrendKey = null;
+  labMarkerEditKey = null;
+  labMarkerFrom = null;
+  labFocusMarker = null;
   stockTypeId = null;
   symptomRef = null;
   symptomTypeId = null;
@@ -1732,6 +2259,7 @@ function closeToList({ fromPopstate = false } = {}) {
   customEntryTypeId = null;
   customEntryIdEdit = null;
   dosePrefillDate = null;
+  doseMgManuallyEdited = false;
   labPrefillDate = null;
   disarmHormoneHistory({ fromPopstate });
   paintHormoneSheet({ force: true });
@@ -1754,6 +2282,22 @@ function onSheetClick(e) {
     '[data-hormone-edit-lab]',
     '[data-hormone-lab-result]',
     '[data-hormone-lab-entry]',
+    '[data-lab-active-type]',
+    '[data-lab-col]',
+    '[data-lab-cell]',
+    '[data-lab-mk-trend]',
+    '[data-lab-toggle-cat]',
+    '[data-lab-add-result]',
+    '[data-lab-add-marker]',
+    '[data-lab-edit-settings]',
+    '[data-lab-catalog-add]',
+    '[data-lab-marker-edit]',
+    '[data-lab-adopt]',
+    '[data-lab-delta-mode]',
+    '[data-lab-show-older]',
+    '[data-lab-interval]',
+    '[data-lab-preset]',
+    '[data-lab-back]',
     '[data-hormone-phases]',
     '[data-hormone-phase-edit]',
     '[data-hormone-tpl]',
@@ -1766,7 +2310,6 @@ function onSheetClick(e) {
     '[data-weekday]',
     '[data-site]',
     '[data-dose-site]',
-    '[data-lab-marker]',
     '[data-sym-tag]',
     '[data-sev]',
     '[data-bool-val]',
@@ -1780,6 +2323,7 @@ function onSheetClick(e) {
     '#hormone-dose-delete',
     '#hormone-lab-delete',
     '#hormone-lab-result-delete',
+    '#hormone-lab-mk-remove',
     '#hormone-stock-all-btn',
     '#hormone-stock-recount',
     '#hormone-sym-skip',
@@ -1920,16 +2464,40 @@ function onSheetClick(e) {
   }
   if (t.id === 'hormone-cal-add-med') {
     const meds = listLiveMedTypes(normalizeLogbook(api.getLogbook()));
-    doseTypeId = meds[0]?.id || null;
     dosePrefillDate = t.getAttribute('data-cal-date') || calView?.selected;
     doseEntryIdEdit = null;
-    if (!doseTypeId) {
+    if (!meds.length) {
       editId = null;
       uiMode = 'drug-form';
-    } else {
-      uiMode = 'dose';
+      paintHormoneSheet({ force: true });
+      return;
     }
-    paintHormoneSheet({ force: true });
+    if (meds.length === 1) {
+      doseTypeId = meds[0].id;
+      uiMode = 'dose';
+      paintHormoneSheet({ force: true });
+      return;
+    }
+    // 2+ live meds (inject / oral / vitamin) → Thai picker, then dose form.
+    showHormoneChoice({
+      message: 'เลือกยาที่จะบันทึก',
+      choices: [
+        ...meds.map((m, i) => ({ id: m.id, label: m.name, primary: i === 0 })),
+        { id: 'cancel', label: 'ยกเลิก' },
+      ],
+    }).then((choice) => {
+      if (!choice || choice === 'cancel') {
+        dosePrefillDate = null;
+        return;
+      }
+      if (!meds.some((m) => m.id === choice)) {
+        dosePrefillDate = null;
+        return;
+      }
+      doseTypeId = choice;
+      uiMode = 'dose';
+      paintHormoneSheet({ force: true });
+    });
     return;
   }
   if (t.hasAttribute('data-hormone-entry')) {
@@ -1965,10 +2533,12 @@ function onSheetClick(e) {
   if (t.hasAttribute('data-hormone-lab-entry')) {
     labTypeId = t.getAttribute('data-lab-type');
     labEntryIdEdit = t.getAttribute('data-hormone-lab-entry');
+    labDraft = null;
     uiMode = 'lab-result';
     paintHormoneSheet({ force: true });
     return;
   }
+  if (onLabClick(t)) return;
   if (t.hasAttribute('data-hormone-phases')) {
     phaseTypeId = t.getAttribute('data-hormone-phases');
     phaseEditId = null;
@@ -2024,6 +2594,10 @@ function onSheetClick(e) {
     return;
   }
   if (t.id === 'hormone-form-back') {
+    if (uiMode === 'lab-marker') {
+      labMarkerBack();
+      return;
+    }
     if (uiMode === 'phase-form') {
       uiMode = 'phase-list';
       phaseEditId = null;
@@ -2047,6 +2621,10 @@ function onSheetClick(e) {
   }
   if (t.id === 'hormone-lab-result-delete') {
     deleteLabResult();
+    return;
+  }
+  if (t.id === 'hormone-lab-mk-remove') {
+    removeLabMarkerFromSheet();
     return;
   }
   if (t.id === 'hormone-type-delete') {
@@ -2137,7 +2715,7 @@ function onSheetClick(e) {
     return;
   }
   if (t.hasAttribute('data-weekday') || t.hasAttribute('data-site')
-    || t.hasAttribute('data-lab-marker') || t.hasAttribute('data-sym-tag')) {
+    || t.hasAttribute('data-sym-tag')) {
     t.classList.toggle('is-on');
     t.setAttribute('aria-pressed', t.classList.contains('is-on') ? 'true' : 'false');
     return;
@@ -2160,6 +2738,296 @@ function onSheetClick(e) {
   }
 }
 
+/** Lab pane / lab sheets click routing. Returns true when handled. */
+function onLabClick(t) {
+  if (t.hasAttribute('data-lab-active-type')) {
+    labActiveTypeId = t.getAttribute('data-lab-active-type') || '';
+    labShowOlder = false;
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-toggle-cat')) {
+    const cat = t.getAttribute('data-lab-toggle-cat') || '';
+    const ui = loadLabUi();
+    if (ui.collapsed[cat]) delete ui.collapsed[cat];
+    else ui.collapsed[cat] = true;
+    saveLabUi(ui);
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-delta-mode')) {
+    const ui = loadLabUi();
+    ui.deltaMode = t.getAttribute('data-lab-delta-mode') === 'pct' ? 'pct' : 'abs';
+    saveLabUi(ui);
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-show-older')) {
+    labShowOlder = !labShowOlder;
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-col') || t.hasAttribute('data-lab-cell')) {
+    const lb = normalizeLogbook(api.getLogbook());
+    const entryId = t.getAttribute('data-lab-col') || t.getAttribute('data-lab-cell');
+    const e = lb.entries[entryId];
+    if (!isLabEntry(e) || !liveLabType(lb, e.t)) return true;
+    labTypeId = e.t;
+    labEntryIdEdit = e.id;
+    labDraft = null;
+    labPrefillDate = null;
+    labFocusMarker = t.getAttribute('data-lab-mk') || null;
+    uiMode = 'lab-result';
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-mk-trend')) {
+    const { t: lt } = activeLabType(normalizeLogbook(api.getLogbook()));
+    if (!lt) return true;
+    labTypeId = lt.id;
+    labTrendKey = t.getAttribute('data-lab-mk-trend') || null;
+    uiMode = 'lab-trend';
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-add-result')) {
+    const { t: lt } = activeLabType(normalizeLogbook(api.getLogbook()));
+    if (!lt) return true;
+    labTypeId = lt.id;
+    labEntryIdEdit = null;
+    labDraft = null;
+    labPrefillDate = null;
+    uiMode = 'lab-result';
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-add-marker')) {
+    if (uiMode === 'lab-result') {
+      labDraft = readLabResultDraft();
+      labMarkerFrom = 'lab-result';
+    } else {
+      const { t: lt } = activeLabType(normalizeLogbook(api.getLogbook()));
+      if (!lt) return true;
+      labTypeId = lt.id;
+      labMarkerFrom = 'list';
+    }
+    labMarkerEditKey = null;
+    uiMode = 'lab-marker';
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-edit-settings')) {
+    const { t: lt } = activeLabType(normalizeLogbook(api.getLogbook()));
+    if (!lt) return true;
+    labTypeId = lt.id;
+    uiMode = 'lab-form';
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-marker-edit')) {
+    if (uiMode === 'lab-trend') labMarkerFrom = 'lab-trend';
+    else if (uiMode !== 'lab-marker') labMarkerFrom = 'list';
+    labMarkerEditKey = t.getAttribute('data-lab-marker-edit') || null;
+    uiMode = 'lab-marker';
+    paintHormoneSheet({ force: true });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-catalog-add')) {
+    addCatalogLabMarker(t.getAttribute('data-lab-catalog-add'));
+    return true;
+  }
+  if (t.hasAttribute('data-lab-adopt')) {
+    adoptOrphanLabMarker(t.getAttribute('data-lab-adopt'));
+    return true;
+  }
+  if (t.hasAttribute('data-lab-interval')) {
+    const v = t.getAttribute('data-lab-interval') || '';
+    document.querySelectorAll('[data-lab-interval]').forEach((btn) => {
+      const on = btn === t;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const wrap = document.querySelector('#hormone-lab-type-form .lab-interval-custom');
+    if (wrap) wrap.hidden = v !== 'custom';
+    if (v === 'custom') document.getElementById('hormone-lab-every')?.focus();
+    return true;
+  }
+  if (t.hasAttribute('data-lab-preset')) {
+    document.querySelectorAll('[data-lab-preset]').forEach((btn) => {
+      const on = btn === t;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    return true;
+  }
+  if (t.hasAttribute('data-lab-back')) {
+    if (uiMode === 'lab-marker') labMarkerBack();
+    else closeToList();
+    return true;
+  }
+  return false;
+}
+
+function labMarkerBack({ focusKey = null, toList = false } = {}) {
+  const from = labMarkerFrom || 'list';
+  labMarkerEditKey = null;
+  labMarkerFrom = null;
+  if (from === 'lab-result') {
+    labFocusMarker = focusKey;
+    uiMode = 'lab-result';
+    paintHormoneSheet({ force: true });
+    return;
+  }
+  if (from === 'lab-trend' && !toList) {
+    uiMode = 'lab-trend';
+    paintHormoneSheet({ force: true });
+    return;
+  }
+  closeToList();
+}
+
+function labTypeHasMarker(lb, typeId, k) {
+  return Boolean(lb?.types?.[typeId]?.lab?.markers?.some((m) => m.k === k));
+}
+
+function labStamp(t) {
+  return Math.max(nowMs(), recordAt(t) + 1);
+}
+
+function addCatalogLabMarker(k) {
+  const c = LAB_CATALOG_BY_K[k];
+  if (!c || !api?.persistLogbook || !labTypeId) return;
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = liveLabType(lb, labTypeId);
+  if (!t) return;
+  if ((t.lab?.markers || []).length >= LAB_MARKERS_MAX) {
+    hint('ครบจำนวนสูงสุดแล้ว');
+    return;
+  }
+  const next = addLabMarker(lb, t.id, { k: c.k, label: c.label, unit: c.unit }, labStamp(t));
+  if (!labTypeHasMarker(next, t.id, c.k)) {
+    hint('เพิ่มค่านี้ไม่ได้');
+    return;
+  }
+  const ok = api.persistLogbook(next, { status: `เพิ่ม ${c.label} แล้ว` });
+  if (ok === false) return;
+  labMarkerBack({ focusKey: c.k });
+}
+
+function adoptOrphanLabMarker(k) {
+  if (!k || !api?.persistLogbook || !labTypeId) return;
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = liveLabType(lb, labTypeId);
+  if (!t) return;
+  const c = LAB_CATALOG_BY_K[k];
+  const next = addLabMarker(lb, t.id, c
+    ? { k, label: c.label, unit: c.unit }
+    : { k, label: k, cat: 'other' }, labStamp(t));
+  if (!labTypeHasMarker(next, t.id, k)) {
+    hint('เพิ่มค่านี้ไม่ได้');
+    return;
+  }
+  const ok = api.persistLogbook(next, { status: 'เพิ่มกลับเข้ารายการแล้ว' });
+  if (ok === false) return;
+  paintHormoneSheet({ force: true });
+}
+
+function readRangeInput(id) {
+  const el = document.getElementById(id);
+  const s = String(el?.value || '').trim().replace(/,/g, '');
+  if (!s) return { ok: true, v: null, el };
+  const n = Number(s);
+  return Number.isFinite(n) ? { ok: true, v: n, el } : { ok: false, v: null, el };
+}
+
+/** lo > hi → inline hint only; never swap the user's numbers. */
+function updateLabRangeWarn() {
+  const warn = document.getElementById('hormone-lab-mk-range-warn');
+  if (!warn) return false;
+  const lo = readRangeInput('hormone-lab-mk-lo');
+  const hi = readRangeInput('hormone-lab-mk-hi');
+  const bad = lo.v != null && hi.v != null && lo.v > hi.v;
+  warn.hidden = !bad;
+  return bad;
+}
+
+function saveLabMarkerForm() {
+  if (!api?.persistLogbook || !labTypeId) return;
+  const labelEl = document.getElementById('hormone-lab-mk-label');
+  const label = String(labelEl?.value || '').trim().slice(0, 40);
+  if (!label) {
+    focusInvalid(labelEl, 'ใส่ชื่อค่า');
+    return;
+  }
+  const unit = String(document.getElementById('hormone-lab-mk-unit')?.value || '').trim().slice(0, 16);
+  const lo = readRangeInput('hormone-lab-mk-lo');
+  if (!lo.ok) {
+    focusInvalid(lo.el, 'ต่ำสุดต้องเป็นตัวเลข');
+    return;
+  }
+  const hi = readRangeInput('hormone-lab-mk-hi');
+  if (!hi.ok) {
+    focusInvalid(hi.el, 'สูงสุดต้องเป็นตัวเลข');
+    return;
+  }
+  if (updateLabRangeWarn()) {
+    focusInvalid(lo.el, 'ต่ำสุดมากกว่าสูงสุด');
+    return;
+  }
+  const catSel = String(document.getElementById('hormone-lab-mk-cat')?.value || 'other');
+  const cat = LAB_CATS.includes(catSel) ? catSel : 'other';
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = liveLabType(lb, labTypeId);
+  if (!t) return;
+  const marks = t.lab?.markers || [];
+  if (labMarkerEditKey) {
+    const m = marks.find((x) => x.k === labMarkerEditKey);
+    if (!m) {
+      labMarkerBack();
+      return;
+    }
+    const catalogCat = LAB_CATALOG_BY_K[m.k]?.cat;
+    const next = updateLabMarker(lb, t.id, m.k, {
+      label,
+      unit,
+      lo: lo.v,
+      hi: hi.v,
+      // Catalog markers derive cat at read time — keep them byte-identical when unchanged.
+      cat: catalogCat && cat === catalogCat ? '' : cat,
+      off: document.getElementById('hormone-lab-mk-off')?.checked ? 1 : 0,
+    }, labStamp(t));
+    const ok = api.persistLogbook(next, { status: 'บันทึกค่าแล้ว' });
+    if (ok === false) return;
+    labMarkerBack({ focusKey: m.k });
+    return;
+  }
+  if (marks.length >= LAB_MARKERS_MAX) {
+    hint('ครบจำนวนสูงสุดแล้ว');
+    return;
+  }
+  const k = newCustomMarkerId();
+  const next = addLabMarker(lb, t.id, { k, label, unit, lo: lo.v, hi: hi.v, cat }, labStamp(t));
+  if (!labTypeHasMarker(next, t.id, k)) {
+    hint('เพิ่มค่านี้ไม่ได้');
+    return;
+  }
+  const ok = api.persistLogbook(next, { status: `เพิ่ม ${label} แล้ว` });
+  if (ok === false) return;
+  labMarkerBack({ focusKey: k });
+}
+
+function removeLabMarkerFromSheet() {
+  if (!labMarkerEditKey || !labTypeId || !api?.persistLogbook) return;
+  if (!window.confirm('เอาแถวนี้ออก? ค่าที่บันทึกไว้ยังอยู่')) return;
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = liveLabType(lb, labTypeId);
+  if (!t) return;
+  const next = removeLabMarker(lb, t.id, labMarkerEditKey, labStamp(t));
+  const ok = api.persistLogbook(next, { status: 'เอาออกจากรายการแล้ว' });
+  if (ok === false) return;
+  labMarkerBack({ toList: true });
+}
+
 function updateSiteWarn() {
   const warn = document.getElementById('hormone-site-warn');
   if (!warn || !doseTypeId) return;
@@ -2170,11 +3038,40 @@ function updateSiteWarn() {
   warn.hidden = !show;
 }
 
+function refreshDoseMgForDateField() {
+  if (!shouldRefreshDoseMg({
+    editingExisting: Boolean(doseEntryIdEdit),
+    mgManuallyEdited: doseMgManuallyEdited,
+  })) return;
+  const dateEl = document.getElementById('hormone-dose-date');
+  const mgEl = document.getElementById('hormone-dose-mg');
+  if (!dateEl || !mgEl || !doseTypeId || !api?.getLogbook) return;
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = lb.types[doseTypeId];
+  if (!t?.med) return;
+  const d = String(dateEl.value || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+  const next = doseFormPrefillMg(t.med, d, null);
+  if (next !== '' && next != null) mgEl.value = String(next);
+}
+
 function onSheetChange(e) {
   const sel = e.target;
   if (sel?.id === 'hormone-overview-type') {
     overviewTypeId = String(sel.value || '');
     paintHormoneSheet({ force: true });
+    return;
+  }
+  if (sel?.id === 'hormone-dose-date') {
+    refreshDoseMgForDateField();
+    return;
+  }
+  if (sel?.id === 'hormone-dose-mg') {
+    doseMgManuallyEdited = true;
+    return;
+  }
+  if (sel?.id === 'hormone-lab-result-date') {
+    refreshLabResultHints();
     return;
   }
   if (sel?.classList?.contains('hormone-field-type')) {
@@ -2184,7 +3081,14 @@ function onSheetChange(e) {
     refreshTypeChartOptions();
   }
 }
-function onSheetInput() { /* reserved */ }
+
+function onSheetInput(e) {
+  const el = e?.target;
+  if (el?.id === 'hormone-dose-date') refreshDoseMgForDateField();
+  else if (el?.id === 'hormone-dose-mg') doseMgManuallyEdited = true;
+  else if (el?.id === 'hormone-lab-result-date') refreshLabResultHints();
+  else if (el?.classList?.contains('lab-range-inp')) updateLabRangeWarn();
+}
 
 function readDrugForm() {
   const name = String(document.getElementById('hormone-name')?.value || '').trim();
@@ -2419,33 +3323,75 @@ function deleteDoseEntry() {
   closeToList();
 }
 
+function labPresetMarkers(preset) {
+  const pick = (c) => ({ k: c.k, label: c.label, unit: c.unit });
+  if (preset === 'empty') return [];
+  if (preset === 'all') return LAB_CATALOG.map(pick);
+  return LAB_PRESET_HORMONE_BASIC.map((k) => LAB_CATALOG_BY_K[k]).filter(Boolean).map(pick);
+}
+
 function saveLabTypeForm() {
   if (!api?.persistLogbook) return;
-  const name = String(document.getElementById('hormone-lab-name')?.value || '').trim();
+  const nameEl = document.getElementById('hormone-lab-name');
+  const name = String(nameEl?.value || '').trim();
   const linkType = String(document.getElementById('hormone-lab-link')?.value || '');
-  const trough = String(document.getElementById('hormone-lab-trough')?.value || 'dayBefore');
-  const keys = [...document.querySelectorAll('[data-lab-marker].is-on')]
-    .map((b) => b.getAttribute('data-lab-marker'));
-  if (!name) return;
-  if (!keys.length) {
-    hint('เลือกค่าอย่างน้อย 1 รายการ');
+  const trough = String(document.getElementById('hormone-lab-trough')?.value || 'dayBefore') === 'morningOf'
+    ? 'morningOf'
+    : 'dayBefore';
+  if (!name) {
+    focusInvalid(nameEl, 'ใส่ชื่อการตรวจ');
     return;
   }
-  const markers = DEFAULT_LAB_MARKERS.filter((m) => keys.includes(m.k));
+  const imode = document.querySelector('[data-lab-interval].is-on')?.getAttribute('data-lab-interval') || '';
+  let every = null;
+  if (imode === 'custom') {
+    const everyEl = document.getElementById('hormone-lab-every');
+    const n = Number(everyEl?.value);
+    if (!Number.isInteger(n) || n < 7 || n > 365) {
+      focusInvalid(everyEl, 'ใส่จำนวนวัน 7–365');
+      return;
+    }
+    every = n;
+  } else if (imode && LAB_INTERVAL_WEEKS.includes(Number(imode))) {
+    every = Number(imode) * 7;
+  }
+
   const lb = normalizeLogbook(api.getLogbook());
-  const existing = labTypeId && labTypeId !== '__new__' ? lb.types[labTypeId] : null;
-  const rec = createLabType({
-    id: existing?.id,
-    name,
-    linkType,
-    trough,
-    markers,
-    order: existing?.order ?? listLiveTypesByTpl(lb, 'lab').length,
-    at: existing ? Math.max(nowMs(), recordAt(existing) + 1) : nowMs(),
-  });
+  const existing = labTypeId && labTypeId !== '__new__' ? liveLabType(lb, labTypeId) : null;
+  let rec;
+  if (existing) {
+    const sched = { ...(existing.sched || {}) };
+    if (every) sched.every = every;
+    else delete sched.every;
+    rec = {
+      ...existing,
+      at: Math.max(nowMs(), recordAt(existing) + 1),
+      name,
+      lab: {
+        ...(existing.lab || {}),
+        linkType,
+        trough,
+        markers: (existing.lab?.markers || []).map((m) => ({ ...m })),
+      },
+    };
+    if (Object.keys(sched).length) rec.sched = sched;
+    else delete rec.sched;
+  } else {
+    const preset = document.querySelector('[data-lab-preset].is-on')?.getAttribute('data-lab-preset') || 'basic';
+    rec = createLabType({
+      name,
+      linkType,
+      trough,
+      markers: labPresetMarkers(preset),
+      order: listLiveTypesByTpl(lb, 'lab').length,
+      at: nowMs(),
+      sched: every ? { every } : null,
+    });
+  }
   const next = upsertLogbookType(lb, rec);
   const ok = api.persistLogbook(next, { status: existing ? 'อัปเดตการตรวจแล้ว' : 'เพิ่มการตรวจแล้ว' });
   if (ok === false) return;
+  labActiveTypeId = rec.id;
   closeToList();
 }
 
@@ -2461,26 +3407,46 @@ function deleteLabType() {
 
 function saveLabResultForm() {
   if (!api?.persistLogbook || !labTypeId) return;
-  const d = String(document.getElementById('hormone-lab-result-date')?.value || '').slice(0, 10);
+  const dateEl = document.getElementById('hormone-lab-result-date');
+  const d = String(dateEl?.value || '').slice(0, 10);
   const note = String(document.getElementById('hormone-lab-result-note')?.value || '').trim();
-  const values = {};
-  document.querySelectorAll('.hormone-lab-val').forEach((inp) => {
-    const k = inp.getAttribute('data-mk');
-    const v = inp.value;
-    if (k && v !== '' && Number.isFinite(Number(v))) values[k] = Number(v);
-  });
-  if (!d) return;
+  if (!d) {
+    focusInvalid(dateEl, 'เลือกวันที่');
+    return;
+  }
   const lb = normalizeLogbook(api.getLogbook());
+  const t = liveLabType(lb, labTypeId);
+  if (!t) return;
+  const rawExisting = labEntryIdEdit ? lb.entries[labEntryIdEdit] : null;
+  const existing = isLabEntry(rawExisting) ? rawExisting : null;
+  const values = {};
+  const clearKeys = [];
+  document.querySelectorAll('#hormone-lab-result-form .hormone-lab-val').forEach((inp) => {
+    const k = inp.getAttribute('data-mk');
+    if (!k) return;
+    const raw = String(inp.value || '').trim();
+    if (!raw) {
+      const had = existing?.v?.[k];
+      if (had != null && had !== '') clearKeys.push(k);
+      return;
+    }
+    const p = parseLabValue(raw);
+    if (p.num != null) values[k] = p.qual ? `${p.qual}${p.num}` : p.num;
+    else values[k] = raw.slice(0, 16);
+  });
+  // Date-only columns are allowed (all markers blank).
   const next = upsertLabEntry(lb, {
-    typeId: labTypeId,
+    typeId: t.id,
     dateKey: d,
     values,
+    clearKeys,
     note,
     at: nowMs(),
-    entryId: labEntryIdEdit || undefined,
+    entryId: existing?.id || undefined,
   });
-  const ok = api.persistLogbook(next, { status: labEntryIdEdit ? 'แก้ไขผลแล้ว' : 'บันทึกผลแล้ว' });
+  const ok = api.persistLogbook(next, { status: 'บันทึกผลแล้ว' });
   if (ok === false) return;
+  labActiveTypeId = t.id;
   closeToList();
 }
 

@@ -6,7 +6,7 @@ import {
   listLiveEntriesForType,
   listLiveMedTypes,
   listLiveTypesByTpl,
-} from './logbook.js?v=370';
+} from './logbook.js?v=371';
 import {
   addDays,
   bangkokDateKey,
@@ -17,9 +17,9 @@ import {
   latestDoseDate,
   listDoseEntries,
   nextDoses,
-  troughDate,
+  nextLabDue,
   weekday,
-} from './hormone-schedule.js?v=370';
+} from './hormone-schedule.js?v=371';
 
 export const WEEKDAY_TH_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 export const MONTH_TH_LONG = [
@@ -184,7 +184,8 @@ export function marksForRange(logbook, fromKey, untilKey, todayKey = bangkokDate
         cell.labels.push(`${lab.name} ผลเลือด`);
       }
     }
-    const td = troughDate(lab, logbook, { todayKey });
+    const due = nextLabDue(lab, logbook, { todayKey });
+    const td = due?.date || null;
     if (td && td >= fromKey && td <= untilKey) {
       const cell = ensure(td);
       cell.blood = true;
@@ -261,7 +262,8 @@ export function daySheetItems(logbook, dateKey, todayKey = bangkokDateKey()) {
   for (const lab of labs) {
     const results = listLiveEntriesForType(logbook, lab.id)
       .filter((e) => e.d === dateKey && (!e.kind || e.kind === 'lab'));
-    const trough = troughDate(lab, logbook, { todayKey }) === dateKey;
+    const dueDate = nextLabDue(lab, logbook, { todayKey })?.date;
+    const trough = dueDate === dateKey;
     if (results.length) {
       for (const e of results) {
         items.push({

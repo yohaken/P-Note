@@ -9,6 +9,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import {
+  DATE_KEY,
+  PINNED_ISO,
+  pinDateInit,
+  repinPageDate,
+} from './pin-page-clock.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FRONTEND = path.join(ROOT, 'frontend');
@@ -28,8 +34,6 @@ try {
   ).href));
 }
 
-const DATE_KEY = '2026-11-29';
-const PINNED_ISO = '2026-11-29T05:00:00.000Z';
 const HTTP_DATE = 'Sun, 29 Nov 2026 05:00:00 GMT';
 const BUILD = (fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8')
   .match(/pnote-build" content="(\d+)"/) || [])[1] || '370';
@@ -261,13 +265,8 @@ async function installSyncHook(context, localData, remoteData, opts = {}) {
   const delayMs = Number.isFinite(opts.snapshotDelayMs) ? opts.snapshotDelayMs : 60;
   const manualSnapshot = Boolean(opts.manualSnapshot);
   const online = opts.online !== false;
+  await context.addInitScript(pinDateInit, { pinnedIso: PINNED_ISO });
   await context.addInitScript((defaults) => {
-    const PIN = Date.parse(defaults.pinnedIso);
-    if (Math.abs(Date.now() - PIN) > 24 * 3600 * 1000) {
-      const nativeNow = Date.now.bind(Date);
-      const delta = PIN - nativeNow();
-      Date.now = () => nativeNow() + delta;
-    }
     const remoteStore = {
       payload: JSON.parse(JSON.stringify(defaults.remoteData)),
       settingsSync: null,
@@ -346,7 +345,6 @@ async function installSyncHook(context, localData, remoteData, opts = {}) {
     localData,
     remoteData,
     build: BUILD,
-    pinnedIso: PINNED_ISO,
     delayMs,
     manualSnapshot,
     online,
@@ -457,14 +455,6 @@ const localData = exampleLocalData();
 const remoteData = exampleRemoteData();
 await installSyncHook(context, localData, remoteData);
 const page = await context.newPage();
-try {
-  if (page.clock?.install) {
-    await page.clock.install({ time: new Date(PINNED_ISO) });
-    if (typeof page.clock.resume === 'function') await page.clock.resume();
-  }
-} catch {
-  /* init script Date.now pin remains */
-}
 page.on('dialog', async (d) => {
   const msg = d.message();
   results.dialogs.push(msg);
@@ -488,6 +478,7 @@ page.on('dialog', async (d) => {
 
 try {
   await page.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(page, PINNED_ISO);
   await page.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -506,7 +497,7 @@ try {
   record('clock-pinned', todayPinned === DATE_KEY, { todayPinned });
 
   const build = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  record('build-370', String(build) === '370', { build });
+  record('build-371', String(build) === '371', { build });
 
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
   await page.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });
@@ -615,9 +606,10 @@ try {
   await page.waitForSelector('#hormone-add-lab-btn');
   await page.click('#hormone-add-lab-btn');
   await page.waitForSelector('#hormone-lab-type-form');
-  await page.click('[data-lab-marker="tt"]');
+  // Build 371: presets replace marker chips; ฮอร์โมนพื้นฐาน = live 6 keys.
+  await page.click('[data-lab-preset="basic"]');
   await page.click('#hormone-lab-type-form button[type="submit"]');
-  await page.waitForSelector('.hormone-lab-card', { timeout: 8000 });
+  await page.waitForSelector('.lab-pane, .lab-summary', { timeout: 8000 });
   await waitToastsGone(page);
 
   await page.click('[data-hormone-seg="calendar"]');
@@ -873,13 +865,8 @@ try {
   const liveRemote = liveShapedRemoteData();
   await installSyncHook(liveCtx, liveLocal, liveRemote);
   const livePage = await liveCtx.newPage();
-  try {
-    if (livePage.clock?.install) {
-      await livePage.clock.install({ time: new Date(PINNED_ISO) });
-      if (typeof livePage.clock.resume === 'function') await livePage.clock.resume();
-    }
-  } catch { /* init Date.now pin */ }
   await livePage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(livePage, PINNED_ISO);
   await livePage.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -966,13 +953,8 @@ try {
   const raceRemote = liveShapedRemoteData();
   await installSyncHook(raceCtx, raceLocal, raceRemote, { manualSnapshot: true });
   const racePage = await raceCtx.newPage();
-  try {
-    if (racePage.clock?.install) {
-      await racePage.clock.install({ time: new Date(PINNED_ISO) });
-      if (typeof racePage.clock.resume === 'function') await racePage.clock.resume();
-    }
-  } catch { /* init Date.now pin */ }
   await racePage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(racePage, PINNED_ISO);
   await racePage.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -1029,13 +1011,8 @@ try {
   const localDotsRemote = liveShapedRemoteData();
   await installSyncHook(localDotsCtx, localDotsData, localDotsRemote, { manualSnapshot: true });
   const localDotsPage = await localDotsCtx.newPage();
-  try {
-    if (localDotsPage.clock?.install) {
-      await localDotsPage.clock.install({ time: new Date(PINNED_ISO) });
-      if (typeof localDotsPage.clock.resume === 'function') await localDotsPage.clock.resume();
-    }
-  } catch { /* init Date.now pin */ }
   await localDotsPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(localDotsPage, PINNED_ISO);
   await localDotsPage.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -1081,13 +1058,8 @@ try {
     { manualSnapshot: true, online: false },
   );
   const offlineEmptyPage = await offlineEmptyCtx.newPage();
-  try {
-    if (offlineEmptyPage.clock?.install) {
-      await offlineEmptyPage.clock.install({ time: new Date(PINNED_ISO) });
-      if (typeof offlineEmptyPage.clock.resume === 'function') await offlineEmptyPage.clock.resume();
-    }
-  } catch { /* init Date.now pin */ }
   await offlineEmptyPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(offlineEmptyPage, PINNED_ISO);
   await offlineEmptyPage.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -1133,13 +1105,8 @@ try {
     { manualSnapshot: true, online: false },
   );
   const offlineDotsPage = await offlineDotsCtx.newPage();
-  try {
-    if (offlineDotsPage.clock?.install) {
-      await offlineDotsPage.clock.install({ time: new Date(PINNED_ISO) });
-      if (typeof offlineDotsPage.clock.resume === 'function') await offlineDotsPage.clock.resume();
-    }
-  } catch { /* init Date.now pin */ }
   await offlineDotsPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(offlineDotsPage, PINNED_ISO);
   await offlineDotsPage.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -1180,13 +1147,8 @@ try {
   const fallbackRemote = liveShapedRemoteData();
   await installSyncHook(fallbackCtx, fallbackLocal, fallbackRemote, { manualSnapshot: true });
   const fallbackPage = await fallbackCtx.newPage();
-  try {
-    if (fallbackPage.clock?.install) {
-      await fallbackPage.clock.install({ time: new Date(PINNED_ISO) });
-      if (typeof fallbackPage.clock.resume === 'function') await fallbackPage.clock.resume();
-    }
-  } catch { /* init Date.now pin */ }
   await fallbackPage.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await repinPageDate(fallbackPage, PINNED_ISO);
   await fallbackPage.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
     { timeout: 20000 },
@@ -1204,14 +1166,9 @@ try {
   if (!(fallbackPre.loading && /กำลังโหลด/.test(fallbackPre.loadingTxt) && fallbackPre.awaiting)) {
     record('race-8s-fallback-then-late-snapshot', false, { stage: 'pre', ...fallbackPre });
   } else {
-    // Advance the installed Playwright clock by the real app timeout (8000 ms).
-    if (typeof fallbackPage.clock?.fastForward === 'function') {
-      await fallbackPage.clock.fastForward(8000);
-    } else if (typeof fallbackPage.clock?.runFor === 'function') {
-      await fallbackPage.clock.runFor(8000);
-    } else {
-      await fallbackPage.waitForTimeout(8500);
-    }
+    // Real 8s wait — do not page.clock.fastForward: ClockDate breaks `new Date()`
+    // (bangkokDateKey) and we no longer install Playwright clock in this suite.
+    await fallbackPage.waitForTimeout(8500);
     await fallbackPage.waitForSelector('.hcal-grid', { timeout: 5000 });
     const afterTimeout = await fallbackPage.evaluate(() => ({
       cloudHydrated: window.__PNOTE_SYNC_TEST__.app.cloudHydrated(),

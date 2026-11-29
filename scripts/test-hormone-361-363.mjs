@@ -403,13 +403,28 @@ try {
   });
   await shot(page, '26x-schedule-every4.png');
 
-  // Tick ฉีดแล้ว
-  const tick = page.locator('[data-hormone-tick]').first();
-  await tick.click();
-  await page.waitForSelector('#hormone-dose-form');
+  // Card CTA stays ฉีดแล้ว ✓ (tick is one-tap since 369 — do not open form via tick)
+  const tickCta = ((await page.locator('[data-hormone-tick]').first().textContent()) || '').trim();
+  record('tick-cta-inject', /ฉีดแล้ว/.test(tickCta), { tickCta });
+
+  // Open dose form via calendar + บันทึกยา (handles med picker if 2+ meds)
+  await page.click('[data-hormone-seg="calendar"]');
+  await page.waitForSelector('.hcal-grid', { timeout: 8000 });
+  const calDay = page.locator(`[data-cal-day="${DATE_KEY}"]`);
+  if (await calDay.count()) await calDay.click();
+  else await page.locator('.hcal-cell[data-cal-day]').first().click();
+  await page.waitForSelector('.hcal-day-sheet', { timeout: 8000 });
+  await page.click('#hormone-cal-add-med');
+  await page.waitForSelector('#hormone-choice-dlg, #hormone-dose-form', { timeout: 8000 });
+  if (await page.locator('#hormone-choice-dlg').count()) {
+    const firstMed = page.locator('[data-hormone-choice]:not([data-hormone-choice="cancel"])').first();
+    await firstMed.click();
+  }
+  await page.waitForSelector('#hormone-dose-form', { timeout: 8000 });
   await shot(page, '26x-dose-sheet.png');
-  const tickTitle = await page.locator('.hormone-title').textContent();
-  record('tick-inject-label', /ฉีดแล้ว/.test(tickTitle || ''), { tickTitle });
+  const formTitle = await page.locator('.hormone-title').textContent();
+  // Form title is บันทึกโดส / แก้ไขโดส — not the card CTA
+  record('tick-inject-label', /บันทึกโดส|แก้ไขโดส/.test(formTitle || ''), { formTitle });
 
   // Backdate: set date to 2026-11-28 and save
   await page.fill('#hormone-dose-date', '2026-11-28');
@@ -421,13 +436,16 @@ try {
     btn?.click();
   });
   await page.click('#hormone-dose-form button[type="submit"]');
-  await page.waitForSelector('#hormone-symptom-form, .hormone-med-card', { timeout: 8000 });
+  await page.waitForSelector('#hormone-symptom-form, .hormone-med-card, .hcal-grid', { timeout: 8000 });
   const symVisible = await page.locator('#hormone-symptom-form').count();
   if (symVisible) {
     await shot(page, '26x-symptom-sheet.png');
     await page.click('#hormone-sym-skip');
-    await page.waitForSelector('.hormone-med-card', { timeout: 8000 });
+    await page.waitForTimeout(300);
   }
+  // Form opened from calendar — return to ยา so med cards are visible again
+  await page.click('[data-hormone-seg="meds"]');
+  await page.waitForSelector('.hormone-med-card', { timeout: 8000 });
   record('symptom-after-dose', true, { symVisible: Boolean(symVisible) });
   await waitToastsGone(page);
 
@@ -503,22 +521,17 @@ try {
   record('stock-check-view', true);
   await page.click('#hormone-form-back');
 
-  // Labs
+  // Labs (build 371: preset markers + table / trend — not hormone-lab-card)
   await page.click('[data-hormone-seg="labs"]');
   await page.click('#hormone-add-lab-btn');
   await page.waitForSelector('#hormone-lab-type-form');
   await page.fill('#hormone-lab-name', 'FakeBlood');
-  await page.evaluate(() => {
-    ['tt', 'e2', 'hct'].forEach((k) => {
-      const b = document.querySelector(`[data-lab-marker="${k}"]`);
-      if (b && !b.classList.contains('is-on')) b.click();
-    });
-  });
+  // Default preset is ฮอร์โมนพื้นฐาน — no per-marker chips on the type form
   await page.click('#hormone-lab-type-form button[type="submit"]');
-  await page.waitForSelector('.hormone-lab-card', { timeout: 8000 });
+  await page.waitForSelector('.lab-pane, .lab-table', { timeout: 8000 });
   await waitToastsGone(page);
 
-  await page.click('[data-hormone-lab-result]');
+  await page.click('[data-lab-add-result]');
   await page.waitForSelector('#hormone-lab-result-form');
   await page.fill('#hormone-lab-result-date', '2026-11-26');
   await page.evaluate(() => {
@@ -527,12 +540,12 @@ try {
       inp.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
-  await page.click('#hormone-lab-result-form button[type="submit"]');
-  await page.waitForSelector('.hormone-lab-card', { timeout: 8000 });
+  await page.click('#hormone-lab-result-form button[type="submit"], .lab-save-bar button[type="submit"]');
+  await page.waitForSelector('.lab-table, .lab-pane', { timeout: 8000 });
   await waitToastsGone(page);
 
-  // Add second result for chart
-  await page.click('[data-hormone-lab-result]');
+  // Add second result — trend sheet is the chart surface since 371
+  await page.click('[data-lab-add-result]');
   await page.waitForSelector('#hormone-lab-result-form');
   await page.fill('#hormone-lab-result-date', '2026-11-28');
   await page.evaluate(() => {
@@ -540,10 +553,19 @@ try {
       inp.value = String(520 + i * 8);
     });
   });
-  await page.click('#hormone-lab-result-form button[type="submit"]');
-  await page.waitForSelector('.hormone-lab-charts, .hormone-lab-card', { timeout: 8000 });
+  await page.click('#hormone-lab-result-form button[type="submit"], .lab-save-bar button[type="submit"]');
+  await page.waitForSelector('.lab-table, .lab-pane', { timeout: 8000 });
   await waitToastsGone(page);
-  const chartN = await page.locator('.hormone-chart-block, .chs-chart-wrap').count();
+  const trendBtn = page.locator('[data-lab-mk-trend]').first();
+  const trendBtnN = await trendBtn.count();
+  record('lab-trend-btn', trendBtnN >= 1, { trendBtnN });
+  let chartN = 0;
+  if (trendBtnN >= 1) {
+    await trendBtn.click();
+    await page.waitForSelector('.lab-trend-sheet', { timeout: 8000 });
+    chartN = await page.locator('.lab-trend-sheet svg').count();
+    await page.locator('.lab-trend-sheet button:has-text("ปิด")').click().catch(() => {});
+  }
   record('lab-result-chart', chartN >= 1, { chartN });
   await shot(page, '26x-labs-chart.png');
 
@@ -568,25 +590,32 @@ try {
   } else {
     await page.click('[data-hormone-seg="meds"]');
   }
+  // Oral card CTA stays กินแล้ว ✓ (tick is one-tap since 369)
   const oralTick = page.locator('[data-hormone-tick]', { hasText: 'กินแล้ว' });
   const hasOral = await oralTick.count();
   if (hasOral) {
-    await oralTick.first().click();
-    await page.waitForSelector('#hormone-dose-form');
-    const title = await page.locator('.hormone-title').textContent();
-    record('tick-oral-label', /กินแล้ว/.test(title || ''), { title });
-    await page.click('#hormone-form-back');
+    const oralCta = ((await oralTick.first().textContent()) || '').trim();
+    record('tick-oral-label', /กินแล้ว/.test(oralCta), { oralCta });
   } else {
     record('tick-oral-label', false, { hasOral });
   }
   await shot(page, '26x-tick-labels.png');
 
-  // Offline → online no duplicate dose
-  await page.click('[data-hormone-seg="meds"]');
+  // Offline → online no duplicate dose (open form via calendar, not tick)
+  await page.click('[data-hormone-seg="calendar"]');
+  await page.waitForSelector('.hcal-grid', { timeout: 8000 });
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.setOnline(false));
   const commitsBefore = await page.evaluate(() => window.__PNOTE_SYNC_TEST__.commitCount());
-  await page.locator('[data-hormone-tick]').first().click();
-  await page.waitForSelector('#hormone-dose-form');
+  const offlineDay = page.locator('[data-cal-day="2026-11-29"]');
+  if (await offlineDay.count()) await offlineDay.click();
+  else await page.locator('.hcal-cell[data-cal-day]').first().click();
+  await page.waitForSelector('.hcal-day-sheet', { timeout: 8000 });
+  await page.click('#hormone-cal-add-med');
+  await page.waitForSelector('#hormone-choice-dlg, #hormone-dose-form', { timeout: 8000 });
+  if (await page.locator('#hormone-choice-dlg').count()) {
+    await page.locator(`[data-hormone-choice="${seeded.typeId}"]`).click();
+  }
+  await page.waitForSelector('#hormone-dose-form', { timeout: 8000 });
   await page.fill('#hormone-dose-date', '2026-11-29');
   await page.fill('#hormone-dose-time', '10:00');
   await page.evaluate(() => {
@@ -594,7 +623,7 @@ try {
     btn?.click();
   });
   await page.click('#hormone-dose-form button[type="submit"]');
-  await page.waitForSelector('#hormone-symptom-form, .hormone-med-card', { timeout: 8000 });
+  await page.waitForSelector('#hormone-symptom-form, .hormone-med-card, .hcal-grid', { timeout: 8000 });
   if (await page.locator('#hormone-sym-skip').count()) await page.click('#hormone-sym-skip');
   await page.waitForTimeout(300);
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.setOnline(true));

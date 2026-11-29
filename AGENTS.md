@@ -33,6 +33,7 @@ Personal notes PWA. Static frontend (`frontend/`) plus an Express API (`backend/
 - Production Firebase/GCP project is **MyNote** (`mynote-f1bbc`). Live app: https://mynote-f1bbc.web.app — no longer linked to MyPeer (`mypeer-501909`). Production Firestore must exist in `mynote-f1bbc` (Native mode). The deploy workflow best-effort-creates it; if the DB is missing or the Cloud Run SA lacks `roles/datastore.user`, `/api/db-status` returns 503 and the app runs offline (localStorage only). Hosting rewrites `/api/**` to Cloud Run `p-note-api` (same project).
 - Home page is `note.html` with modes: งานหลัก / Note / ปฏิทิน / **แคลอรี่** (spreadsheet day log). Schedule field remains in the editor.
 - **แคลอรี่** (build 160+): payload `calorie` on the shared Firestore space (v8). Day rows with meals as `kcal,protein`; derived Add cal / prot / p-rm / balance / bl-kg / bsum / %bl. Switch via dock **แคล** or mode menu.
+- **ตรวจเลือด** (build 371+): results table under ฮอร์โมน → เลือด (`calorie.logbook` lab types). Optional `sched.every` (days) sets a revisit interval; with a linked med, due date = first trough on/after `last + N`. Catalog markers are opt-in via `+ เพิ่มค่า` (never auto-added). Ranges color cells only when the user sets lo/hi.
 - **Bar names (use these Thai names when talking with the user):**
   | ชื่อเรียก | คืออะไร | ที่อยู่ |
   |---|---|---|
