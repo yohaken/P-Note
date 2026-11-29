@@ -1,13 +1,13 @@
-import { normalizeNotifyRepeat, normalizeRecurrence, normalizeCycleAnchor } from './schedule-normalize.js?v=367';
-import { bestIconForLabel, normalizeIconId } from './icons.js?v=367';
-import { createEmptyCalorie, normalizeCalorie, normalizeHomePins } from './calorie.js?v=367';
-import { nowIso } from './clock.js?v=367';
+import { normalizeNotifyRepeat, normalizeRecurrence, normalizeCycleAnchor } from './schedule-normalize.js?v=368';
+import { bestIconForLabel, normalizeIconId } from './icons.js?v=368';
+import { createEmptyCalorie, normalizeCalorie, normalizeHomePins } from './calorie.js?v=368';
+import { nowIso } from './clock.js?v=368';
 import {
   applyDeletionFilter,
   emptyDeletions,
   normalizeDeletions,
   recordHardDelete,
-} from './deletions.js?v=367';
+} from './deletions.js?v=368';
 
 /** Lite notepad helpers — keep notes.js free of sheet.js / note-text.js on boot. */
 function normalizeTextPrefs(raw) {

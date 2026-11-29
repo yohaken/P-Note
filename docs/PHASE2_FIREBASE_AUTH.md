@@ -30,9 +30,13 @@
 
 ## การล็อกอินบนมือถือ
 
-- **Desktop:** ใช้ popup (`signInWithPopup`)
-- **มือถือ / PWA:** ใช้ redirect ไปหน้า Google แล้วกลับมา (`signInWithRedirect`) — popup มักถูกบล็อกบน iOS/Android
-- **Session ยาว:** Firebase session เก็บใน localStorage
+> **Historical (pre-build 368):** เคยแยก popup เดสก์ท็อป / redirect มือถือ
+>
+> **ปัจจุบัน (build 368+):** ใช้ `signInWithPopup` ทุกแพลตฟอร์ม รวม iPhone PWA แบบ standalone — **ห้าม** `signInWithRedirect` ใน standalone เพราะอาจเด้งไป Safari. Redirect เหลือแค่ Safari แท็บธรรมดาเมื่อ popup ถูกบล็อก. PIN เป็นทางสำรองคลาวด์ (`PIN_CLOUD_FALLBACK_ENABLED`) ไม่ใช่ตัวล็อกเครื่อง.
+
+- **ทุกแพลตฟอร์ม:** popup (`signInWithPopup`)
+- **Safari แท็บ (ไม่ใช่ PWA):** ถ้า popup ถูกบล็อก จึงใช้ redirect
+- **Session ยาว:** Firebase `browserLocalPersistence` — รีโหลดไม่ต้องเข้าใหม่
 
 เสร็จแล้ว — เปิด:
 

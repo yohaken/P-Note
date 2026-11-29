@@ -3,12 +3,20 @@
  * muscle row and day. Images live in Cloud Storage under the row/day path; the index is a
  * listing of that prefix cached in localStorage, so the synced Firestore payload is untouched.
  */
-import { CONFIG } from './config.js?v=367';
-import { auth } from './firebase.js?v=367';
-import { getSpaceId } from './remote.js?v=367';
-import { getDownloadUrl } from './files.js?v=367';
+import { CONFIG } from './config.js?v=368';
+import { auth } from './firebase.js?v=368';
+import { getSpaceId } from './remote.js?v=368';
+import { getDownloadUrl } from './files.js?v=368';
 
 const INDEX_KEY = 'pnote_mphoto_index';
+
+function syncTestHook() {
+  try {
+    return typeof window !== 'undefined' ? window.__PNOTE_SYNC_TEST__ : null;
+  } catch {
+    return null;
+  }
+}
 const REQUEST_TIMEOUT_MS = 20000;
 const MAX_SIDE = 1600;
 const JPEG_QUALITY = 0.82;
@@ -73,6 +81,10 @@ function cloudAuthError(status) {
 
 /** Hosting → Cloud Run occasionally answers 502/503/504 or drops the connection; every call here is safe to repeat. */
 async function fetchJson(url, options = {}) {
+  const hook = syncTestHook();
+  if (hook && typeof hook.filesFetchJson === 'function') {
+    return hook.filesFetchJson(url, options);
+  }
   let authRetried = false;
   for (let attempt = 1; ; attempt += 1) {
     try {

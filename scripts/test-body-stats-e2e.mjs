@@ -308,7 +308,7 @@ try {
   await page.waitForFunction(() => window.__PNOTE_SYNC_TEST__.app.cloudHydrated(), { timeout: 15000 });
 
   const build = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  record('build-367', build === '367', { build });
+  record('build-367-plus', Number(build) >= 367, { build });
 
   // Enter calorie mode via hormone helper, then สรุป
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());

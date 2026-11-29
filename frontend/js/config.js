@@ -6,8 +6,14 @@ export const CONFIG = {
   EDITOR_SYNC_DELAY_MS: 450,
   UPDATE_CHECK_MS: 20000,
 
-  /** Legacy — app now uses a local PIN gate (see auth.js). */
+  /** Only this Google account may use the shared P-Note space. */
   ALLOWED_EMAILS: ['yohaken@gmail.com'],
+
+  /**
+   * Cloud PIN fallback (`POST /api/auth/pin` → uid pnote-owner).
+   * Keep true for now. Turn off 7 days after Google works on the iPhone PWA.
+   */
+  PIN_CLOUD_FALLBACK_ENABLED: true,
 
   // File attachments still use Cloud Run signed URLs when present.
   // Notes sync no longer uses this API — see remote.js (direct Firestore).

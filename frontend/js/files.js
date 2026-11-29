@@ -2,12 +2,20 @@
  * Full-size note file uploads to Google Cloud Storage via signed URLs.
  * Falls back silently so offline / old notes keep working with base64.
  */
-import { CONFIG } from './config.js?v=367';
-import { auth } from './firebase.js?v=367';
-import { getSpaceId } from './remote.js?v=367';
+import { CONFIG } from './config.js?v=368';
+import { auth } from './firebase.js?v=368';
+import { getSpaceId } from './remote.js?v=368';
 
 const REQUEST_TIMEOUT_MS = 20000;
 const downloadCache = new Map(); // storagePath -> { url, expiresAt }
+
+function syncTestHook() {
+  try {
+    return typeof window !== 'undefined' ? window.__PNOTE_SYNC_TEST__ : null;
+  } catch {
+    return null;
+  }
+}
 
 function apiBase() {
   return String(CONFIG.API_BASE_URL || '').replace(/\/$/, '');
@@ -33,6 +41,10 @@ function cloudAuthError(status) {
 
 /** Hosting → Cloud Run occasionally answers 502/503/504 or drops the connection; every call here is safe to repeat. */
 async function fetchJson(url, options = {}) {
+  const hook = syncTestHook();
+  if (hook && typeof hook.filesFetchJson === 'function') {
+    return hook.filesFetchJson(url, options);
+  }
   let authRetried = false;
   for (let attempt = 1; ; attempt += 1) {
     try {

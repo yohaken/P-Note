@@ -1,9 +1,9 @@
-import { STORAGE_KEYS } from './config.js?v=367';
-import { initFirebase, getDb, auth } from './firebase.js?v=367';
-import { nowIso, setClockOffset } from './clock.js?v=367';
-import { emptyDeletions, normalizeDeletions } from './deletions.js?v=367';
-import { notesDataForCloudPush } from './import-data.js?v=367';
-import { compactCalorieForStorage } from './calorie.js?v=367';
+import { STORAGE_KEYS } from './config.js?v=368';
+import { initFirebase, getDb, auth } from './firebase.js?v=368';
+import { nowIso, setClockOffset } from './clock.js?v=368';
+import { emptyDeletions, normalizeDeletions } from './deletions.js?v=368';
+import { notesDataForCloudPush } from './import-data.js?v=368';
+import { compactCalorieForStorage } from './calorie.js?v=368';
 import {
   doc,
   getDoc,

@@ -4667,6 +4667,43 @@ body.sync-gated #app {
 .auth-login-btn {
   margin-top: 1.15rem;
   min-width: 12rem;
+  min-height: 44px;
+}
+
+.auth-nudge {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.auth-pin-text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.45rem;
+  min-height: 44px;
+  min-width: 12rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.auth-pin-text-btn[hidden],
+.auth-pin-block[hidden] {
+  display: none !important;
+}
+
+.auth-pin-block .auth-login-btn {
+  margin-top: 0.65rem;
 }
 
 .auth-error {

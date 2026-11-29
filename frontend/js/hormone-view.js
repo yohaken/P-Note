@@ -34,7 +34,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=367';
+} from './logbook.js?v=368';
 import {
   activeDoseMg,
   activePhase,
@@ -58,10 +58,10 @@ import {
   tickLabel,
   troughDate,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=367';
-import { nowMs } from './clock.js?v=367';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=367';
-import { STORAGE_KEYS } from './config.js?v=367';
+} from './hormone-schedule.js?v=368';
+import { nowMs } from './clock.js?v=368';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=368';
+import { STORAGE_KEYS } from './config.js?v=368';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -69,7 +69,7 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=367';
+} from './note-notify.js?v=368';
 
 /** @type {null | {
  *   getLogbook: () => object,

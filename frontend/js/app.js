@@ -1,18 +1,25 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=367';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=367';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=367';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=367';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=367';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=367';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=368';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=368';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=368';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=368';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=368';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=368';
 import {
   getAllowedUser,
   handleAuthRedirect,
   startLogin,
+  startGoogleLogin,
   signOut,
   watchAuth,
   isPinUnlocked,
   needsCloudRelink,
-} from './auth.js?v=367';
+  isPinCloudFallbackEnabled,
+  flushBeforeGoogleSwitch,
+  setPendingWritesFlushFn,
+  setAuthToastHandler,
+  getAuthProvider,
+  REJECTED_ACCOUNT_MSG,
+} from './auth.js?v=368';
 import {
   addTag,
   addNotepad,
@@ -57,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=367';
+} from './notes.js?v=368';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -138,7 +145,7 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=367';
+} from './calorie.js?v=368';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -207,7 +214,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=367';
+} from './muscle-tree.js?v=368';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -218,7 +225,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=367';
+} from './muscle-photos.js?v=368';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -238,9 +245,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=367';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=367';
-import { mountDrumPicker } from './drum-picker.js?v=367';
+} from './muscle-map.js?v=368';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=368';
+import { mountDrumPicker } from './drum-picker.js?v=368';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -281,14 +288,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=367';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=367';
+} from './schedule.js?v=368';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=368';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=367';
+} from './app-icons.js?v=368';
 import {
   allIcons,
   bestIconForLabel,
@@ -297,28 +304,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=367';
+} from './icons.js?v=368';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=367';
+} from './files.js?v=368';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=367');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=368');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=367');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=368');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=367');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=368');
   return userContextModPromise;
 }
 
@@ -342,7 +349,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=367';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=368';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -353,11 +360,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=367';
-import { normalizeNotesData } from './notes.js?v=367';
-import { SaveManager } from './sync.js?v=367';
-import { emptyDeletions } from './deletions.js?v=367';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=367';
+} from './remote.js?v=368';
+import { normalizeNotesData } from './notes.js?v=368';
+import { SaveManager } from './sync.js?v=368';
+import { emptyDeletions } from './deletions.js?v=368';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=368';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -369,7 +376,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=367';
+} from './pending-writes.js?v=368';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -379,11 +386,11 @@ import {
   upsertDoseEntry,
   upsertLabEntry,
   upsertStockEntry,
-} from './logbook.js?v=367';
+} from './logbook.js?v=368';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=367';
+} from './hormone-schedule.js?v=368';
 import {
   initHormoneView,
   isHormoneFormOpen,
@@ -391,12 +398,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=367';
+} from './hormone-view.js?v=368';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=367';
+} from './body-stats.js?v=368';
 
 const state = {
   notesData: {
@@ -686,10 +693,15 @@ const els = {
   noteConfirmOk: document.getElementById('note-confirm-ok'),
   loadingOverlay: document.getElementById('loading-overlay'),
   authOverlay: document.getElementById('auth-overlay'),
-  googleLoginBtn: document.getElementById('pin-login-btn'),
+  googleLoginBtn: document.getElementById('google-login-btn'),
+  pinFallbackBtn: document.getElementById('pin-fallback-btn'),
+  authPinBlock: document.getElementById('auth-pin-block'),
   pinLoginBtn: document.getElementById('pin-login-btn'),
   authPinInput: document.getElementById('auth-pin-input'),
   authError: document.getElementById('auth-error'),
+  authTitle: document.getElementById('auth-title'),
+  authCopy: document.getElementById('auth-copy'),
+  authNudge: document.getElementById('auth-nudge'),
   cloudRelinkChip: document.getElementById('cloud-relink-chip'),
   syncGateOverlay: document.getElementById('sync-gate-overlay'),
   syncGateTitle: document.getElementById('sync-gate-title'),
@@ -902,12 +914,45 @@ function setLoading(visible, message = 'กำลังโหลด...') {
   if (msg) msg.textContent = message;
 }
 
-function setAuthOverlayVisible(visible) {
+function applyAuthOverlayChrome({ relink = false, pinMode = false } = {}) {
+  const pinOn = isPinCloudFallbackEnabled();
+  const overlay = els.authOverlay;
+  if (overlay) {
+    overlay.dataset.authMode = pinOn && pinMode ? 'pin' : 'google';
+    overlay.classList.toggle('is-relink', Boolean(relink));
+  }
+  if (els.authTitle) {
+    els.authTitle.textContent = relink ? 'เชื่อมคลาวด์อีกครั้ง' : 'เข้าสู่ระบบ';
+  }
+  if (els.authCopy) {
+    els.authCopy.textContent = relink
+      ? 'เข้าด้วย Google เพื่อซิงค์ต่อ · ข้อมูลในเครื่องยังอยู่'
+      : 'เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น';
+  }
+  if (els.authNudge) {
+    els.authNudge.hidden = false;
+    els.authNudge.textContent = relink
+      ? 'ถ้ายังใช้ PIN อยู่ เข้าด้วย Google จะไม่เจอเซสชันหมดอายุบน iPhone'
+      : 'เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ';
+  }
+  if (els.pinFallbackBtn) els.pinFallbackBtn.hidden = !pinOn;
+  if (els.authPinBlock) els.authPinBlock.hidden = !(pinOn && pinMode);
+}
+
+function setAuthOverlayVisible(visible, opts = {}) {
   if (!els.authOverlay) return;
   els.authOverlay.hidden = !visible;
   document.body.classList.toggle('auth-required', Boolean(visible));
-  if (visible) hideSyncGate();
-  else refreshSyncGateUi();
+  if (visible) {
+    applyAuthOverlayChrome({
+      relink: Boolean(opts.relink),
+      pinMode: Boolean(opts.pinMode),
+    });
+    hideSyncGate();
+    void flushBeforeGoogleSwitch();
+  } else {
+    refreshSyncGateUi();
+  }
   refreshCloudRelinkChip();
 }
 
@@ -932,8 +977,7 @@ function markCloudAuthNeeded() {
 function openCloudRelink() {
   setAuthError('');
   if (els.authPinInput) els.authPinInput.value = '';
-  setAuthOverlayVisible(true);
-  try { els.authPinInput?.focus(); } catch { /* ignore */ }
+  setAuthOverlayVisible(true, { relink: true, pinMode: false });
 }
 
 let syncRetryTimer = null;
@@ -1384,7 +1428,8 @@ let lastRemoteCalorie = null;
 async function startSpaceRemoteWatch() {
   if (!state.authUser) return;
   const spaceId = state.spaceId || SHARED_SPACE_ID;
-  if (remoteWatchStartedFor === spaceId && stopRemoteWatch) return;
+  const watchKey = `${state.authUser.uid || ''}::${spaceId}`;
+  if (remoteWatchStartedFor === watchKey && stopRemoteWatch) return;
   stopSpaceRemoteWatch();
   state.syncBusy = !state.cloudHydrated;
   if (!state.cloudHydrated) setSyncStatus('busy', 'กำลังซิงค์');
@@ -1399,7 +1444,7 @@ async function startSpaceRemoteWatch() {
         stopRemoteWatch = null;
       },
     );
-    remoteWatchStartedFor = spaceId;
+    remoteWatchStartedFor = watchKey;
   } catch (err) {
     console.warn('startSpaceRemoteWatch failed', err);
     remoteWatchStartedFor = null;
@@ -1559,7 +1604,7 @@ function requireSyncReady() {
   if (now - syncBlockedToastAt > 3000) {
     syncBlockedToastAt = now;
     const msg = !isPinUnlocked()
-      ? 'ใส่รหัสก่อนแก้ไข'
+      ? 'เข้าสู่ระบบก่อนแก้ไข'
       : 'รอโหลดแอปสักครู่';
     setStatus(msg, { forceToast: true, ms: 2200 });
   }
@@ -1637,14 +1682,20 @@ function setAuthError(message = '') {
 function refreshAuthAccountHint() {
   if (!els.authAccountHint) return;
   const cloudOk = state.authUser && state.authUser.uid && state.authUser.uid !== 'local';
-  if (cloudOk && isPinUnlocked()) {
-    els.authAccountHint.textContent = 'ปลดล็อกแล้ว · ซิงค์คลาวด์เปิดอยู่';
+  const provider = getAuthProvider();
+  const email = String(state.authUser?.email || '').trim();
+  if (cloudOk && isPinUnlocked() && provider === 'google') {
+    els.authAccountHint.textContent = email
+      ? `Google: ${email}`
+      : 'Google: yohaken@gmail.com';
+  } else if (cloudOk && isPinUnlocked() && (provider === 'pin' || state.authUser?.uid === 'pnote-owner')) {
+    els.authAccountHint.textContent = 'PIN (ชั่วคราว)';
   } else if (isPinUnlocked()) {
     els.authAccountHint.textContent = needsCloudRelink()
       ? 'ปลดล็อกแล้ว · คลาวด์ยังไม่เชื่อม — กด "เชื่อมคลาวด์อีกครั้ง"'
       : 'ปลดล็อกแล้ว · กำลังเชื่อมคลาวด์…';
   } else {
-    els.authAccountHint.textContent = 'ยังไม่ได้ใส่รหัส — คลาวด์จะซิงค์หลังเข้า';
+    els.authAccountHint.textContent = 'ยังไม่ได้เข้าสู่ระบบ — คลาวด์จะซิงค์หลังเข้าด้วย Google';
   }
   if (els.signOutBtn) els.signOutBtn.hidden = !isPinUnlocked();
   refreshCloudRelinkChip();
@@ -1667,8 +1718,7 @@ async function requireCloudAuth() {
   if (!isPinUnlocked()) {
     state.authUser = null;
     refreshAuthAccountHint();
-    setAuthOverlayVisible(true);
-    try { els.authPinInput?.focus(); } catch { /* ignore */ }
+    setAuthOverlayVisible(true, { relink: false, pinMode: false });
     return null;
   }
   const user = await getAllowedUser();
@@ -1676,15 +1726,74 @@ async function requireCloudAuth() {
     onSignedIn(user);
     return user;
   }
-  // PIN unlocked but no cloud session — keep local use; offer re-link chip.
+  // No cloud session. Google is the lock: show the login overlay.
+  // Legacy PIN-gate devices keep local use and get the relink chip / nudge.
   state.authUser = null;
   refreshAuthAccountHint();
-  setAuthOverlayVisible(false);
-  refreshCloudRelinkChip();
+  if (getAuthProvider() === 'google') {
+    setAuthOverlayVisible(true, { relink: true, pinMode: false });
+  } else {
+    setAuthOverlayVisible(false);
+    refreshCloudRelinkChip();
+  }
   return null;
 }
 
+function handleGoogleLoginClick() {
+  setAuthError('');
+  if (els.googleLoginBtn) els.googleLoginBtn.disabled = true;
+  const prevUid = state.authUser?.uid || null;
+  let loginPromise;
+  try {
+    loginPromise = startGoogleLogin();
+  } catch (err) {
+    if (els.googleLoginBtn) els.googleLoginBtn.disabled = false;
+    setAuthError(err?.message || 'เข้าสู่ระบบไม่สำเร็จ');
+    return Promise.resolve();
+  }
+  return Promise.resolve(loginPromise)
+    .then(async (user) => {
+      if (!user) {
+        if (!isPinUnlocked()) {
+          setAuthError(REJECTED_ACCOUNT_MSG);
+        }
+        if (isPinCloudFallbackEnabled() && isStandaloneLikeFail()) {
+          applyAuthOverlayChrome({ relink: els.authOverlay?.classList.contains('is-relink'), pinMode: true });
+        }
+        return;
+      }
+      onSignedIn(user);
+      if (prevUid && prevUid !== user.uid) {
+        stopSpaceRemoteWatch();
+        void flushPendingWritesToCloud();
+      }
+      await ensureCloudReady({ force: true, announce: true });
+    })
+    .catch((err) => {
+      const msg = err?.message || 'เข้าสู่ระบบไม่สำเร็จ';
+      setAuthError(msg);
+      if (err?.code === 'standalone_popup_failed' && isPinCloudFallbackEnabled()) {
+        applyAuthOverlayChrome({ relink: els.authOverlay?.classList.contains('is-relink'), pinMode: true });
+      }
+    })
+    .finally(() => {
+      if (els.googleLoginBtn) els.googleLoginBtn.disabled = false;
+    });
+}
+
+function isStandaloneLikeFail() {
+  try {
+    return Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches || navigator.standalone);
+  } catch {
+    return false;
+  }
+}
+
 async function handlePinLoginClick() {
+  if (!isPinCloudFallbackEnabled()) {
+    setAuthError('ปิดทาง PIN แล้ว · เข้าด้วย Google');
+    return;
+  }
   setAuthError('');
   const pin = String(els.authPinInput?.value || '');
   if (els.pinLoginBtn) els.pinLoginBtn.disabled = true;
@@ -1694,7 +1803,6 @@ async function handlePinLoginClick() {
       setAuthError('เข้าไม่สำเร็จ');
       return;
     }
-    // Local unlock always proceeds; cloud session may still be pending.
     onSignedIn(user || { uid: 'local', isAnonymous: true });
     if (!user) {
       setStatus('ซิงค์คลาวด์ยังไม่พร้อม · ใช้งานในเครื่องได้', { forceToast: true, ms: 2800 });
@@ -12198,7 +12306,7 @@ async function applyImportedNotes(text, { merge } = {}) {
   scheduleUserContextRefresh();
   if (!state.authUser) {
     setStatus(useMerge ? 'รวมแล้วในเครื่อง · ล็อกอินเพื่อบันทึกคลาวด์' : 'นำเข้าแล้วในเครื่อง · ล็อกอินเพื่อบันทึกคลาวด์');
-    setAuthOverlayVisible(true);
+    setAuthOverlayVisible(true, { relink: false, pinMode: false });
   } else if (state.online !== false) {
     setStatus(useMerge ? 'รวมสำรองแล้ว · บันทึกคลาวด์แล้ว' : 'นำเข้าแทนที่แล้ว · บันทึกคลาวด์แล้ว');
   } else {
@@ -13898,9 +14006,8 @@ async function bootstrapData() {
     // Edits allowed as soon as PIN is unlocked — do not wait for cloud.
     if (!isPinUnlocked()) {
       setSyncReady(false);
-      setAuthOverlayVisible(true);
-      try { els.authPinInput?.focus(); } catch { /* ignore */ }
-      setSyncStatus('offline', 'รอใส่รหัส');
+      setAuthOverlayVisible(true, { relink: false, pinMode: false });
+      setSyncStatus('offline', 'รอเข้าสู่ระบบ');
     } else {
       setSyncReady(true);
       refreshPendingSyncBadge();
@@ -13913,21 +14020,29 @@ async function bootstrapData() {
         state.authUser = null;
         state.online = false;
         state.cloudHydrated = false;
-        // Keep local editing if PIN still unlocked — never force the gate.
-        setSyncReady(isPinUnlocked());
+        // Google is the lock: if the session dropped, show the login overlay.
+        // Legacy PIN-gate devices (fallback still on) keep local use + relink chip.
+        setSyncReady(isPinUnlocked() && getAuthProvider() !== 'google');
         refreshAuthAccountHint();
-        if (!isPinUnlocked()) setAuthOverlayVisible(true);
-        else refreshCloudRelinkChip();
+        if (!isPinUnlocked() || getAuthProvider() === 'google') {
+          setAuthOverlayVisible(true, { relink: getAuthProvider() === 'google', pinMode: false });
+        } else {
+          refreshCloudRelinkChip();
+        }
         if (wasSignedIn) setSyncStatus('offline', 'ออกจากระบบแล้ว');
         return;
       }
       if (!isPinUnlocked()) {
         return;
       }
+      const prevUid = state.authUser?.uid || null;
       const first = !state.authUser;
+      const uidChanged = Boolean(prevUid && prevUid !== nextUser.uid);
       onSignedIn(nextUser);
-      if (first) {
+      if (uidChanged) stopSpaceRemoteWatch();
+      if (first || uidChanged) {
         void ensureCloudReady({ force: true, announce: true });
+        if (uidChanged) void flushPendingWritesToCloud();
       }
     });
 
@@ -14055,6 +14170,12 @@ function initSwipeBack() {
 }
 
 async function init({ fromBoot = false } = {}) {
+  setAuthToastHandler((msg) => setStatus(msg, { forceToast: true, ms: 3200 }));
+  setPendingWritesFlushFn(() => flushPendingWritesToCloud());
+  if (els.authOverlay && !els.authOverlay.hidden) {
+    applyAuthOverlayChrome({ relink: false, pinMode: false });
+    void flushBeforeGoogleSwitch();
+  }
   applyTheme();
   refreshScheduleSelectOptions();
   // Search always visible on notes home
@@ -15335,6 +15456,17 @@ async function init({ fromBoot = false } = {}) {
 
   initAiScheduleControls();
   bindAiFormDirtyWatchers();
+  els.googleLoginBtn?.addEventListener('click', () => {
+    void handleGoogleLoginClick();
+  });
+  els.pinFallbackBtn?.addEventListener('click', () => {
+    if (!isPinCloudFallbackEnabled()) return;
+    applyAuthOverlayChrome({
+      relink: els.authOverlay?.classList.contains('is-relink'),
+      pinMode: true,
+    });
+    try { els.authPinInput?.focus(); } catch { /* ignore */ }
+  });
   els.pinLoginBtn?.addEventListener('click', () => {
     void handlePinLoginClick();
   });
@@ -15348,7 +15480,7 @@ async function init({ fromBoot = false } = {}) {
     }
   });
   els.signOutBtn?.addEventListener('click', async () => {
-    const ok = await showConfirm('ออกจากระบบ? ต้องใส่รหัสใหม่เมื่อเปิดแอพ · ข้อมูลในเครื่องยังอยู่', {
+    const ok = await showConfirm('ออกจากระบบ? ต้องเข้าด้วย Google ใหม่เมื่อเปิดแอพ · ข้อมูลในเครื่องยังอยู่', {
       okLabel: 'ออกจากระบบ',
       danger: true,
     });
@@ -15367,10 +15499,9 @@ async function init({ fromBoot = false } = {}) {
     hideSyncSavedPopup();
     await signOut();
     refreshAuthAccountHint();
-    setAuthOverlayVisible(true);
+    setAuthOverlayVisible(true, { relink: false, pinMode: false });
     setSyncStatus('offline', 'ออกจากระบบแล้ว');
     if (els.authPinInput) els.authPinInput.value = '';
-    try { els.authPinInput?.focus(); } catch { /* ignore */ }
   });
   els.exportNotesBtn?.addEventListener('click', exportNotesBackup);
   els.exportMonthCsvBtn?.addEventListener('click', () => { void exportCalorieMonthCsv(); });
@@ -15540,6 +15671,11 @@ function attachSyncTestApi() {
     const hook = window.__PNOTE_SYNC_TEST__;
     if (!hook || typeof hook !== 'object') return;
     hook.app = {
+      startGoogleLogin: () => startGoogleLogin(),
+      flushBeforeGoogleSwitch: () => flushBeforeGoogleSwitch(),
+      isPinUnlocked: () => isPinUnlocked(),
+      getAuthProvider: () => getAuthProvider(),
+      refreshMusclePhotos: (opts) => refreshMusclePhotos(opts),
       isSyncGated: () => document.body.classList.contains('sync-gated'),
       cloudHydrated: () => Boolean(state.cloudHydrated),
       pendingCount: () => loadPendingWrites().length,

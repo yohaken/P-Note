@@ -15,7 +15,8 @@ Personal notes PWA. Static frontend (`frontend/`) plus an Express API (`backend/
 
 - The frontend MUST be accessed via the `localhost` hostname. `frontend/js/config.js` only points the app at the local backend (`http://localhost:8080`) when `location.hostname === 'localhost'`; otherwise it targets the deployed Cloud Run URL. Port `5000` is already in the backend's allowed CORS origins.
 - Firebase config falls back to a hardcoded config in `frontend/js/firebase.js` when `/__/firebase/init.json` 404s (i.e. when not served by Firebase Hosting), so local static serving works.
-- The full note-taking flow requires a real Google sign-in (Firebase Auth + `drive.file` scope) restricted to the emails in `frontend/js/config.js` (`ALLOWED_EMAILS`). Clicking "Sign in with Google" launches the real Google OAuth popup, but completing login/notes sync needs a real allowed Google account — it cannot be exercised headlessly without credentials.
+- Cloud login is **Google popup on every platform** (`signInWithPopup`), including iPhone PWA standalone — never `signInWithRedirect` in standalone (it can bounce to Safari). Redirect is only a last resort for non-standalone Safari if the popup is blocked. `authDomain` stays `mynote-f1bbc.firebaseapp.com`. Only `yohaken@gmail.com` (verified, `google.com` provider) is allowed; anyone else is signed out immediately without wiping `pnote_local_data` / `pnote_pending_writes`.
+- **PIN cloud fallback:** `CONFIG.PIN_CLOUD_FALLBACK_ENABLED` (default true) keeps `POST /api/auth/pin` and a secondary “ใช้รหัส PIN” control. Turn this off 7 days after Google works on the iPhone PWA. PIN is not a device lock — a persisted Google session opens the app with no PIN overlay. Headless tests use `window.__PNOTE_SYNC_TEST__.skipAuth` (or `startGoogleLogin` mocks); they must not call the live PIN API or write `spaces/sp-pnote-shared`.
 
 ### Lint / test / build
 

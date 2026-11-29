@@ -25,6 +25,13 @@ const PROJECT_DEFAULTS = {
 let app = null;
 export let auth = null;
 export let db = null;
+let initPromise = null;
+let authStateSettled = false;
+
+/** True after initFirebase has awaited auth.authStateReady() (persisted user restored or confirmed none). */
+export function isAuthStateSettled() {
+  return authStateSettled;
+}
 
 /**
  * Keep authDomain on the Firebase default domain — its /__/auth/handler redirect URI
@@ -49,7 +56,26 @@ async function loadFirebaseConfig() {
 }
 
 export async function initFirebase() {
+  if (initPromise) return initPromise;
+  initPromise = initFirebaseOnce();
+  try {
+    return await initPromise;
+  } catch (err) {
+    initPromise = null;
+    throw err;
+  }
+}
+
+async function initFirebaseOnce() {
   if (app) {
+    try {
+      if (auth && typeof auth.authStateReady === 'function') {
+        await auth.authStateReady();
+      }
+    } catch {
+      /* ignore */
+    }
+    authStateSettled = true;
     return { app, auth, db };
   }
 
@@ -82,6 +108,14 @@ export async function initFirebase() {
     // Persistence is best-effort.
   }
 
+  try {
+    if (auth && typeof auth.authStateReady === 'function') {
+      await auth.authStateReady();
+    }
+  } catch {
+    /* ignore */
+  }
+  authStateSettled = true;
   return { app, auth, db };
 }
 
