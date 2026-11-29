@@ -12228,25 +12228,38 @@ body.light .bm-halo {
   pointer-events: none;
 }
 
-/* Gym photos: 📷 by the row name, a dot on days with a photo, viewer sheet, ask bar after a tick. */
+/* Gym photos: 📷 by the row name (≥44×44 tap), a day-dot, viewer sheet, ask bar after a tick. */
 .muscle-table .mt-photo-btn {
   appearance: none;
-  flex: 0 0 auto;
-  width: 1.4rem;
-  height: 1.4rem;
+  flex: 0 0 44px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  font-size: 0.72rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-size: 0.95rem;
   line-height: 1;
   cursor: pointer;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
 }
-.muscle-table .mt-photo-btn::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
+.muscle-table .mt-photo-btn.is-empty {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--text-muted, #64748b) 45%, transparent);
+  opacity: 0.55;
+  color: var(--text-muted, #64748b);
+}
+.muscle-table .mt-photo-btn.is-empty:hover,
+.muscle-table .mt-photo-btn.is-empty:focus-visible {
+  opacity: 0.85;
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 .muscle-table .mt-cell.has-photo {
   position: relative;

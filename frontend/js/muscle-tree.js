@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=358';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=358';
+} from './muscle-map.js?v=359';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=359';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -2110,9 +2110,14 @@ function regionRestCellHtml(t, regionIds, cls, id, restMap, anyRestMap) {
   </td>`;
 }
 
-function nameCellHtml({ id, name, cls, attrs = '', toggle = false, extra = '', photo = false }) {
+function nameCellHtml({ id, name, cls, attrs = '', toggle = false, extra = '', photo = false, photoFilled = false }) {
+  // Muscle leaves always pass photo=true; photoFilled (GCS / notes / sets) only styles the button.
+  const emptyCls = photo && !photoFilled ? ' is-empty' : '';
+  const aria = photoFilled
+    ? `ดูรูปและโน้ตของ ${name}`
+    : `ถ่ายรูปหรือดูโน้ตของ ${name}`;
   const photoBtn = photo
-    ? `<button type="button" class="mt-photo-btn" data-photo-row="${esc(id)}" aria-label="${esc(`ดูรูปและโน้ตของ ${name}`)}" title="ดูรูปและโน้ต">📷</button>`
+    ? `<button type="button" class="mt-photo-btn${emptyCls}" data-photo-row="${esc(id)}" aria-label="${esc(aria)}" title="${esc(aria)}">📷</button>`
     : '';
   return `<th class="mt-row-name${cls}" scope="row" data-node-id="${esc(id)}">
     <div class="mt-name-row">
@@ -2262,8 +2267,10 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
         <button type="button" class="mt-mark-btn" data-mark-node="${esc(id)}" data-date="${esc(dk)}" aria-label="${esc(`${name} ${dk} ${label} · แตะเพื่อเปลี่ยน`)}">${v === MARK_MAIN ? '●' : v === MARK_SECONDARY ? '•' : ''}</button>${dot}
       </td>`;
     }).join('');
+    // Always show 📷 on muscle leaves (fixed r-* and custom um-*); style only depends on content.
+    const photoFilled = photoRows.has(id) || noteRows.has(id) || setsRows.has(id);
     return `<tr class="mt-row${cls}" data-node-id="${esc(id)}"${solo ? '' : ` data-parent-id="${esc(g.id)}"`}>
-      ${nameCellHtml({ id, name, cls, photo: photoRows.has(id) || noteRows.has(id) || setsRows.has(id), attrs: region ? ` data-muscle-region="${esc(rid)}" title="แตะเพื่อดูท่าไกด์และตั้งวันพัก"` : ' title="กล้ามที่เพิ่มเอง · แก้ชื่อ/ลบ ที่ปุ่มจัดการ"' })}
+      ${nameCellHtml({ id, name, cls, photo: true, photoFilled, attrs: region ? ` data-muscle-region="${esc(rid)}" title="แตะเพื่อดูท่าไกด์และตั้งวันพัก"` : ' title="กล้ามที่เพิ่มเอง · แก้ชื่อ/ลบ ที่ปุ่มจัดการ"' })}
       <td class="mt-col-count${pos} is-leaf${count ? ' is-filled' : ''}" data-node-id="${esc(id)}" title="เป็นกล้ามหลัก ${count} วัน"><span class="mt-count-val">${count || ''}</span></td>
       ${regionRestCellHtml(t, [rid], `${pos} is-leaf`, id, restMap, anyRestMap)}
       ${cells}
