@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=356';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=356';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=356';
-import { CONFIG } from './config.js?v=356';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=356';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=356';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=357';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=357';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=357';
+import { CONFIG } from './config.js?v=357';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=357';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=357';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -12,7 +12,7 @@ import {
   watchAuth,
   isPinUnlocked,
   needsCloudRelink,
-} from './auth.js?v=356';
+} from './auth.js?v=357';
 import {
   addTag,
   addNotepad,
@@ -57,7 +57,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=356';
+} from './notes.js?v=357';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -137,7 +137,7 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=356';
+} from './calorie.js?v=357';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -206,7 +206,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=356';
+} from './muscle-tree.js?v=357';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -217,7 +217,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=356';
+} from './muscle-photos.js?v=357';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -237,9 +237,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=356';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=356';
-import { mountDrumPicker } from './drum-picker.js?v=356';
+} from './muscle-map.js?v=357';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=357';
+import { mountDrumPicker } from './drum-picker.js?v=357';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -280,14 +280,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=356';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=356';
+} from './schedule.js?v=357';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=357';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=356';
+} from './app-icons.js?v=357';
 import {
   allIcons,
   bestIconForLabel,
@@ -296,28 +296,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=356';
+} from './icons.js?v=357';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=356';
+} from './files.js?v=357';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=356');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=357');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=356');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=357');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=356');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=357');
   return userContextModPromise;
 }
 
@@ -341,7 +341,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=356';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=357';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -352,11 +352,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=356';
-import { normalizeNotesData } from './notes.js?v=356';
-import { SaveManager } from './sync.js?v=356';
-import { emptyDeletions } from './deletions.js?v=356';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=356';
+} from './remote.js?v=357';
+import { normalizeNotesData } from './notes.js?v=357';
+import { SaveManager } from './sync.js?v=357';
+import { emptyDeletions } from './deletions.js?v=357';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=357';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -367,7 +367,7 @@ import {
   makeSetExerciseFavOp,
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
-} from './pending-writes.js?v=356';
+} from './pending-writes.js?v=357';
 
 const state = {
   notesData: {
@@ -876,13 +876,22 @@ function setAuthOverlayVisible(visible) {
   refreshCloudRelinkChip();
 }
 
+/** Sticky after photo/file 401 — expired token may still leave auth.currentUser set. */
+let forceCloudRelinkChip = false;
+
 function refreshCloudRelinkChip() {
   const chip = els.cloudRelinkChip;
   if (!chip) return;
   const overlayOpen = Boolean(els.authOverlay && !els.authOverlay.hidden);
   const cloudOk = Boolean(state.authUser && state.authUser.uid && state.authUser.uid !== 'local');
-  const show = !overlayOpen && isPinUnlocked() && !cloudOk && needsCloudRelink();
+  const show = !overlayOpen && isPinUnlocked()
+    && ((!cloudOk && needsCloudRelink()) || forceCloudRelinkChip);
   chip.hidden = !show;
+}
+
+function markCloudAuthNeeded() {
+  forceCloudRelinkChip = true;
+  refreshCloudRelinkChip();
 }
 
 function openCloudRelink() {
@@ -1512,6 +1521,7 @@ function refreshAuthAccountHint() {
 
 function onSignedIn(user) {
   state.authUser = user;
+  forceCloudRelinkChip = false;
   setAuthOverlayVisible(false);
   setAuthError('');
   refreshAuthAccountHint();
@@ -5367,6 +5377,15 @@ function paintSetsEditor() {
   if (realRow) void loadSetsPhotoThumbs(rowKey, date);
 }
 
+/** Short label for 44px day-sheet thumbs (full copy lives in the photo viewer). */
+function setsThumbFailLabel(err) {
+  if (err?.code === 'cloud_auth' || err?.status === 401 || err?.status === 403) return 'เซสชัน';
+  if (err?.name === 'AbortError' || err?.name === 'TypeError' || err?.code === 'network') return 'เน็ต';
+  if (err?.status) return `HTTP ${err.status}`;
+  if (err?.code === 'decode') return 'เปิดไม่ได้';
+  return 'โหลดไม่ได้';
+}
+
 /** Load signed URLs into day-sheet thumbs; no-op if the sheet context changed. */
 async function loadSetsPhotoThumbs(rowKey, date) {
   const body = els.muscleSetsBody;
@@ -5375,19 +5394,23 @@ async function loadSetsPhotoThumbs(rowKey, date) {
   await Promise.all(imgs.map(async (img) => {
     const path = img.getAttribute('data-mphoto-path');
     if (!path) return;
+    const setFail = (err) => {
+      if (!setsSheetCtx || setsSheetCtx.rowKey !== rowKey || setsSheetCtx.date !== date || !body.contains(img)) return;
+      if (err?.code === 'cloud_auth' || err?.status === 401 || err?.status === 403) markCloudAuthNeeded();
+      const msg = img.closest('.sets-photo-thumb')?.querySelector('.sets-photo-thumb-loading');
+      if (msg) {
+        msg.textContent = setsThumbFailLabel(err);
+        msg.title = mphotoLoadFailMessage(err);
+      }
+    };
     try {
       const url = await musclePhotoUrl(path);
       if (!setsSheetCtx || setsSheetCtx.rowKey !== rowKey || setsSheetCtx.date !== date || !body.contains(img)) return;
       img.onload = () => img.closest('.sets-photo-thumb')?.classList.add('is-loaded');
-      img.onerror = () => {
-        const msg = img.closest('.sets-photo-thumb')?.querySelector('.sets-photo-thumb-loading');
-        if (msg) msg.textContent = 'โหลดไม่ได้';
-      };
+      img.onerror = () => setFail(Object.assign(new Error('image_decode'), { code: 'decode' }));
       img.src = url;
-    } catch {
-      if (!setsSheetCtx || setsSheetCtx.rowKey !== rowKey || setsSheetCtx.date !== date || !body.contains(img)) return;
-      const msg = img.closest('.sets-photo-thumb')?.querySelector('.sets-photo-thumb-loading');
-      if (msg) msg.textContent = 'โหลดไม่ได้';
+    } catch (err) {
+      setFail(err);
     }
   }));
 }
@@ -5872,6 +5895,34 @@ function openMusclePhotos(rowId, date = '', { note = false } = {}) {
   void refreshMusclePhotos({ minAgeMs: 30000 });
 }
 
+/** Friendly Thai reason for muscle-photo load failures (no stack traces). */
+function mphotoLoadFailMessage(err) {
+  if (err?.code === 'cloud_auth' || err?.status === 401 || err?.status === 403) {
+    return 'เซสชันคลาวด์หมดอายุ · รูปยังอยู่ในคลาวด์ ไม่ได้ถูกลบ · กด「เชื่อมคลาวด์อีกครั้ง」แล้วใส่รหัส';
+  }
+  if (err?.name === 'AbortError' || err?.code === 'network' || err?.name === 'TypeError') {
+    return 'โหลดรูปไม่ได้ · ต่อเน็ตแล้วกด「ลองใหม่」';
+  }
+  if (err?.status) {
+    return `โหลดรูปไม่ได้ · เซิร์ฟเวอร์ตอบ ${err.status} · กด「ลองใหม่」`;
+  }
+  if (err?.code === 'decode') {
+    return 'โหลดรูปไม่ได้ · เปิดไฟล์รูปไม่สำเร็จ · กด「ลองใหม่」';
+  }
+  return 'โหลดรูปไม่ได้ · ต่อเน็ตแล้วกด「ลองใหม่」';
+}
+
+function showMphotoLoadError(msgEl, err) {
+  if (!msgEl) return;
+  if (err?.code === 'cloud_auth' || err?.status === 401 || err?.status === 403) markCloudAuthNeeded();
+  const text = mphotoLoadFailMessage(err);
+  const relinkHint = (err?.code === 'cloud_auth' || err?.status === 401 || err?.status === 403)
+    ? '<p class="mphoto-loading-hint">หรือกด「เชื่อมคลาวด์อีกครั้ง」ด้านล่างแล้วใส่รหัส</p>'
+    : '';
+  msgEl.innerHTML = `<span class="mphoto-loading-text">${escapeHtml(text)}</span>${relinkHint}<button type="button" class="btn btn-secondary mphoto-retry" data-mphoto-retry>ลองใหม่</button>`;
+  msgEl.closest('.mphoto-frame')?.classList.add('is-error');
+}
+
 async function paintMusclePhotoViewer() {
   const body = els.mphotoBody;
   if (!body) return;
@@ -5924,12 +5975,12 @@ async function paintMusclePhotoViewer() {
     img.onload = () => img.closest('.mphoto-frame')?.classList.add('is-loaded');
     img.onerror = () => {
       const msg = img.closest('.mphoto-frame')?.querySelector('.mphoto-loading');
-      if (msg) msg.textContent = 'โหลดรูปไม่ได้ · ต่อเน็ตแล้วเปิดใหม่';
+      showMphotoLoadError(msg, Object.assign(new Error('image_decode'), { code: 'decode' }));
     };
     img.src = url;
-  } catch {
+  } catch (err) {
     const msg = body.querySelector('.mphoto-loading');
-    if (msg) msg.textContent = 'โหลดรูปไม่ได้ · ต่อเน็ตแล้วเปิดใหม่';
+    showMphotoLoadError(msg, err);
   }
 }
 
@@ -6091,6 +6142,11 @@ function onSetsUiInput(e) {
 function onMusclePhotoClick(e) {
   if (onSetsUiClick(e)) return;
   const t = e.target;
+  const retry = t?.closest?.('[data-mphoto-retry]');
+  if (retry) {
+    void paintMusclePhotoViewer();
+    return;
+  }
   const save = t?.closest?.('[data-mnote-save]');
   if (save) {
     const key = save.closest('.mnote')?.dataset.mnoteKey;

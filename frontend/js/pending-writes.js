@@ -2,7 +2,7 @@
  * Incremental pending-write queue for pre-hydrate / offline calorie edits.
  * Survives reload in localStorage; flushed by replaying ops on cloud base.
  */
-import { STORAGE_KEYS } from './config.js?v=356';
+import { STORAGE_KEYS } from './config.js?v=357';
 import {
   appendQuickMeal,
   appendQuickExercise,
@@ -22,7 +22,7 @@ import {
   normalizeExAt,
   normalizeExOrder,
   parseExAtEntry,
-} from './calorie.js?v=356';
+} from './calorie.js?v=357';
 import {
   normalizeMuscleTree,
   mergeMuscleTrees,
@@ -31,13 +31,13 @@ import {
   muscleLeafIndex,
   encodeSetSpec,
   parseSetSpec,
-} from './muscle-tree.js?v=356';
+} from './muscle-tree.js?v=357';
 import {
   normalizeExerciseFavs,
   normalizeExerciseMedia,
-} from './settings.js?v=356';
-import { nowIso, compareStamp } from './clock.js?v=356';
-import { isQuotaError } from './local.js?v=356';
+} from './settings.js?v=357';
+import { nowIso, compareStamp } from './clock.js?v=357';
+import { isQuotaError } from './local.js?v=357';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
 const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'base', 'addCal', 'water'];

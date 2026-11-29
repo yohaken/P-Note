@@ -12471,11 +12471,36 @@ body.light .bm-halo {
 }
 .mphoto-loading {
   position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 92%;
+  padding: 0.6rem;
   color: #ddd;
   font-size: 0.8rem;
+  text-align: center;
+  line-height: 1.35;
+  z-index: 1;
+}
+.mphoto-loading-text {
+  display: block;
+}
+.mphoto-loading-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #bbb;
+}
+.mphoto-retry {
+  min-height: 44px;
+  min-width: 7rem;
+  flex: 0 0 auto;
 }
 .mphoto-frame.is-loaded .mphoto-loading {
   display: none;
+}
+.mphoto-frame.is-error .mphoto-loading {
+  display: flex;
 }
 .mphoto-figure figcaption {
   margin-top: 0.35rem;

@@ -1,10 +1,10 @@
-import { auth, initFirebase } from './firebase.js?v=356';
+import { auth, initFirebase } from './firebase.js?v=357';
 import {
   onAuthStateChanged,
   signInWithCustomToken,
   signOut as firebaseSignOut,
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
-import { CONFIG } from './config.js?v=356';
+import { CONFIG } from './config.js?v=357';
 
 const GATE_KEY = 'pnote_gate';
 const GATE_VERIFIER_KEY = 'pnote_gate_v';

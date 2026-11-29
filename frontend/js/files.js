@@ -2,9 +2,9 @@
  * Full-size note file uploads to Google Cloud Storage via signed URLs.
  * Falls back silently so offline / old notes keep working with base64.
  */
-import { CONFIG } from './config.js?v=356';
-import { auth } from './firebase.js?v=356';
-import { getSpaceId } from './remote.js?v=356';
+import { CONFIG } from './config.js?v=357';
+import { auth } from './firebase.js?v=357';
+import { getSpaceId } from './remote.js?v=357';
 
 const REQUEST_TIMEOUT_MS = 20000;
 const downloadCache = new Map(); // storagePath -> { url, expiresAt }
@@ -22,15 +22,33 @@ async function authHeaders() {
   }
 }
 
+function cloudAuthError(status) {
+  const err = new Error(
+    'เซสชันคลาวด์หมดอายุหรือยังไม่เชื่อม · ไฟล์ยังอยู่ในคลาวด์ ไม่ได้ถูกลบ · กด「เชื่อมคลาวด์อีกครั้ง」แล้วใส่รหัส',
+  );
+  err.code = 'cloud_auth';
+  err.status = status;
+  return err;
+}
+
 /** Hosting → Cloud Run occasionally answers 502/503/504 or drops the connection; every call here is safe to repeat. */
 async function fetchJson(url, options = {}) {
+  let authRetried = false;
   for (let attempt = 1; ; attempt += 1) {
     try {
       return await fetchJsonOnce(url, options);
     } catch (err) {
+      if ((err?.status === 401 || err?.status === 403) && !authRetried) {
+        authRetried = true;
+        try {
+          await auth?.currentUser?.getIdToken?.(true);
+        } catch {
+          /* ignore — retry still runs; failure becomes cloud_auth below */
+        }
+        continue;
+      }
       if (err?.status === 401 || err?.status === 403) {
-        err.message = 'ซิงค์คลาวด์ยังไม่พร้อม';
-        throw err;
+        throw cloudAuthError(err.status);
       }
       const transient = [502, 503, 504].includes(err?.status) || err?.name === 'TypeError';
       if (!transient || attempt >= 3) throw err;
@@ -164,6 +182,10 @@ export async function getDownloadUrl(storagePath, opts = {}) {
     },
   );
   const url = String(result.downloadUrl || '');
+  if (!url) {
+    downloadCache.delete(path);
+    throw new Error('missing_download_url');
+  }
   const ttl = Math.max(60, Number(result.expiresInSec) || 3600);
   downloadCache.set(path, { url, expiresAt: Date.now() + ttl * 1000 });
   return url;

@@ -3,10 +3,10 @@
  * muscle row and day. Images live in Cloud Storage under the row/day path; the index is a
  * listing of that prefix cached in localStorage, so the synced Firestore payload is untouched.
  */
-import { CONFIG } from './config.js?v=356';
-import { auth } from './firebase.js?v=356';
-import { getSpaceId } from './remote.js?v=356';
-import { getDownloadUrl } from './files.js?v=356';
+import { CONFIG } from './config.js?v=357';
+import { auth } from './firebase.js?v=357';
+import { getSpaceId } from './remote.js?v=357';
+import { getDownloadUrl } from './files.js?v=357';
 
 const INDEX_KEY = 'pnote_mphoto_index';
 const REQUEST_TIMEOUT_MS = 20000;
@@ -62,15 +62,33 @@ async function authHeaders() {
   }
 }
 
+function cloudAuthError(status) {
+  const err = new Error(
+    'เซสชันคลาวด์หมดอายุหรือยังไม่เชื่อม · ไฟล์ยังอยู่ในคลาวด์ ไม่ได้ถูกลบ · กด「เชื่อมคลาวด์อีกครั้ง」แล้วใส่รหัส',
+  );
+  err.code = 'cloud_auth';
+  err.status = status;
+  return err;
+}
+
 /** Hosting → Cloud Run occasionally answers 502/503/504 or drops the connection; every call here is safe to repeat. */
 async function fetchJson(url, options = {}) {
+  let authRetried = false;
   for (let attempt = 1; ; attempt += 1) {
     try {
       return await fetchJsonOnce(url, options);
     } catch (err) {
+      if ((err?.status === 401 || err?.status === 403) && !authRetried) {
+        authRetried = true;
+        try {
+          await auth?.currentUser?.getIdToken?.(true);
+        } catch {
+          /* ignore — retry still runs; failure becomes cloud_auth below */
+        }
+        continue;
+      }
       if (err?.status === 401 || err?.status === 403) {
-        err.message = 'ซิงค์คลาวด์ยังไม่พร้อม';
-        throw err;
+        throw cloudAuthError(err.status);
       }
       const transient = [502, 503, 504].includes(err?.status) || err?.name === 'TypeError';
       if (!transient || attempt >= 3) throw err;
