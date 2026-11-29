@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=357';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=358';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,7 +20,7 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=357';
+} from './muscle-tree.js?v=358';
 
 export const CALORIE_PAYLOAD_VERSION = 1;
 export const DEFAULT_PROTEIN_FACTOR = 1.5;
@@ -1588,8 +1588,12 @@ export function normalizeOpLog(raw) {
   return out.length > OP_LOG_MAX ? out.slice(-OP_LOG_MAX) : out;
 }
 
-/** Union remote-then-local order, dedupe, capped. */
-function mergeOpLogs(localRaw, remoteRaw) {
+/**
+ * Union applied-op ids from either side (remote-then-local order, dedupe, capped).
+ * Survives mergeCalorieByUpdatedAt so a device that marked ops at enqueue time
+ * still skips them after a cloud merge.
+ */
+export function mergeOpLogs(localRaw, remoteRaw) {
   return normalizeOpLog([...(Array.isArray(remoteRaw) ? remoteRaw : []), ...(Array.isArray(localRaw) ? localRaw : [])]);
 }
 
@@ -5051,6 +5055,25 @@ function mergeMealsField(a, b) {
     mealsAt[j] = at;
     mealsPrev[j] = '+';
   });
+  // Safety net: after a bad appendMeal replay, the same "+" meal (identical
+  // cell + stamp) can sit in two slots because indexes diverged. Drop the
+  // later copy only — a real second meal with the same cal,prot but a
+  // different stamp/time is kept.
+  const seenPlus = new Set();
+  for (let i = 0; i < meals.length; i += 1) {
+    const cell = String(meals[i] || '').trim();
+    if (!cell || String(mealsPrev[i] || '') !== '+') continue;
+    const atKey = expandStamp(mealsAt[i] || '') || String(mealsAt[i] || '');
+    if (!atKey) continue;
+    const key = `${cell}\0${atKey}`;
+    if (seenPlus.has(key)) {
+      meals[i] = '';
+      mealsAt[i] = '';
+      mealsPrev[i] = '';
+    } else {
+      seenPlus.add(key);
+    }
+  }
   const normMeals = padMealsToStamps(normalizeMeals(meals), mealsAt);
   return {
     meals: normMeals,

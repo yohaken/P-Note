@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=357';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=357';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=357';
-import { CONFIG } from './config.js?v=357';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=357';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=357';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=358';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=358';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=358';
+import { CONFIG } from './config.js?v=358';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=358';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=358';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -12,7 +12,7 @@ import {
   watchAuth,
   isPinUnlocked,
   needsCloudRelink,
-} from './auth.js?v=357';
+} from './auth.js?v=358';
 import {
   addTag,
   addNotepad,
@@ -57,7 +57,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=357';
+} from './notes.js?v=358';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -137,7 +137,7 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=357';
+} from './calorie.js?v=358';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -206,7 +206,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=357';
+} from './muscle-tree.js?v=358';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -217,7 +217,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=357';
+} from './muscle-photos.js?v=358';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -237,9 +237,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=357';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=357';
-import { mountDrumPicker } from './drum-picker.js?v=357';
+} from './muscle-map.js?v=358';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=358';
+import { mountDrumPicker } from './drum-picker.js?v=358';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -280,14 +280,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=357';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=357';
+} from './schedule.js?v=358';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=358';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=357';
+} from './app-icons.js?v=358';
 import {
   allIcons,
   bestIconForLabel,
@@ -296,28 +296,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=357';
+} from './icons.js?v=358';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=357';
+} from './files.js?v=358';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=357');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=358');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=357');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=358');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=357');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=358');
   return userContextModPromise;
 }
 
@@ -341,7 +341,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=357';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=358';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -352,11 +352,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=357';
-import { normalizeNotesData } from './notes.js?v=357';
-import { SaveManager } from './sync.js?v=357';
-import { emptyDeletions } from './deletions.js?v=357';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=357';
+} from './remote.js?v=358';
+import { normalizeNotesData } from './notes.js?v=358';
+import { SaveManager } from './sync.js?v=358';
+import { emptyDeletions } from './deletions.js?v=358';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=358';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -367,7 +367,8 @@ import {
   makeSetExerciseFavOp,
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
-} from './pending-writes.js?v=357';
+  markPendingOpsApplied,
+} from './pending-writes.js?v=358';
 
 const state = {
   notesData: {
@@ -1027,8 +1028,17 @@ function applyFirstCloudSnapshot(remoteRaw) {
     base = remote;
   }
 
+  // Pending calorie ops already encode unsynced local meal/day edits. Replay
+  // them onto the *cloud* calorie base only — merging local meals into base
+  // then replaying appendMeal would take the next empty slots and duplicate
+  // (PIN relink / pre-hydrate incident). Notes/non-calorie merge stays above.
+  const caloriePending = pending.filter((o) => !isSettingsPendingOp(o));
+  const replayBase = caloriePending.length
+    ? { ...base, calorie: remote.calorie }
+    : base;
+
   const withPending = pending.length
-    ? applyPendingOpsToNotes(base, pending)
+    ? applyPendingOpsToNotes(replayBase, pending)
     : base;
 
   // Replay settings favs/media ops on top of cloud settings (don't wipe newer cloud).
@@ -2259,6 +2269,13 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
     if (ops.length) {
       try {
         enqueuePendingWrites(ops);
+        // Record op ids on local calorie.opLog now so a later merge+replay
+        // cannot double-apply the same appendMeal (hasAppliedOp skips them).
+        const withLog = markPendingOpsApplied(stamped, ops);
+        if (withLog !== stamped) {
+          state.notesData = { ...state.notesData, calorie: withLog };
+          saveNotes(state.notesData);
+        }
       } catch (e) {
         if (isQuotaError(e)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
       }

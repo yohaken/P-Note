@@ -1,5 +1,5 @@
-import { CONFIG } from './config.js?v=357';
-import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=357';
+import { CONFIG } from './config.js?v=358';
+import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=358';
 
 export class SaveManager {
   constructor() {

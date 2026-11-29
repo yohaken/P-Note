@@ -2,7 +2,7 @@
  * Incremental pending-write queue for pre-hydrate / offline calorie edits.
  * Survives reload in localStorage; flushed by replaying ops on cloud base.
  */
-import { STORAGE_KEYS } from './config.js?v=357';
+import { STORAGE_KEYS } from './config.js?v=358';
 import {
   appendQuickMeal,
   appendQuickExercise,
@@ -22,7 +22,8 @@ import {
   normalizeExAt,
   normalizeExOrder,
   parseExAtEntry,
-} from './calorie.js?v=357';
+  expandStamp,
+} from './calorie.js?v=358';
 import {
   normalizeMuscleTree,
   mergeMuscleTrees,
@@ -31,13 +32,13 @@ import {
   muscleLeafIndex,
   encodeSetSpec,
   parseSetSpec,
-} from './muscle-tree.js?v=357';
+} from './muscle-tree.js?v=358';
 import {
   normalizeExerciseFavs,
   normalizeExerciseMedia,
-} from './settings.js?v=357';
-import { nowIso, compareStamp } from './clock.js?v=357';
-import { isQuotaError } from './local.js?v=357';
+} from './settings.js?v=358';
+import { nowIso, compareStamp } from './clock.js?v=358';
+import { isQuotaError } from './local.js?v=358';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
 const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'base', 'addCal', 'water'];
@@ -98,13 +99,48 @@ export function hasAppliedOp(calorie, opId) {
 }
 
 /** Append op id to calorie.opLog (capped); returns a new sheet object. */
-function markOpApplied(calorie, opId) {
+export function markOpApplied(calorie, opId) {
   const id = String(opId || '').trim().slice(0, 64);
   if (!id) return calorie;
   const prev = Array.isArray(calorie?.opLog) ? calorie.opLog : [];
   if (hasAppliedOp(calorie, id)) return calorie;
   const opLog = normalizeOpLog([...prev, { id, at: nowIso() }]);
   return { ...calorie, opLog: opLog.length > OP_LOG_MAX ? opLog.slice(-OP_LOG_MAX) : opLog };
+}
+
+/** Mark every pending-op id applied on the local calorie sheet (enqueue-time). */
+export function markPendingOpsApplied(calorie, ops) {
+  let next = calorie;
+  for (const op of ops || []) {
+    if (op?.id) next = markOpApplied(next, op.id);
+  }
+  return next;
+}
+
+/**
+ * True when this date already has a meal with the same cal+prot and the same
+ * op.at (via expandStamp). A later meal with identical numbers but a different
+ * stamp must still be appended.
+ */
+export function dayHasMealMatchingOp(calorie, op) {
+  const dateKey = String(op?.dateKey || '').slice(0, 10);
+  const wantAt = expandStamp(op?.at || '');
+  if (!dateKey || !wantAt) return false;
+  const sheet = normalizeCalorie(calorie);
+  const day = sheet.days.find((d) => d.date === dateKey);
+  if (!day) return false;
+  const wantCal = Math.round(Number(op.cal) || 0);
+  const wantProt = Math.round(Number(op.prot) || 0);
+  const meals = normalizeMeals(day.meals);
+  const mealsAt = Array.isArray(day.mealsAt) ? day.mealsAt : [];
+  for (let i = 0; i < meals.length; i += 1) {
+    const m = parseMealCell(meals[i]);
+    if (m.empty) continue;
+    if (m.cal !== wantCal || m.prot !== wantProt) continue;
+    const slotAt = expandStamp(mealsAt[i] || '');
+    if (slotAt && (slotAt === wantAt || compareStamp(slotAt, wantAt) === 0)) return true;
+  }
+  return false;
 }
 
 /**
@@ -509,6 +545,8 @@ function labelForNewMealSlot(day, before, slot) {
 /**
  * Replay pending ops onto a notes payload (cloud as base).
  * appendMeal uses appendQuickMeal so it takes the next empty slot.
+ * Idempotent: skip when op.id is in opLog, or when appendMeal's exact
+ * cal+prot+at meal is already on that day — still mark the op applied.
  */
 export function applyPendingOpsToNotes(notesData, ops) {
   if (!ops?.length) return notesData;
@@ -516,6 +554,10 @@ export function applyPendingOpsToNotes(notesData, ops) {
   for (const op of ops) {
     if (isSettingsPendingOp(op)) continue;
     if (op.id && hasAppliedOp(calorie, op.id)) continue;
+    if (op.kind === 'appendMeal' && dayHasMealMatchingOp(calorie, op)) {
+      if (op.id) calorie = markOpApplied(calorie, op.id);
+      continue;
+    }
     calorie = applyOneOp(calorie, op);
     if (op.id) calorie = markOpApplied(calorie, op.id);
   }
@@ -602,6 +644,8 @@ export function applyOneOp(calorie, op) {
   if (!dateKey) return calorie;
 
   if (op.kind === 'appendMeal') {
+    // Defense in depth: callers also skip via dayHasMealMatchingOp.
+    if (dayHasMealMatchingOp(calorie, op)) return calorie;
     const text = op.label
       ? `${op.label} ${Math.round(op.cal)},${Math.round(op.prot)}`
       : `${Math.round(op.cal)},${Math.round(op.prot)}`;

@@ -1,5 +1,5 @@
-import { STORAGE_KEYS } from './config.js?v=357';
-import { normalizeNotesData } from './notes.js?v=357';
+import { STORAGE_KEYS } from './config.js?v=358';
+import { normalizeNotesData } from './notes.js?v=358';
 
 export const LOCAL_DATA_KEY = STORAGE_KEYS.LOCAL_DATA;
 

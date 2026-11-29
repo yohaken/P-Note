@@ -12,12 +12,12 @@ import {
   renderBodyPairHtml,
   renderBodySvg,
   restRemaining,
-} from './muscle-map.js?v=357';
-import { regionRestMap } from './muscle-tree.js?v=357';
+} from './muscle-map.js?v=358';
+import { regionRestMap } from './muscle-tree.js?v=358';
 import {
   parseYoutubeVideoId,
   youtubeNocookieEmbedUrl,
-} from './settings.js?v=357';
+} from './settings.js?v=358';
 
 const FAV_GROUP = 'fav';
 const SEARCH_LIMIT = 60;
@@ -517,7 +517,7 @@ async function loadCuesIntoDetail(exercise) {
     return;
   }
   try {
-    const mod = await import(`./exercise-cues.js?v=357`);
+    const mod = await import(`./exercise-cues.js?v=358`);
     if (token !== cuesToken) return;
     const steps = await mod.loadExerciseInstructions(fedbId);
     if (token !== cuesToken) return;
