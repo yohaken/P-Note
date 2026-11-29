@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=355';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=355';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=355';
-import { CONFIG } from './config.js?v=355';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=355';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=355';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=356';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=356';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=356';
+import { CONFIG } from './config.js?v=356';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=356';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=356';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -12,7 +12,7 @@ import {
   watchAuth,
   isPinUnlocked,
   needsCloudRelink,
-} from './auth.js?v=355';
+} from './auth.js?v=356';
 import {
   addTag,
   addNotepad,
@@ -57,7 +57,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=355';
+} from './notes.js?v=356';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -137,7 +137,7 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=355';
+} from './calorie.js?v=356';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -206,7 +206,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=355';
+} from './muscle-tree.js?v=356';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -217,7 +217,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=355';
+} from './muscle-photos.js?v=356';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -237,9 +237,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=355';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=355';
-import { mountDrumPicker } from './drum-picker.js?v=355';
+} from './muscle-map.js?v=356';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=356';
+import { mountDrumPicker } from './drum-picker.js?v=356';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -280,14 +280,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=355';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=355';
+} from './schedule.js?v=356';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=356';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=355';
+} from './app-icons.js?v=356';
 import {
   allIcons,
   bestIconForLabel,
@@ -296,28 +296,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=355';
+} from './icons.js?v=356';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=355';
+} from './files.js?v=356';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=355');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=356');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=355');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=356');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=355');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=356');
   return userContextModPromise;
 }
 
@@ -341,7 +341,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=355';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=356';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -352,11 +352,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=355';
-import { normalizeNotesData } from './notes.js?v=355';
-import { SaveManager } from './sync.js?v=355';
-import { emptyDeletions } from './deletions.js?v=355';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=355';
+} from './remote.js?v=356';
+import { normalizeNotesData } from './notes.js?v=356';
+import { SaveManager } from './sync.js?v=356';
+import { emptyDeletions } from './deletions.js?v=356';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=356';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -367,7 +367,7 @@ import {
   makeSetExerciseFavOp,
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
-} from './pending-writes.js?v=355';
+} from './pending-writes.js?v=356';
 
 const state = {
   notesData: {
@@ -5334,12 +5334,27 @@ function paintSetsEditor() {
       : `บันทึกเซ็ต · ${formatDateDisplay(date)}`;
   }
   const realRow = !String(rowKey).startsWith('m:');
-  const photo = realRow
-    ? `<div class="sets-photo-row">
+  let photo = '';
+  if (realRow) {
+    const all = musclePhotosFor(rowKey);
+    const dayPhotos = all.filter((p) => p.date === date);
+    const thumbs = dayPhotos.length
+      ? `<div class="sets-photo-thumbs">${dayPhotos.map((p, i) =>
+          `<button type="button" class="sets-photo-thumb" data-mphoto-open="${escapeHtml(rowKey)}" data-mphoto-date="${escapeHtml(date)}" aria-label="ดูรูปวันที่ ${escapeHtml(formatDateDisplay(date))}${dayPhotos.length > 1 ? ` · รูปที่ ${i + 1}` : ''}">
+            <img alt="" data-mphoto-path="${escapeHtml(p.storagePath)}">
+            <span class="sets-photo-thumb-loading">…</span>
+          </button>`).join('')}</div>`
+      : '';
+    const viewAll = all.some((p) => p.date !== date)
+      ? `<button type="button" class="btn btn-secondary" data-mphoto-open="${escapeHtml(rowKey)}">ดูรูปทั้งหมด</button>`
+      : '';
+    photo = `<div class="sets-photo-row">
+        ${thumbs}
         <button type="button" class="btn btn-secondary" data-sets-photo="camera">📷 ถ่าย</button>
         <button type="button" class="btn btn-secondary" data-sets-photo="album">🖼 อัลบั้ม</button>
-      </div>`
-    : '';
+        ${viewAll}
+      </div>`;
+  }
   const skip = skippable
     ? `<button type="button" class="btn btn-secondary" data-sets-skip>ข้าม</button>`
     : '';
@@ -5349,6 +5364,32 @@ function paintSetsEditor() {
     <div class="sets-actions">${skip}<button type="button" class="btn btn-primary" data-sets-done>เสร็จ</button></div>`;
   syncSetsUi();
   syncMuscleNoteUi();
+  if (realRow) void loadSetsPhotoThumbs(rowKey, date);
+}
+
+/** Load signed URLs into day-sheet thumbs; no-op if the sheet context changed. */
+async function loadSetsPhotoThumbs(rowKey, date) {
+  const body = els.muscleSetsBody;
+  if (!body) return;
+  const imgs = [...body.querySelectorAll('img[data-mphoto-path]')];
+  await Promise.all(imgs.map(async (img) => {
+    const path = img.getAttribute('data-mphoto-path');
+    if (!path) return;
+    try {
+      const url = await musclePhotoUrl(path);
+      if (!setsSheetCtx || setsSheetCtx.rowKey !== rowKey || setsSheetCtx.date !== date || !body.contains(img)) return;
+      img.onload = () => img.closest('.sets-photo-thumb')?.classList.add('is-loaded');
+      img.onerror = () => {
+        const msg = img.closest('.sets-photo-thumb')?.querySelector('.sets-photo-thumb-loading');
+        if (msg) msg.textContent = 'โหลดไม่ได้';
+      };
+      img.src = url;
+    } catch {
+      if (!setsSheetCtx || setsSheetCtx.rowKey !== rowKey || setsSheetCtx.date !== date || !body.contains(img)) return;
+      const msg = img.closest('.sets-photo-thumb')?.querySelector('.sets-photo-thumb-loading');
+      if (msg) msg.textContent = 'โหลดไม่ได้';
+    }
+  }));
 }
 
 /**
@@ -6074,7 +6115,7 @@ function onMusclePhotoClick(e) {
   }
   const open = t?.closest?.('[data-mphoto-open]');
   if (open) {
-    openMusclePhotos(open.getAttribute('data-mphoto-open'));
+    openMusclePhotos(open.getAttribute('data-mphoto-open'), open.getAttribute('data-mphoto-date') || '');
     return;
   }
   const step = t?.closest?.('[data-mphoto-step]');
@@ -6116,7 +6157,15 @@ function onMuscleScrollClick(e) {
   const photoRow = e.target?.closest?.('[data-photo-row]');
   if (photoRow && els.muscleScroll?.contains(photoRow)) {
     e.preventDefault();
-    openMuscleDaySheet(photoRow.dataset.photoRow, photoRow.dataset.photoDate || toDateKey());
+    const rowId = photoRow.dataset.photoRow;
+    const date = photoRow.dataset.photoDate || '';
+    if (!date) {
+      openMusclePhotos(rowId);
+    } else if (musclePhotosFor(rowId).some((p) => p.date === date)) {
+      openMusclePhotos(rowId, date);
+    } else {
+      openMuscleDaySheet(rowId, date);
+    }
     return;
   }
   const mark = e.target?.closest?.('[data-mark-node]');
@@ -13867,6 +13916,11 @@ async function init({ fromBoot = false } = {}) {
   });
   els.muscleSetsBody?.addEventListener('click', (e) => {
     if (onSetsUiClick(e)) return;
+    const open = e.target?.closest?.('[data-mphoto-open]');
+    if (open) {
+      openMusclePhotos(open.getAttribute('data-mphoto-open'), open.getAttribute('data-mphoto-date') || '');
+      return;
+    }
     const save = e.target?.closest?.('[data-mnote-save]');
     if (save) {
       const key = save.closest('.mnote')?.dataset.mnoteKey;
