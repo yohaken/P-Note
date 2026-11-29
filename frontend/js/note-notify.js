@@ -5,8 +5,8 @@
  * ทำซ้ำประจำ (recurrence) = advances the note's due date when completed.
  * แจ้งเตือนซ้ำ (notifyRepeat) = nag interval until the note is done — separate.
  */
-import { notePriority, NOTE_PRIORITY } from './notes.js?v=359';
-import { appIconSrc, peekStoredAppIconId } from './app-icons.js?v=359';
+import { notePriority, NOTE_PRIORITY } from './notes.js?v=367';
+import { appIconSrc, peekStoredAppIconId } from './app-icons.js?v=367';
 import {
   advanceNotifyFireAt,
   normalizeNotifyRepeat,
@@ -14,7 +14,7 @@ import {
   notifyRepeatLabel,
   reminderFireAtMs,
   remindBeforeLabel,
-} from './schedule.js?v=359';
+} from './schedule.js?v=367';
 
 const NOTIFIED_KEY = 'pnote_notified_map';
 const SW_URL = './sw-notify.js';
@@ -417,5 +417,234 @@ export async function sendTestNotification(prefs = {}) {
     return { ok: true };
   } catch (err) {
     return { ok: false, reason: String(err) };
+  }
+}
+
+/* ── Generic local reminders (hormone / health, build 366) ───────────────
+ * Opt-in only. Lock-screen body stays generic (no drug names/doses).
+ * True push while the app is fully closed needs FCM + backend — out of scope.
+ */
+
+const localReminderTimers = new Map();
+const LOCAL_REMINDER_FIRED_KEY = 'pnote_local_reminder_fired';
+const GENERIC_HEALTH_BODY = 'ถึงเวลาบันทึกสุขภาพ';
+
+function loadFiredLocalReminders() {
+  try {
+    const raw = localStorage.getItem(LOCAL_REMINDER_FIRED_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function markLocalReminderFired(id, fireAt) {
+  try {
+    const map = loadFiredLocalReminders();
+    map[String(id)] = Number(fireAt) || Date.now();
+    // Prune old keys (>14d)
+    const cut = Date.now() - 14 * 24 * 60 * 60 * 1000;
+    for (const [k, v] of Object.entries(map)) {
+      if (!Number.isFinite(v) || v < cut) delete map[k];
+    }
+    localStorage.setItem(LOCAL_REMINDER_FIRED_KEY, JSON.stringify(map));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearLocalReminder(id) {
+  const key = String(id || '');
+  if (!key) return;
+  if (localReminderTimers.has(key)) {
+    clearTimeout(localReminderTimers.get(key));
+    localReminderTimers.delete(key);
+  }
+}
+
+export function clearAllLocalReminders() {
+  localReminderTimers.forEach((tid) => clearTimeout(tid));
+  localReminderTimers.clear();
+}
+
+/**
+ * Schedule one local Notification (page-open timers + SW showNotification).
+ * @param {{ id: string, fireAt: number|Date|string, title?: string, body?: string }} opts
+ * @returns {{ ok: boolean, reason?: string, scheduled?: boolean, fired?: boolean }}
+ */
+export function scheduleLocalReminder({
+  id,
+  fireAt,
+  title = 'แคลโน้ต',
+  body = GENERIC_HEALTH_BODY,
+} = {}) {
+  const key = String(id || '').trim();
+  if (!key) return { ok: false, reason: 'missing-id' };
+  const when = fireAt instanceof Date
+    ? fireAt.getTime()
+    : typeof fireAt === 'number'
+      ? fireAt
+      : Date.parse(String(fireAt || ''));
+  if (!Number.isFinite(when)) return { ok: false, reason: 'bad-fireAt' };
+
+  clearLocalReminder(key);
+
+  if (!notificationSupported()) return { ok: false, reason: 'unsupported' };
+  if (Notification.permission !== 'granted') return { ok: false, reason: Notification.permission };
+
+  const firedMap = loadFiredLocalReminders();
+  // Anti-repeat: same reminder id must not re-fire within 12h even if fireAt
+  // is recomputed on every snapshot/save/tab paint (stable fireAt still preferred).
+  if (firedMap[key] && Date.now() - Number(firedMap[key]) < 12 * 60 * 60 * 1000) {
+    return { ok: true, scheduled: false, fired: true };
+  }
+
+  const fire = async () => {
+    localReminderTimers.delete(key);
+    try {
+      await displayNotification(String(title || 'แคลโน้ต').slice(0, 80), {
+        body: String(body || GENERIC_HEALTH_BODY).slice(0, 120),
+        tag: `pnote-local-${key}`,
+        renotify: true,
+        data: { url: './note.html', kind: 'local-reminder', id: key },
+        icon: appIconSrc(peekStoredAppIconId(), 192),
+        badge: appIconSrc(peekStoredAppIconId(), 192),
+      });
+      markLocalReminderFired(key, Date.now());
+    } catch (err) {
+      console.warn('local reminder failed', err);
+    }
+  };
+
+  const delay = when - Date.now();
+  if (delay <= 0) {
+    // Due now / overdue — fire once (guard above already checked 12h).
+    fire();
+    return { ok: true, scheduled: false, fired: true };
+  }
+  if (delay > MAX_TIMER_MS) {
+    const tid = setTimeout(() => {
+      localReminderTimers.delete(key);
+      scheduleLocalReminder({ id: key, fireAt: when, title, body });
+    }, MAX_TIMER_MS);
+    localReminderTimers.set(key, tid);
+    return { ok: true, scheduled: true };
+  }
+  const tid = setTimeout(fire, delay);
+  localReminderTimers.set(key, tid);
+  return { ok: true, scheduled: true };
+}
+
+/** Friendly Thai copy about iPhone / PWA notification limits. */
+export function localReminderCapabilityCopy() {
+  const supported = notificationSupported();
+  const perm = notificationPermission();
+  const iphoneHint = [
+    'บน iPhone: เพิ่มไปที่หน้าจอโฮม (PWA) และใช้ iOS 16.4 ขึ้นไป',
+    'เปิดในแท็บ Safari อย่างเดียวมักไม่มีการแจ้งเตือนของระบบ',
+  ].join(' ');
+  if (!supported) {
+    return {
+      supported: false,
+      permission: 'unsupported',
+      headline: 'เบราว์เซอร์นี้ยังไม่รองรับการแจ้งเตือนของระบบ',
+      detail: [
+        iphoneHint,
+        'ตอนนี้จะใช้เฉพาะจุดเตือนในแอป (จุดบนปุ่มฮอร์โมนและชิปในบันทึก) แทน',
+        'ไม่มีเซิร์ฟเวอร์ส่งพุช — ถ้าปิดแอปจากตัวสลับแอปจนถูกปิดสนิท ตัวจับเวลาอาจไม่ทำงาน',
+      ].join(' '),
+      fallbackOnly: true,
+    };
+  }
+  return {
+    supported: true,
+    permission: perm,
+    headline: 'แจ้งเตือนบนเครื่อง (ไม่บังคับ)',
+    detail: [
+      'เปิดได้เฉพาะเมื่อคุณอนุญาต — เราจะขอสิทธิ์เมื่อคุณกดปุ่มเท่านั้น',
+      iphoneHint,
+      'ถ้าปฏิเสธสิทธิ์ จะใช้จุดเตือนในแอปแทน',
+      'ไม่มีเซิร์ฟเวอร์ส่งพุช — แจ้งเตือนอาศัยตัวจับเวลาขณะแอปเปิดอยู่',
+      'ถ้าปิดแอปจากตัวสลับแอปจนถูกปิดสนิท ตัวจับเวลาอาจไม่ทำงาน',
+    ].join(' '),
+    fallbackOnly: perm === 'denied',
+    genericBody: GENERIC_HEALTH_BODY,
+  };
+}
+
+/**
+ * Stable Bangkok morning fireAt for a due date key (default 08:00).
+ * Overdue / past slots still resolve to that wall-clock — scheduleLocalReminder
+ * fires once then anti-repeats for 12h.
+ */
+function stableHealthFireAtMs(dateKey, hour = 8) {
+  const key = String(dateKey || '').slice(0, 10);
+  const m = key.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return Date.now();
+  const h = Math.max(0, Math.min(23, Number(hour) || 8));
+  // Asia/Bangkok = UTC+7 year-round
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h - 7, 0, 0);
+}
+
+/**
+ * Arm local reminders for due health items (doses / stock).
+ * Body is always generic — never includes drug names or doses on the lock screen.
+ * Uses a stable per-item fireAt (Bangkok morning of the due date) — never
+ * Date.now()+N on every repaint.
+ */
+export function syncLocalHealthReminders(items, {
+  enabled = false,
+  title = 'แคลโน้ต',
+  body = GENERIC_HEALTH_BODY,
+  fireAtMs = null,
+  reminderHour = 8,
+} = {}) {
+  clearAllLocalReminders();
+  if (!enabled) return { scheduled: 0, reason: 'off' };
+  if (!notificationSupported() || Notification.permission !== 'granted') {
+    return { scheduled: 0, reason: notificationPermission() };
+  }
+  const list = Array.isArray(items) ? items : [];
+  const override = Number.isFinite(Number(fireAtMs)) ? Number(fireAtMs) : null;
+  let scheduled = 0;
+  for (const item of list) {
+    if (!item || (item.kind !== 'dose' && item.kind !== 'stock' && item.kind !== 'custom')) continue;
+    const dateKey = String(item.date || '').slice(0, 10);
+    const id = `health-${item.kind}-${item.typeId || item.id || 'x'}-${dateKey}`;
+    const when = override != null ? override : stableHealthFireAtMs(dateKey || undefined, reminderHour);
+    const res = scheduleLocalReminder({
+      id,
+      fireAt: when,
+      title,
+      body: GENERIC_HEALTH_BODY || body,
+    });
+    if (res.ok && (res.scheduled || res.fired)) scheduled += 1;
+  }
+  return { scheduled, reason: 'ok' };
+}
+
+export async function sendTestHealthReminder(prefs = {}) {
+  const copy = localReminderCapabilityCopy();
+  if (!copy.supported) return { ok: false, reason: 'unsupported', copy };
+  let perm = Notification.permission;
+  if (perm !== 'granted') {
+    perm = await requestNotificationPermission();
+  }
+  if (perm !== 'granted') return { ok: false, reason: perm, copy };
+  await registerNotifyServiceWorker();
+  const label = String(prefs.label || 'แคลโน้ต').trim() || 'แคลโน้ต';
+  try {
+    await displayNotification(`${label} · ทดสอบ`, {
+      body: GENERIC_HEALTH_BODY,
+      tag: 'pnote-health-test',
+      renotify: true,
+      data: { url: './note.html', kind: 'local-reminder-test' },
+      icon: appIconSrc(peekStoredAppIconId(), 192),
+      badge: appIconSrc(peekStoredAppIconId(), 192),
+    });
+    return { ok: true, copy };
+  } catch (err) {
+    return { ok: false, reason: String(err), copy };
   }
 }

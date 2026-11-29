@@ -2,7 +2,7 @@
  * Incremental pending-write queue for pre-hydrate / offline calorie edits.
  * Survives reload in localStorage; flushed by replaying ops on cloud base.
  */
-import { STORAGE_KEYS } from './config.js?v=359';
+import { STORAGE_KEYS } from './config.js?v=367';
 import {
   appendQuickMeal,
   appendQuickExercise,
@@ -23,7 +23,7 @@ import {
   normalizeExOrder,
   parseExAtEntry,
   expandStamp,
-} from './calorie.js?v=359';
+} from './calorie.js?v=367';
 import {
   normalizeMuscleTree,
   mergeMuscleTrees,
@@ -32,17 +32,18 @@ import {
   muscleLeafIndex,
   encodeSetSpec,
   parseSetSpec,
-} from './muscle-tree.js?v=359';
+} from './muscle-tree.js?v=367';
 import {
   normalizeExerciseFavs,
   normalizeExerciseMedia,
-} from './settings.js?v=359';
-import { nowIso, compareStamp } from './clock.js?v=359';
-import { isQuotaError } from './local.js?v=359';
+} from './settings.js?v=367';
+import { nowIso, compareStamp } from './clock.js?v=367';
+import { isQuotaError } from './local.js?v=367';
+import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=367';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
-const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'base', 'addCal', 'water'];
-const SHEET_META_KEYS = ['goalMode', 'fixedKcal', 'fixedProtG', 'proteinFactor', 'heightCm', 'sex', 'birthDate', 'tdeeBias', 'activityLevel'];
+const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'neck', 'base', 'addCal', 'water'];
+const SHEET_META_KEYS = ['goalMode', 'fixedKcal', 'fixedProtG', 'proteinFactor', 'heightCm', 'sex', 'birthDate', 'tdeeBias', 'activityLevel', 'bodyFatEst'];
 
 const SETTINGS_OP_KINDS = new Set(['setExerciseFav', 'setExerciseMedia']);
 
@@ -308,13 +309,19 @@ export function diffCalorieToPendingOps(prevRaw, nextRaw) {
 
   const meta = {};
   for (const k of SHEET_META_KEYS) {
-    if (String(prev?.[k] ?? '') !== String(next?.[k] ?? '')) meta[k] = next?.[k] ?? null;
+    const a = prev?.[k];
+    const b = next?.[k];
+    const same = (a && typeof a === 'object') || (b && typeof b === 'object')
+      ? JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
+      : String(a ?? '') === String(b ?? '');
+    if (!same) meta[k] = b ?? null;
   }
   if (Object.keys(meta).length) {
     ops.push({ id: newOpId(), kind: 'patchSheetMeta', patch: meta, profileAt: next.profileAt || at, at });
   }
 
   ops.push(...diffMuscleTreeToPendingOps(prev.muscleTree, next.muscleTree, at));
+  ops.push(...diffLogbookToPendingOps(prev.logbook, next.logbook, at));
   return ops;
 }
 
@@ -629,6 +636,12 @@ function applyOneSettingsOp(settings, op) {
 
 export function applyOneOp(calorie, op) {
   if (!op?.kind) return calorie;
+
+  if (op.kind === 'logbookPut') {
+    const next = applyLogbookPut(calorie, op);
+    if (next === calorie) return calorie;
+    return normalizeCalorie({ ...next, updatedAt: nowIso() });
+  }
 
   if (op.kind === 'setMovePlan' || op.kind === 'setMoveLog' || op.kind === 'patchMuscleCells'
     || op.kind === 'patchMuscleTreeStruct' || op.kind === 'patchMuscleSets') {

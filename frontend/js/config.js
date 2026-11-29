@@ -31,4 +31,8 @@ export const STORAGE_KEYS = {
   CLOUD_PENDING: 'pnote_cloud_pending',
   /** Incremental calorie ops queued before first cloud hydrate / while offline. */
   PENDING_WRITES: 'pnote_pending_writes',
+  /** Device shadow of calorie.logbook — heals stale 359 tabs that strip the field. */
+  LOGBOOK_SHADOW: 'pnote_logbook_shadow',
+  /** Opt-in local hormone/health reminders (device-only; default off). */
+  HORMONE_REMIND: 'pnote_hormone_remind',
 };

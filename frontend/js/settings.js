@@ -1,12 +1,12 @@
-import { STORAGE_KEYS } from './config.js?v=359';
-import { compareStamp, nowIso } from './clock.js?v=359';
-import { DEFAULT_BAR_LAYOUT, normalizeLayout } from './bars.js?v=359';
+import { STORAGE_KEYS } from './config.js?v=367';
+import { compareStamp, nowIso } from './clock.js?v=367';
+import { DEFAULT_BAR_LAYOUT, normalizeLayout } from './bars.js?v=367';
 import {
   normalizeMonthPresets,
   normalizeRecurrenceFilter,
-} from './schedule-normalize.js?v=359';
-import { DEFAULT_PRIORITY_ICONS, normalizePriorityIcons } from './icons.js?v=359';
-import { DEFAULT_APP_ICON_ID, normalizeAppIconId } from './app-icons.js?v=359';
+} from './schedule-normalize.js?v=367';
+import { DEFAULT_PRIORITY_ICONS, normalizePriorityIcons } from './icons.js?v=367';
+import { DEFAULT_APP_ICON_ID, normalizeAppIconId } from './app-icons.js?v=367';
 
 export const DEFAULT_NOTIFY_PREFS = {
   enabled: false,
@@ -473,6 +473,7 @@ const HOME_PIN_ID_OPTIONS = [
   'goal-waist',
   'goal-weight',
   'card-body',
+  'card-bodyFatEst',
   'card-bmi',
   'card-whtr',
   'card-waistZone',

@@ -1,13 +1,14 @@
-import { normalizeNotesData, stripInlineAttachmentsForCloud } from './notes.js?v=359';
-import { calorieDayFingerprint, mergeCalorieByUpdatedAt, normalizeHomePins } from './calorie.js?v=359';
-import { compareStamp, newerStampIso } from './clock.js?v=359';
-import { muscleTreeNeedsPush } from './muscle-tree.js?v=359';
+import { normalizeNotesData, stripInlineAttachmentsForCloud } from './notes.js?v=367';
+import { calorieDayFingerprint, mergeCalorieByUpdatedAt, normalizeHomePins } from './calorie.js?v=367';
+import { compareStamp, newerStampIso } from './clock.js?v=367';
+import { muscleTreeNeedsPush } from './muscle-tree.js?v=367';
+import { logbookHasContent, logbookNeedsPush } from './logbook.js?v=367';
 import {
   applyDeletionFilter,
   isEntityTombstoned,
   mergeDeletions,
   normalizeDeletions,
-} from './deletions.js?v=359';
+} from './deletions.js?v=367';
 
 const LEGACY_STORAGE_KEYS = [
   'pnote_local_data',
@@ -47,7 +48,8 @@ export function hasCloudContent(data) {
     || (Array.isArray(data?.tags) && data.tags.length > 0)
     || (Array.isArray(data?.calorie?.days) && data.calorie.days.length > 0)
     || (Array.isArray(data?.homePins) && data.homePins.length > 0)
-    || (Array.isArray(data?.calorie?.homePins) && data.calorie.homePins.length > 0);
+    || (Array.isArray(data?.calorie?.homePins) && data.calorie.homePins.length > 0)
+    || logbookHasContent(data?.calorie?.logbook);
 }
 
 export function mergeNotesData(target, incoming) {
@@ -199,6 +201,7 @@ export function localNeedsRemotePush(localRaw, remoteRaw) {
   if (calorieDaysNeedPush(local.calorie?.days || [], remote.calorie?.days || [])) return true;
   if (compareStamp(local.calorie?.updatedAt, remote.calorie?.updatedAt) > 0) return true;
   if (local.calorie && muscleTreeNeedsPush(local.calorie, remote.calorie)) return true;
+  if (local.calorie && logbookNeedsPush(local.calorie, remote.calorie)) return true;
   const ld = normalizeDeletions(local.deletions);
   const rd = normalizeDeletions(remote.deletions);
   if (compareStamp(ld.updatedAt, rd.updatedAt) > 0) return true;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="359">
+  <meta name="pnote-build" content="367">
   <meta name="pnote-built" content="2026-11-25T18:40:00+07:00">
   <meta name="theme-color" content="#e8f0ea">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=359"></script>
+  <script src="js/cache-bootstrap.js?v=367"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -30,7 +30,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=359';
+      var src = 'icons/app/' + id + '-192.png?v=367';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -43,7 +43,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=359');
+      setLink('manifest', 'manifests/' + id + '.json?v=367');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -53,19 +53,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=359">
-  <link rel="modulepreload" href="js/boot.js?v=359">
-  <link rel="modulepreload" href="js/list-paint.js?v=359">
-  <link rel="modulepreload" href="js/settings.js?v=359">
-  <link rel="modulepreload" href="js/config.js?v=359">
-  <link rel="modulepreload" href="js/clock.js?v=359">
-  <link rel="modulepreload" href="js/bars.js?v=359">
-  <link rel="modulepreload" href="js/icons.js?v=359">
-  <link rel="modulepreload" href="js/app-icons.js?v=359">
-  <link rel="modulepreload" href="js/app.js?v=359">
-  <link rel="modulepreload" href="js/calorie.js?v=359">
-  <link rel="modulepreload" href="js/local.js?v=359">
-  <link rel="modulepreload" href="js/firebase.js?v=359">
+  <link rel="stylesheet" href="css/pnote.css?v=367">
+  <link rel="modulepreload" href="js/boot.js?v=367">
+  <link rel="modulepreload" href="js/list-paint.js?v=367">
+  <link rel="modulepreload" href="js/settings.js?v=367">
+  <link rel="modulepreload" href="js/config.js?v=367">
+  <link rel="modulepreload" href="js/clock.js?v=367">
+  <link rel="modulepreload" href="js/bars.js?v=367">
+  <link rel="modulepreload" href="js/icons.js?v=367">
+  <link rel="modulepreload" href="js/app-icons.js?v=367">
+  <link rel="modulepreload" href="js/app.js?v=367">
+  <link rel="modulepreload" href="js/calorie.js?v=367">
+  <link rel="modulepreload" href="js/local.js?v=367">
+  <link rel="modulepreload" href="js/firebase.js?v=367">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -153,7 +153,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=359" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=367" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -194,6 +194,7 @@
           <span class="ctc-remain-sep" aria-hidden="true">·</span>
           <strong class="ctc-remain-prot" id="calorie-today-remain-prot">—</strong>
         </div>
+        <button type="button" class="ctc-hormone-chip hormone-hit" id="calorie-today-hormone-chip" hidden aria-label="ถึงกำหนดฮอร์โมน"></button>
         <div class="ctc-chips" id="calorie-today-chips" hidden aria-label="มื้อที่กินบ่อย · แตะเพื่อบันทึกทันที"></div>
         <div class="ctc-stats" aria-live="polite">
           <div class="ctc-stat" id="calorie-today-bal">
@@ -209,7 +210,7 @@
           </div>
           <div class="ctc-stat ctc-stat-edit" id="calorie-today-body">
             <span class="ctc-stat-label">ร่างกาย</span>
-            <div class="ctc-stat-duo">
+            <div class="ctc-stat-duo ctc-stat-duo-4">
               <label class="ctc-stat-field">
                 <span>น้ำหนัก · กก</span>
                 <span class="ctc-field-wrap"><input id="calorie-today-weight" type="number" inputmode="decimal" step="0.1" min="20" max="300" autocomplete="off" aria-label="น้ำหนักตัว"></span>
@@ -222,7 +223,12 @@
                 <span>ไขมัน · %</span>
                 <span class="ctc-field-wrap"><input id="calorie-today-fat" type="number" inputmode="decimal" step="0.1" min="3" max="60" autocomplete="off" aria-label="เปอร์เซ็นต์ไขมันร่างกายวันนี้"></span>
               </label>
+              <label class="ctc-stat-field">
+                <span>รอบคอ · ซม</span>
+                <span class="ctc-field-wrap"><input id="calorie-today-neck" type="number" inputmode="decimal" step="0.1" min="25" max="80" autocomplete="off" aria-label="รอบคอ"></span>
+              </label>
             </div>
+            <div class="ctc-body-avgs" id="calorie-today-avgs" hidden aria-label="ค่าเฉลี่ยร่างกาย"></div>
           </div>
           <div class="ctc-stat ctc-stat-burn" id="calorie-today-burn" title="แตะเพื่อบันทึกออกกำลังวันนี้">
             <span class="ctc-stat-label">เบิร์นคาดิโอ / ท่า</span>
@@ -270,6 +276,9 @@
 
       <!-- Separate health metrics sheet (not on logging home) -->
       <div id="calorie-health-sheet" class="calorie-health-sheet" hidden aria-label="สรุปสุขภาพ"></div>
+
+      <!-- Hormone / med logbook pane -->
+      <div id="calorie-hormone-sheet" class="calorie-hormone-sheet" hidden aria-label="ฮอร์โมน"></div>
 
       <!-- Muscle tree × date matrix -->
       <div id="calorie-muscle-sheet" class="calorie-muscle-sheet" hidden aria-label="ตารางกล้ามเนื้อ">
@@ -731,7 +740,7 @@
 
     <div id="auth-overlay" class="auth-overlay">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=359" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=367" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">ใส่รหัสเข้า</h2>
         <p class="auth-copy">ใส่รหัสผ่านเพื่อเปิดแอพ · จำไว้ในเครื่องนี้จนกว่าจะกดออกจากระบบ</p>
         <label class="notify-field auth-pin-field" for="auth-pin-input">
@@ -773,6 +782,7 @@
         <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-log-btn" aria-label="หน้าบันทึก" title="หน้าบันทึก"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16v2H4V4zm0 5h16v2H4V9zm0 5h10v2H4v-2zm0 5h10v2H4v-2zm13.5-4.5 1.4-1.4 2.1 2.1-5.6 5.6H13.3v-2.1l4.2-4.2z"/></svg><span>บันทึก</span></button>
         <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-muscle-btn" aria-label="ตารางกล้ามเนื้อ" title="กล้ามเนื้อ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg><span>กล้าม</span></button>
         <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-health-btn" aria-label="สรุปสุขภาพ" title="สรุปสุขภาพ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg><span>สรุป</span></button>
+        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-hormone-btn" aria-label="ฮอร์โมน" title="ฮอร์โมน"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.2 3.5h2.1v2.2l6.4 6.4 1.1-1.1a1.5 1.5 0 0 1 2.1 0l1.7 1.7a1.5 1.5 0 0 1 0 2.1l-5.2 5.2a1.5 1.5 0 0 1-2.1 0l-1.7-1.7a1.5 1.5 0 0 1 0-2.1l1.1-1.1-6.4-6.4H3.5V5.6A2.1 2.1 0 0 1 5.6 3.5h.6zm9.4 10.1-1.1 1.1 1.7 1.7 1.1-1.1-1.7-1.7zM8.3 7.6 6.2 9.7l1.5 1.5L9.8 9.1 8.3 7.6z"/></svg><span>ฮอร์โมน</span></button>
       </div>
       <div class="ctn-actions" id="dock-context-calorie">
         <button type="button" class="ctn-btn ctn-meal" id="calorie-fab-meal" title="เพิ่มมื้อ" aria-label="เพิ่มมื้ออาหาร"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 3.5h2v7.2c0 1.4-.7 2.5-2 3.1V20H3v-6.2c-1.3-.6-2-1.7-2-3.1V3.5h2v7h.5v-7zm6.2 0h1.6c2.8 0 4.7 1.7 4.7 4.6V20h-1.7v-5.2h-2.9V20H10.7V3.5zm1.7 1.6v4.8h2.9V7.8c0-1.5-.8-2.7-2.9-2.7zM20 3.5h1.7V20H20V3.5z"/></svg><span>มื้อ</span></button>
@@ -880,7 +890,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=359"></script>
-  <script src="js/update-watch.js?v=359"></script>
+  <script type="module" src="js/boot.js?v=367"></script>
+  <script src="js/update-watch.js?v=367"></script>
 </body>
 </html>

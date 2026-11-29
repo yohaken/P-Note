@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=359';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=359';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=359';
-import { CONFIG } from './config.js?v=359';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=359';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=359';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=367';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=367';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=367';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=367';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=367';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs } from './clock.js?v=367';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -12,7 +12,7 @@ import {
   watchAuth,
   isPinUnlocked,
   needsCloudRelink,
-} from './auth.js?v=359';
+} from './auth.js?v=367';
 import {
   addTag,
   addNotepad,
@@ -57,7 +57,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=359';
+} from './notes.js?v=367';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -111,6 +111,7 @@ import {
   resolveDayBodyFat,
   renderHealthSheetHtml,
   renderHomeDashHtml,
+  renderAvgChipsHtml,
   bindCalorieChartScrub,
   resolveNutritionGoals,
   normalizeGoalMode,
@@ -137,7 +138,7 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=359';
+} from './calorie.js?v=367';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -206,7 +207,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=359';
+} from './muscle-tree.js?v=367';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -217,7 +218,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=359';
+} from './muscle-photos.js?v=367';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -237,9 +238,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=359';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=359';
-import { mountDrumPicker } from './drum-picker.js?v=359';
+} from './muscle-map.js?v=367';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=367';
+import { mountDrumPicker } from './drum-picker.js?v=367';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -280,14 +281,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=359';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=359';
+} from './schedule.js?v=367';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=367';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=359';
+} from './app-icons.js?v=367';
 import {
   allIcons,
   bestIconForLabel,
@@ -296,28 +297,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=359';
+} from './icons.js?v=367';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=359';
+} from './files.js?v=367';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=359');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=367');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=359');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=367');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=359');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=367');
   return userContextModPromise;
 }
 
@@ -341,7 +342,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=359';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=367';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -352,11 +353,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=359';
-import { normalizeNotesData } from './notes.js?v=359';
-import { SaveManager } from './sync.js?v=359';
-import { emptyDeletions } from './deletions.js?v=359';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=359';
+} from './remote.js?v=367';
+import { normalizeNotesData } from './notes.js?v=367';
+import { SaveManager } from './sync.js?v=367';
+import { emptyDeletions } from './deletions.js?v=367';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=367';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -368,7 +369,34 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=359';
+} from './pending-writes.js?v=367';
+import {
+  diffLogbookToPendingOps,
+  healCalorieLogbookFromShadow,
+  logbookContentKey,
+  logbookNeedsPush,
+  normalizeLogbook,
+  upsertDoseEntry,
+  upsertLabEntry,
+  upsertStockEntry,
+} from './logbook.js?v=367';
+import {
+  nextDoses as nextDosesFn,
+  stockStatus as stockStatusFn,
+} from './hormone-schedule.js?v=367';
+import {
+  initHormoneView,
+  isHormoneFormOpen,
+  paintHormoneSheet,
+  refreshHormoneDueBadge,
+  refreshTodayHormoneChip,
+  syncHormoneLocalReminders,
+} from './hormone-view.js?v=367';
+import {
+  calibrateBodyFatMult,
+  computeRollingBodyStats,
+  normalizeBodyFatEst,
+} from './body-stats.js?v=367';
 
 const state = {
   notesData: {
@@ -406,12 +434,14 @@ const state = {
   /** 'month' | 'year' */
   calendarZoom: 'month',
   calendarScrollRange: null,
-  /** Calorie sub-pane: 'log' | 'muscle' | 'health' */
+  /** Calorie sub-pane: 'log' | 'muscle' | 'health' | 'hormone' */
   caloriePane: 'log',
   /** Health trend chart window (days) — restored from settings (e.g. 90 = 3 เดือน); shared with home dash */
   calorieTrendDays: normalizeCalorieTrendDays(loadSettings().calorieTrendDays, 7),
   /** Home-dash range chip panel open */
   homeDashRangeOpen: false,
+  /** Health/today rolling-avg chips: show all 6 windows when true. */
+  bodyAvgExpanded: false,
   /** Active month key (YYYY-MM) for calorie summary strip */
   calorieActiveMonth: null,
   /** How many calendar months of table rows are rendered (lazy-load older on scroll). */
@@ -714,6 +744,7 @@ const els = {
   calorieQuickFreq: document.getElementById('calorie-quick-freq'),
   calorieDash: document.getElementById('calorie-dash'),
   calorieHealthSheet: document.getElementById('calorie-health-sheet'),
+  calorieHormoneSheet: document.getElementById('calorie-hormone-sheet'),
   calorieMuscleSheet: document.getElementById('calorie-muscle-sheet'),
   muscleScroll: document.getElementById('muscle-scroll'),
   musclePlanToday: document.getElementById('muscle-plan-today'),
@@ -757,6 +788,7 @@ const els = {
   dockCalorieLogBtn: document.getElementById('dock-calorie-log-btn'),
   dockCalorieMuscleBtn: document.getElementById('dock-calorie-muscle-btn'),
   dockCalorieHealthBtn: document.getElementById('dock-calorie-health-btn'),
+  dockCalorieHormoneBtn: document.getElementById('dock-calorie-hormone-btn'),
   calorieTodayCard: document.getElementById('calorie-today-card'),
   calorieTodayTitle: document.getElementById('calorie-today-title'),
   calorieTodaySub: document.getElementById('calorie-today-sub'),
@@ -776,6 +808,8 @@ const els = {
   calorieTodayWeight: document.getElementById('calorie-today-weight'),
   calorieTodayWaist: document.getElementById('calorie-today-waist'),
   calorieTodayFat: document.getElementById('calorie-today-fat'),
+  calorieTodayNeck: document.getElementById('calorie-today-neck'),
+  calorieTodayAvgs: document.getElementById('calorie-today-avgs'),
   calorieTodayMus: document.getElementById('calorie-today-mus'),
   calorieTodayBurn: document.getElementById('calorie-today-burn'),
   calorieTodayPose: document.getElementById('calorie-today-pose'),
@@ -1051,10 +1085,17 @@ function applyFirstCloudSnapshot(remoteRaw) {
   }
 
   state.notesData = normalizeNotesData(withPending);
+  {
+    const { calorie: nextCal, pushed } = reconcileLogbookAfterSnapshot(
+      state.notesData.calorie,
+      remote.calorie,
+    );
+    state.notesData = { ...state.notesData, calorie: nextCal };
+    // Heal/push = local ahead of cloud; otherwise adopt ≠ user edit.
+    state.localEditSinceAdopt = pushed;
+  }
   state.online = true;
   state.cloudHydrated = true;
-  // Adopt ≠ local edit — block maybeHealRemote full-doc push on cold load.
-  state.localEditSinceAdopt = false;
   lastRemoteCalorie = remote.calorie || null;
   state.syncBaseUpdatedAt = state.notesData?.updatedAt || remote?.updatedAt || null;
   saveNotes(state.notesData);
@@ -1086,13 +1127,23 @@ function applyRemotePayload(remoteRaw) {
   lastRemoteCalorie = remote.calorie || null;
   const pinsBefore = homePinsFingerprint(state.notesData);
   const beforeKey = notesContentKey(state.notesData);
-  const merged = mergeNotesByUpdatedAt(state.notesData, remote);
+  let merged = mergeNotesByUpdatedAt(state.notesData, remote);
+  const { calorie: reconciledCal, pushed } = reconcileLogbookAfterSnapshot(
+    merged.calorie,
+    remote.calorie,
+  );
+  merged = { ...merged, calorie: reconciledCal };
+  if (pushed) markLocalEditSinceAdopt();
   const pinsAfter = homePinsFingerprint(merged);
   const afterKey = notesContentKey(merged);
   const contentChanged = afterKey !== beforeKey;
   const pinsChanged = pinsAfter !== pinsBefore;
   maybeHealRemote(merged, remote);
-  if (!contentChanged && !pinsChanged) return false;
+  // No content change → skip hormone repaint (keeps open add/edit draft intact).
+  if (!contentChanged && !pinsChanged) {
+    refreshHormoneDueBadge();
+    return false;
+  }
 
   state.notesData = merged;
   saveNotes(state.notesData);
@@ -1108,7 +1159,11 @@ function applyRemotePayload(remoteRaw) {
     paintCalorieDash(ensureCaloriePayload());
   } else if (contentChanged && state.caloriePane === 'health') {
     paintCalorieHealthSheet(ensureCaloriePayload());
+  } else if (contentChanged && state.caloriePane === 'hormone' && !isHormoneFormOpen()) {
+    paintHormoneSheet();
   }
+  // Dock due-badge must refresh even while บันทึก / other panes are showing.
+  refreshHormoneDueBadge();
   if (pinsChanged) setDbStatusMessage('ซิงค์กล่องแล้ว');
   return true;
 }
@@ -1194,6 +1249,9 @@ function flushPendingWritesToCloud() {
         if (muscleTreeNeedsPush(state.notesData.calorie, lastRemoteCalorie)) {
           markLocalEditSinceAdopt();
         }
+        if (logbookNeedsPush(state.notesData.calorie, lastRemoteCalorie)) {
+          markLocalEditSinceAdopt();
+        }
         if (state.view === 'calorie') renderCalorieSheet({ preserveScroll: true });
       }
       return Boolean(result?.written);
@@ -1255,6 +1313,69 @@ function maybeHealRemote(merged, remote) {
 /** Mark that this device made a real user edit since the last cloud adopt. */
 function markLocalEditSinceAdopt() {
   state.localEditSinceAdopt = true;
+}
+
+/** Persist device shadow of calorie.logbook (heal against stale 359 strip). */
+function writeLogbookShadow(logbook) {
+  try {
+    const lb = normalizeLogbook(logbook);
+    if (!Object.keys(lb.types).length && !Object.keys(lb.entries).length) return;
+    localStorage.setItem(STORAGE_KEYS.LOGBOOK_SHADOW, JSON.stringify(lb));
+  } catch {
+    /* quota / private mode */
+  }
+}
+
+/** Merge shadow back into calorie when a stale save dropped logbook. */
+function applyLogbookShadowHeal(calorie) {
+  let shadowRaw = null;
+  try {
+    shadowRaw = localStorage.getItem(STORAGE_KEYS.LOGBOOK_SHADOW);
+  } catch {
+    shadowRaw = null;
+  }
+  const { calorie: next, healed } = healCalorieLogbookFromShadow(calorie, shadowRaw);
+  return { calorie: next, healed };
+}
+
+/**
+ * After merge: shadow-heal local, refresh LOGBOOK_SHADOW from the merged
+ * result (incl. remote tombstones), and enqueue logbookPut ops when the
+ * cloud still lacks records (stale-359 strip where local already matched
+ * shadow → healed:false but logbookNeedsPush is true).
+ * @returns {{ calorie: object, pushed: boolean }}
+ */
+function reconcileLogbookAfterSnapshot(calorie, remoteCalorie) {
+  const { calorie: healedCal, healed } = applyLogbookShadowHeal(calorie);
+  let next = healed ? healedCal : calorie;
+  // Always refresh shadow from merged logbook so this device cannot
+  // resurrect a type deleted elsewhere.
+  writeLogbookShadow(next?.logbook);
+
+  let pushed = healed;
+  if (logbookNeedsPush(next, remoteCalorie)) {
+    const ops = diffLogbookToPendingOps(remoteCalorie?.logbook, next?.logbook);
+    if (ops.length) {
+      const pending = loadPendingWrites();
+      const pendingKeys = new Set(
+        pending
+          .filter((o) => o && o.kind === 'logbookPut')
+          .map((o) => `${o.coll}:${o.rec?.id}`),
+      );
+      const fresh = ops.filter((o) => !pendingKeys.has(`${o.coll}:${o.rec?.id}`));
+      if (fresh.length) {
+        try {
+          enqueuePendingWrites(fresh);
+          const withLog = markPendingOpsApplied(next, fresh);
+          if (withLog !== next) next = withLog;
+        } catch {
+          /* quota / private mode */
+        }
+      }
+    }
+    pushed = true;
+  }
+  return { calorie: next, pushed };
 }
 
 /** Last calorie payload seen from the cloud (for online muscle-tree heal). */
@@ -2232,7 +2353,7 @@ function ensureCaloriePayload() {
 }
 
 function persistCalorie(nextCalorie, { status = '', fullRender = false, immediate = true } = {}) {
-  if (!requireSyncReady()) return;
+  if (!requireSyncReady()) return false;
   markLocalEditSinceAdopt();
   const prevCalorie = state.notesData?.calorie;
   const prevCols = mealColumnCount(prevCalorie);
@@ -2248,7 +2369,10 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
   const muscleTree = nextCalorie?.muscleTree && nextCalorie.muscleTree !== prevTree
     ? stampMuscleTreeChanges(prevTree, nextCalorie.muscleTree)
     : nextCalorie?.muscleTree;
-  const stamped = normalizeCalorie({ ...nextCalorie, muscleTree, updatedAt: now, profileAt });
+  const logbook = nextCalorie?.logbook != null
+    ? normalizeLogbook(nextCalorie.logbook)
+    : prevCalorie?.logbook;
+  const stamped = normalizeCalorie({ ...nextCalorie, muscleTree, logbook, updatedAt: now, profileAt });
   state.notesData = {
     ...state.notesData,
     calorie: stamped,
@@ -2257,6 +2381,7 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
   // Local-first: disk sync from memory immediately, then paint from memory.
   try {
     saveNotes(state.notesData);
+    writeLogbookShadow(stamped.logbook);
   } catch (e) {
     if (isQuotaError(e)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
   }
@@ -2293,18 +2418,30 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
 
   // Quiet status → sync dot only; cloud confirm shows "อัปเดตแล้ว" popup.
   if (status) setStatus(status);
-  if (!isCalorieMode()) return null;
+  if (!isCalorieMode()) return true;
   if (state.caloriePane === 'health') {
     paintCalorieHealthSheet(ensureCaloriePayload());
   } else if (state.caloriePane === 'muscle') {
     paintMuscleSheet();
+  } else if (state.caloriePane === 'hormone') {
+    // Don't wipe an open add/edit draft on incidental persist repaint.
+    if (!isHormoneFormOpen()) paintHormoneSheet();
   } else {
     const nextCols = mealColumnCount(state.notesData.calorie);
     const needFull = fullRender || nextCols !== prevCols;
     if (needFull) renderCalorieSheet({ preserveScroll: true });
     else refreshCalorieDerived();
   }
-  return null;
+  return true;
+}
+
+/** Persist a next logbook via the shared calorie path (hormone UI). */
+function persistLogbook(nextLogbook, { status = '' } = {}) {
+  const sheet = ensureCaloriePayload();
+  return persistCalorie(
+    { ...sheet, logbook: normalizeLogbook(nextLogbook) },
+    { status, fullRender: false, immediate: true },
+  );
 }
 
 /** Read body-profile / goals from Settings inputs (invalid/empty = keep sheet). */
@@ -2380,6 +2517,7 @@ function calorieProfileChanged(before, after) {
     || before.fixedProtG !== after.fixedProtG
     || before.fixedCarbG !== after.fixedCarbG
     || before.fixedFatG !== after.fixedFatG
+    || JSON.stringify(before.bodyFatEst || null) !== JSON.stringify(after.bodyFatEst || null)
   );
 }
 
@@ -2657,7 +2795,9 @@ function paintCalorieDash(sheet) {
       sheet = ensureCaloriePayload();
     }
   }
-  const snap = computeHealthSnapshot(sheet, toDateKey(), days);
+  const snap = computeHealthSnapshot(sheet, toDateKey(), days, {
+    avgExpanded: state.bodyAvgExpanded,
+  });
   el.hidden = false;
   el.setAttribute('aria-label', 'แนวโน้มหน้าแรก');
   el.innerHTML = renderHomeDashHtml(snap, getHomePins(), {
@@ -2676,7 +2816,7 @@ function ensureHomePinSortable() {
     itemSelector: '[data-pin-id]',
     getItemId: (el) => el?.dataset?.pinId || '',
     ignoreSelector:
-      'button, a, input, [data-cd-range-toggle], [data-cd-range], [data-calorie-action], [data-chs-chart], .chs-chart-wrap, .chs-chart-svg',
+      'button, a, input, [data-cd-range-toggle], [data-cd-range], [data-calorie-action], [data-chs-chart], [data-avg-expand], .chs-chart-wrap, .chs-chart-svg, .chs-avg-expand',
     isEnabled: () => state.caloriePane === 'log' && isSyncReady() && Boolean(els.calorieDash && !els.calorieDash.hidden),
     onTap: (pinId) => {
       if (pinId === 'ex-poses' || pinId === 'ex-mus') {
@@ -2705,10 +2845,63 @@ function ensureHealthPinLongPress() {
     itemSelector: '[data-pin-id]',
     getItemId: (el) => el?.dataset?.pinId || '',
     ignoreSelector:
-      'button, a, input, textarea, select, [data-chs-range], [data-calorie-action], [data-chs-chart], .chs-chart-wrap, .chs-chart-svg',
+      'button, a, input, textarea, select, [data-chs-range], [data-calorie-action], [data-chs-chart], [data-avg-expand], [data-bf-calibrate], [data-bf-mult], .chs-chart-wrap, .chs-chart-svg, .chs-avg-expand, .chs-bf-cal-btn',
     isEnabled: () => state.caloriePane === 'health' && Boolean(els.calorieHealthSheet && !els.calorieHealthSheet.hidden),
     onAction: (pinId) => openHealthPinMenu(pinId),
   });
+}
+
+function applyBodyFatMultiplier(kind, raw) {
+  const sheet = ensureCaloriePayload();
+  const est = normalizeBodyFatEst(sheet.bodyFatEst);
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return;
+  const clamped = Math.min(2, Math.max(0.5, Math.round(n * 1000) / 1000));
+  if (kind === 'navy') est.navyMult = clamped;
+  else est.rfmMult = clamped;
+  persistCalorie({ ...sheet, bodyFatEst: est }, { status: 'อัปเดตตัวคูณแล้ว', fullRender: false });
+  if (state.caloriePane === 'health') paintCalorieHealthSheet(ensureCaloriePayload());
+}
+
+function applyBodyFatCalibration(root) {
+  const sheet = ensureCaloriePayload();
+  const readingEl = root.querySelector('[data-bf-cal-reading]');
+  const formulaEl = root.querySelector('[data-bf-cal-formula]');
+  const reading = Number(readingEl?.value);
+  const formula = formulaEl?.value === 'navy' ? 'navy' : 'rfm';
+  const snap = computeHealthSnapshot(sheet, toDateKey(), state.calorieTrendDays || 7);
+  const bf = snap.bodyFatEstimate;
+  if (!bf) return;
+  const cal = calibrateBodyFatMult({
+    formula,
+    heightCm: bf.heightCm,
+    waistCm: bf.waist,
+    neckCm: bf.neck,
+    reading,
+  });
+  if (!cal) {
+    setStatus('ใส่ค่าเครื่อง 3–60% และมีเอว/สูงครบ', { forceToast: true, ms: 2200 });
+    return;
+  }
+  const est = normalizeBodyFatEst(sheet.bodyFatEst);
+  if (formula === 'navy') est.navyMult = cal.mult;
+  else est.rfmMult = cal.mult;
+  est.calibrations = [
+    ...(est.calibrations || []),
+    {
+      date: toDateKey(),
+      formula,
+      reading,
+      raw: cal.raw,
+      mult: cal.mult,
+      at: nowIso(),
+    },
+  ].slice(-20);
+  persistCalorie({ ...sheet, bodyFatEst: est }, {
+    status: `ตั้ง ×${cal.mult} จากเครื่อง ${reading}%`,
+    fullRender: false,
+  });
+  if (state.caloriePane === 'health') paintCalorieHealthSheet(ensureCaloriePayload());
 }
 
 function persistCalorieTrendDays(days) {
@@ -2811,7 +3004,9 @@ function paintCalorieHealthSheet(sheet) {
     7,
   );
   state.calorieTrendDays = days;
-  const snap = computeHealthSnapshot(sheet, toDateKey(), days);
+  const snap = computeHealthSnapshot(sheet, toDateKey(), days, {
+    avgExpanded: state.bodyAvgExpanded,
+  });
   el.hidden = false;
   el.innerHTML = renderHealthSheetHtml(snap);
   bindCalorieChartScrub(el);
@@ -2819,27 +3014,39 @@ function paintCalorieHealthSheet(sheet) {
 }
 
 function syncCaloriePaneButtons(pane) {
-  [[els.dockCalorieLogBtn, 'log'], [els.dockCalorieMuscleBtn, 'muscle'], [els.dockCalorieHealthBtn, 'health']]
-    .forEach(([btn, id]) => {
-      if (!btn) return;
-      const on = (pane || 'log') === id;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+  [
+    [els.dockCalorieLogBtn, 'log'],
+    [els.dockCalorieMuscleBtn, 'muscle'],
+    [els.dockCalorieHealthBtn, 'health'],
+    [els.dockCalorieHormoneBtn, 'hormone'],
+  ].forEach(([btn, id]) => {
+    if (!btn) return;
+    const on = (pane || 'log') === id;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
 }
 
 function setCaloriePane(pane) {
-  const next = pane === 'health' ? 'health' : pane === 'muscle' ? 'muscle' : 'log';
+  const next = pane === 'health'
+    ? 'health'
+    : pane === 'muscle'
+      ? 'muscle'
+      : pane === 'hormone'
+        ? 'hormone'
+        : 'log';
   const enteringMuscle = next === 'muscle' && state.caloriePane !== 'muscle';
   if (enteringMuscle) muscleDateCount = MUSCLE_DATE_COLS;
   state.caloriePane = next;
   if (next !== 'muscle') hideMusclePhotoPrompt();
   document.body.classList.toggle('calorie-health-pane', next === 'health');
   document.body.classList.toggle('calorie-muscle-pane', next === 'muscle');
+  document.body.classList.toggle('calorie-hormone-pane', next === 'hormone');
   syncCaloriePaneButtons(next);
 
   if (els.calorieMuscleSheet) els.calorieMuscleSheet.hidden = next !== 'muscle';
   if (els.calorieHealthSheet) els.calorieHealthSheet.hidden = next !== 'health';
+  if (els.calorieHormoneSheet) els.calorieHormoneSheet.hidden = next !== 'hormone';
 
   if (next === 'health') {
     if (els.calorieTodayCard) els.calorieTodayCard.hidden = true;
@@ -2854,9 +3061,16 @@ function setCaloriePane(pane) {
     paintMuscleSheet();
     syncCalorieFabs();
     if (enteringMuscle) startAckNotes('muscle');
+  } else if (next === 'hormone') {
+    if (els.calorieTodayCard) els.calorieTodayCard.hidden = true;
+    if (els.calorieDash) els.calorieDash.hidden = true;
+    if (els.calorieScroll) els.calorieScroll.hidden = true;
+    paintHormoneSheet();
+    syncCalorieFabs();
   } else {
     if (els.calorieScroll) els.calorieScroll.hidden = false;
     renderCalorieSheet();
+    syncCalorieFabs();
   }
   applyDockOffset();
 }
@@ -3003,11 +3217,13 @@ function paintCalorieTodayCard(rows, sheet) {
   fillIfIdle(els.calorieTodayWeight, row.weight);
   fillIfIdle(els.calorieTodayWaist, row.waist);
   fillIfIdle(els.calorieTodayFat, row.bodyFat);
+  fillIfIdle(els.calorieTodayNeck, row.neck);
   if (els.calorieTodayFat) {
     const priorSheet = { ...sheet, days: (sheet?.days || []).filter((d) => d.date !== row.date) };
     const latest = resolveDayBodyFat({ ...row, bodyFat: null }, priorSheet);
     els.calorieTodayFat.placeholder = latest == null ? '' : `ล่าสุด ${latest}`;
   }
+  paintTodayBodyAvgs(sheet);
   if (els.calorieTodayMus && document.activeElement !== els.calorieTodayMus) {
     const musVal = row.mus == null || row.mus === '' ? '' : String(row.mus);
     els.calorieTodayMus.value = musVal;
@@ -3024,6 +3240,8 @@ function paintCalorieTodayCard(rows, sheet) {
     els.calorieTodayBurn.classList.toggle('has-value', row.mus != null && row.mus !== '');
   }
   paintTodayLifeBadge(row);
+  refreshTodayHormoneChip();
+  refreshHormoneDueBadge();
   const syncClearWrap = (input) => {
     const wrap = input?.closest?.('.cal-input-wrap, .ctc-field-wrap');
     if (!wrap) return;
@@ -3033,6 +3251,7 @@ function paintCalorieTodayCard(rows, sheet) {
   syncClearWrap(els.calorieTodayWeight);
   syncClearWrap(els.calorieTodayWaist);
   syncClearWrap(els.calorieTodayFat);
+  syncClearWrap(els.calorieTodayNeck);
   syncClearWrap(els.calorieTodayMus);
   // Skip rebuild only while a meal <input> is focused (copy/chip buttons must not block paint).
   if (els.calorieTodayMeals && document.activeElement?.closest?.('input[data-ctc-meal]') == null) {
@@ -3067,6 +3286,34 @@ function paintCalorieTodayCard(rows, sheet) {
     els.calorieTodaySummary.innerHTML = '';
     els.calorieTodaySummary.hidden = true;
   }
+}
+
+/** Compact 7+30 (or all) rolling avgs under today-card body fields. */
+function paintTodayBodyAvgs(sheet) {
+  const wrap = els.calorieTodayAvgs;
+  if (!wrap) return;
+  const endKey = toDateKey();
+  const roll = computeRollingBodyStats(sheet?.days || [], endKey, {
+    todayKey: endKey,
+  });
+  const expanded = Boolean(state.bodyAvgExpanded);
+  const blocks = [
+    ['น้ำหนัก', roll.weight, 'weight'],
+    ['เอว', roll.waist, 'waist'],
+    ['ไขมัน%', roll.bodyFat, 'bodyFat'],
+    ['คอ', roll.neck, 'neck'],
+  ].map(([label, rows, group]) => {
+    const has = (rows || []).some((r) => r.n >= 2);
+    if (!has) return '';
+    return `<div class="ctc-avg-block"><span class="ctc-avg-label">${label}</span>${renderAvgChipsHtml(rows, { expanded, group, showExpand: false })}</div>`;
+  }).filter(Boolean);
+  if (!blocks.length) {
+    wrap.hidden = true;
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.hidden = false;
+  wrap.innerHTML = `<div class="chs-avg-toolbar"><button type="button" class="chs-avg-expand" data-avg-expand="today" aria-expanded="${expanded ? 'true' : 'false'}">${expanded ? 'ย่อ' : 'ทุกช่วง'}</button></div>${blocks.join('')}`;
 }
 
 /** Bangkok date-key ± N days via parseDateKey (not local midnight math). */
@@ -3369,16 +3616,21 @@ function renderCalorieSheet({ preserveScroll = false } = {}) {
   if (els.calorieEmpty) els.calorieEmpty.hidden = rows.length > 0;
   document.body.classList.toggle('calorie-health-pane', state.caloriePane === 'health');
   document.body.classList.toggle('calorie-muscle-pane', state.caloriePane === 'muscle');
+  document.body.classList.toggle('calorie-hormone-pane', state.caloriePane === 'hormone');
   syncCaloriePaneButtons(state.caloriePane);
   if (els.calorieMuscleSheet) els.calorieMuscleSheet.hidden = state.caloriePane !== 'muscle';
   if (els.calorieHealthSheet) els.calorieHealthSheet.hidden = state.caloriePane !== 'health';
+  if (els.calorieHormoneSheet) els.calorieHormoneSheet.hidden = state.caloriePane !== 'hormone';
   if (els.calorieScroll) {
-    els.calorieScroll.hidden = state.caloriePane === 'health' || state.caloriePane === 'muscle';
+    els.calorieScroll.hidden = state.caloriePane === 'health'
+      || state.caloriePane === 'muscle'
+      || state.caloriePane === 'hormone';
   }
-  if (els.calorieTodayCard && (state.caloriePane === 'health' || state.caloriePane === 'muscle')) {
+  if (els.calorieTodayCard && (state.caloriePane === 'health' || state.caloriePane === 'muscle' || state.caloriePane === 'hormone')) {
     els.calorieTodayCard.hidden = true;
   }
   if (state.caloriePane === 'muscle') paintMuscleSheet();
+  if (state.caloriePane === 'hormone' && !isHormoneFormOpen()) paintHormoneSheet();
   requestAnimationFrame(() => {
     if (els.calorieScroll && state.caloriePane === 'log') {
       els.calorieScroll.scrollTop = preserveScroll ? prevScroll : 0;
@@ -3403,6 +3655,9 @@ function addCalorieDay() {
 
 function syncCalorieFabs() {
   if (els.calorieFabs) els.calorieFabs.hidden = !isCalorieMode();
+  const hideMealMus = state.caloriePane === 'hormone';
+  if (els.calorieFabMeal) els.calorieFabMeal.hidden = hideMealMus;
+  if (els.calorieFabMus) els.calorieFabMus.hidden = hideMealMus;
   syncDockContextRail();
 }
 
@@ -13425,7 +13680,9 @@ function notesContentKey(data) {
   const pinPart = homePinsFingerprint(data);
   const tree = data?.calorie?.muscleTree;
   const treePart = tree ? `${data.calorie.muscleTreeAt || ''}:${hashString(JSON.stringify(tree))}` : '';
-  return `${notePart}|${tagPart}|${padPart}|${calPart}|${pinPart}|${treePart}`;
+  const lb = data?.calorie?.logbook;
+  const logbookPart = lb ? hashString(logbookContentKey(lb)) : '';
+  return `${notePart}|${tagPart}|${padPart}|${calPart}|${pinPart}|${treePart}|${logbookPart}`;
 }
 
 function paintNotesFromLocal(data) {
@@ -13804,6 +14061,16 @@ async function init({ fromBoot = false } = {}) {
   setSearchOpen(true, { focus: false });
   // Camera / attach viewer / AI-heavy wiring: after list is usable
 
+  initHormoneView({
+    getLogbook: () => ensureCaloriePayload().logbook,
+    getCalorieDays: () => ensureCaloriePayload().days || [],
+    persistLogbook,
+    setStatus: (msg, opts) => setStatus(msg, opts),
+    sheetEl: els.calorieHormoneSheet,
+    dockBtn: els.dockCalorieHormoneBtn,
+    todayChipEl: document.getElementById('calorie-today-hormone-chip'),
+  });
+
   els.addNoteBtn?.addEventListener('click', () => {
     if (isCalorieMode()) return; // days auto-create
     if (isNoteMode()) promptNewNotepad();
@@ -13906,6 +14173,7 @@ async function init({ fromBoot = false } = {}) {
   els.settingsBtn.addEventListener('click', openSettings);
   els.dockCalorieHealthBtn?.addEventListener('click', () => setCaloriePane('health'));
   els.dockCalorieLogBtn?.addEventListener('click', () => setCaloriePane('log'));
+  els.dockCalorieHormoneBtn?.addEventListener('click', () => setCaloriePane('hormone'));
   els.closeSettingsBtn.addEventListener('click', closeSettings);
   els.settingsBackdrop.addEventListener('click', closeSettings);
   document.addEventListener('keydown', (e) => {
@@ -14528,19 +14796,23 @@ async function init({ fromBoot = false } = {}) {
           ? 'waist'
           : input === els.calorieTodayFat
             ? 'bodyFat'
-            : input === els.calorieTodayMus
-              ? 'mus'
-              : null;
+            : input === els.calorieTodayNeck
+              ? 'neck'
+              : input === els.calorieTodayMus
+                ? 'mus'
+                : null;
     if (!field) return;
     const num = String(input.value || '').trim();
     let parsed = num === '' ? null : Number(num);
     if (num !== '' && !Number.isFinite(parsed)) return;
-    if (field === 'weight' || field === 'waist' || field === 'bodyFat') {
+    if (field === 'weight' || field === 'waist' || field === 'bodyFat' || field === 'neck') {
       const check = parseBodyMeasure(num, field === 'weight'
         ? { min: 20, max: 300, label: 'น้ำหนัก' }
         : field === 'waist'
           ? { min: 40, max: 200, label: 'รอบเอว' }
-          : { min: 3, max: 60, label: 'ไขมัน' });
+          : field === 'neck'
+            ? { min: 25, max: 80, label: 'รอบคอ' }
+            : { min: 3, max: 60, label: 'ไขมัน' });
       if (!check.ok) {
         setStatus(check.error, { forceToast: true });
         input.value = cardDay[field] ?? '';
@@ -14557,7 +14829,8 @@ async function init({ fromBoot = false } = {}) {
       field === 'weight' ? 'บันทึกน้ำหนักแล้ว'
         : field === 'waist' ? 'บันทึกรอบเอวแล้ว'
           : field === 'bodyFat' ? 'บันทึกไขมัน% แล้ว'
-            : '';
+            : field === 'neck' ? 'บันทึกรอบคอแล้ว'
+              : '';
     persistCalorie(next, { status: '', fullRender: false });
     if (toast) setStatus(toast, { forceToast: true, ms: 1400 });
   };
@@ -14572,6 +14845,10 @@ async function init({ fromBoot = false } = {}) {
     const wrap = input.closest('.cal-input-wrap, .ctc-field-wrap');
     if (wrap) wrap.classList.toggle('has-value', String(input.value || '').trim() !== '');
   });
+  document.getElementById('calorie-today-hormone-chip')?.addEventListener('click', () => {
+    setCaloriePane('hormone');
+    paintHormoneSheet();
+  });
   els.calorieTodayCard?.addEventListener('change', onTodayCardChange);
   els.calorieTodayCard?.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
@@ -14581,6 +14858,15 @@ async function init({ fromBoot = false } = {}) {
     input.blur();
   });
   els.calorieTodayCard?.addEventListener('click', (e) => {
+    const avgExpand = e.target?.closest?.('[data-avg-expand]');
+    if (avgExpand && els.calorieTodayCard.contains(avgExpand)) {
+      e.preventDefault();
+      state.bodyAvgExpanded = !state.bodyAvgExpanded;
+      paintTodayBodyAvgs(ensureCaloriePayload());
+      if (state.caloriePane === 'health') paintCalorieHealthSheet(ensureCaloriePayload());
+      else if (state.caloriePane === 'log') paintCalorieDash(ensureCaloriePayload());
+      return;
+    }
     const copyBtn = e.target?.closest?.('#ctc-copy-yday, .ctc-copy-yday');
     if (copyBtn && els.calorieTodayCard.contains(copyBtn)) {
       e.preventDefault();
@@ -14738,10 +15024,30 @@ async function init({ fromBoot = false } = {}) {
       paintCalorieHealthSheet(ensureCaloriePayload());
       return;
     }
+    const avgExpand = e.target?.closest?.('[data-avg-expand]');
+    if (avgExpand && els.calorieHealthSheet.contains(avgExpand)) {
+      e.preventDefault();
+      state.bodyAvgExpanded = !state.bodyAvgExpanded;
+      paintCalorieHealthSheet(ensureCaloriePayload());
+      return;
+    }
+    const calBtn = e.target?.closest?.('[data-bf-calibrate]');
+    if (calBtn && els.calorieHealthSheet.contains(calBtn)) {
+      e.preventDefault();
+      applyBodyFatCalibration(els.calorieHealthSheet);
+      return;
+    }
     const exCard = e.target?.closest?.('[data-pin-id="ex-poses"], [data-pin-id="ex-mus"]');
     if (exCard && els.calorieHealthSheet.contains(exCard)) {
       e.preventDefault();
       void openTodayExerciseEditor();
+    }
+  });
+  els.calorieHealthSheet?.addEventListener('change', (e) => {
+    if (!els.calorieHealthSheet || els.calorieHealthSheet.hidden) return;
+    const mult = e.target?.closest?.('[data-bf-mult]');
+    if (mult && els.calorieHealthSheet.contains(mult)) {
+      applyBodyFatMultiplier(mult.getAttribute('data-bf-mult'), mult.value);
     }
   });
   els.calorieDash?.addEventListener('click', (e) => {
@@ -14756,6 +15062,13 @@ async function init({ fromBoot = false } = {}) {
     if (toggle && els.calorieDash.contains(toggle)) {
       e.preventDefault();
       state.homeDashRangeOpen = !state.homeDashRangeOpen;
+      paintCalorieDash(ensureCaloriePayload());
+      return;
+    }
+    const avgExpand = e.target?.closest?.('[data-avg-expand]');
+    if (avgExpand && els.calorieDash.contains(avgExpand)) {
+      e.preventDefault();
+      state.bodyAvgExpanded = !state.bodyAvgExpanded;
       paintCalorieDash(ensureCaloriePayload());
       return;
     }
@@ -15146,6 +15459,10 @@ async function init({ fromBoot = false } = {}) {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') { flushOnLeave(); return; }
     refreshNoteNotifications();
+    // Midnight / day rollover: refresh hormone due badge + today chip + local reminders.
+    refreshHormoneDueBadge();
+    refreshTodayHormoneChip();
+    syncHormoneLocalReminders();
     if (!state.authUser || !isPinUnlocked()) return;
     hideSyncGate();
     if (!navigator.onLine) {
@@ -15178,6 +15495,9 @@ async function init({ fromBoot = false } = {}) {
     hideSyncGate();
     state.online = true;
     if (muscleTreeNeedsPush(ensureCaloriePayload(), lastRemoteCalorie)) {
+      markLocalEditSinceAdopt();
+    }
+    if (logbookNeedsPush(ensureCaloriePayload(), lastRemoteCalorie)) {
       markLocalEditSinceAdopt();
     }
     void ensureCloudReady({ force: true, announce: true });
@@ -15243,7 +15563,17 @@ function attachSyncTestApi() {
       removeMediaItem: (id, itemId) => removeExerciseMediaItem(id, itemId),
       openDetail: (nameOrId) => openExerciseDetail(nameOrId),
       openMusclePane: () => { setCaloriePane('muscle'); paintMuscleSheet(); },
+      openHormonePane: () => { setCaloriePane('hormone'); paintHormoneSheet(); },
       paintMuscle: () => paintMuscleSheet(),
+      paintHormone: () => paintHormoneSheet(),
+      getLogbook: () => ensureCaloriePayload().logbook,
+      persistLogbook: (lb, opts) => persistLogbook(lb, opts),
+      /** Test helpers for hormone schedule / stock seeding (fake data only). */
+      upsertDoseEntry: (lb, opts) => upsertDoseEntry(lb, opts),
+      upsertStockEntry: (lb, opts) => upsertStockEntry(lb, opts),
+      upsertLabEntry: (lb, opts) => upsertLabEntry(lb, opts),
+      stockStatus: (lb, type, opts) => stockStatusFn(lb, type, opts),
+      nextDoses: (type, lb, opts) => nextDosesFn(type, lb, opts),
       muscleDayText: (tree, dk) => muscleDayText(tree || muscleLayoutView(), dk),
       getDay: (dateKey) => {
         const days = state.notesData?.calorie?.days || [];

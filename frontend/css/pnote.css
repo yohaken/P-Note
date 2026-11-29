@@ -6991,7 +6991,8 @@ body.calorie-health-pane .calorie-toolbar,
 body.calorie-health-pane .calorie-dash,
 body.calorie-health-pane .calorie-today-card,
 body.calorie-health-pane .calorie-scroll,
-body.calorie-health-pane .calorie-muscle-sheet {
+body.calorie-health-pane .calorie-muscle-sheet,
+body.calorie-health-pane .calorie-hormone-sheet {
   display: none !important;
 }
 
@@ -6999,8 +7000,632 @@ body.calorie-muscle-pane .calorie-toolbar,
 body.calorie-muscle-pane .calorie-dash,
 body.calorie-muscle-pane .calorie-today-card,
 body.calorie-muscle-pane .calorie-scroll,
-body.calorie-muscle-pane .calorie-health-sheet {
+body.calorie-muscle-pane .calorie-health-sheet,
+body.calorie-muscle-pane .calorie-hormone-sheet {
   display: none !important;
+}
+
+body.calorie-hormone-pane .calorie-toolbar,
+body.calorie-hormone-pane .calorie-dash,
+body.calorie-hormone-pane .calorie-today-card,
+body.calorie-hormone-pane .calorie-scroll,
+body.calorie-hormone-pane .calorie-health-sheet,
+body.calorie-hormone-pane .calorie-muscle-sheet {
+  display: none !important;
+}
+
+.calorie-hormone-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.35rem 0.55rem calc(0.55rem + var(--filters-dock-h, 5.5rem));
+}
+
+.calorie-hormone-sheet[hidden] {
+  display: none !important;
+}
+
+.hormone-pane {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.hormone-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.hormone-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hormone-empty {
+  margin: 1.4rem 0.2rem;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.hormone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hormone-drug-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hormone-drug-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.hormone-drug-meta,
+.hormone-drug-sites {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hormone-actions {
+  margin-top: 0.85rem;
+}
+
+.hormone-hit {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.hormone-disclaimer {
+  margin: 1.1rem 0.15rem 0.4rem;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.hormone-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hormone-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hormone-field input {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.14));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.hormone-fieldset {
+  margin: 0;
+  padding: 0.55rem 0.65rem 0.7rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+}
+
+.hormone-fieldset legend {
+  padding: 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hormone-seg {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.hormone-seg-btn {
+  flex: 1;
+  appearance: none;
+  min-height: 44px;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hormone-seg-btn.is-on,
+.hormone-chip.is-on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hormone-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.hormone-chip {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hormone-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hormone-danger {
+  color: #b42318;
+}
+
+#dock-calorie-hormone-btn {
+  position: relative;
+}
+
+/* Accent only when idle — don't override .is-active contrast. */
+#dock-calorie-hormone-btn:not(.is-active) {
+  color: #6b4f8a;
+}
+
+#dock-calorie-hormone-btn.has-due .hormone-due-badge,
+.hormone-due-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #c2410c;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+.hormone-main-seg {
+  margin-bottom: 0.65rem;
+}
+
+.hormone-med-card,
+.hormone-lab-card {
+  margin-bottom: 0.85rem;
+  padding: 0.75rem 0.8rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.hormone-med-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.hormone-drug-name-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.2rem 0;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.hormone-next-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hormone-next-when,
+.hormone-next-site {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.hormone-tick {
+  width: 100%;
+  min-height: 56px !important;
+  margin: 0.55rem 0 0.4rem;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+}
+
+.hormone-upcoming {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0.45rem;
+}
+
+.hormone-date-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.45rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 70%, #e8e0f0);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hormone-date-chip.is-today {
+  color: var(--text);
+  background: color-mix(in srgb, #c4a574 35%, var(--surface));
+}
+
+.hormone-date-chip.is-overdue {
+  color: #9a3412;
+  background: color-mix(in srgb, #fdba74 40%, var(--surface));
+}
+
+.hormone-stock-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0;
+}
+
+.hormone-link-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #6b4f8a;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+}
+
+.hormone-hist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.45rem;
+}
+
+.hormone-hist-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hormone-hist-row:active {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.hormone-warn-chip {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background: #ffedd5;
+  color: #9a3412;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.hormone-empty-sm {
+  margin: 0.4rem 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.hormone-markers-preview {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.hormone-lab-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+
+.hormone-chart-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.hormone-select {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.14));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.hormone-stock-all-btn {
+  width: 100%;
+  margin-bottom: 0.55rem;
+}
+
+.hormone-stock-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.hormone-stock-alert {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hormone-stock-alert.is-out {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.hormone-stock-alert.is-low {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.hormone-stock-sec {
+  margin-bottom: 0.85rem;
+}
+
+.hormone-stock-sec h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.ctc-hormone-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.25rem 0 0.15rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid color-mix(in srgb, #6b4f8a 30%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, #6b4f8a 12%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+}
+
+.ctc-hormone-chip[hidden] {
+  display: none !important;
+}
+
+.hormone-head-gear {
+  margin-left: auto;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+}
+
+.hormone-phase-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin: 0.2rem 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.hormone-phase-bands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.hormone-phase-band {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, #6b4f8a 14%, var(--surface));
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hormone-overview .hormone-chart-block {
+  margin-bottom: 0.75rem;
+}
+
+.hormone-tpl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.hormone-subh {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.hormone-field-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+}
+
+.hormone-field-row .hormone-field-label,
+.hormone-field-row .hormone-field-opts {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.14));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.hormone-field-row .hormone-field-type {
+  grid-column: 1 / -1;
+}
+
+.hormone-field-row .hormone-field-opts {
+  grid-column: 1 / -1;
+}
+
+.hormone-remind-detail {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 0.35rem 0 0.7rem;
+}
+
+.hormone-remind-fallback {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: #ffedd5;
+  color: #9a3412;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0.45rem 0;
+}
+
+.hormone-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hormone-toggle-row input {
+  width: 44px;
+  height: 44px;
+  accent-color: #6b4f8a;
+}
+
+/* 5 hormone segments at 390px */
+@media (max-width: 400px) {
+  .hormone-main-seg .hormone-seg-btn {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.15rem;
+  }
+}
+
+/* Keep 4 pane buttons usable at 390px — labels stay readable (≥ base dock size). */
+@media (max-width: 400px) {
+  .ctn-panes .ctn-btn {
+    min-width: 44px;
+    padding: 0.15rem 0.15rem;
+    font-size: 0.58rem;
+    gap: 0;
+  }
+  .ctn-panes .ctn-btn span {
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Calorie shortcuts live in the header row, so the bottom dock never covers content. */
@@ -7374,6 +7999,212 @@ body:not(.calorie-only) .cal-topnav {
   font-size: 0.62rem;
   color: var(--text-muted);
   line-height: 1.35;
+}
+
+/* Rolling averages (BUILD 367) */
+.chs-body-avgs,
+.ctc-body-avgs {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.chs-avg-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.15rem;
+}
+
+.chs-avg-label,
+.ctc-avg-label {
+  margin: 0.15rem 0 0;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.chs-avg-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.chs-avg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chs-avg-chip {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent, #4a7c59) 6%, #fff);
+  font-variant-numeric: tabular-nums;
+}
+
+.chs-avg-win {
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.chs-avg-val {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.chs-avg-arrow {
+  margin-left: 0.15rem;
+  font-weight: 800;
+}
+
+.chs-avg-arrow.is-avg-good {
+  color: #15803d;
+}
+
+.chs-avg-arrow.is-avg-bad {
+  color: #c2410c;
+}
+
+.chs-avg-expand {
+  appearance: none;
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.58rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chs-avg-expand[aria-expanded="true"] {
+  color: var(--accent, #2f6b4f);
+  border-color: color-mix(in srgb, var(--accent, #4a7c59) 45%, var(--border));
+}
+
+.chs-bf-card {
+  grid-column: 1 / -1;
+}
+
+.chs-bf-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.chs-bf-tag {
+  display: inline-block;
+  min-width: 2.4rem;
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.chs-bf-note {
+  margin-top: 0.2rem !important;
+}
+
+.chs-bf-mult,
+.chs-bf-cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.chs-bf-mult-field,
+.chs-bf-cal label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.chs-bf-mult-field input,
+.chs-bf-cal input,
+.chs-bf-cal select {
+  min-height: 44px;
+  min-width: 3.2rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.25rem 0.4rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fff;
+}
+
+.chs-bf-cal-btn {
+  appearance: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent, #4a7c59) 12%, #fff);
+  color: var(--accent, #2f6b4f);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.chs-bf-chart {
+  margin-top: 0.35rem;
+}
+
+.chs-bf-cal-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Higher specificity than .ctc-stat-duo (defined later) so รอบคอ fits the today grid. */
+.ctc-stat-duo.ctc-stat-duo-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 420px) {
+  .ctc-stat-duo.ctc-stat-duo-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* display:flex on .ctc-body-avgs would otherwise override the hidden attribute */
+.ctc-body-avgs[hidden] {
+  display: none !important;
+}
+
+.ctc-avg-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
 }
 
 /* Summary trend / exercise charts */
