@@ -7,6 +7,9 @@
  * constructor in an init script (and optionally re-apply after goto).
  *
  * Node process Date.now (wait loops) is intentionally left alone.
+ *
+ * Always pin to the given ISO — never treat wall-clock proximity as "already
+ * pinned" (a real Mac date matching the pin day would otherwise no-op).
  */
 
 export const PINNED_ISO = '2026-11-29T05:00:00.000Z';
@@ -19,12 +22,17 @@ export const DATE_KEY = '2026-11-29';
 export function pinDateInit(defaults) {
   const PIN = Date.parse(defaults.pinnedIso);
   if (!Number.isFinite(PIN)) return;
-  const NativeDate = Date;
+
+  // Same ISO already installed — leave the running pinned clock alone.
+  if (globalThis.__PNOTE_CLOCK_PIN === PIN) return;
+
+  const NativeDate = globalThis.__PNOTE_NATIVE_DATE || Date;
+  globalThis.__PNOTE_NATIVE_DATE = NativeDate;
+
   const underlyingNow = NativeDate.now.bind(NativeDate);
   const origin = underlyingNow();
-  const alreadyPinned = Math.abs(origin - PIN) < 12 * 3600 * 1000;
-  const base = alreadyPinned ? origin : PIN;
-  const pinnedNow = () => base + (underlyingNow() - origin);
+  // Always start from the requested ISO (re-pin of a different ISO resets).
+  const pinnedNow = () => PIN + (underlyingNow() - origin);
 
   function PinnedDate(...args) {
     if (args.length === 0) return new NativeDate(pinnedNow());
@@ -38,6 +46,7 @@ export function pinDateInit(defaults) {
     Object.defineProperty(PinnedDate, 'length', { value: NativeDate.length });
   } catch { /* */ }
   globalThis.Date = PinnedDate;
+  globalThis.__PNOTE_CLOCK_PIN = PIN;
 }
 
 /**

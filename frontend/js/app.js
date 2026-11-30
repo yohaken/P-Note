@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=372';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=372';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=372';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=372';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=372';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=372';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=373';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=373';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=373';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=373';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=373';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=373';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=372';
+} from './auth.js?v=373';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=372';
+} from './notes.js?v=373';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -147,14 +147,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=372';
+} from './calorie.js?v=373';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=372';
+} from './measure-time.js?v=373';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -223,7 +223,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=372';
+} from './muscle-tree.js?v=373';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -234,7 +234,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=372';
+} from './muscle-photos.js?v=373';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -254,9 +254,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=372';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=372';
-import { mountDrumPicker } from './drum-picker.js?v=372';
+} from './muscle-map.js?v=373';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=373';
+import { mountDrumPicker } from './drum-picker.js?v=373';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -297,14 +297,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=372';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=372';
+} from './schedule.js?v=373';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=373';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=372';
+} from './app-icons.js?v=373';
 import {
   allIcons,
   bestIconForLabel,
@@ -313,28 +313,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=372';
+} from './icons.js?v=373';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=372';
+} from './files.js?v=373';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=372');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=373');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=372');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=373');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=372');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=373');
   return userContextModPromise;
 }
 
@@ -358,7 +358,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=372';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=373';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -369,11 +369,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=372';
-import { normalizeNotesData } from './notes.js?v=372';
-import { SaveManager } from './sync.js?v=372';
-import { emptyDeletions } from './deletions.js?v=372';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=372';
+} from './remote.js?v=373';
+import { normalizeNotesData } from './notes.js?v=373';
+import { SaveManager } from './sync.js?v=373';
+import { emptyDeletions } from './deletions.js?v=373';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=373';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -385,7 +385,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=372';
+} from './pending-writes.js?v=373';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -398,11 +398,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=372';
+} from './logbook.js?v=373';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=372';
+} from './hormone-schedule.js?v=373';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -411,12 +411,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=372';
+} from './hormone-view.js?v=373';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=372';
+} from './body-stats.js?v=373';
 
 const state = {
   notesData: {
@@ -848,6 +848,23 @@ const els = {
   measureTimeNow: document.getElementById('measure-time-now'),
   measureTimeCancel: document.getElementById('measure-time-cancel'),
   measureTimeSave: document.getElementById('measure-time-save'),
+  bodyEntryOverlay: document.getElementById('body-entry-overlay'),
+  bodyEntryBackdrop: document.getElementById('body-entry-backdrop'),
+  bodyEntryTitle: document.getElementById('body-entry-title'),
+  bodyEntryDate: document.getElementById('body-entry-date'),
+  bodyEntryClose: document.getElementById('body-entry-close'),
+  bodyEntryCarry: document.getElementById('body-entry-carry'),
+  bodyEntryCarryMeta: document.getElementById('body-entry-carry-meta'),
+  bodyEntryReuse: document.getElementById('body-entry-reuse'),
+  bodyEntryValue: document.getElementById('body-entry-value'),
+  bodyEntryUnit: document.getElementById('body-entry-unit'),
+  bodyEntryDelta: document.getElementById('body-entry-delta'),
+  bodyEntryDec: document.getElementById('body-entry-dec'),
+  bodyEntryInc: document.getElementById('body-entry-inc'),
+  bodyEntryTime: document.getElementById('body-entry-time'),
+  bodyEntryAutoPill: document.getElementById('body-entry-auto-pill'),
+  bodyEntryHint: document.getElementById('body-entry-hint'),
+  bodyEntrySave: document.getElementById('body-entry-save'),
   calorieTodayAvgs: document.getElementById('calorie-today-avgs'),
   calorieTodayMus: document.getElementById('calorie-today-mus'),
   calorieTodayBurn: document.getElementById('calorie-today-burn'),
@@ -3284,7 +3301,7 @@ function paintCalorieTodayCard(rows, sheet) {
       } else if (kcalLeft < 0) {
         els.calorieTodayRemainKcal.textContent = `เกิน ${Math.abs(kcalLeft).toLocaleString('th-TH')} แคล`;
       } else {
-        els.calorieTodayRemainKcal.textContent = `เหลือ ${kcalLeft.toLocaleString('th-TH')} แคล`;
+        els.calorieTodayRemainKcal.textContent = `${kcalLeft.toLocaleString('th-TH')} แคล`;
       }
     }
     if (els.calorieTodayRemainProt) {
@@ -3464,24 +3481,46 @@ const MEASURE_AT_ELS = {
   neck: () => els.calorieTodayNeckAt,
 };
 
-/** Paint HH:MM / ยกมา buttons under today-card body inputs. */
+const BODY_TILE_IDS = {
+  weight: 'ctc-tile-weight',
+  waist: 'ctc-tile-waist',
+  bodyFat: 'ctc-tile-fat',
+  neck: 'ctc-tile-neck',
+};
+
+/** Paint HH:MM / ยกมา buttons under today-card body inputs + tile chrome. */
 function paintTodayMeasureAt(row) {
   for (const f of MEASURE_FIELDS) {
     const btn = MEASURE_AT_ELS[f]?.();
-    if (!btn) continue;
+    const tile = document.getElementById(BODY_TILE_IDS[f] || '');
+    const badge = tile?.querySelector?.('.ctc-tile-badge');
     const hasVal = row && row[f] != null && row[f] !== '';
     if (!hasVal) {
-      btn.hidden = true;
-      btn.textContent = '';
-      btn.classList.remove('is-carried');
+      if (btn) {
+        btn.hidden = true;
+        btn.textContent = '';
+        btn.classList.remove('is-carried');
+      }
+      tile?.classList.remove('is-carried', 'is-logged');
+      if (badge) badge.textContent = '+';
       continue;
     }
     const info = bodyMeasureInfo(row, f);
-    let label = formatMeasureAt(info, { compact: false });
+    const compact = !!tile?.classList.contains('is-mini');
+    let label = formatMeasureAt(info, { compact });
     if (!label && info.kind === 'none') label = 'ใส่เวลา';
-    btn.textContent = label || 'ใส่เวลา';
-    btn.hidden = false;
-    btn.classList.toggle('is-carried', info.kind === 'carried');
+    if (btn) {
+      btn.textContent = label || 'ใส่เวลา';
+      btn.hidden = false;
+      btn.classList.toggle('is-carried', info.kind === 'carried');
+    }
+    tile?.classList.toggle('is-carried', info.kind === 'carried');
+    tile?.classList.toggle('is-logged', info.kind === 'same');
+    if (badge) {
+      if (info.kind === 'same') badge.textContent = '✓';
+      else if (info.kind === 'carried') badge.textContent = tile?.classList.contains('is-mini') ? '' : '+';
+      else badge.textContent = '+';
+    }
   }
 }
 
@@ -3579,7 +3618,7 @@ async function openMeasureTimeOverlay(field) {
   if (els.measureTimeInput) {
     els.measureTimeInput.value = info.kind === 'same' && info.hm
       ? info.hm
-      : bangkokTimeHM(new Date());
+      : bangkokTimeHM(new Date(nowMs()));
   }
   els.measureTimeOverlay.hidden = false;
   if (!measureTimePushed) {
@@ -3622,7 +3661,321 @@ function saveMeasureTimeOverlay() {
   closeMeasureTimeOverlay();
 }
 
-/** Compact 7+30 (or all) rolling avgs under today-card body fields. */
+const BODY_ENTRY_UNITS = { weight: 'กก.', waist: 'ซม.', bodyFat: '%', neck: 'ซม.' };
+const BODY_ENTRY_RANGES = {
+  weight: { min: 20, max: 300, label: 'น้ำหนัก' },
+  waist: { min: 40, max: 200, label: 'รอบเอว' },
+  bodyFat: { min: 3, max: 60, label: 'ไขมัน' },
+  neck: { min: 25, max: 80, label: 'รอบคอ' },
+};
+
+let bodyEntryEdit = null; // { dayId, date, field, carriedValue, carriedMeta, originalHadValue }
+let bodyEntryPushed = false;
+let bodyEntryAutoTime = true;
+let bodyEntryReplaceOnKey = false;
+
+function closeBodyEntrySheet({ fromPopstate = false } = {}) {
+  bodyEntryEdit = null;
+  bodyEntryAutoTime = true;
+  bodyEntryReplaceOnKey = false;
+  if (els.bodyEntryValue) els.bodyEntryValue.classList.remove('is-carried');
+  if (els.bodyEntryHint) {
+    els.bodyEntryHint.hidden = true;
+    els.bodyEntryHint.textContent = '';
+  }
+  if (els.bodyEntrySave) els.bodyEntrySave.disabled = false;
+  if (els.bodyEntryOverlay) els.bodyEntryOverlay.hidden = true;
+  if (bodyEntryPushed) {
+    bodyEntryPushed = false;
+    if (!fromPopstate) {
+      try { history.back(); } catch { /* ignore */ }
+    }
+  }
+}
+
+function bodyEntryFieldLabel(field) {
+  return MEASURE_FIELD_LABELS[field] || field;
+}
+
+function paintBodyEntrySaveLabel() {
+  if (!els.bodyEntrySave || !bodyEntryEdit) return;
+  const raw = String(els.bodyEntryValue?.value || '').trim();
+  const hm = String(els.bodyEntryTime?.value || '').trim() || '—';
+  const unit = BODY_ENTRY_UNITS[bodyEntryEdit.field] || '';
+  const had = Boolean(bodyEntryEdit.originalHadValue);
+  if (!raw) {
+    if (!had) {
+      els.bodyEntrySave.textContent = 'ใส่ค่า';
+      els.bodyEntrySave.disabled = true;
+    } else {
+      els.bodyEntrySave.textContent = 'ลบค่า';
+      els.bodyEntrySave.disabled = false;
+    }
+    return;
+  }
+  els.bodyEntrySave.disabled = false;
+  els.bodyEntrySave.textContent = `บันทึก ${raw} ${unit} · ${hm}`;
+}
+
+function syncBodyEntryFieldUi() {
+  if (!bodyEntryEdit) return;
+  const { field, carriedValue, carriedMeta } = bodyEntryEdit;
+  document.querySelectorAll('.body-entry-tab').forEach((tab) => {
+    const on = tab.getAttribute('data-body-entry-field') === field;
+    tab.classList.toggle('is-on', on);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (els.bodyEntryUnit) els.bodyEntryUnit.textContent = BODY_ENTRY_UNITS[field] || '';
+  if (els.bodyEntryCarry) {
+    const show = carriedValue != null && Number.isFinite(Number(carriedValue));
+    els.bodyEntryCarry.hidden = !show;
+    if (els.bodyEntryCarryMeta) {
+      els.bodyEntryCarryMeta.textContent = show
+        ? `${carriedValue} ${BODY_ENTRY_UNITS[field] || ''}${carriedMeta ? ` · ${carriedMeta}` : ''}`
+        : '';
+    }
+  }
+  paintBodyEntrySaveLabel();
+}
+
+function resolveBodyEntryCarry(cardDay, field, sheet) {
+  const hasVal = cardDay[field] != null && cardDay[field] !== '';
+  const info = bodyMeasureInfo(cardDay, field);
+  if (info.kind === 'carried' && hasVal) {
+    const when = formatMeasureAt(info, { compact: false }).replace(/^ยกมา(?: · )?/, '') || '';
+    return { value: cardDay[field], meta: when };
+  }
+  // Yesterday fallback only when today's field is empty (not merely non-carried).
+  if (hasVal) return { value: null, meta: '' };
+  const ydayKey = shiftDateKey(cardDay.date, -1);
+  const yday = ydayKey ? (sheet?.days || []).find((d) => d.date === ydayKey) : null;
+  if (yday && yday[field] != null && yday[field] !== '') {
+    const yInfo = bodyMeasureInfo(yday, field);
+    const when = formatMeasureAt(yInfo, { compact: false }).replace(/^ยกมา(?: · )?/, '') || '';
+    return { value: yday[field], meta: when || formatDateDisplay(yday.date) };
+  }
+  return { value: null, meta: '' };
+}
+
+function peekYesterdayField(cardDay, field, sheet) {
+  const ydayKey = shiftDateKey(cardDay.date, -1);
+  const yday = ydayKey ? (sheet?.days || []).find((d) => d.date === ydayKey) : null;
+  if (!yday || yday[field] == null || yday[field] === '') return null;
+  const n = Number(yday[field]);
+  return Number.isFinite(n) ? n : null;
+}
+
+function markBodyEntryValueEdited() {
+  bodyEntryReplaceOnKey = false;
+  els.bodyEntryValue?.classList.remove('is-carried');
+}
+
+async function openBodyEntrySheet(field) {
+  if (!MEASURE_FIELDS.includes(field) || !els.bodyEntryOverlay) return;
+  const sheet = ensureCaloriePayload();
+  const cardDay = findCalorieDay(
+    sheet,
+    els.calorieTodayCard?.dataset?.dayId,
+    els.calorieTodayCard?.dataset?.dayDate,
+  );
+  if (!cardDay) return;
+  if (!(await confirmPastDayEdit(cardDay.id))) return;
+  const info = bodyMeasureInfo(cardDay, field);
+  const hasVal = cardDay[field] != null && cardDay[field] !== '';
+  const carry = resolveBodyEntryCarry(cardDay, field, sheet);
+  bodyEntryEdit = {
+    dayId: cardDay.id,
+    date: cardDay.date,
+    field,
+    carriedValue: carry.value,
+    carriedMeta: carry.meta,
+    originalHadValue: hasVal,
+  };
+  bodyEntryAutoTime = true;
+  bodyEntryReplaceOnKey = hasVal;
+  if (els.bodyEntryDate) {
+    const d = parseDateKey(cardDay.date);
+    const thaiMo = d
+      ? ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][d.getUTCMonth()]
+      : '';
+    const thaiDay = d
+      ? ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'][d.getUTCDay()]
+      : '';
+    els.bodyEntryDate.textContent = d
+      ? `${thaiDay} ${d.getUTCDate()} ${thaiMo}`
+      : formatDateDisplay(cardDay.date);
+  }
+  if (els.bodyEntryHint) {
+    els.bodyEntryHint.hidden = true;
+    els.bodyEntryHint.textContent = '';
+  }
+  if (els.bodyEntryValue) {
+    els.bodyEntryValue.value = hasVal ? String(cardDay[field]) : '';
+    els.bodyEntryValue.classList.toggle('is-carried', info.kind === 'carried' && hasVal);
+  }
+  if (els.bodyEntryDelta) {
+    const yVal = peekYesterdayField(cardDay, field, sheet);
+    if (hasVal && info.kind !== 'carried' && yVal != null) {
+      const delta = Math.round((Number(cardDay[field]) - yVal) * 10) / 10;
+      if (delta !== 0) {
+        els.bodyEntryDelta.hidden = false;
+        els.bodyEntryDelta.textContent = `${delta > 0 ? '▲' : '▼'} ${Math.abs(delta)} จากเมื่อวาน`;
+      } else {
+        els.bodyEntryDelta.hidden = true;
+        els.bodyEntryDelta.textContent = '';
+      }
+    } else {
+      els.bodyEntryDelta.hidden = true;
+      els.bodyEntryDelta.textContent = '';
+    }
+  }
+  if (els.bodyEntryTime) {
+    els.bodyEntryTime.value = info.kind === 'same' && info.hm
+      ? info.hm
+      : bangkokTimeHM(new Date(nowMs()));
+  }
+  if (els.bodyEntryAutoPill) els.bodyEntryAutoPill.hidden = false;
+  syncBodyEntryFieldUi();
+  els.bodyEntryOverlay.hidden = false;
+  if (!bodyEntryPushed) {
+    try {
+      history.pushState({ pnoteBodyEntry: 1 }, '');
+      bodyEntryPushed = true;
+    } catch {
+      bodyEntryPushed = false;
+    }
+  }
+}
+
+function bodyEntryStep(delta) {
+  if (!bodyEntryEdit || !els.bodyEntryValue) return;
+  const raw = String(els.bodyEntryValue.value || '').trim();
+  const cur = raw === '' ? (bodyEntryEdit.carriedValue != null ? Number(bodyEntryEdit.carriedValue) : 0) : Number(raw);
+  if (!Number.isFinite(cur)) return;
+  const next = Math.round((cur + delta) * 10) / 10;
+  els.bodyEntryValue.value = String(next);
+  markBodyEntryValueEdited();
+  paintBodyEntrySaveLabel();
+}
+
+function bodyEntryKey(key) {
+  if (!els.bodyEntryValue) return;
+  if (bodyEntryReplaceOnKey && (/^\d$/.test(key) || key === '.')) {
+    markBodyEntryValueEdited();
+    els.bodyEntryValue.value = key === '.' ? '0.' : key;
+    paintBodyEntrySaveLabel();
+    return;
+  }
+  let cur = String(els.bodyEntryValue.value || '');
+  if (key === 'back') {
+    markBodyEntryValueEdited();
+    cur = cur.slice(0, -1);
+  } else if (key === '.') {
+    markBodyEntryValueEdited();
+    if (!cur.includes('.')) cur = `${cur || '0'}.`;
+  } else if (/^\d$/.test(key)) {
+    markBodyEntryValueEdited();
+    cur = `${cur}${key}`.replace(/^0+(\d)/, '$1');
+  }
+  if (cur.length > 6) return;
+  els.bodyEntryValue.value = cur;
+  paintBodyEntrySaveLabel();
+}
+
+async function reuseBodyEntryCarried() {
+  if (!bodyEntryEdit) return;
+  const { dayId, date, field, carriedValue } = bodyEntryEdit;
+  if (carriedValue == null || carriedValue === '') return;
+  if (!(await confirmPastDayEdit(dayId))) return;
+  const hm = String(els.bodyEntryTime?.value || '').trim() || bangkokTimeHM(new Date(nowMs()));
+  const iso = measureTimeToIso(date, hm);
+  if (!iso) return;
+  if (date === toDateKey() && new Date(iso).getTime() > nowMs() + 5 * 60 * 1000) {
+    if (els.bodyEntryHint) {
+      els.bodyEntryHint.textContent = 'เวลาเกินตอนนี้';
+      els.bodyEntryHint.hidden = false;
+    }
+    return;
+  }
+  const sheet = ensureCaloriePayload();
+  const next = patchDay(sheet, dayId, { [field]: Number(carriedValue) }, {
+    measuredAt: { [field]: iso },
+  });
+  persistCalorie(next, { status: '', fullRender: false });
+  const day = next.days.find((d) => d.id === dayId);
+  paintTodayMeasureAt(day || {});
+  paintBodyAtCell(dayId, field);
+  if (els.calorieTodayWeight && field === 'weight') els.calorieTodayWeight.value = String(carriedValue);
+  if (els.calorieTodayWaist && field === 'waist') els.calorieTodayWaist.value = String(carriedValue);
+  if (els.calorieTodayFat && field === 'bodyFat') els.calorieTodayFat.value = String(carriedValue);
+  if (els.calorieTodayNeck && field === 'neck') els.calorieTodayNeck.value = String(carriedValue);
+  setStatus(`ใช้ค่าเดิม · ${bodyEntryFieldLabel(field)}`, { forceToast: true, ms: 1400 });
+  closeBodyEntrySheet();
+}
+
+async function saveBodyEntrySheet() {
+  if (!bodyEntryEdit) return;
+  const { dayId, date, field, originalHadValue } = bodyEntryEdit;
+  if (!(await confirmPastDayEdit(dayId))) return;
+  const range = BODY_ENTRY_RANGES[field];
+  const check = parseBodyMeasure(els.bodyEntryValue?.value ?? '', range);
+  if (!check.ok) {
+    if (els.bodyEntryHint) {
+      els.bodyEntryHint.textContent = check.error;
+      els.bodyEntryHint.hidden = false;
+    }
+    return;
+  }
+  if (check.value == null) {
+    if (!originalHadValue) return; // empty→empty: do not write null
+    const ok = await showConfirm(`ลบ${bodyEntryFieldLabel(field)}?`, {
+      okLabel: 'ลบค่า',
+      cancelLabel: 'ยกเลิก',
+      danger: true,
+    });
+    if (!ok) return;
+  }
+  const hm = String(els.bodyEntryTime?.value || '').trim();
+  if (check.value != null && !/^\d{2}:\d{2}$/.test(hm)) {
+    if (els.bodyEntryHint) {
+      els.bodyEntryHint.textContent = 'เลือกเวลา';
+      els.bodyEntryHint.hidden = false;
+    }
+    return;
+  }
+  let measuredAt = undefined;
+  if (check.value != null) {
+    const iso = measureTimeToIso(date, hm);
+    if (!iso) return;
+    if (date === toDateKey() && new Date(iso).getTime() > nowMs() + 5 * 60 * 1000) {
+      if (els.bodyEntryHint) {
+        els.bodyEntryHint.textContent = 'เวลาเกินตอนนี้';
+        els.bodyEntryHint.hidden = false;
+      }
+      return;
+    }
+    measuredAt = { [field]: iso };
+  }
+  const sheet = ensureCaloriePayload();
+  const next = patchDay(sheet, dayId, { [field]: check.value }, measuredAt ? { measuredAt } : undefined);
+  persistCalorie(next, { status: '', fullRender: false });
+  const day = next.days.find((d) => d.id === dayId);
+  paintTodayMeasureAt(day || {});
+  paintBodyAtCell(dayId, field);
+  const input =
+    field === 'weight' ? els.calorieTodayWeight
+      : field === 'waist' ? els.calorieTodayWaist
+        : field === 'bodyFat' ? els.calorieTodayFat
+          : els.calorieTodayNeck;
+  if (input) input.value = check.value == null ? '' : String(check.value);
+  setStatus(check.value == null ? `ลบ${bodyEntryFieldLabel(field)}แล้ว` : `บันทึก${bodyEntryFieldLabel(field)}แล้ว`, {
+    forceToast: true,
+    ms: 1400,
+  });
+  closeBodyEntrySheet();
+}
+
+/** Compact 7-day one-liner under today-card body tiles (373). */
 function paintTodayBodyAvgs(sheet) {
   const wrap = els.calorieTodayAvgs;
   if (!wrap) return;
@@ -3630,24 +3983,29 @@ function paintTodayBodyAvgs(sheet) {
   const roll = computeRollingBodyStats(sheet?.days || [], endKey, {
     todayKey: endKey,
   });
-  const expanded = Boolean(state.bodyAvgExpanded);
-  const blocks = [
-    ['น้ำหนัก', roll.weight, 'weight'],
-    ['เอว', roll.waist, 'waist'],
-    ['ไขมัน%', roll.bodyFat, 'bodyFat'],
-    ['คอ', roll.neck, 'neck'],
-  ].map(([label, rows, group]) => {
-    const has = (rows || []).some((r) => r.n >= 2);
-    if (!has) return '';
-    return `<div class="ctc-avg-block"><span class="ctc-avg-label">${label}</span>${renderAvgChipsHtml(rows, { expanded, group, showExpand: false })}</div>`;
-  }).filter(Boolean);
-  if (!blocks.length) {
+  const pick7 = (rows) => (rows || []).find((r) => Number(r.days) === 7 && r.n >= 2) || null;
+  const bits = [];
+  const w7 = pick7(roll.weight);
+  const waist7 = pick7(roll.waist);
+  if (w7) {
+    const arrow = w7.arrow
+      ? `<span class="ctc-avg-arrow ${escapeHtml(w7.tone || '')}" aria-hidden="true">${escapeHtml(w7.arrow)}</span>`
+      : '';
+    bits.push(`น้ำหนัก <b>${escapeHtml(w7.display)}</b> ${arrow}`);
+  }
+  if (waist7) {
+    const arrow = waist7.arrow
+      ? `<span class="ctc-avg-arrow ${escapeHtml(waist7.tone || '')}" aria-hidden="true">${escapeHtml(waist7.arrow)}</span>`
+      : '';
+    bits.push(`เอว <b>${escapeHtml(waist7.display)}</b> ${arrow}`);
+  }
+  if (!bits.length) {
     wrap.hidden = true;
     wrap.innerHTML = '';
     return;
   }
   wrap.hidden = false;
-  wrap.innerHTML = `<div class="chs-avg-toolbar"><button type="button" class="chs-avg-expand" data-avg-expand="today" aria-expanded="${expanded ? 'true' : 'false'}">${expanded ? 'ย่อ' : 'ทุกช่วง'}</button></div>${blocks.join('')}`;
+  wrap.innerHTML = `<div class="ctc-avg-line"><span>เฉลี่ย 7 วัน</span>${bits.map((b) => `<span>${b}</span>`).join('')}<button type="button" class="ctc-avg-more" data-avg-goto-health="1">สรุป ›</button></div>`;
 }
 
 /** Bangkok date-key ± N days via parseDateKey (not local midnight math). */
@@ -3674,15 +4032,21 @@ function paintCalorieTodayChips(sheet) {
     seen.add(key);
     const name = String(label || '').trim();
     const short = name
-      ? `${name} ${key.replace(',', '·')}`.slice(0, 16)
+      ? `${name} · ${key.replace(',', '·')}`
       : key.replace(',', '·');
     chips.push({ text: key, label: name, display: short });
   };
   getCalorieMealPins().forEach((p) => {
     pushChip(formatMealCell(p.cal, p.prot), p.name);
   });
+  const labelMap = new Map();
+  (Array.isArray(sheet?.freqMeals) ? sheet.freqMeals : []).forEach((fm) => {
+    const text = String(fm?.text || '').trim();
+    const label = String(fm?.label || '').trim();
+    if (text && label) labelMap.set(text, label);
+  });
   listMealHistoryFrequent(sheet, 12).forEach((item) => {
-    pushChip(item.text, item.label !== item.text ? item.label : '');
+    pushChip(item.text, labelMap.get(item.text) || '');
   });
   const top = chips.slice(0, 5);
   if (!top.length) {
@@ -3987,10 +4351,11 @@ function addCalorieDay() {
 }
 
 function syncCalorieFabs() {
-  if (els.calorieFabs) els.calorieFabs.hidden = !isCalorieMode();
-  const hideMealMus = state.caloriePane === 'hormone';
-  if (els.calorieFabMeal) els.calorieFabMeal.hidden = hideMealMus;
-  if (els.calorieFabMus) els.calorieFabMus.hidden = hideMealMus;
+  const pane = state.caloriePane || 'log';
+  const showDock = isCalorieMode() && (pane === 'log' || pane === 'muscle');
+  if (els.calorieFabs) els.calorieFabs.hidden = !showDock;
+  if (els.calorieFabMeal) els.calorieFabMeal.hidden = pane !== 'log';
+  if (els.calorieFabMus) els.calorieFabMus.hidden = !(pane === 'log' || pane === 'muscle');
   syncDockContextRail();
 }
 
@@ -14597,6 +14962,14 @@ async function init({ fromBoot = false } = {}) {
         closeMuscleNameSheet(null);
         return;
       }
+      if (id === 'body-entry-overlay') {
+        closeBodyEntrySheet();
+        return;
+      }
+      if (id === 'measure-time-overlay') {
+        closeMeasureTimeOverlay();
+        return;
+      }
       const ov = document.getElementById(id);
       if (ov) ov.hidden = true;
     });
@@ -14856,7 +15229,7 @@ async function init({ fromBoot = false } = {}) {
   els.measureTimeCancel?.addEventListener('click', () => closeMeasureTimeOverlay());
   els.measureTimeBackdrop?.addEventListener('click', () => closeMeasureTimeOverlay());
   els.measureTimeNow?.addEventListener('click', () => {
-    if (els.measureTimeInput) els.measureTimeInput.value = bangkokTimeHM(new Date());
+    if (els.measureTimeInput) els.measureTimeInput.value = bangkokTimeHM(new Date(nowMs()));
     if (els.measureTimeHint) {
       els.measureTimeHint.hidden = true;
       els.measureTimeHint.textContent = '';
@@ -14869,13 +15242,48 @@ async function init({ fromBoot = false } = {}) {
       saveMeasureTimeOverlay();
     }
   });
+  els.bodyEntryClose?.addEventListener('click', () => closeBodyEntrySheet());
+  els.bodyEntryBackdrop?.addEventListener('click', () => closeBodyEntrySheet());
+  els.bodyEntryReuse?.addEventListener('click', () => { void reuseBodyEntryCarried(); });
+  els.bodyEntrySave?.addEventListener('click', () => { void saveBodyEntrySheet(); });
+  els.bodyEntryDec?.addEventListener('click', () => bodyEntryStep(-0.1));
+  els.bodyEntryInc?.addEventListener('click', () => bodyEntryStep(0.1));
+  els.bodyEntryValue?.addEventListener('input', () => {
+    markBodyEntryValueEdited();
+    paintBodyEntrySaveLabel();
+  });
+  els.bodyEntryTime?.addEventListener('input', () => {
+    bodyEntryAutoTime = false;
+    if (els.bodyEntryAutoPill) els.bodyEntryAutoPill.hidden = true;
+    paintBodyEntrySaveLabel();
+  });
+  document.querySelectorAll('.body-entry-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const field = tab.getAttribute('data-body-entry-field') || '';
+      if (!MEASURE_FIELDS.includes(field)) return;
+      void openBodyEntrySheet(field);
+    });
+  });
+  document.querySelector('.body-entry-keypad')?.addEventListener('click', (e) => {
+    const key = e.target?.closest?.('[data-key]')?.getAttribute('data-key');
+    if (!key) return;
+    bodyEntryKey(key);
+  });
   window.addEventListener('popstate', () => {
+    if (els.bodyEntryOverlay && !els.bodyEntryOverlay.hidden) {
+      closeBodyEntrySheet({ fromPopstate: true });
+    }
     if (els.measureTimeOverlay && !els.measureTimeOverlay.hidden) {
       closeMeasureTimeOverlay({ fromPopstate: true });
     }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (els.bodyEntryOverlay && !els.bodyEntryOverlay.hidden) {
+      e.preventDefault();
+      closeBodyEntrySheet();
+      return;
+    }
     if (els.measureTimeOverlay && !els.measureTimeOverlay.hidden) {
       e.preventDefault();
       closeMeasureTimeOverlay();
@@ -15236,7 +15644,29 @@ async function init({ fromBoot = false } = {}) {
     paintHormoneSheet();
   });
   els.calorieTodayCard?.addEventListener('change', onTodayCardChange);
+  // Tap the number → body-entry sheet (not inline edit). Playwright fill() skips pointerdown.
+  els.calorieTodayCard?.addEventListener('pointerdown', (e) => {
+    const input = e.target?.closest?.('.ctc-body-tile input');
+    if (!input || !els.calorieTodayCard.contains(input)) return;
+    if (e.target?.closest?.('.ctc-measure-at')) return;
+    e.preventDefault();
+    const tile = input.closest('.ctc-body-tile');
+    const field = tile?.getAttribute('data-body-field') || '';
+    void openBodyEntrySheet(field);
+  });
   els.calorieTodayCard?.addEventListener('keydown', (e) => {
+    const tile = e.target?.closest?.('.ctc-body-tile');
+    if (
+      tile
+      && e.target === tile
+      && els.calorieTodayCard.contains(tile)
+      && (e.key === 'Enter' || e.key === ' ')
+    ) {
+      e.preventDefault();
+      const field = tile.getAttribute('data-body-field') || '';
+      void openBodyEntrySheet(field);
+      return;
+    }
     if (e.key !== 'Enter') return;
     const input = e.target?.closest?.('input');
     if (!input || !els.calorieTodayCard.contains(input)) return;
@@ -15249,6 +15679,25 @@ async function init({ fromBoot = false } = {}) {
       e.preventDefault();
       const field = measureBtn.getAttribute('data-measure-field') || '';
       void openMeasureTimeOverlay(field);
+      return;
+    }
+    const bodyTile = e.target?.closest?.('.ctc-body-tile');
+    // Open sheet from tile chrome (label/badge/unit). Keep <input> fillable for 372 e2e.
+    if (
+      bodyTile
+      && els.calorieTodayCard.contains(bodyTile)
+      && !e.target?.closest?.('.ctc-measure-at')
+      && e.target?.tagName !== 'INPUT'
+    ) {
+      e.preventDefault();
+      const field = bodyTile.getAttribute('data-body-field') || '';
+      void openBodyEntrySheet(field);
+      return;
+    }
+    const avgGoto = e.target?.closest?.('[data-avg-goto-health]');
+    if (avgGoto && els.calorieTodayCard.contains(avgGoto)) {
+      e.preventDefault();
+      setCaloriePane('health');
       return;
     }
     const avgExpand = e.target?.closest?.('[data-avg-expand]');

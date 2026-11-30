@@ -9,13 +9,13 @@ import {
   LAB_MARKERS_MAX,
   listLiveEntriesForType,
   markerCat,
-} from './logbook.js?v=372';
+} from './logbook.js?v=373';
 import {
   formatThaiDate,
   labColumnContext,
   nextLabDue,
-} from './hormone-schedule.js?v=372';
-import { bodyMeasureInfo } from './measure-time.js?v=372';
+} from './hormone-schedule.js?v=373';
+import { bodyMeasureInfo } from './measure-time.js?v=373';
 
 export const LAB_DISCLAIMER = 'ข้อมูลส่วนตัว ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์';
 

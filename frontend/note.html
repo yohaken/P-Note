@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="372">
+  <meta name="pnote-build" content="373">
   <meta name="pnote-built" content="2026-11-29T21:20:00+07:00">
-  <meta name="theme-color" content="#e8f0ea">
+  <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="แคลโน้ต">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=372"></script>
+  <script src="js/cache-bootstrap.js?v=373"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -30,7 +30,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=372';
+      var src = 'icons/app/' + id + '-192.png?v=373';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -43,7 +43,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=372');
+      setLink('manifest', 'manifests/' + id + '.json?v=373');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -53,19 +53,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=372">
-  <link rel="modulepreload" href="js/boot.js?v=372">
-  <link rel="modulepreload" href="js/list-paint.js?v=372">
-  <link rel="modulepreload" href="js/settings.js?v=372">
-  <link rel="modulepreload" href="js/config.js?v=372">
-  <link rel="modulepreload" href="js/clock.js?v=372">
-  <link rel="modulepreload" href="js/bars.js?v=372">
-  <link rel="modulepreload" href="js/icons.js?v=372">
-  <link rel="modulepreload" href="js/app-icons.js?v=372">
-  <link rel="modulepreload" href="js/app.js?v=372">
-  <link rel="modulepreload" href="js/calorie.js?v=372">
-  <link rel="modulepreload" href="js/local.js?v=372">
-  <link rel="modulepreload" href="js/firebase.js?v=372">
+  <link rel="stylesheet" href="css/pnote.css?v=373">
+  <link rel="modulepreload" href="js/boot.js?v=373">
+  <link rel="modulepreload" href="js/list-paint.js?v=373">
+  <link rel="modulepreload" href="js/settings.js?v=373">
+  <link rel="modulepreload" href="js/config.js?v=373">
+  <link rel="modulepreload" href="js/clock.js?v=373">
+  <link rel="modulepreload" href="js/bars.js?v=373">
+  <link rel="modulepreload" href="js/icons.js?v=373">
+  <link rel="modulepreload" href="js/app-icons.js?v=373">
+  <link rel="modulepreload" href="js/app.js?v=373">
+  <link rel="modulepreload" href="js/calorie.js?v=373">
+  <link rel="modulepreload" href="js/local.js?v=373">
+  <link rel="modulepreload" href="js/firebase.js?v=373">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -81,10 +81,10 @@
       min-width: 0;
     }
     #board-topbar.topbar {
-      padding: 0.04rem 0.38rem;
-      padding-top: max(0.04rem, env(safe-area-inset-top, 0px));
-      min-height: 0;
-      line-height: 1;
+      padding: 8px 16px;
+      padding-top: max(8px, env(safe-area-inset-top, 0px));
+      min-height: 56px;
+      line-height: 1.2;
     }
     #calorie-app-title {
       display: inline-flex !important;
@@ -95,32 +95,32 @@
       overflow: hidden;
     }
     #calorie-app-title .mode-switch-name {
-      font-size: 0.72rem;
+      font-size: var(--fs-label-sm, 13px);
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
     #calorie-app-title .mode-switch-ver {
-      font-size: 0.58rem;
+      font-size: var(--fs-label-sm, 13px);
       font-weight: 600;
-      color: var(--accent, #2d6a4f);
+      color: var(--brand, #2E6B4E);
       opacity: 1;
       letter-spacing: 0.01em;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .topbar-meta-sep {
-      font-size: 0.58rem;
+      font-size: var(--fs-meta, 12px);
       opacity: 0.45;
       flex-shrink: 0;
     }
     .app-built {
       display: inline !important;
       margin: 0;
-      font-size: 0.58rem;
+      font-size: var(--fs-meta, 12px);
       font-weight: 500;
       color: var(--text-muted);
-      line-height: 1;
+      line-height: 1.2;
       opacity: 0.88;
       white-space: nowrap;
       overflow: hidden;
@@ -129,16 +129,20 @@
       flex: 1 1 auto;
     }
     .app-logo {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
       object-fit: cover;
       flex-shrink: 0;
     }
-    #board-topbar .topbar-actions .btn-mini {
-      font-size: 0.58rem;
-      padding: 0.16rem 0.38rem;
-      min-height: 1.32rem;
+    #board-topbar .topbar-actions .btn-mini,
+    #board-topbar .topbar-gear {
+      font-size: var(--fs-label-sm, 13px);
+      padding: 0;
+      min-width: 48px;
+      min-height: 48px;
+      width: 48px;
+      height: 48px;
       line-height: 1.1;
     }
     #board-topbar .sync-status-btn {
@@ -153,7 +157,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=372" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=373" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -171,7 +175,9 @@
         <h1 id="app-title" class="sr-only">แคลโน้ต</h1>
       </div>
       <div class="topbar-actions">
-        <button id="settings-btn" class="btn btn-mini btn-mini-icon" type="button" aria-label="ตั้งค่า">ตั้งค่า</button>
+        <button id="settings-btn" class="btn btn-icon topbar-gear" type="button" aria-label="ตั้งค่า" title="ตั้งค่า">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
       </div>
     </header>
 
@@ -180,7 +186,7 @@
         <div class="calorie-totals" id="calorie-totals" aria-live="off"></div>
       </div>
 
-      <!-- Compact “today” card — primary logging surface on mobile -->
+      <!-- Compact “today” card — primary logging surface on mobile (373 layout) -->
       <div id="calorie-today-card" class="calorie-today-card" hidden>
         <div class="ctc-head">
           <span class="ctc-title" id="calorie-today-title">วันนี้</span>
@@ -188,60 +194,71 @@
           <span class="ctc-pill" id="calorie-today-base" title="BMR อัตโนมัติ">base —</span>
           <span class="ctc-pill" id="calorie-today-bmi" title="BMI">BMI —</span>
         </div>
-        <div class="ctc-remain" id="calorie-today-remain" hidden aria-live="polite">
-          <span class="ctc-remain-label">เหลือวันนี้</span>
-          <strong class="ctc-remain-kcal" id="calorie-today-remain-kcal">—</strong>
-          <span class="ctc-remain-sep" aria-hidden="true">·</span>
-          <strong class="ctc-remain-prot" id="calorie-today-remain-prot">—</strong>
+        <div class="ctc-hero" aria-live="polite">
+          <div class="ctc-remain" id="calorie-today-remain" hidden>
+            <span class="ctc-remain-label">เหลือวันนี้</span>
+            <strong class="ctc-remain-kcal" id="calorie-today-remain-kcal">—</strong>
+            <span class="ctc-remain-sep" aria-hidden="true">·</span>
+            <strong class="ctc-remain-prot" id="calorie-today-remain-prot">—</strong>
+          </div>
+          <div class="ctc-stats ctc-stats-hero" aria-live="polite">
+            <div class="ctc-stat" id="calorie-today-bal">
+              <span class="ctc-stat-label">แคลอรี่วันนี้</span>
+              <strong class="ctc-stat-value" id="calorie-today-bal-value">—</strong>
+              <span class="ctc-stat-kg" id="calorie-today-kg-value" title="น้ำหนักจากดุลแคลอรี่">—</span>
+              <span class="ctc-stat-meta" id="calorie-today-bal-meta"></span>
+            </div>
+            <div class="ctc-stat" id="calorie-today-prot">
+              <span class="ctc-stat-label">โปรตีนวันนี้</span>
+              <strong class="ctc-stat-value" id="calorie-today-prot-value">—</strong>
+              <span class="ctc-stat-meta" id="calorie-today-prot-meta"></span>
+            </div>
+          </div>
         </div>
         <button type="button" class="ctc-hormone-chip hormone-hit" id="calorie-today-hormone-chip" hidden aria-label="ถึงกำหนดฮอร์โมน"></button>
-        <div class="ctc-chips" id="calorie-today-chips" hidden aria-label="มื้อที่กินบ่อย · แตะเพื่อบันทึกทันที"></div>
-        <div class="ctc-stats" aria-live="polite">
-          <div class="ctc-stat" id="calorie-today-bal">
-            <span class="ctc-stat-label">แคลอรี่วันนี้</span>
-            <strong class="ctc-stat-value" id="calorie-today-bal-value">—</strong>
-            <span class="ctc-stat-kg" id="calorie-today-kg-value" title="น้ำหนักจากดุลแคลอรี่">—</span>
-            <span class="ctc-stat-meta" id="calorie-today-bal-meta"></span>
-          </div>
-          <div class="ctc-stat" id="calorie-today-prot">
-            <span class="ctc-stat-label">โปรตีนวันนี้</span>
-            <strong class="ctc-stat-value" id="calorie-today-prot-value">—</strong>
-            <span class="ctc-stat-meta" id="calorie-today-prot-meta"></span>
-          </div>
-          <div class="ctc-stat ctc-stat-edit" id="calorie-today-body">
-            <span class="ctc-stat-label">ร่างกาย</span>
-            <div class="ctc-stat-duo ctc-stat-duo-4">
-              <label class="ctc-stat-field">
-                <span>น้ำหนัก · กก</span>
-                <span class="ctc-field-wrap"><input id="calorie-today-weight" type="number" inputmode="decimal" step="0.1" min="20" max="300" autocomplete="off" aria-label="น้ำหนักตัว"></span>
-                <button type="button" class="ctc-measure-at" id="calorie-today-weight-at" data-measure-field="weight" hidden aria-label="เวลาที่วัดน้ำหนัก"></button>
-              </label>
-              <label class="ctc-stat-field">
-                <span>รอบเอว · ซม</span>
-                <span class="ctc-field-wrap"><input id="calorie-today-waist" type="number" inputmode="decimal" step="0.1" min="40" max="200" autocomplete="off" aria-label="รอบเอว"></span>
-                <button type="button" class="ctc-measure-at" id="calorie-today-waist-at" data-measure-field="waist" hidden aria-label="เวลาที่วัดรอบเอว"></button>
-              </label>
-              <label class="ctc-stat-field">
-                <span>ไขมัน · %</span>
-                <span class="ctc-field-wrap"><input id="calorie-today-fat" type="number" inputmode="decimal" step="0.1" min="3" max="60" autocomplete="off" aria-label="เปอร์เซ็นต์ไขมันร่างกายวันนี้"></span>
-                <button type="button" class="ctc-measure-at" id="calorie-today-fat-at" data-measure-field="bodyFat" hidden aria-label="เวลาที่วัดไขมัน"></button>
-              </label>
-              <label class="ctc-stat-field">
-                <span>รอบคอ · ซม</span>
-                <span class="ctc-field-wrap"><input id="calorie-today-neck" type="number" inputmode="decimal" step="0.1" min="25" max="80" autocomplete="off" aria-label="รอบคอ"></span>
-                <button type="button" class="ctc-measure-at" id="calorie-today-neck-at" data-measure-field="neck" hidden aria-label="เวลาที่วัดรอบคอ"></button>
-              </label>
+        <div class="ctc-stat ctc-stat-edit" id="calorie-today-body">
+          <div class="ctc-body-grid">
+            <div class="ctc-body-tile is-primary" data-body-field="weight" id="ctc-tile-weight" role="button" tabindex="0">
+              <span class="ctc-tile-badge" aria-hidden="true">+</span>
+              <span class="ctc-tile-label">น้ำหนัก</span>
+              <span class="ctc-field-wrap">
+                <input id="calorie-today-weight" type="number" inputmode="decimal" step="0.1" min="20" max="300" autocomplete="off" aria-label="น้ำหนักตัว">
+                <span class="ctc-tile-unit" aria-hidden="true">กก.</span>
+              </span>
+              <button type="button" class="ctc-measure-at" id="calorie-today-weight-at" data-measure-field="weight" hidden aria-label="เวลาที่วัดน้ำหนัก"></button>
             </div>
-            <div class="ctc-body-avgs" id="calorie-today-avgs" hidden aria-label="ค่าเฉลี่ยร่างกาย"></div>
+            <div class="ctc-body-tile is-primary" data-body-field="waist" id="ctc-tile-waist" role="button" tabindex="0">
+              <span class="ctc-tile-badge" aria-hidden="true">+</span>
+              <span class="ctc-tile-label">รอบเอว</span>
+              <span class="ctc-field-wrap">
+                <input id="calorie-today-waist" type="number" inputmode="decimal" step="0.1" min="40" max="200" autocomplete="off" aria-label="รอบเอว">
+                <span class="ctc-tile-unit" aria-hidden="true">ซม.</span>
+              </span>
+              <button type="button" class="ctc-measure-at" id="calorie-today-waist-at" data-measure-field="waist" hidden aria-label="เวลาที่วัดรอบเอว"></button>
+            </div>
+            <div class="ctc-body-tile is-mini" data-body-field="bodyFat" id="ctc-tile-fat" role="button" tabindex="0">
+              <span class="ctc-tile-badge" aria-hidden="true">+</span>
+              <span class="ctc-tile-label">ไขมัน</span>
+              <span class="ctc-field-wrap">
+                <input id="calorie-today-fat" type="number" inputmode="decimal" step="0.1" min="3" max="60" autocomplete="off" aria-label="เปอร์เซ็นต์ไขมันร่างกายวันนี้">
+                <span class="ctc-tile-unit" aria-hidden="true">%</span>
+              </span>
+              <button type="button" class="ctc-measure-at" id="calorie-today-fat-at" data-measure-field="bodyFat" hidden aria-label="เวลาที่วัดไขมัน"></button>
+            </div>
+            <div class="ctc-body-tile is-mini" data-body-field="neck" id="ctc-tile-neck" role="button" tabindex="0">
+              <span class="ctc-tile-badge" aria-hidden="true">+</span>
+              <span class="ctc-tile-label">คอ</span>
+              <span class="ctc-field-wrap">
+                <input id="calorie-today-neck" type="number" inputmode="decimal" step="0.1" min="25" max="80" autocomplete="off" aria-label="รอบคอ">
+                <span class="ctc-tile-unit" aria-hidden="true">ซม.</span>
+              </span>
+              <button type="button" class="ctc-measure-at" id="calorie-today-neck-at" data-measure-field="neck" hidden aria-label="เวลาที่วัดรอบคอ"></button>
+            </div>
           </div>
-          <div class="ctc-stat ctc-stat-burn" id="calorie-today-burn" title="แตะเพื่อบันทึกออกกำลังวันนี้">
-            <span class="ctc-stat-label">เบิร์นคาดิโอ / ท่า</span>
-            <span class="ctc-field-wrap ctc-burn-wrap">
-              <input id="calorie-today-mus" class="ctc-stat-value-input" type="number" inputmode="numeric" step="1" min="0" max="5000" autocomplete="off" readonly aria-label="แคลที่เบิร์นจากคาดิโอ" title="kcal จากคาดิโอ · หักออกจากดุลแคล · ท่ากล้ามไม่นับแคล · แตะเพื่อบันทึกออกกำลัง">
-            </span>
-            <span class="ctc-stat-meta" id="calorie-today-pose">ยังไม่มีท่า</span>
-          </div>
+          <div class="ctc-body-avgs" id="calorie-today-avgs" hidden aria-label="ค่าเฉลี่ยร่างกาย"></div>
         </div>
+        <div class="ctc-chips" id="calorie-today-chips" hidden aria-label="มื้อที่กินบ่อย · แตะเพื่อบันทึกทันที"></div>
+        <div class="ctc-meals" id="calorie-today-meals" aria-label="มื้อวันนี้ · ปัดซ้ายถ้ามื้อเยอะ"></div>
         <div class="ctc-life-bar" id="calorie-today-life" aria-label="เบิร์นไลฟ์สไตล์วันนี้">
           <div class="ctc-life-main" role="group">
             <button type="button" class="ctc-life-sex" id="ctc-life-sex" title="แตะ = เซ็กส์ ❤️ 100 kcal · กดค้างหรือ ▾ เพื่อเลือก">
@@ -264,7 +281,13 @@
             </div>
           </div>
         </div>
-        <div class="ctc-meals" id="calorie-today-meals" aria-label="มื้อวันนี้ · ปัดซ้ายถ้ามื้อเยอะ"></div>
+        <div class="ctc-stat ctc-stat-burn" id="calorie-today-burn" title="แตะเพื่อบันทึกออกกำลังวันนี้">
+          <span class="ctc-stat-label">เบิร์นคาดิโอ / ท่า</span>
+          <span class="ctc-field-wrap ctc-burn-wrap">
+            <input id="calorie-today-mus" class="ctc-stat-value-input" type="number" inputmode="numeric" step="1" min="0" max="5000" autocomplete="off" readonly aria-label="แคลที่เบิร์นจากคาดิโอ" title="kcal จากคาดิโอ · หักออกจากดุลแคล · ท่ากล้ามไม่นับแคล · แตะเพื่อบันทึกออกกำลัง">
+          </span>
+          <span class="ctc-stat-meta" id="calorie-today-pose">ยังไม่มีท่า</span>
+        </div>
         <div class="ctc-summary" id="calorie-today-summary" hidden></div>
       </div>
 
@@ -447,6 +470,69 @@
           <button type="button" class="btn btn-secondary" id="measure-time-cancel">ยกเลิก</button>
           <button type="button" class="btn btn-primary" id="measure-time-save">บันทึก</button>
         </div>
+      </div>
+    </div>
+
+    <div id="body-entry-overlay" class="body-entry-overlay" hidden>
+      <div class="body-entry-backdrop" id="body-entry-backdrop" data-close-overlay="body-entry-overlay"></div>
+      <div class="body-entry-sheet" role="dialog" aria-modal="true" aria-labelledby="body-entry-title">
+        <div class="body-entry-grabber" aria-hidden="true"></div>
+        <header class="body-entry-head">
+          <div class="body-entry-head-text">
+            <h3 id="body-entry-title" class="body-entry-title">บันทึกร่างกาย</h3>
+            <p class="body-entry-date" id="body-entry-date"></p>
+          </div>
+          <button type="button" class="btn btn-icon body-entry-close" id="body-entry-close" aria-label="ปิด">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="body-entry-tabs" role="tablist" aria-label="เลือกค่า">
+          <button type="button" class="body-entry-tab" data-body-entry-field="weight" role="tab">น้ำหนัก</button>
+          <button type="button" class="body-entry-tab" data-body-entry-field="waist" role="tab">รอบเอว</button>
+          <button type="button" class="body-entry-tab" data-body-entry-field="bodyFat" role="tab">ไขมัน %</button>
+          <button type="button" class="body-entry-tab" data-body-entry-field="neck" role="tab">คอ</button>
+        </div>
+        <div class="body-entry-carry" id="body-entry-carry" hidden>
+          <div class="body-entry-carry-text">
+            <p class="body-entry-carry-title">ยกมาจากเมื่อวาน</p>
+            <p class="body-entry-carry-meta" id="body-entry-carry-meta"></p>
+          </div>
+          <button type="button" class="btn btn-secondary body-entry-reuse" id="body-entry-reuse">ใช้ค่าเดิม</button>
+        </div>
+        <div class="body-entry-vfield">
+          <button type="button" class="body-entry-step" id="body-entry-dec" aria-label="ลด 0.1">−0.1</button>
+          <div class="body-entry-vbox">
+            <div class="body-entry-vnum">
+              <input id="body-entry-value" class="body-entry-value" type="text" inputmode="none" autocomplete="off" aria-label="ค่า">
+              <span class="body-entry-unit" id="body-entry-unit">กก.</span>
+            </div>
+            <p class="body-entry-delta" id="body-entry-delta" hidden></p>
+          </div>
+          <button type="button" class="body-entry-step" id="body-entry-inc" aria-label="เพิ่ม 0.1">+0.1</button>
+        </div>
+        <div class="body-entry-time-row">
+          <div class="body-entry-time-label">
+            <span>เวลาวัด</span>
+            <span class="body-entry-auto-pill" id="body-entry-auto-pill">อัตโนมัติ</span>
+          </div>
+          <input id="body-entry-time" class="body-entry-time" type="time" autocomplete="off" aria-label="เวลาที่วัด">
+        </div>
+        <div class="body-entry-keypad" aria-label="แป้นตัวเลข">
+          <button type="button" class="body-entry-key" data-key="1">1</button>
+          <button type="button" class="body-entry-key" data-key="2">2</button>
+          <button type="button" class="body-entry-key" data-key="3">3</button>
+          <button type="button" class="body-entry-key" data-key="4">4</button>
+          <button type="button" class="body-entry-key" data-key="5">5</button>
+          <button type="button" class="body-entry-key" data-key="6">6</button>
+          <button type="button" class="body-entry-key" data-key="7">7</button>
+          <button type="button" class="body-entry-key" data-key="8">8</button>
+          <button type="button" class="body-entry-key" data-key="9">9</button>
+          <button type="button" class="body-entry-key is-fn" data-key=".">.</button>
+          <button type="button" class="body-entry-key" data-key="0">0</button>
+          <button type="button" class="body-entry-key is-fn" data-key="back" aria-label="ลบ">⌫</button>
+        </div>
+        <p class="body-entry-hint" id="body-entry-hint" hidden></p>
+        <button type="button" class="btn btn-primary body-entry-save" id="body-entry-save">บันทึก</button>
       </div>
     </div>
 
@@ -763,7 +849,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=372" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=373" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
@@ -808,14 +894,14 @@
     </script>
     <nav class="cal-topnav cal-bottomnav" id="calorie-topnav" aria-label="ทางลัดแคลอรี่">
       <div class="ctn-panes" role="group" aria-label="สลับหน้า">
-        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-log-btn" aria-label="หน้าบันทึก" title="หน้าบันทึก"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16v2H4V4zm0 5h16v2H4V9zm0 5h10v2H4v-2zm0 5h10v2H4v-2zm13.5-4.5 1.4-1.4 2.1 2.1-5.6 5.6H13.3v-2.1l4.2-4.2z"/></svg><span>บันทึก</span></button>
-        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-muscle-btn" aria-label="ตารางกล้ามเนื้อ" title="กล้ามเนื้อ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg><span>กล้าม</span></button>
-        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-health-btn" aria-label="สรุปสุขภาพ" title="สรุปสุขภาพ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg><span>สรุป</span></button>
-        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-hormone-btn" aria-label="ฮอร์โมน" title="ฮอร์โมน"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.2 3.5h2.1v2.2l6.4 6.4 1.1-1.1a1.5 1.5 0 0 1 2.1 0l1.7 1.7a1.5 1.5 0 0 1 0 2.1l-5.2 5.2a1.5 1.5 0 0 1-2.1 0l-1.7-1.7a1.5 1.5 0 0 1 0-2.1l1.1-1.1-6.4-6.4H3.5V5.6A2.1 2.1 0 0 1 5.6 3.5h.6zm9.4 10.1-1.1 1.1 1.7 1.7 1.1-1.1-1.7-1.7zM8.3 7.6 6.2 9.7l1.5 1.5L9.8 9.1 8.3 7.6z"/></svg><span>ฮอร์โมน</span></button>
+        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-log-btn" aria-label="หน้าบันทึก" title="หน้าบันทึก"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16v2H4V4zm0 5h16v2H4V9zm0 5h10v2H4v-2zm0 5h10v2H4v-2zm13.5-4.5 1.4-1.4 2.1 2.1-5.6 5.6H13.3v-2.1l4.2-4.2z"/></svg><span>บันทึก</span></button>
+        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-muscle-btn" aria-label="ตารางกล้ามเนื้อ" title="กล้ามเนื้อ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg><span>กล้าม</span></button>
+        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-health-btn" aria-label="สรุปสุขภาพ" title="สรุปสุขภาพ"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg><span>สรุป</span></button>
+        <button type="button" class="ctn-btn ctn-pane" id="dock-calorie-hormone-btn" aria-label="ฮอร์โมน" title="ฮอร์โมน"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.2 3.5h2.1v2.2l6.4 6.4 1.1-1.1a1.5 1.5 0 0 1 2.1 0l1.7 1.7a1.5 1.5 0 0 1 0 2.1l-5.2 5.2a1.5 1.5 0 0 1-2.1 0l-1.7-1.7a1.5 1.5 0 0 1 0-2.1l1.1-1.1-6.4-6.4H3.5V5.6A2.1 2.1 0 0 1 5.6 3.5h.6zm9.4 10.1-1.1 1.1 1.7 1.7 1.1-1.1-1.7-1.7zM8.3 7.6 6.2 9.7l1.5 1.5L9.8 9.1 8.3 7.6z"/></svg><span>ฮอร์โมน</span></button>
       </div>
-      <div class="ctn-actions" id="dock-context-calorie">
-        <button type="button" class="ctn-btn ctn-meal" id="calorie-fab-meal" title="เพิ่มมื้อ" aria-label="เพิ่มมื้ออาหาร"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 3.5h2v7.2c0 1.4-.7 2.5-2 3.1V20H3v-6.2c-1.3-.6-2-1.7-2-3.1V3.5h2v7h.5v-7zm6.2 0h1.6c2.8 0 4.7 1.7 4.7 4.6V20h-1.7v-5.2h-2.9V20H10.7V3.5zm1.7 1.6v4.8h2.9V7.8c0-1.5-.8-2.7-2.9-2.7zM20 3.5h1.7V20H20V3.5z"/></svg><span>มื้อ</span></button>
-        <button type="button" class="ctn-btn ctn-mus" id="calorie-fab-mus" title="เพิ่มออกกำลัง" aria-label="เพิ่มออกกำลังกาย"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg><span>ออกกำลัง</span></button>
+      <div class="ctn-actions" id="dock-context-calorie" aria-label="บันทึกด่วน">
+        <button type="button" class="ctn-btn ctn-mus" id="calorie-fab-mus" title="เพิ่มออกกำลัง" aria-label="เพิ่มออกกำลังกาย"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg><span>ออกกำลัง</span></button>
+        <button type="button" class="ctn-btn ctn-meal" id="calorie-fab-meal" title="เพิ่มมื้อ" aria-label="เพิ่มมื้ออาหาร"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg><span>มื้อ</span></button>
       </div>
     </nav>
   </div>
@@ -919,7 +1005,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=372"></script>
-  <script src="js/update-watch.js?v=372"></script>
+  <script type="module" src="js/boot.js?v=373"></script>
+  <script src="js/update-watch.js?v=373"></script>
 </body>
 </html>

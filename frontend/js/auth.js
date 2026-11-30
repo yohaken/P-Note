@@ -1,4 +1,4 @@
-import { auth, initFirebase, getDb, isAuthStateSettled } from './firebase.js?v=372';
+import { auth, initFirebase, getDb, isAuthStateSettled } from './firebase.js?v=373';
 import {
   GoogleAuthProvider,
   getRedirectResult,
@@ -9,7 +9,7 @@ import {
   signOut as firebaseSignOut,
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
 import { waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
-import { CONFIG } from './config.js?v=372';
+import { CONFIG } from './config.js?v=373';
 import {
   AUTH_PROVIDER_KEY,
   OWNER_UID,
@@ -21,7 +21,7 @@ import {
   isStandalonePwa,
   setAuthProvider,
   shouldOfferCloudRelink,
-} from './auth-gate.js?v=372';
+} from './auth-gate.js?v=373';
 
 export {
   AUTH_PROVIDER_KEY,

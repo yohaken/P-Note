@@ -497,7 +497,7 @@ try {
   record('clock-pinned', todayPinned === DATE_KEY, { todayPinned });
 
   const build = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  record('build-371', String(build) === '371', { build });
+  record('build-371', Number(build) >= 371, { build });
 
   await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openHormonePane());
   await page.waitForSelector('#calorie-hormone-sheet:not([hidden])', { timeout: 8000 });

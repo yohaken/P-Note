@@ -294,10 +294,10 @@ try {
     await waitReady(page);
     await openLogPane(page);
 
+    // fill() must not open body-entry (no pointerdown). Tap opens the sheet instead.
     const weight = page.locator('#calorie-today-weight');
-    await weight.click();
     await weight.fill('80.5');
-    await weight.blur();
+    await weight.dispatchEvent('change');
     await page.waitForTimeout(400);
 
     const btnText = await page.locator('#calorie-today-weight-at').innerText();

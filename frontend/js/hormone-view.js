@@ -45,7 +45,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=372';
+} from './logbook.js?v=373';
 import {
   activeDoseMg,
   activePhase,
@@ -73,8 +73,8 @@ import {
   suggestSite,
   tickLabel,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=372';
-import { bodyMeasureInfo } from './measure-time.js?v=372';
+} from './hormone-schedule.js?v=373';
+import { bodyMeasureInfo } from './measure-time.js?v=373';
 import {
   buildLabTable,
   compareToPrevious,
@@ -82,9 +82,9 @@ import {
   LAB_DISCLAIMER,
   parseLabValue,
   suggestedLabResultDate,
-} from './lab-results.js?v=372';
-import { nowMs } from './clock.js?v=372';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=372';
+} from './lab-results.js?v=373';
+import { nowMs } from './clock.js?v=373';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=373';
 import {
   buildMonthModel,
   canShiftMonth,
@@ -93,8 +93,8 @@ import {
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=372';
-import { STORAGE_KEYS } from './config.js?v=372';
+} from './hormone-calendar.js?v=373';
+import { STORAGE_KEYS } from './config.js?v=373';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -102,7 +102,7 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=372';
+} from './note-notify.js?v=373';
 
 /** @type {null | {
  *   getLogbook: () => object,
@@ -462,7 +462,7 @@ function renderShell(lb) {
   return `<div class="hormone-pane">
     <header class="hormone-head">
       <h2 class="hormone-title">ฮอร์โมน</h2>
-      <button type="button" class="btn btn-secondary hormone-hit hormone-head-gear" id="hormone-remind-btn" aria-label="ตั้งค่าแจ้งเตือน">ตั้งค่า</button>
+      <button type="button" class="btn btn-icon hormone-hit hormone-head-gear" id="hormone-remind-btn" aria-label="ตั้งค่าแจ้งเตือน" title="ตั้งค่าแจ้งเตือน"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </header>
     ${seg}
     ${body}
