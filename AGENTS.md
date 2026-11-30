@@ -34,6 +34,7 @@ Personal notes PWA. Static frontend (`frontend/`) plus an Express API (`backend/
 - Home page is `note.html` with modes: งานหลัก / Note / ปฏิทิน / **แคลอรี่** (spreadsheet day log). Schedule field remains in the editor.
 - **แคลอรี่** (build 160+): payload `calorie` on the shared Firestore space (v8). Day rows with meals as `kcal,protein`; derived Add cal / prot / p-rm / balance / bl-kg / bsum / %bl. Switch via dock **แคล** or mode menu.
 - **ตรวจเลือด** (build 371+): results table under ฮอร์โมน → เลือด (`calorie.logbook` lab types). Optional `sched.every` (days) sets a revisit interval; with a linked med, due date = first trough on/after `last + N`. Catalog markers are opt-in via `+ เพิ่มค่า` (never auto-added). Ranges color cells only when the user sets lo/hi.
+- **เวลาวัด (build 372+)**: day-row display-only `weightMt`/`waistMt`/`bodyFatMt`/`neckMt` (ISO); `*At` stays LWW edit stamp and bumps on time edits. Today-card buttons + table เอว/กก labels; carried shows `ยกมา · d/m HH:MM` (table: `ยกมา`). Lab result form optional `tm`; จากแคล weight is read-only with measure time.
 - **Bar names (use these Thai names when talking with the user):**
   | ชื่อเรียก | คืออะไร | ที่อยู่ |
   |---|---|---|

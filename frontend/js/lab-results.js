@@ -9,12 +9,13 @@ import {
   LAB_MARKERS_MAX,
   listLiveEntriesForType,
   markerCat,
-} from './logbook.js?v=371';
+} from './logbook.js?v=372';
 import {
   formatThaiDate,
   labColumnContext,
   nextLabDue,
-} from './hormone-schedule.js?v=371';
+} from './hormone-schedule.js?v=372';
+import { bodyMeasureInfo } from './measure-time.js?v=372';
 
 export const LAB_DISCLAIMER = 'ข้อมูลส่วนตัว ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์';
 
@@ -132,7 +133,8 @@ function calorieWeightForDate(calorieDays, dateKey) {
   const day = calorieDays.find((d) => d && String(d.date || d.d || '') === dateKey);
   if (!day) return null;
   const w = Number(day.weight);
-  return Number.isFinite(w) ? w : null;
+  if (!(day.weight != null && day.weight !== '' && Number.isFinite(w))) return null;
+  return { w, info: bodyMeasureInfo(day, 'weight') };
 }
 
 function formatDelta(delta, dir) {
@@ -160,6 +162,7 @@ export function buildLabTable(labType, lb, {
   const cols = entries.map((e) => ({
     entryId: e.id,
     d: e.d,
+    tm: e.tm || '',
     ctx: labColumnContext(labType, lb, e.d),
     note: e.v?.note || '',
   }));
@@ -193,8 +196,14 @@ export function buildLabTable(labType, lb, {
             : compareToPrevious(series, chronoIdx);
           const status = blank ? '' : rangeStatus(parsed, marker);
           let calFallback = null;
+          let calFallbackAt = '';
           if (blank && marker.k === 'wt') {
-            calFallback = calorieWeightForDate(calorieDays, e.d);
+            const cw = calorieWeightForDate(calorieDays, e.d);
+            if (cw) {
+              calFallback = cw.w;
+              if (cw.info?.kind === 'same' && cw.info.hm) calFallbackAt = cw.info.hm;
+              else if (cw.info?.kind === 'carried') calFallbackAt = 'ยกมา';
+            }
           }
           const sub = deltaMode === 'pct'
             ? (cmp.pct != null && cmp.dir ? `${cmp.dir === 'up' ? '▲' : cmp.dir === 'down' ? '▼' : '＝'} ${cmp.pct}%` : (cmp.dir === 'eq' ? '＝' : ''))
@@ -206,6 +215,7 @@ export function buildLabTable(labType, lb, {
             display: blank ? (calFallback != null ? String(calFallback) : '·') : String(raw),
             blank,
             calFallback: calFallback != null,
+            calFallbackAt,
             parsed,
             status,
             cmp,

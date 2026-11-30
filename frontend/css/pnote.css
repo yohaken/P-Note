@@ -10127,7 +10127,8 @@ body.chs-chart-overlay-open {
 }
 
 /* Save confirmation: when the slot really was stamped, show its HH:MM under the value. */
-.cal-meal-at {
+.cal-meal-at,
+.cal-body-at {
   display: block;
   height: 0.62rem;
   line-height: 0.62rem;
@@ -10139,6 +10140,157 @@ body.chs-chart-overlay-open {
   color: color-mix(in srgb, var(--text-muted) 80%, transparent);
   pointer-events: none;
   user-select: none;
+}
+
+.cal-body-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.cal-body-wrap .cal-cell {
+  width: 100%;
+  min-width: 0;
+}
+
+.cal-body-at.is-carried,
+.ctc-measure-at.is-carried {
+  color: color-mix(in srgb, var(--text-muted) 70%, transparent);
+  font-weight: 600;
+}
+
+.ctc-measure-at {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.15rem 0 0;
+  padding: 0.15rem 0.2rem;
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: color-mix(in srgb, var(--text-muted) 90%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ctc-measure-at[hidden] {
+  display: none !important;
+}
+
+.ctc-measure-at:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.measure-time-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.measure-time-overlay[hidden] {
+  display: none !important;
+}
+
+.measure-time-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, #000 42%, transparent);
+}
+
+.measure-time-sheet {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 26rem);
+  margin: 0;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1rem 1rem 0 0;
+  background: var(--surface, #fff);
+  box-shadow: 0 -8px 28px color-mix(in srgb, #000 18%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.measure-time-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.measure-time-date {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.measure-time-carry {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.measure-time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.measure-time-field input[type="time"] {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 35%, transparent);
+  border-radius: 0.5rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg, #fff);
+  color: var(--text);
+}
+
+.measure-time-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b42318;
+}
+
+.measure-time-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.measure-time-actions .btn {
+  min-height: 44px;
+}
+
+.lab-col-tm {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--text-muted) 85%, transparent);
 }
 
 .ctc-meal .cal-meal-at {

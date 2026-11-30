@@ -6,11 +6,11 @@
  * Deletes are tombstones (`del: 1`). Upserts only — never append-to-slot.
  */
 
-import { nowMs } from './clock.js?v=371';
+import { nowMs } from './clock.js?v=372';
 import {
   defaultMinGapFromDays,
   dueItems as dueItemsFromSchedule,
-} from './hormone-schedule.js?v=371';
+} from './hormone-schedule.js?v=372';
 
 export const LOGBOOK_V = 1;
 
@@ -990,6 +990,7 @@ export function upsertLabEntry(logbook, {
   values = {},
   clearKeys = [],
   note = '',
+  time,
   at = nowMs(),
   entryId = null,
 } = {}) {
@@ -1021,13 +1022,21 @@ export function upsertLabEntry(logbook, {
   }
   if (note) v.note = String(note).slice(0, 200);
   else delete v.note;
-  return upsertLogbookEntry(lb, {
+  const rec = {
     id,
     at: stamp,
     t: tid,
     d,
     v,
-  });
+  };
+  if (time !== undefined) {
+    const tm = String(time || '').trim();
+    if (/^\d{2}:\d{2}$/.test(tm)) rec.tm = tm;
+    // blank time → leave tm off (clears prior tm on replace)
+  } else if (prev && !prev.del && prev.tm) {
+    rec.tm = String(prev.tm).slice(0, 8);
+  }
+  return upsertLogbookEntry(lb, rec);
 }
 
 export function upsertSymptomEntry(logbook, {

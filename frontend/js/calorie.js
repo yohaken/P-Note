@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=371';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=372';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,12 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=371';
+} from './muscle-tree.js?v=372';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=371';
+} from './logbook.js?v=372';
+import {
+  MEASURE_FIELDS,
+  validMt,
+  bodyMeasureInfo,
+  formatMeasureAt,
+  carryStampForField,
+} from './measure-time.js?v=372';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -33,7 +40,7 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=371';
+} from './body-stats.js?v=372';
 
 export { parseMealCell };
 
@@ -1548,19 +1555,30 @@ export function lastKnownBody(calorie) {
   let weight = null;
   let waistAt = '';
   let weightAt = '';
+  let waistCarryAt = '';
+  let weightCarryAt = '';
+  let waistSourceDate = '';
+  let weightSourceDate = '';
   for (const d of sheet.days) {
     if (waist == null && Number.isFinite(d.waist)) {
       waist = d.waist;
-      waistAt = d.waistAt || d.updatedAt || '';
+      waistAt = d.waistAt || '';
+      waistCarryAt = carryStampForField(d, 'waist');
+      waistSourceDate = d.date || '';
     }
     if (weight == null && Number.isFinite(d.weight)) {
       weight = d.weight;
-      weightAt = d.weightAt || d.updatedAt || '';
+      weightAt = d.weightAt || '';
+      weightCarryAt = carryStampForField(d, 'weight');
+      weightSourceDate = d.date || '';
     }
     if (waist != null && weight != null) break;
   }
   const base = resolveDayBase({ weight, waist, date: toDateKey() }, sheet);
-  return { waist, weight, base, waistAt, weightAt };
+  return {
+    waist, weight, base, waistAt, weightAt,
+    waistCarryAt, weightCarryAt, waistSourceDate, weightSourceDate,
+  };
 }
 
 export function createEmptyCalorie(overrides = {}) {
@@ -1784,7 +1802,11 @@ export function compactDayRowForStorage(day, { treeLabels = null } = {}) {
   const exOrder = normalizeExOrder(d.exOrder);
   if (exOrder.length) out.exOrder = exOrder;
 
-  for (const key of ['waistAt', 'weightAt', 'bodyFatAt', 'neckAt', 'musAt', 'noteAt', 'exOrderAt', 'updatedAt']) {
+  for (const key of [
+    'waistAt', 'weightAt', 'bodyFatAt', 'neckAt',
+    'waistMt', 'weightMt', 'bodyFatMt', 'neckMt',
+    'musAt', 'noteAt', 'exOrderAt', 'updatedAt',
+  ]) {
     const c = compactStamp(d[key] || '');
     if (c) out[key] = c;
   }
@@ -1853,6 +1875,10 @@ export function createDayRow(partial = {}) {
     weightAt: expandStamp(partial.weightAt || ''),
     bodyFatAt: expandStamp(partial.bodyFatAt || ''),
     neckAt: expandStamp(partial.neckAt || ''),
+    waistMt: expandStamp(partial.waistMt || ''),
+    weightMt: expandStamp(partial.weightMt || ''),
+    bodyFatMt: expandStamp(partial.bodyFatMt || ''),
+    neckMt: expandStamp(partial.neckMt || ''),
     musAt: expandStamp(partial.musAt || ''),
     noteAt: expandStamp(partial.noteAt || ''),
     exOrderAt: expandStamp(partial.exOrderAt || ''),
@@ -1898,6 +1924,10 @@ export function normalizeDayRow(raw, fallbackBase = DEFAULT_BASE_KCAL) {
   if (!Number.isFinite(row.neck) || row.neck < 25 || row.neck > 80) row.neck = null;
   if (!Number.isFinite(row.mus)) row.mus = null;
   if (!Number.isFinite(row.base)) row.base = null;
+  for (const f of MEASURE_FIELDS) {
+    const key = `${f}Mt`;
+    if (row[key] == null) row[key] = '';
+  }
   return migrateLegacyExercises(row);
 }
 
@@ -5082,6 +5112,8 @@ export function patchDay(calorie, dayId, patch, opts = {}) {
   const sheet = normalizeCalorie(calorie);
   const now = nowIso();
   const treeLabels = new Set(treeMoveIndex(sheet.muscleTree).keys());
+  const measuredAt = opts.measuredAt && typeof opts.measuredAt === 'object' ? opts.measuredAt : {};
+  const bodyAt = opts.bodyAt && typeof opts.bodyAt === 'object' ? opts.bodyAt : {};
   const days = sheet.days.map((d) => {
     if (d.id !== dayId) return d;
     const meals = normalizeMeals(patch.meals !== undefined ? patch.meals : d.meals);
@@ -5103,6 +5135,26 @@ export function patchDay(calorie, dayId, patch, opts = {}) {
     const exOrderAt = patch.exOrder !== undefined
       ? expandStamp(opts.entryAt || opts.exOrderAt || now)
       : expandStamp(d.exOrderAt || '');
+    const bodyStamps = {};
+    for (const f of MEASURE_FIELDS) {
+      const atKey = `${f}At`;
+      const mtKey = `${f}Mt`;
+      const inPatch = patch[f] !== undefined;
+      const inMt = Object.prototype.hasOwnProperty.call(measuredAt, f);
+      if (inPatch) {
+        bodyStamps[atKey] = pickMealStamp(bodyAt[f], d[atKey], now);
+        const nextVal = patch[f];
+        bodyStamps[mtKey] = (nextVal != null && nextVal !== '')
+          ? validMt(measuredAt[f])
+          : '';
+      } else if (inMt) {
+        bodyStamps[atKey] = pickMealStamp(bodyAt[f], d[atKey], now);
+        bodyStamps[mtKey] = validMt(measuredAt[f]);
+      } else {
+        bodyStamps[atKey] = d[atKey] || '';
+        bodyStamps[mtKey] = d[mtKey] || '';
+      }
+    }
     return normalizeDayRow(
       {
         ...d,
@@ -5116,10 +5168,7 @@ export function patchDay(calorie, dayId, patch, opts = {}) {
         mus,
         mealsAt: stampMealsAt(d, meals, now, opts.mealAt),
         mealsPrev: stampMealsPrev(d, meals),
-        waistAt: patch.waist !== undefined ? now : (d.waistAt || ''),
-        weightAt: patch.weight !== undefined ? now : (d.weightAt || ''),
-        bodyFatAt: patch.bodyFat !== undefined ? now : (d.bodyFatAt || ''),
-        neckAt: patch.neck !== undefined ? now : (d.neckAt || ''),
+        ...bodyStamps,
         musAt: musStamp ? now : (d.musAt || ''),
         noteAt: patch.note !== undefined ? now : (d.noteAt || ''),
         updatedAt: now,
@@ -5211,15 +5260,17 @@ export function addDayFromLast(calorie, dateKey = toDateKey()) {
   const existing = sheet.days.find((d) => d.date === dateKey);
   if (existing) return { sheet, day: existing, created: false };
   const known = lastKnownBody(sheet);
-  // Copied body values keep the stamp of when they were really entered, so an
-  // auto-created day on a second device never beats today's real entry.
+  // Copied body values keep the carry stamp (same-day source *Mt/*At or sentinel).
+  // *Mt stays empty so the UI shows "ยกมา" rather than inventing today's clock.
   const inheritedAt = '1970-01-01T00:00:00.001Z';
   const day = createDayRow({
     date: dateKey,
     waist: known.waist,
     weight: known.weight,
-    waistAt: known.waist != null ? (known.waistAt || inheritedAt) : '',
-    weightAt: known.weight != null ? (known.weightAt || inheritedAt) : '',
+    waistAt: known.waist != null ? (known.waistCarryAt || inheritedAt) : '',
+    weightAt: known.weight != null ? (known.weightCarryAt || inheritedAt) : '',
+    waistMt: '',
+    weightMt: '',
     meals: [],
     exercises: [],
     mus: null,
@@ -5509,12 +5560,45 @@ function mergeExercisesField(a, b) {
   return { exercises, exAt: normalizeExAt(exAtRaw) };
 }
 
+/**
+ * *Mt follows the side whose value won under the same effective stamps as
+ * mergeScalarField. On a stamp tie with equal values, prefer non-empty *Mt.
+ */
+function mergeMeasuredMt(aVal, bVal, aAt, bAt, aDayAt, bDayAt, aMt, bMt) {
+  const aHas = hasValue(aVal);
+  const bHas = hasValue(bVal);
+  const aStamp = aAt || (aHas ? aDayAt : '');
+  const bStamp = bAt || (bHas ? bDayAt : '');
+  const cmp = compareStamp(aStamp, bStamp);
+  if (cmp > 0) return aMt || '';
+  if (cmp < 0) return bMt || '';
+  if (aHas && bHas) {
+    const same = String(aVal ?? '') === String(bVal ?? '');
+    if (!same) {
+      const winner = pickStable(aVal, bVal);
+      return winner === aVal ? (aMt || '') : (bMt || '');
+    }
+    if (aMt && !bMt) return aMt;
+    if (bMt && !aMt) return bMt;
+    return pickStable(aMt || '', bMt || '');
+  }
+  if (aHas) return aMt || '';
+  if (bHas) return bMt || '';
+  if (aMt && !bMt) return aMt;
+  if (bMt && !aMt) return bMt;
+  return pickStable(aMt || '', bMt || '');
+}
+
 /** Merge two day rows field-by-field (waist/weight/meals/mus/note independently). */
 function mergeDayFields(a, b) {
   const waist = mergeScalarField(a.waist, b.waist, a.waistAt, b.waistAt, a.updatedAt, b.updatedAt);
   const weight = mergeScalarField(a.weight, b.weight, a.weightAt, b.weightAt, a.updatedAt, b.updatedAt);
   const bodyFat = mergeScalarField(a.bodyFat, b.bodyFat, a.bodyFatAt, b.bodyFatAt, a.updatedAt, b.updatedAt);
   const neck = mergeScalarField(a.neck, b.neck, a.neckAt, b.neckAt, a.updatedAt, b.updatedAt);
+  const waistMt = mergeMeasuredMt(a.waist, b.waist, a.waistAt, b.waistAt, a.updatedAt, b.updatedAt, a.waistMt, b.waistMt);
+  const weightMt = mergeMeasuredMt(a.weight, b.weight, a.weightAt, b.weightAt, a.updatedAt, b.updatedAt, a.weightMt, b.weightMt);
+  const bodyFatMt = mergeMeasuredMt(a.bodyFat, b.bodyFat, a.bodyFatAt, b.bodyFatAt, a.updatedAt, b.updatedAt, a.bodyFatMt, b.bodyFatMt);
+  const neckMt = mergeMeasuredMt(a.neck, b.neck, a.neckAt, b.neckAt, a.updatedAt, b.updatedAt, a.neckMt, b.neckMt);
   const { exercises, exAt } = mergeExercisesField(a, b);
   const musBurn = sumExerciseBurn(exercises);
   const mus = musBurn > 0 ? musBurn : null;
@@ -5563,6 +5647,10 @@ function mergeDayFields(a, b) {
     weightAt: newerStampIso(a.weightAt, b.weightAt),
     bodyFatAt: newerStampIso(a.bodyFatAt, b.bodyFatAt),
     neckAt: newerStampIso(a.neckAt, b.neckAt),
+    waistMt,
+    weightMt,
+    bodyFatMt,
+    neckMt,
     musAt: newerStampIso(a.musAt, b.musAt),
     noteAt: newerStampIso(a.noteAt, b.noteAt),
     updatedAt: newerStampIso(a.updatedAt, b.updatedAt),
@@ -5696,6 +5784,26 @@ export function renderCalorieMealHeaderHtml(mealCols = MIN_MEAL_SLOTS) {
             </tr>`;
 }
 
+function calBodyCellHtml(row, field, id, cellTitle, pastLock) {
+  const info = bodyMeasureInfo(row, field);
+  const atLabel = formatMeasureAt(info, { compact: true });
+  const atClass = info.kind === 'carried' ? 'cal-body-at is-carried' : 'cal-body-at';
+  let title = cellTitle;
+  if (info.kind === 'same' && info.hm) {
+    title = `วัด ${info.hm} · ${cellTitle}`;
+  } else if (info.kind === 'carried') {
+    if (info.hm && info.dateKey) {
+      const d = Number(info.dateKey.slice(8, 10));
+      const m = Number(info.dateKey.slice(5, 7));
+      title = `ยกมา ${d}/${m} ${info.hm} · ${cellTitle}`;
+    } else {
+      title = `ยกมา · ${cellTitle}`;
+    }
+  }
+  const aria = field === 'waist' ? 'รอบเอว' : 'น้ำหนัก';
+  return `<span class="cal-body-wrap"><input class="cal-cell" data-cal-field="${field}" data-day-id="${id}" value="${row[field] ?? ''}" inputmode="decimal" aria-label="${aria}" title="${esc(title)}"${pastLock}><span class="${atClass}" aria-hidden="true">${esc(atLabel)}</span></span>`;
+}
+
 export function renderCalorieRowsHtml(rows, todayKey = toDateKey(), mealCols = MIN_MEAL_SLOTS) {
   if (!rows.length) return '';
   const cols = clampNum(mealCols, MIN_MEAL_SLOTS, MAX_MEAL_SLOTS, MIN_MEAL_SLOTS);
@@ -5734,8 +5842,8 @@ export function renderCalorieRowsHtml(rows, todayKey = toDateKey(), mealCols = M
           <input class="cal-date-picker" type="date" data-cal-field="date" data-day-id="${id}" value="${esc(row.date)}" tabindex="-1" aria-hidden="true"${pastLock}>
         </td>
         <td class="cal-col-day">${esc(row.dayName)}</td>
-        <td class="cal-col-body"><input class="cal-cell" data-cal-field="waist" data-day-id="${id}" value="${row.waist ?? ''}" inputmode="decimal" aria-label="รอบเอว"${pastLock}${pastTitle}></td>
-        <td class="cal-col-body"><input class="cal-cell" data-cal-field="weight" data-day-id="${id}" value="${row.weight ?? ''}" inputmode="decimal" aria-label="น้ำหนัก"${pastLock}${pastTitle}></td>
+        <td class="cal-col-body">${calBodyCellHtml(row, 'waist', id, cellTitle, pastLock)}</td>
+        <td class="cal-col-body">${calBodyCellHtml(row, 'weight', id, cellTitle, pastLock)}</td>
         <td class="cal-col-sum cal-col-add cal-derived" data-cal-derived="addCal">${m.addCal ?? ''}</td>
         <td class="cal-col-sum cal-derived" data-cal-derived="prot">${m.prot ?? ''}</td>
         <td class="cal-col-sum cal-derived ${toneClass(m.pRm)}" data-cal-derived="pRm">${m.pRm == null ? '' : formatSigned(m.pRm, 1)}</td>

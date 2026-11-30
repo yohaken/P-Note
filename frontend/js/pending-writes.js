@@ -2,7 +2,7 @@
  * Incremental pending-write queue for pre-hydrate / offline calorie edits.
  * Survives reload in localStorage; flushed by replaying ops on cloud base.
  */
-import { STORAGE_KEYS } from './config.js?v=371';
+import { STORAGE_KEYS } from './config.js?v=372';
 import {
   appendQuickMeal,
   appendQuickExercise,
@@ -23,7 +23,7 @@ import {
   normalizeExOrder,
   parseExAtEntry,
   expandStamp,
-} from './calorie.js?v=371';
+} from './calorie.js?v=372';
 import {
   normalizeMuscleTree,
   mergeMuscleTrees,
@@ -32,14 +32,15 @@ import {
   muscleLeafIndex,
   encodeSetSpec,
   parseSetSpec,
-} from './muscle-tree.js?v=371';
+} from './muscle-tree.js?v=372';
 import {
   normalizeExerciseFavs,
   normalizeExerciseMedia,
-} from './settings.js?v=371';
-import { nowIso, compareStamp } from './clock.js?v=371';
-import { isQuotaError } from './local.js?v=371';
-import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=371';
+} from './settings.js?v=372';
+import { nowIso, compareStamp } from './clock.js?v=372';
+import { isQuotaError } from './local.js?v=372';
+import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=372';
+import { MEASURE_FIELDS, bodyMeasureInfo } from './measure-time.js?v=372';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
 const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'neck', 'base', 'addCal', 'water'];
@@ -198,8 +199,13 @@ export function diffCalorieToPendingOps(prevRaw, nextRaw) {
         });
       }
       const scalars = pickScalars(day, null);
+      // Brand-new carried body values: let ensureDay on the target carry its own copy.
+      for (const f of MEASURE_FIELDS) {
+        if (!(f in scalars)) continue;
+        if (bodyMeasureInfo(day, f).kind === 'carried') delete scalars[f];
+      }
       if (Object.keys(scalars).length) {
-        ops.push({ id: newOpId(), kind: 'patchDayScalars', dateKey, patch: scalars, at });
+        ops.push(buildScalarOp(dateKey, scalars, day, null, at));
       }
       continue;
     }
@@ -302,8 +308,9 @@ export function diffCalorieToPendingOps(prevRaw, nextRaw) {
     if (!emittedMealAppend && prevNote !== nextNote) {
       scalars.note = day.note;
     }
-    if (Object.keys(scalars).length) {
-      ops.push({ id: newOpId(), kind: 'patchDayScalars', dateKey, patch: scalars, at });
+    const mtOnly = mtOnlyFields(day, before, scalars);
+    if (Object.keys(scalars).length || mtOnly.length) {
+      ops.push(buildScalarOp(dateKey, scalars, day, before, at, mtOnly));
     }
   }
 
@@ -440,6 +447,35 @@ function pickScalars(day, before) {
     patch[key] = cur;
   }
   return patch;
+}
+
+function mtOnlyFields(day, before, scalars) {
+  const out = [];
+  for (const f of MEASURE_FIELDS) {
+    if (f in scalars) continue;
+    if (String(day?.[`${f}Mt`] || '') === String(before?.[`${f}Mt`] || '')) continue;
+    out.push(f);
+  }
+  return out;
+}
+
+/** Attach bodyAt / mt so replay keeps the user's stamps. */
+function buildScalarOp(dateKey, scalars, day, _before, at, mtOnly = []) {
+  const op = { id: newOpId(), kind: 'patchDayScalars', dateKey, patch: { ...scalars }, at };
+  const bodyAt = {};
+  const mt = {};
+  let hasBody = false;
+  for (const f of MEASURE_FIELDS) {
+    if (!(f in scalars) && !mtOnly.includes(f)) continue;
+    hasBody = true;
+    if (day?.[`${f}At`]) bodyAt[f] = day[`${f}At`];
+    mt[f] = day?.[`${f}Mt`] || '';
+  }
+  if (hasBody) {
+    if (Object.keys(bodyAt).length) op.bodyAt = bodyAt;
+    op.mt = mt;
+  }
+  return op;
 }
 
 /** Freeform (non-tree) exercise entries keyed by label#n occurrence. */
@@ -768,6 +804,33 @@ export function applyOneOp(calorie, op) {
     const patch = { ...(op.patch || {}) };
     if (Array.isArray(patch.exercises)) {
       patch.exercises = patch.exercises.map((c) => String(c || ''));
+    }
+    const opMt = op.mt && typeof op.mt === 'object' ? op.mt : null;
+    const opBodyAt = op.bodyAt && typeof op.bodyAt === 'object' ? op.bodyAt : null;
+    const measuredAt = {};
+    const bodyAt = {};
+    for (const f of MEASURE_FIELDS) {
+      const inPatch = Object.prototype.hasOwnProperty.call(patch, f);
+      const inMt = Boolean(opMt && Object.prototype.hasOwnProperty.call(opMt, f));
+      if (!inPatch && !inMt) continue;
+      const sameVal = String((inPatch ? patch[f] : day[f]) ?? '') === String(day[f] ?? '');
+      const newerBodyAt = Boolean(opBodyAt?.[f]
+        && compareStamp(opBodyAt[f], day[`${f}At`] || '') > 0);
+      // Same value + stamp not newer: never restamp or wipe a newer *Mt (H1).
+      if (inPatch && sameVal && !newerBodyAt) {
+        delete patch[f];
+        continue;
+      }
+      // Stale time-only op must not attach to a newer value edit (H2).
+      if (!inPatch && inMt && !newerBodyAt) continue;
+      if (inMt) measuredAt[f] = opMt[f];
+      if (opBodyAt?.[f]) bodyAt[f] = opBodyAt[f];
+    }
+    const hasMt = Object.keys(measuredAt).length > 0;
+    const hasBodyAt = Object.keys(bodyAt).length > 0;
+    if (!Object.keys(patch).length && !hasMt) return sheet;
+    if (hasMt || hasBodyAt) {
+      return patchDay(sheet, day.id, patch, { measuredAt, bodyAt });
     }
     return patchDay(sheet, day.id, patch);
   }

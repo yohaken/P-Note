@@ -45,7 +45,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=371';
+} from './logbook.js?v=372';
 import {
   activeDoseMg,
   activePhase,
@@ -73,7 +73,8 @@ import {
   suggestSite,
   tickLabel,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=371';
+} from './hormone-schedule.js?v=372';
+import { bodyMeasureInfo } from './measure-time.js?v=372';
 import {
   buildLabTable,
   compareToPrevious,
@@ -81,9 +82,9 @@ import {
   LAB_DISCLAIMER,
   parseLabValue,
   suggestedLabResultDate,
-} from './lab-results.js?v=371';
-import { nowMs } from './clock.js?v=371';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=371';
+} from './lab-results.js?v=372';
+import { nowMs } from './clock.js?v=372';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=372';
 import {
   buildMonthModel,
   canShiftMonth,
@@ -92,8 +93,8 @@ import {
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=371';
-import { STORAGE_KEYS } from './config.js?v=371';
+} from './hormone-calendar.js?v=372';
+import { STORAGE_KEYS } from './config.js?v=372';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -101,7 +102,7 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=371';
+} from './note-notify.js?v=372';
 
 /** @type {null | {
  *   getLogbook: () => object,
@@ -792,12 +793,13 @@ function calorieDaysSafe() {
   return typeof api?.getCalorieDays === 'function' ? (api.getCalorieDays() || []) : [];
 }
 
-/** Read-only weight from the calorie day (never written back). */
-function calorieWeightOn(days, dateKey) {
+/** Read-only weight + measure info from the calorie day (never written back). */
+function calorieWeightInfoOn(days, dateKey) {
   if (!Array.isArray(days) || !dateKey) return null;
   const day = days.find((d) => d && String(d.date || d.d || '') === dateKey);
   const w = Number(day?.weight);
-  return day && day.weight != null && day.weight !== '' && Number.isFinite(w) ? w : null;
+  if (!(day && day.weight != null && day.weight !== '' && Number.isFinite(w))) return null;
+  return { w, info: bodyMeasureInfo(day, 'weight') };
 }
 
 function labCtxText(ctx) {
@@ -906,6 +908,7 @@ function renderLabTable(t, table, ui) {
       return `<th class="lab-col" scope="col">
         <button type="button" class="lab-col-btn hormone-hit" data-lab-col="${escapeAttr(c.entryId)}" aria-label="แก้ไขผล ${escapeAttr(formatThaiDate(c.d))}">
           <span class="lab-col-d">${escapeHtml(formatThaiDate(c.d, { withWeekday: false }))}</span>
+          ${c.tm ? `<span class="lab-col-tm">${escapeHtml(c.tm)}</span>` : ''}
           ${ctx ? `<span class="lab-col-ctx">${escapeHtml(ctx)}</span>` : ''}
         </button>
       </th>`;
@@ -935,7 +938,11 @@ function renderLabTable(t, table, ui) {
         return `<td class="${cls.join(' ')}">
           <button type="button" class="lab-cell-btn hormone-hit" data-lab-cell="${escapeAttr(c.entryId)}" data-lab-mk="${escapeAttr(m.k)}" aria-label="${escapeAttr(aria)}">
             <span class="lab-cell-v">${escapeHtml(c.display)}</span>
-            ${c.calFallback ? '<span class="lab-from-cal">จากแคล</span>' : ''}
+            ${c.calFallback
+              ? `<span class="lab-from-cal">${c.calFallbackAt
+                ? (c.calFallbackAt === 'ยกมา' ? 'จากแคล · ยกมา' : `จากแคล ${escapeHtml(c.calFallbackAt)}`)
+                : 'จากแคล'}</span>`
+              : ''}
             ${!c.blank && c.sub ? `<span class="lab-cell-sub">${escapeHtml(c.sub)}</span>` : ''}
           </button>
         </td>`;
@@ -1560,8 +1567,13 @@ function labPrevValues(lb, typeId, dateKey, excludeId) {
   return out;
 }
 
-function labInputPlaceholder(k, prev, calW) {
-  if (k === 'wt' && calW != null) return `จากแคล ${calW}`;
+function labInputPlaceholder(k, prev, calInfo) {
+  if (k === 'wt' && calInfo?.w != null) {
+    const info = calInfo.info;
+    if (info?.kind === 'same' && info.hm) return `จากแคล ${calInfo.w} · ${info.hm}`;
+    if (info?.kind === 'carried') return `จากแคล ${calInfo.w} · ยกมา`;
+    return `จากแคล ${calInfo.w}`;
+  }
   if (prev[k] != null) return `ครั้งก่อน ${prev[k]}`;
   return '';
 }
@@ -1584,8 +1596,11 @@ function renderLabResultForm(lb) {
   const dateVal = draft?.date || existing?.d || defaultLabResultDate(t, lb, todayKey);
   const noteVal = draft ? draft.note : (existing?.v?.note || '');
   const prev = labPrevValues(lb, t.id, dateVal, existing?.id);
-  const calW = calorieWeightOn(calorieDaysSafe(), dateVal);
+  const calInfo = calorieWeightInfoOn(calorieDaysSafe(), dateVal);
   const ctx = labCtxText(labColumnContext(t, lb, dateVal));
+  const timeVal = existing?.tm
+    || (draft && typeof draft.time === 'string' ? draft.time : '')
+    || (!existing && dateVal === todayKey ? bangkokTimeHM(new Date(nowMs())) : '');
   const markers = visibleLabMarkers(t);
   const byCat = new Map();
   for (const m of markers) {
@@ -1601,7 +1616,7 @@ function renderLabResultForm(lb) {
       return `<label class="hormone-field lab-form-field">
         <span>${escapeHtml(m.label || m.k)}${m.unit ? ` <small>(${escapeHtml(m.unit)})</small>` : ''}${range ? ` <small class="lab-form-range">${escapeHtml(range)}</small>` : ''}</span>
         <input class="hormone-lab-val" data-mk="${escapeAttr(m.k)}" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="16"
-          value="${escapeAttr(val)}" placeholder="${escapeAttr(labInputPlaceholder(m.k, prev, calW))}">
+          value="${escapeAttr(val)}" placeholder="${escapeAttr(labInputPlaceholder(m.k, prev, calInfo))}">
       </label>`;
     }).join('');
     return `<details class="lab-form-cat" open data-lab-form-cat="${escapeAttr(cat)}">
@@ -1621,6 +1636,10 @@ function renderLabResultForm(lb) {
       <label class="hormone-field">
         <span>วันที่</span>
         <input id="hormone-lab-result-date" type="date" required value="${escapeAttr(dateVal)}">
+      </label>
+      <label class="hormone-field">
+        <span>เวลา (ไม่บังคับ)</span>
+        <input id="hormone-lab-result-time" type="time" value="${escapeAttr(timeVal)}">
       </label>
       <p class="lab-form-ctx" id="hormone-lab-result-ctx"${ctx ? '' : ' hidden'}>${escapeHtml(ctx)}</p>
       <p class="hormone-empty-sm">เว้นว่างได้ · ใส่ <code>&lt;0.1</code> ได้ตามใบผล</p>
@@ -1653,9 +1672,9 @@ function refreshLabResultHints() {
     ctxEl.hidden = !txt;
   }
   const prev = labPrevValues(lb, t.id, d, labEntryIdEdit);
-  const calW = calorieWeightOn(calorieDaysSafe(), d);
+  const calInfo = calorieWeightInfoOn(calorieDaysSafe(), d);
   form.querySelectorAll('.hormone-lab-val').forEach((inp) => {
-    inp.placeholder = labInputPlaceholder(inp.getAttribute('data-mk') || '', prev, calW);
+    inp.placeholder = labInputPlaceholder(inp.getAttribute('data-mk') || '', prev, calInfo);
   });
 }
 
@@ -1687,6 +1706,7 @@ function readLabResultDraft() {
     values,
     note: String(document.getElementById('hormone-lab-result-note')?.value || ''),
     date: String(document.getElementById('hormone-lab-result-date')?.value || '').slice(0, 10),
+    time: String(document.getElementById('hormone-lab-result-time')?.value || ''),
   };
 }
 
@@ -1713,7 +1733,7 @@ function renderLabTrendSheet(lb) {
     .filter(isLabEntry)
     .filter((e) => e.v?.[k] != null && e.v[k] !== '')
     .reverse()
-    .map((e) => ({ d: e.d, raw: e.v[k], entryId: e.id }));
+    .map((e) => ({ d: e.d, tm: e.tm || '', raw: e.v[k], entryId: e.id }));
   const pts = series
     .map((s) => ({ ...s, p: parseLabValue(s.raw) }))
     .filter((s) => s.p.num != null && !s.p.qual);
@@ -1750,8 +1770,11 @@ function renderLabTrendSheet(lb) {
       ? '＝'
       : cmp.dir ? `${cmp.dir === 'up' ? '▲' : '▼'} ${Math.abs(cmp.delta)}` : '';
     const pct = cmp.pct != null && cmp.dir && cmp.dir !== 'eq' ? `${cmp.pct > 0 ? '+' : ''}${cmp.pct}%` : '';
+    const dLabel = s.tm
+      ? `${formatThaiDate(s.d, { withWeekday: false })} ${s.tm}`
+      : formatThaiDate(s.d, { withWeekday: false });
     return `<button type="button" class="hormone-hist-row hormone-hit lab-trend-row" data-lab-cell="${escapeAttr(s.entryId)}" data-lab-mk="${escapeAttr(k)}">
-      <span class="lab-trend-d">${escapeHtml(formatThaiDate(s.d, { withWeekday: false }))}</span>
+      <span class="lab-trend-d">${escapeHtml(dLabel)}</span>
       <span class="lab-trend-v">${escapeHtml(String(s.raw))}${m.unit ? ` <small>${escapeHtml(m.unit)}</small>` : ''}</span>
       <span class="lab-trend-delta">${escapeHtml([delta, pct].filter(Boolean).join(' · '))}</span>
       ${ctx ? `<span class="lab-trend-ctx">${escapeHtml(ctx)}</span>` : ''}
@@ -3434,6 +3457,7 @@ function saveLabResultForm() {
     if (p.num != null) values[k] = p.qual ? `${p.qual}${p.num}` : p.num;
     else values[k] = raw.slice(0, 16);
   });
+  const time = String(document.getElementById('hormone-lab-result-time')?.value || '').trim();
   // Date-only columns are allowed (all markers blank).
   const next = upsertLabEntry(lb, {
     typeId: t.id,
@@ -3441,6 +3465,7 @@ function saveLabResultForm() {
     values,
     clearKeys,
     note,
+    time,
     at: nowMs(),
     entryId: existing?.id || undefined,
   });
