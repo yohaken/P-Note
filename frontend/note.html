@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="374">
+  <meta name="pnote-build" content="375">
   <meta name="pnote-built" content="2026-11-29T21:20:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=374"></script>
+  <script src="js/cache-bootstrap.js?v=375"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -30,7 +30,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=374';
+      var src = 'icons/app/' + id + '-192.png?v=375';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -43,7 +43,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=374');
+      setLink('manifest', 'manifests/' + id + '.json?v=375');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -53,19 +53,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=374">
-  <link rel="modulepreload" href="js/boot.js?v=374">
-  <link rel="modulepreload" href="js/list-paint.js?v=374">
-  <link rel="modulepreload" href="js/settings.js?v=374">
-  <link rel="modulepreload" href="js/config.js?v=374">
-  <link rel="modulepreload" href="js/clock.js?v=374">
-  <link rel="modulepreload" href="js/bars.js?v=374">
-  <link rel="modulepreload" href="js/icons.js?v=374">
-  <link rel="modulepreload" href="js/app-icons.js?v=374">
-  <link rel="modulepreload" href="js/app.js?v=374">
-  <link rel="modulepreload" href="js/calorie.js?v=374">
-  <link rel="modulepreload" href="js/local.js?v=374">
-  <link rel="modulepreload" href="js/firebase.js?v=374">
+  <link rel="stylesheet" href="css/pnote.css?v=375">
+  <link rel="modulepreload" href="js/boot.js?v=375">
+  <link rel="modulepreload" href="js/list-paint.js?v=375">
+  <link rel="modulepreload" href="js/settings.js?v=375">
+  <link rel="modulepreload" href="js/config.js?v=375">
+  <link rel="modulepreload" href="js/clock.js?v=375">
+  <link rel="modulepreload" href="js/bars.js?v=375">
+  <link rel="modulepreload" href="js/icons.js?v=375">
+  <link rel="modulepreload" href="js/app-icons.js?v=375">
+  <link rel="modulepreload" href="js/app.js?v=375">
+  <link rel="modulepreload" href="js/calorie.js?v=375">
+  <link rel="modulepreload" href="js/local.js?v=375">
+  <link rel="modulepreload" href="js/firebase.js?v=375">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -157,7 +157,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=374" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=375" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -194,25 +194,32 @@
           <span class="ctc-pill" id="calorie-today-base" title="BMR อัตโนมัติ">base —</span>
           <span class="ctc-pill" id="calorie-today-bmi" title="BMI">BMI —</span>
         </div>
-        <div class="ctc-hero" aria-live="polite">
-          <div class="ctc-remain" id="calorie-today-remain" hidden>
-            <span class="ctc-remain-label">เหลือวันนี้</span>
-            <strong class="ctc-remain-kcal" id="calorie-today-remain-kcal">—</strong>
-            <span class="ctc-remain-sep" aria-hidden="true">·</span>
-            <strong class="ctc-remain-prot" id="calorie-today-remain-prot">—</strong>
+        <div class="ctc-hero ctc-goal-hero" aria-live="polite">
+          <div class="ctc-remain ctc-goal-stack" id="calorie-today-remain" hidden>
+            <div class="ctc-goal-col" id="calorie-today-bal">
+              <span class="ctc-stat-label">แคลอรี่</span>
+              <strong class="ctc-stat-value ctc-goal-eaten" id="calorie-today-bal-value">—</strong>
+              <!-- remain-kcal: eaten/ratio only — never the word เหลือ (373) -->
+              <strong class="ctc-remain-kcal" id="calorie-today-remain-kcal" hidden aria-hidden="true">—</strong>
+              <span class="ctc-stat-meta ctc-goal-ratio" id="calorie-today-bal-meta"></span>
+              <div class="ctc-goal-bar" id="calorie-today-kcal-bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0">
+                <span class="ctc-goal-bar-fill" id="calorie-today-kcal-bar-fill"></span>
+              </div>
+              <span class="ctc-goal-status" id="calorie-today-kcal-status"></span>
+            </div>
+            <div class="ctc-goal-col" id="calorie-today-prot">
+              <span class="ctc-stat-label">โปรตีน</span>
+              <strong class="ctc-stat-value ctc-goal-eaten" id="calorie-today-prot-value">—</strong>
+              <strong class="ctc-remain-prot" id="calorie-today-remain-prot" hidden aria-hidden="true">—</strong>
+              <span class="ctc-stat-meta ctc-goal-ratio" id="calorie-today-prot-meta"></span>
+              <div class="ctc-goal-bar" id="calorie-today-prot-bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0">
+                <span class="ctc-goal-bar-fill" id="calorie-today-prot-bar-fill"></span>
+              </div>
+              <span class="ctc-goal-status" id="calorie-today-prot-status"></span>
+            </div>
           </div>
-          <div class="ctc-stats ctc-stats-hero" aria-live="polite">
-            <div class="ctc-stat" id="calorie-today-bal">
-              <span class="ctc-stat-label">แคลอรี่วันนี้</span>
-              <strong class="ctc-stat-value" id="calorie-today-bal-value">—</strong>
-              <span class="ctc-stat-kg" id="calorie-today-kg-value" title="น้ำหนักจากดุลแคลอรี่">—</span>
-              <span class="ctc-stat-meta" id="calorie-today-bal-meta"></span>
-            </div>
-            <div class="ctc-stat" id="calorie-today-prot">
-              <span class="ctc-stat-label">โปรตีนวันนี้</span>
-              <strong class="ctc-stat-value" id="calorie-today-prot-value">—</strong>
-              <span class="ctc-stat-meta" id="calorie-today-prot-meta"></span>
-            </div>
+          <div class="ctc-goal-kg-line" title="น้ำหนักจากดุลแคลอรี่">
+            <span class="ctc-stat-kg" id="calorie-today-kg-value">—</span>
           </div>
         </div>
         <button type="button" class="ctc-hormone-chip hormone-hit" id="calorie-today-hormone-chip" hidden aria-label="ถึงกำหนดฮอร์โมน"></button>
@@ -243,6 +250,7 @@
                 <input id="calorie-today-fat" type="number" inputmode="decimal" step="0.1" min="3" max="60" autocomplete="off" aria-label="เปอร์เซ็นต์ไขมันร่างกายวันนี้">
                 <span class="ctc-tile-unit" aria-hidden="true">%</span>
               </span>
+              <span class="ctc-tile-latest" id="calorie-today-fat-latest" hidden></span>
               <button type="button" class="ctc-measure-at" id="calorie-today-fat-at" data-measure-field="bodyFat" hidden aria-label="เวลาที่วัดไขมัน"></button>
             </div>
             <div class="ctc-body-tile is-mini" data-body-field="neck" id="ctc-tile-neck" role="button" tabindex="0">
@@ -849,7 +857,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=374" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=375" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
@@ -1005,7 +1013,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=374"></script>
-  <script src="js/update-watch.js?v=374"></script>
+  <script type="module" src="js/boot.js?v=375"></script>
+  <script src="js/update-watch.js?v=375"></script>
 </body>
 </html>

@@ -310,7 +310,7 @@ try {
   await openLogPane(page);
   await page.waitForTimeout(400);
 
-  assert(BUILD === '374', `build meta is 374 (got ${BUILD})`);
+  assert(BUILD === '375', `build meta is 375 (got ${BUILD})`);
 
   // Carried weight tile
   const weightTileClass = await page.locator('#ctc-tile-weight').getAttribute('class');

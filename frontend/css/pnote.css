@@ -15651,3 +15651,274 @@ body.calorie-muscle-pane #calorie-view {
 .lab-summary-disc {
   font-size: var(--fs-legal);
 }
+
+/* —— Build 375: goal hero, fat latest, totals inset, table/chips fit, FAB —— */
+.ctc-goal-hero {
+  gap: 6px;
+}
+.ctc-goal-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  align-items: start;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  white-space: normal;
+  flex-wrap: unset;
+}
+.ctc-goal-stack[hidden] { display: none !important; }
+.ctc-goal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ctc-goal-col .ctc-stat-label {
+  width: auto;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--hero-sub, var(--text-muted));
+}
+.ctc-goal-eaten,
+.ctc-goal-col .ctc-stat-value {
+  font-size: var(--fs-display, 1.45rem);
+  line-height: var(--lh-display, 1.2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hero-text, var(--text));
+}
+.ctc-goal-ratio,
+.ctc-goal-col .ctc-stat-meta {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--hero-sub, var(--text-muted));
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: unset;
+}
+.ctc-goal-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  margin: 2px 0;
+  border-radius: 999px;
+  background: var(--hero-track, rgba(255, 255, 255, .24));
+  overflow: hidden;
+}
+/* Hero is always dark green: status/bar inks must be light (≥4.5:1 on #225640). */
+.ctc-goal-hero {
+  --goal-ok-ink: #BBF7D0;
+  --goal-ok-fill: #86EFAC;
+  --goal-over-ink: #FFE0B8; /* orange family — never protein/danger red */
+  --goal-over-fill: #FDBA74;
+}
+.ctc-goal-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--hero-fill, #FFFFFF);
+  transition: width 0.18s ease;
+}
+#calorie-today-bal.is-over-kcal .ctc-goal-bar-fill {
+  background: var(--goal-over-fill);
+}
+#calorie-today-prot .ctc-goal-bar-fill {
+  background: var(--goal-ok-fill);
+}
+.ctc-goal-status {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 700;
+  min-height: 1.1em;
+}
+.ctc-goal-status.is-under,
+.ctc-goal-status.is-at {
+  color: var(--goal-ok-ink);
+}
+.ctc-goal-status.is-over-kcal {
+  color: var(--goal-over-ink);
+}
+/* Protein surplus is never red / never is-over danger */
+#calorie-today-remain-prot.is-over,
+.ctc-remain-prot.is-over,
+#calorie-today-prot.is-over .ctc-stat-value,
+#calorie-today-prot-status.is-over {
+  color: var(--cal-tone-pos-ink, #15803d) !important;
+}
+.ctc-goal-kg-line {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--hero-sub, var(--text-muted));
+  font-weight: 600;
+  padding: 0 2px;
+}
+.ctc-goal-kg-line .ctc-stat-kg {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Fat tile: "ล่าสุด" lives outside the 5ch input */
+.ctc-tile-latest {
+  display: block;
+  width: 100%;
+  margin-top: 1px;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: unset;
+}
+.ctc-tile-latest[hidden] { display: none !important; }
+
+/* Month totals: same 16px inset as today card; no left clip */
+.calorie-toolbar {
+  padding: 0 16px;
+  overflow: visible;
+  margin: 0;
+}
+.calorie-totals {
+  padding: 0.2rem 0;
+  overflow: visible;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Meal / freq chips: content-sized, no ellipsis, no flex-grow */
+.ctc-chip {
+  flex: 0 0 auto;
+  inline-size: fit-content;
+  width: fit-content;
+  max-width: none;
+  padding: 6px 10px;
+  min-height: 44px;
+  overflow: visible;
+  text-overflow: unset;
+  white-space: nowrap;
+}
+.ctc-chips {
+  flex-wrap: wrap;
+  overflow-x: auto;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.ctc-meal {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  inline-size: fit-content;
+  overflow: visible;
+}
+.ctc-meal input,
+.calorie-today-card .ctc-meal input {
+  width: auto;
+  min-width: 2.2rem;
+  max-width: none;
+  field-sizing: content;
+  overflow: visible;
+  text-overflow: clip;
+  text-align: center;
+  padding: 0 8px;
+}
+.calorie-table .cal-meals-fit .cal-input-wrap-meal {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.calorie-table input.cal-cell-meal {
+  width: auto;
+  min-width: 2rem;
+  max-width: none;
+  field-sizing: content;
+  overflow: visible;
+  text-overflow: clip;
+  padding: 0 2px;
+  letter-spacing: -0.03em;
+}
+
+/* Table: keep pRm (+15) fully visible with slack; tighten day rows */
+.calorie-table .cal-cg-date { width: 7.5%; }
+.calorie-table .cal-cg-mealband { width: 11.1%; }
+.calorie-table .cal-cg-tail { width: 5.2%; }
+.calorie-table .cal-derived,
+.calorie-table td.cal-col-sum {
+  overflow: visible;
+  letter-spacing: -0.04em;
+  padding: 0;
+}
+.calorie-table [data-cal-derived="pRm"] {
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.calorie-table thead th {
+  letter-spacing: -0.03em;
+  padding: 0;
+}
+.calorie-table tr.cal-day-a td {
+  padding-top: 0.08rem;
+  padding-bottom: 0.04rem;
+  height: auto;
+  min-height: 0;
+}
+.calorie-table tr.cal-day-b td {
+  padding-top: 0.02rem;
+  padding-bottom: 0.1rem;
+  height: auto;
+  min-height: 0;
+}
+.calorie-table .cal-meals-fit .cal-input-wrap-meal {
+  min-height: 44px;
+  padding: 2px 0;
+}
+/* Burn stack sub (bsum / %bl): stack so each value gets full column + 3px slack */
+.calorie-table td.cal-col-burn,
+.calorie-table .cal-burn-stack {
+  overflow: visible;
+}
+.calorie-table .cal-burn-stack-sub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+.calorie-table .cal-burn-stack .cal-base-auto {
+  display: block;
+  width: 100%;
+  letter-spacing: -0.05em;
+  overflow: visible;
+  /* stay ≥12 — 374 floor; only .cal-burn-stack-sub is legal 11 */
+  font-size: var(--fs-meta) !important;
+  line-height: var(--lh-meta);
+}
+.calorie-table .cal-burn-stack-sub .cal-derived {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: var(--fs-legal) !important;
+  line-height: var(--lh-legal);
+  letter-spacing: -0.06em;
+  overflow: visible;
+  text-overflow: unset;
+  white-space: nowrap;
+  padding: 0;
+}
+
+/* FAB clearance: scroll past last row under dumbbell dock */
+body.calorie-only:not(.calorie-health-pane):not(.calorie-muscle-pane):not(.calorie-hormone-pane) .calorie-scroll {
+  padding-bottom: calc(80px + 56px + 16px + env(safe-area-inset-bottom, 0px));
+}
+body.calorie-only:not(.calorie-health-pane):not(.calorie-muscle-pane):not(.calorie-hormone-pane) #calorie-view {
+  padding-bottom: calc(80px + 56px + 16px + env(safe-area-inset-bottom, 0px));
+}
