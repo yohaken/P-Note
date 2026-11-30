@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="373">
+  <meta name="pnote-build" content="374">
   <meta name="pnote-built" content="2026-11-29T21:20:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=373"></script>
+  <script src="js/cache-bootstrap.js?v=374"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -30,7 +30,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=373';
+      var src = 'icons/app/' + id + '-192.png?v=374';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -43,7 +43,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=373');
+      setLink('manifest', 'manifests/' + id + '.json?v=374');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -53,19 +53,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=373">
-  <link rel="modulepreload" href="js/boot.js?v=373">
-  <link rel="modulepreload" href="js/list-paint.js?v=373">
-  <link rel="modulepreload" href="js/settings.js?v=373">
-  <link rel="modulepreload" href="js/config.js?v=373">
-  <link rel="modulepreload" href="js/clock.js?v=373">
-  <link rel="modulepreload" href="js/bars.js?v=373">
-  <link rel="modulepreload" href="js/icons.js?v=373">
-  <link rel="modulepreload" href="js/app-icons.js?v=373">
-  <link rel="modulepreload" href="js/app.js?v=373">
-  <link rel="modulepreload" href="js/calorie.js?v=373">
-  <link rel="modulepreload" href="js/local.js?v=373">
-  <link rel="modulepreload" href="js/firebase.js?v=373">
+  <link rel="stylesheet" href="css/pnote.css?v=374">
+  <link rel="modulepreload" href="js/boot.js?v=374">
+  <link rel="modulepreload" href="js/list-paint.js?v=374">
+  <link rel="modulepreload" href="js/settings.js?v=374">
+  <link rel="modulepreload" href="js/config.js?v=374">
+  <link rel="modulepreload" href="js/clock.js?v=374">
+  <link rel="modulepreload" href="js/bars.js?v=374">
+  <link rel="modulepreload" href="js/icons.js?v=374">
+  <link rel="modulepreload" href="js/app-icons.js?v=374">
+  <link rel="modulepreload" href="js/app.js?v=374">
+  <link rel="modulepreload" href="js/calorie.js?v=374">
+  <link rel="modulepreload" href="js/local.js?v=374">
+  <link rel="modulepreload" href="js/firebase.js?v=374">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -157,7 +157,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=373" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=374" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -229,12 +229,12 @@
             </div>
             <div class="ctc-body-tile is-primary" data-body-field="waist" id="ctc-tile-waist" role="button" tabindex="0">
               <span class="ctc-tile-badge" aria-hidden="true">+</span>
-              <span class="ctc-tile-label">รอบเอว</span>
+              <span class="ctc-tile-label">รอบสะดือ</span>
               <span class="ctc-field-wrap">
-                <input id="calorie-today-waist" type="number" inputmode="decimal" step="0.1" min="40" max="200" autocomplete="off" aria-label="รอบเอว">
+                <input id="calorie-today-waist" type="number" inputmode="decimal" step="0.1" min="40" max="200" autocomplete="off" aria-label="รอบสะดือ">
                 <span class="ctc-tile-unit" aria-hidden="true">ซม.</span>
               </span>
-              <button type="button" class="ctc-measure-at" id="calorie-today-waist-at" data-measure-field="waist" hidden aria-label="เวลาที่วัดรอบเอว"></button>
+              <button type="button" class="ctc-measure-at" id="calorie-today-waist-at" data-measure-field="waist" hidden aria-label="เวลาที่วัดรอบสะดือ"></button>
             </div>
             <div class="ctc-body-tile is-mini" data-body-field="bodyFat" id="ctc-tile-fat" role="button" tabindex="0">
               <span class="ctc-tile-badge" aria-hidden="true">+</span>
@@ -488,7 +488,7 @@
         </header>
         <div class="body-entry-tabs" role="tablist" aria-label="เลือกค่า">
           <button type="button" class="body-entry-tab" data-body-entry-field="weight" role="tab">น้ำหนัก</button>
-          <button type="button" class="body-entry-tab" data-body-entry-field="waist" role="tab">รอบเอว</button>
+          <button type="button" class="body-entry-tab" data-body-entry-field="waist" role="tab">รอบสะดือ</button>
           <button type="button" class="body-entry-tab" data-body-entry-field="bodyFat" role="tab">ไขมัน %</button>
           <button type="button" class="body-entry-tab" data-body-entry-field="neck" role="tab">คอ</button>
         </div>
@@ -632,7 +632,7 @@
           <div class="settings-group-body">
             <div class="settings-row settings-row-tight">
               <p class="settings-hint" style="margin-top:0">
-                น้ำหนัก / รอบเอว / ไขมัน% รายวัน ใส่ที่การ์ด “วันนี้” ด้านบน
+                น้ำหนัก / รอบสะดือ / ไขมัน% รายวัน ใส่ที่การ์ด “วันนี้” ด้านบน
               </p>
               <label class="notify-field" for="calorie-height">
                 <span>ส่วนสูง (ซม.)</span>
@@ -736,11 +736,11 @@
           <div class="settings-group-body">
             <div class="settings-row settings-row-tight">
               <p class="settings-hint" style="margin-top:0">
-                <strong>เอวเป็นหัวใจหลัก</strong> — ไขมันช่วงกลางตัวสัมพันธ์กับความเสี่ยงสุขภาพ · น้ำหนักเป็นเป้า<strong>รอง</strong> เพราะกล้ามเนื้อทำให้ชั่งขึ้นได้โดยไม่แย่
+                <strong>สะดือเป็นหัวใจหลัก</strong> — ไขมันช่วงกลางตัวสัมพันธ์กับความเสี่ยงสุขภาพ · น้ำหนักเป็นเป้า<strong>รอง</strong> เพราะกล้ามเนื้อทำให้ชั่งขึ้นได้โดยไม่แย่
               </p>
               <label class="notify-field" for="calorie-goal-waist">
-                <span>เป้าเอวหลัก (ซม.)</span>
-                <input id="calorie-goal-waist" class="notify-select" type="number" min="40" max="200" step="0.1" inputmode="decimal" placeholder="เช่น 80" aria-label="เป้ารอบเอวเซนติเมตร">
+                <span>เป้าสะดือหลัก (ซม.)</span>
+                <input id="calorie-goal-waist" class="notify-select" type="number" min="40" max="200" step="0.1" inputmode="decimal" placeholder="เช่น 80" aria-label="เป้ารอบสะดือเซนติเมตร">
               </label>
               <label class="notify-field" for="calorie-goal-weight" style="margin-top:0.45rem">
                 <span>เป้าน้ำหนักรอง (กก.)</span>
@@ -849,7 +849,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=373" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=374" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
@@ -1005,7 +1005,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=373"></script>
-  <script src="js/update-watch.js?v=373"></script>
+  <script type="module" src="js/boot.js?v=374"></script>
+  <script src="js/update-watch.js?v=374"></script>
 </body>
 </html>

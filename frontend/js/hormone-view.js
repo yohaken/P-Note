@@ -45,7 +45,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=373';
+} from './logbook.js?v=374';
 import {
   activeDoseMg,
   activePhase,
@@ -73,8 +73,8 @@ import {
   suggestSite,
   tickLabel,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=373';
-import { bodyMeasureInfo } from './measure-time.js?v=373';
+} from './hormone-schedule.js?v=374';
+import { bodyMeasureInfo } from './measure-time.js?v=374';
 import {
   buildLabTable,
   compareToPrevious,
@@ -82,9 +82,9 @@ import {
   LAB_DISCLAIMER,
   parseLabValue,
   suggestedLabResultDate,
-} from './lab-results.js?v=373';
-import { nowMs } from './clock.js?v=373';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=373';
+} from './lab-results.js?v=374';
+import { nowMs } from './clock.js?v=374';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=374';
 import {
   buildMonthModel,
   canShiftMonth,
@@ -93,8 +93,8 @@ import {
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=373';
-import { STORAGE_KEYS } from './config.js?v=373';
+} from './hormone-calendar.js?v=374';
+import { STORAGE_KEYS } from './config.js?v=374';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -102,7 +102,7 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=373';
+} from './note-notify.js?v=374';
 
 /** @type {null | {
  *   getLogbook: () => object,
@@ -934,9 +934,11 @@ function renderLabTable(t, table, ui) {
         if (c.status === 'hi') cls.push('lab-cell--hi');
         else if (c.status === 'lo') cls.push('lab-cell--lo');
         if (c.blank) cls.push(c.calFallback ? 'lab-cell--cal' : 'lab-cell--blank');
-        const aria = `${m.label || m.k} ${formatThaiDate(c.d, { withWeekday: false })} ${c.blank && !c.calFallback ? 'ว่าง' : c.display}${c.aria ? ` ${c.aria}` : ''}`;
+        const full = c.blank ? c.display : String(c.raw);
+        const aria = `${m.label || m.k} ${formatThaiDate(c.d, { withWeekday: false })} ${c.blank && !c.calFallback ? 'ว่าง' : full}${c.aria ? ` ${c.aria}` : ''}`;
+        const titleAttr = !c.blank && full !== c.display ? ` title="${escapeAttr(full)}"` : '';
         return `<td class="${cls.join(' ')}">
-          <button type="button" class="lab-cell-btn hormone-hit" data-lab-cell="${escapeAttr(c.entryId)}" data-lab-mk="${escapeAttr(m.k)}" aria-label="${escapeAttr(aria)}">
+          <button type="button" class="lab-cell-btn hormone-hit" data-lab-cell="${escapeAttr(c.entryId)}" data-lab-mk="${escapeAttr(m.k)}" aria-label="${escapeAttr(aria)}"${titleAttr}>
             <span class="lab-cell-v">${escapeHtml(c.display)}</span>
             ${c.calFallback
               ? `<span class="lab-from-cal">${c.calFallbackAt
@@ -1173,8 +1175,8 @@ function renderOverviewPane(lb) {
     digits: 1,
     labels: ov.labels,
     dates: ov.dates,
-    yLabel: 'เอว',
-    title: 'เอวเฉลี่ย/สัปดาห์',
+    yLabel: 'สะดือ',
+    title: 'สะดือเฉลี่ย/สัปดาห์',
     compact: true,
   });
   const bands = (ov.bands || []).map((b) => `
@@ -1196,7 +1198,7 @@ function renderOverviewPane(lb) {
       ${wtSvg}
     </div>
     <div class="hormone-chart-block hormone-chart-scroll">
-      <div class="hormone-chart-title">เอวเฉลี่ย / สัปดาห์</div>
+      <div class="hormone-chart-title">สะดือเฉลี่ย / สัปดาห์</div>
       ${waistSvg}
     </div>
     <p class="hormone-empty-sm">เทียบแนวโน้มจากบันทึกของคุณ — ไม่ใช่คำแนะนำทางการแพทย์</p>

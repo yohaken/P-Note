@@ -445,8 +445,15 @@ try {
         sticky: Math.abs(before - after) < 1,
       };
     });
-    assert(scrollInfo && scrollInfo.scrollWidth > scrollInfo.clientWidth, 'table scrolls horizontally');
-    assert(scrollInfo?.sticky, 'marker column sticky');
+    // Build 374: prefer fit at 390; keep sticky if multi-col scroll is still needed.
+    assert(scrollInfo, 'lab-table-scroll present');
+    const needsScroll = scrollInfo.scrollWidth > scrollInfo.clientWidth + 1;
+    if (needsScroll) {
+      assert(scrollInfo.sticky, 'marker column sticky when scrolling');
+      console.log('ok: lab table scrolls horizontally (sticky ok)');
+    } else {
+      console.log('ok: lab table fits without horizontal scroll');
+    }
 
     const hiCount = await page.locator('.lab-cell--hi').count();
     assert(hiCount >= 1, `out-of-range hi cell present (${hiCount})`);

@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=373';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=373';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=373';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=373';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=373';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=373';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=374';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=374';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=374';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=374';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=374';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=374';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=373';
+} from './auth.js?v=374';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=373';
+} from './notes.js?v=374';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -98,6 +98,11 @@ import {
   formatDateTableCell,
   formatSigned,
   formatBurnMusDisplay,
+  formatDerivedDisplay,
+  formatCompactNumber,
+  formatCompactSigned,
+  formatFullNumber,
+  formatTitleNumber,
   mealColumnCount,
   MIN_MEAL_SLOTS,
   CAL_TABLE_INITIAL_MONTHS,
@@ -147,14 +152,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=373';
+} from './calorie.js?v=374';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=373';
+} from './measure-time.js?v=374';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -223,7 +228,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=373';
+} from './muscle-tree.js?v=374';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -234,7 +239,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=373';
+} from './muscle-photos.js?v=374';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -254,9 +259,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=373';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=373';
-import { mountDrumPicker } from './drum-picker.js?v=373';
+} from './muscle-map.js?v=374';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=374';
+import { mountDrumPicker } from './drum-picker.js?v=374';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -297,14 +302,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=373';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=373';
+} from './schedule.js?v=374';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=374';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=373';
+} from './app-icons.js?v=374';
 import {
   allIcons,
   bestIconForLabel,
@@ -313,28 +318,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=373';
+} from './icons.js?v=374';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=373';
+} from './files.js?v=374';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=373');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=374');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=373');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=374');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=373');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=374');
   return userContextModPromise;
 }
 
@@ -358,7 +363,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=373';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=374';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -369,11 +374,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=373';
-import { normalizeNotesData } from './notes.js?v=373';
-import { SaveManager } from './sync.js?v=373';
-import { emptyDeletions } from './deletions.js?v=373';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=373';
+} from './remote.js?v=374';
+import { normalizeNotesData } from './notes.js?v=374';
+import { SaveManager } from './sync.js?v=374';
+import { emptyDeletions } from './deletions.js?v=374';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=374';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -385,7 +390,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=373';
+} from './pending-writes.js?v=374';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -398,11 +403,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=373';
+} from './logbook.js?v=374';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=373';
+} from './hormone-schedule.js?v=374';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -411,12 +416,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=373';
+} from './hormone-view.js?v=374';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=373';
+} from './body-stats.js?v=374';
 
 const state = {
   notesData: {
@@ -2764,9 +2769,11 @@ function calorieToneClass(n) {
   return n > 0 ? 'is-pos' : 'is-neg';
 }
 
-function setDerivedCell(td, text, valueForTone = null) {
+function setDerivedCell(td, text, valueForTone = null, title = '') {
   if (!td) return;
   td.textContent = text == null ? '' : String(text);
+  if (title) td.setAttribute('title', title);
+  else td.removeAttribute('title');
   td.classList.remove('is-pos', 'is-neg', 'is-zero');
   if (valueForTone != null) td.classList.add(calorieToneClass(valueForTone));
 }
@@ -3064,7 +3071,7 @@ function applyBodyFatCalibration(root) {
     reading,
   });
   if (!cal) {
-    setStatus('ใส่ค่าเครื่อง 3–60% และมีเอว/สูงครบ', { forceToast: true, ms: 2200 });
+    setStatus('ใส่ค่าเครื่อง 3–60% และมีสะดือ/สูงครบ', { forceToast: true, ms: 2200 });
     return;
   }
   const est = normalizeBodyFatEst(sheet.bodyFatEst);
@@ -3299,9 +3306,14 @@ function paintCalorieTodayCard(rows, sheet) {
       if (!hasKcal) {
         els.calorieTodayRemainKcal.textContent = '—';
       } else if (kcalLeft < 0) {
-        els.calorieTodayRemainKcal.textContent = `เกิน ${Math.abs(kcalLeft).toLocaleString('th-TH')} แคล`;
+        const abs = Math.abs(kcalLeft);
+        const shown = formatCompactNumber(abs, { digits: 0, tight: abs >= 1000, group: abs < 1000 });
+        els.calorieTodayRemainKcal.textContent = `เกิน ${shown} แคล`;
+        els.calorieTodayRemainKcal.title = `เกิน ${formatTitleNumber(abs, { digits: 0 })} แคล`;
       } else {
-        els.calorieTodayRemainKcal.textContent = `${kcalLeft.toLocaleString('th-TH')} แคล`;
+        const shown = formatCompactNumber(kcalLeft, { digits: 0, tight: kcalLeft >= 1000, group: kcalLeft < 1000 });
+        els.calorieTodayRemainKcal.textContent = `${shown} แคล`;
+        els.calorieTodayRemainKcal.title = `${formatTitleNumber(kcalLeft, { digits: 0 })} แคล`;
       }
     }
     if (els.calorieTodayRemainProt) {
@@ -3351,10 +3363,16 @@ function paintCalorieTodayCard(rows, sheet) {
     } else {
       const cls = bal > 0 ? 'is-pos' : bal < 0 ? 'is-neg' : 'is-zero';
       els.calorieTodayBal.classList.add(cls);
-      els.calorieTodayBalValue.textContent = formatSigned(bal, 0);
+      els.calorieTodayBalValue.textContent = formatCompactSigned(bal, { digits: 0, tight: true });
+      els.calorieTodayBalValue.title = formatTitleNumber(bal, { digits: 0, signed: true });
       if (els.calorieTodayKgValue) {
-        els.calorieTodayKgValue.textContent =
-          blKg == null || !Number.isFinite(blKg) ? '' : `${formatSigned(blKg, 2)} กก`;
+        if (blKg == null || !Number.isFinite(blKg)) {
+          els.calorieTodayKgValue.textContent = '';
+          els.calorieTodayKgValue.removeAttribute('title');
+        } else {
+          els.calorieTodayKgValue.textContent = `${formatCompactSigned(blKg, { digits: 2, tight: Math.abs(blKg) >= 100 })} กก`;
+          els.calorieTodayKgValue.title = `${formatTitleNumber(blKg, { digits: 2, signed: true })} กก`;
+        }
       }
       if (els.calorieTodayBalMeta) {
         if (useGoal) {
@@ -3664,7 +3682,7 @@ function saveMeasureTimeOverlay() {
 const BODY_ENTRY_UNITS = { weight: 'กก.', waist: 'ซม.', bodyFat: '%', neck: 'ซม.' };
 const BODY_ENTRY_RANGES = {
   weight: { min: 20, max: 300, label: 'น้ำหนัก' },
-  waist: { min: 40, max: 200, label: 'รอบเอว' },
+  waist: { min: 40, max: 200, label: 'รอบสะดือ' },
   bodyFat: { min: 3, max: 60, label: 'ไขมัน' },
   neck: { min: 25, max: 80, label: 'รอบคอ' },
 };
@@ -3997,7 +4015,7 @@ function paintTodayBodyAvgs(sheet) {
     const arrow = waist7.arrow
       ? `<span class="ctc-avg-arrow ${escapeHtml(waist7.tone || '')}" aria-hidden="true">${escapeHtml(waist7.arrow)}</span>`
       : '';
-    bits.push(`เอว <b>${escapeHtml(waist7.display)}</b> ${arrow}`);
+    bits.push(`สะดือ <b>${escapeHtml(waist7.display)}</b> ${arrow}`);
   }
   if (!bits.length) {
     wrap.hidden = true;
@@ -4227,29 +4245,25 @@ function refreshCalorieDerived() {
       dateBtn.textContent = formatDateTableCell(row.date, prevRow?.date || '');
     }
     const cell = (tr, key) => tr?.querySelector(`[data-cal-derived="${key}"]`);
-    setDerivedCell(cell(trA, 'addCal'), m.addCal ?? '', null);
-    setDerivedCell(cell(trA, 'prot'), m.prot ?? '', null);
-    setDerivedCell(
-      cell(trA, 'pRm'),
-      m.pRm == null ? '' : formatSigned(m.pRm, 1),
-      m.pRm,
-    );
-    setDerivedCell(
-      cell(trA, 'balance'),
-      m.balance == null ? '' : formatSigned(m.balance, 0),
-      m.balance,
-    );
-    setDerivedCell(
-      cell(trA, 'blKg'),
-      m.blKg == null ? '' : formatSigned(m.blKg, 2),
-      m.blKg,
-    );
-    setDerivedCell(cell(trB, 'base'), formatBurnMusDisplay(m.base), null);
-    setDerivedCell(cell(trB, 'bsum'), formatBurnMusDisplay(m.bsum), null);
+    const add = formatDerivedDisplay(m.addCal, { digits: 0, unit: 'แคล' });
+    const prot = formatDerivedDisplay(m.prot, { digits: 0, unit: 'ก' });
+    const pRm = formatDerivedDisplay(m.pRm, { digits: 1, signed: true, unit: 'ก' });
+    const bal = formatDerivedDisplay(m.balance, { digits: 0, signed: true, unit: 'แคล' });
+    const blKg = formatDerivedDisplay(m.blKg, { digits: 2, signed: true, unit: 'กก' });
+    setDerivedCell(cell(trA, 'addCal'), add.text, null, add.title);
+    setDerivedCell(cell(trA, 'prot'), prot.text, null, prot.title);
+    setDerivedCell(cell(trA, 'pRm'), pRm.text, m.pRm, pRm.title);
+    setDerivedCell(cell(trA, 'balance'), bal.text, m.balance, bal.title);
+    setDerivedCell(cell(trA, 'blKg'), blKg.text, m.blKg, blKg.title);
+    const baseDisp = formatDerivedDisplay(m.base, { digits: 0, unit: 'แคล' });
+    const bsumDisp = formatDerivedDisplay(m.bsum, { digits: 0, unit: 'แคล' });
+    setDerivedCell(cell(trB, 'base'), formatBurnMusDisplay(m.base), null, baseDisp.title);
+    setDerivedCell(cell(trB, 'bsum'), formatBurnMusDisplay(m.bsum), null, bsumDisp.title);
     setDerivedCell(
       cell(trB, 'pctBl'),
       formatBurnMusDisplay(m.pctBl, { percent: true }),
       m.pctBl,
+      m.pctBl == null ? '' : formatTitleNumber(Number(m.pctBl), { digits: 0, unit: '%' }),
     );
     if (trB) {
       const noteTd = trB.querySelector('.cal-col-note');
@@ -15598,7 +15612,7 @@ async function init({ fromBoot = false } = {}) {
       const check = parseBodyMeasure(num, field === 'weight'
         ? { min: 20, max: 300, label: 'น้ำหนัก' }
         : field === 'waist'
-          ? { min: 40, max: 200, label: 'รอบเอว' }
+          ? { min: 40, max: 200, label: 'รอบสะดือ' }
           : field === 'neck'
             ? { min: 25, max: 80, label: 'รอบคอ' }
             : { min: 3, max: 60, label: 'ไขมัน' });
@@ -15616,7 +15630,7 @@ async function init({ fromBoot = false } = {}) {
     // Derived refresh is enough for body/burn — avoid full table rebuild flicker.
     const toast =
       field === 'weight' ? 'บันทึกน้ำหนักแล้ว'
-        : field === 'waist' ? 'บันทึกรอบเอวแล้ว'
+        : field === 'waist' ? 'บันทึกรอบสะดือแล้ว'
           : field === 'bodyFat' ? 'บันทึกไขมัน% แล้ว'
             : field === 'neck' ? 'บันทึกรอบคอแล้ว'
               : '';

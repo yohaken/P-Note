@@ -310,7 +310,7 @@ try {
   await openLogPane(page);
   await page.waitForTimeout(400);
 
-  assert(BUILD === '373', `build meta is 373 (got ${BUILD})`);
+  assert(BUILD === '374', `build meta is 374 (got ${BUILD})`);
 
   // Carried weight tile
   const weightTileClass = await page.locator('#ctc-tile-weight').getAttribute('class');
@@ -435,8 +435,9 @@ try {
       document.getElementById('calorie-today-card'),
       document.getElementById('calorie-topnav'),
     ].filter(Boolean);
-    const allowScroll = (el) => el.matches?.('[data-allow-x-scroll], .ctc-chips, .chips-x, .ctc-body-avgs, .ctc-meals, .ctn-actions')
-      || el.closest?.('[data-allow-x-scroll], .ctc-chips, .chips-x, .ctc-body-avgs, .ctc-meals, .ctn-actions');
+    // Build 374: .ctc-body-avgs must fit — no longer allowlisted. Keep meals/chips/dock.
+    const allowScroll = (el) => el.matches?.('.ctc-chips, .ctc-meals, .ctn-actions')
+      || el.closest?.('.ctc-chips, .ctc-meals, .ctn-actions');
     const tiny = [];
     for (const root of roots) {
       root.querySelectorAll('*').forEach((el) => {

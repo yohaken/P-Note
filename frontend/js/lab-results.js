@@ -9,15 +9,29 @@ import {
   LAB_MARKERS_MAX,
   listLiveEntriesForType,
   markerCat,
-} from './logbook.js?v=373';
+} from './logbook.js?v=374';
 import {
   formatThaiDate,
   labColumnContext,
   nextLabDue,
-} from './hormone-schedule.js?v=373';
-import { bodyMeasureInfo } from './measure-time.js?v=373';
+} from './hormone-schedule.js?v=374';
+import { bodyMeasureInfo } from './measure-time.js?v=374';
+import { formatCompactNumber, formatFullNumber } from './format-num.js?v=374';
 
 export const LAB_DISCLAIMER = 'ข้อมูลส่วนตัว ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์';
+
+/** Lab values keep their entered precision (0.45 ≠ 0.5); only ≥10k compacts. */
+const LAB_COMPACT_AT = 10000;
+
+/** Display-only lab cell number (no float residue; compact when very large). */
+function formatLabDisplay(raw) {
+  if (raw == null || raw === '') return '';
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return String(raw);
+  if (Math.abs(n) >= LAB_COMPACT_AT) return formatCompactNumber(n, { digits: 1, tight: true });
+  if (typeof raw === 'string') return raw.trim();
+  return formatFullNumber(n, { digits: 6 });
+}
 
 export const LAB_BANNED_PHRASES = [
   'ลดยา', 'เพิ่มยา', 'ปรับโดส', 'หยุดยา', 'เปลี่ยนโดส',
@@ -143,7 +157,9 @@ function formatDelta(delta, dir) {
   const arrow = dir === 'up' ? '▲' : '▼';
   if (delta == null || !Number.isFinite(delta)) return arrow;
   const abs = Math.abs(delta);
-  return `${arrow} ${abs}`;
+  return `${arrow} ${abs >= LAB_COMPACT_AT
+    ? formatCompactNumber(abs, { digits: 1, tight: true })
+    : formatFullNumber(abs, { digits: 6 })}`;
 }
 
 /**
@@ -212,7 +228,9 @@ export function buildLabTable(labType, lb, {
             entryId: e.id,
             d: e.d,
             raw: blank ? null : raw,
-            display: blank ? (calFallback != null ? String(calFallback) : '·') : String(raw),
+            display: blank
+              ? (calFallback != null ? formatLabDisplay(calFallback) : '·')
+              : formatLabDisplay(raw),
             blank,
             calFallback: calFallback != null,
             calFallbackAt,

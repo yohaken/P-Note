@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=373';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=374';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,19 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=373';
+} from './muscle-tree.js?v=374';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=373';
+} from './logbook.js?v=374';
 import {
   MEASURE_FIELDS,
   validMt,
   bodyMeasureInfo,
   formatMeasureAt,
   carryStampForField,
-} from './measure-time.js?v=373';
+} from './measure-time.js?v=374';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -40,9 +40,16 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=373';
+} from './body-stats.js?v=374';
+import {
+  formatCompactNumber,
+  formatCompactSigned,
+  formatFullNumber,
+  formatTitleNumber,
+} from './format-num.js?v=374';
 
 export { parseMealCell };
+export { formatCompactNumber, formatCompactSigned, formatFullNumber, formatTitleNumber };
 
 export const CALORIE_PAYLOAD_VERSION = 1;
 export const DEFAULT_PROTEIN_FACTOR = 1.5;
@@ -3197,11 +3204,7 @@ export function niceAxisScale(minV, maxV, { signed = false, tickTarget = 3, yFlo
 
 function formatAxisTick(v, digits = 0) {
   if (!Number.isFinite(v)) return '';
-  if (digits <= 0) {
-    const n = Math.round(v);
-    return Math.abs(n) >= 1000 ? `${round(n / 1000, 1)}k` : String(n);
-  }
-  return String(round(v, digits));
+  return formatCompactNumber(v, { digits, tight: true });
 }
 
 function shortDateTick(dateKey) {
@@ -3525,7 +3528,7 @@ export function renderSeriesChartSvg(
       .map((p) => {
         const x = xAt(p.i);
         const y = yAt(p.v);
-        const text = signed ? formatSigned(p.v, digits) : String(round(p.v, digits));
+        const text = signed ? formatSigned(p.v, digits) : formatCompactNumber(p.v, { digits, tight: Math.abs(p.v) >= 1000 });
         const above = y - 5;
         const yText = above < padT + 2 ? y + 9 : above;
         const anchor = p.i === 0 ? 'start' : p.i === n - 1 ? 'end' : 'middle';
@@ -3624,7 +3627,7 @@ function formatChsTip(wrap, p) {
   const digits = Number(wrap.getAttribute('data-chs-digits')) || 0;
   const signed = wrap.getAttribute('data-chs-signed') === '1';
   const unit = wrap.getAttribute('data-chs-unit') || '';
-  const val = signed ? formatSigned(p.v, digits) : String(round(p.v, digits));
+  const val = signed ? formatSigned(p.v, digits) : formatCompactNumber(p.v, { digits, tight: Math.abs(p.v) >= 1000 });
   const unitBit = unit ? ` ${unit}` : '';
   // Prefer short axis date (14/11) over raw ISO key (2026-11-14).
   const dateBit = p.t || (p.d ? shortDateTick(p.d) : '') || '';
@@ -3735,7 +3738,7 @@ function showChsScrub(wrap, clientX, clientY, { keepClass = true } = {}) {
   const digits = Number(wrap.getAttribute('data-chs-digits')) || 0;
   const signed = wrap.getAttribute('data-chs-signed') === '1';
   const xLabel = p.t || (p.d ? shortDateTick(p.d) : '') || String(p.i + 1);
-  const yLabel = signed ? formatSigned(p.v, digits) : String(round(p.v, digits));
+  const yLabel = signed ? formatSigned(p.v, digits) : formatCompactNumber(p.v, { digits, tight: Math.abs(p.v) >= 1000 });
 
   const xlabelT = cross.querySelector('.chs-chart-cross-xlabel-t');
   const xlabelBg = cross.querySelector('.chs-chart-cross-xlabel-bg');
@@ -4157,16 +4160,16 @@ export const HOME_PIN_IDS = [
   'ex-mus',
 ];
 const HOME_PIN_LABELS = {
-  'goal-waist': 'เป้าเอว',
+  'goal-waist': 'เป้าสะดือ',
   'goal-weight': 'เป้าน้ำหนัก',
   'card-body': 'ร่างกายล่าสุด',
   'card-bodyFatEst': 'ไขมันประมาณ',
   'card-bmi': 'BMI',
-  'card-whtr': 'WHtR เอว/สูง',
-  'card-waistZone': 'โซนรอบเอว',
+  'card-whtr': 'WHtR สะดือ/สูง',
+  'card-waistZone': 'โซนรอบสะดือ',
   'card-ideal': 'ช่วง กก. แนะนำ',
   'card-weekKg': 'แนวโน้มกก.',
-  'chart-waist': 'เอว',
+  'chart-waist': 'สะดือ',
   'chart-weight': 'น้ำหนัก',
   'chart-cal': 'แคล',
   'chart-prot': 'โปรตีน',
@@ -4311,7 +4314,7 @@ function chartCardHtml(
         ? last - lastRef
         : null;
     if (net == null) {
-      lastLabel = last == null ? '—' : String(round(last, digits));
+      lastLabel = last == null ? '—' : formatCompactNumber(last, { digits, tight: Math.abs(last) >= 1000 });
       toneVal = null;
     } else {
       const delta = round(net, digits);
@@ -4325,10 +4328,12 @@ function chartCardHtml(
         ? '—'
         : signed
           ? formatSigned(display, digits)
-          : String(round(display, digits));
+          : formatCompactNumber(display, { digits, tight: Math.abs(display) >= 1000 });
     if (display != null && displayRef != null && !refsAreFlatZero) {
       const delta = round(display - displayRef, digits);
-      const deltaWord = delta === 0 ? 'พอดีเป้า' : delta > 0 ? `+${delta}` : String(delta);
+      const deltaWord = delta === 0
+        ? 'พอดีเป้า'
+        : formatCompactSigned(delta, { digits, tight: Math.abs(delta) >= 1000 });
       lastLabel = compact ? `${lastLabel} ${deltaWord}` : `${lastLabel} · ${deltaWord}`;
     }
   }
@@ -4392,7 +4397,7 @@ export function renderHomePinCardHtml(pinId, snap) {
   if (id.startsWith('chart-')) {
     const dayCount = t.dayCount || snap.trendDays || 1;
     const map = {
-      'chart-waist': { title: 'เอว', values: t.waist, unit: 'ซม.', digits: 1 },
+      'chart-waist': { title: 'สะดือ', values: t.waist, unit: 'ซม.', digits: 1 },
       'chart-weight': { title: 'น้ำหนัก', values: t.weight, unit: 'กก.', digits: 1 },
       'chart-cal': { title: 'แคล', values: t.cal, unit: 'kcal', digits: 0, cumulative: true },
       'chart-prot': {
@@ -4472,7 +4477,7 @@ export function renderHomePinCardHtml(pinId, snap) {
   if (id === 'goal-waist' || id === 'goal-weight') {
     const isWaist = id === 'goal-waist';
     const html = renderGoalCardHtml(
-      isWaist ? 'เอว' : 'น้ำหนัก',
+      isWaist ? 'สะดือ' : 'น้ำหนัก',
       isWaist ? 'ซม.' : 'กก.',
       isWaist ? snap.goalWaist : snap.goalWeight,
       { primary: isWaist, hint: isWaist ? 'หัวใจหลัก' : 'กล้ามเนื้อทำให้น้ำหนักขึ้นได้' },
@@ -4497,11 +4502,11 @@ export function renderHomePinCardHtml(pinId, snap) {
     const ageV = snap.age ?? '—';
     const heightV = snap.heightCm ?? '—';
     const bmiV = snap.bmi == null ? '—' : snap.bmi;
-    const fullTitle = `ร่างกายล่าสุด · สูง ${heightV} ซม. · ${sexLabel} · อายุ ${ageV} · ${snap.weight ?? '—'} กก. · เอว ${waistV} ซม. · BMI ${bmiV}`;
+    const fullTitle = `ร่างกายล่าสุด · สูง ${heightV} ซม. · ${sexLabel} · อายุ ${ageV} · ${snap.weight ?? '—'} กก. · สะดือ ${waistV} ซม. · BMI ${bmiV}`;
     return `<article class="chs-card cd-pin-card is-pinnable is-compact" data-pin-id="${esc(id)}" title="${esc(fullTitle)}">
       <p class="cd-compact-line"><strong>ร่างกายล่าสุด</strong></p>
       <p class="cd-compact-line">สูง ${esc(heightV)} ซม. · ${esc(sexLabel)} · อายุ ${esc(ageV)} ป.</p>
-      <p class="cd-compact-line">${esc(snap.weight ?? '—')} กก. · เอว ${esc(waistV)} ซม. · BMI ${esc(bmiV)}</p>
+      <p class="cd-compact-line">${esc(snap.weight ?? '—')} กก. · สะดือ ${esc(waistV)} ซม. · BMI ${esc(bmiV)}</p>
     </article>`;
   }
   if (id === 'card-bodyFatEst') {
@@ -4526,7 +4531,7 @@ export function renderHomePinCardHtml(pinId, snap) {
   }
   if (id === 'card-waistZone') {
     return `<article class="chs-card cd-pin-card is-pinnable is-compact ${levelClass(snap.waistZone?.level)}" data-pin-id="${esc(id)}">
-      <p class="cd-compact-line"><strong>โซนเอว</strong> · ${esc(snap.waistZone?.label || '—')}</p>
+      <p class="cd-compact-line"><strong>โซนสะดือ</strong> · ${esc(snap.waistZone?.label || '—')}</p>
     </article>`;
   }
   if (id === 'card-ideal') {
@@ -4686,7 +4691,7 @@ function summarizeBodyGoals(goalWaist, goalWeight) {
       : aiming > 0
         ? `กำลังมุ่งไป ${aiming} ทิศ`
         : 'กำลังมุ่งไป';
-  return `${head} · ${bodyGoalAimLine('เอว', 'ซม.', goalWaist)} · ${bodyGoalAimLine('น้ำหนัก', 'กก.', goalWeight)}`;
+  return `${head} · ${bodyGoalAimLine('สะดือ', 'ซม.', goalWaist)} · ${bodyGoalAimLine('น้ำหนัก', 'กก.', goalWeight)}`;
 }
 
 /**
@@ -4753,10 +4758,12 @@ function renderBodyFatEstCardHtml(est, { expanded = false } = {}) {
       ? '—'
       : `${est.navyAdj}%${est.navyMult !== 1 ? ` · ×${est.navyMult}` : ''}`;
   const waistHint = est.waist == null
-    ? 'ยังไม่มีรอบเอว'
+    ? 'ยังไม่มีรอบสะดือ'
     : est.waistSource === 'avg7'
-      ? `เอวเฉลี่ย 7 วัน ${est.waist} ซม. (${est.waistN} ครั้ง)`
-      : `เอวล่าสุด ${est.waist} ซม.`;
+      ? `สะดือเฉลี่ย 7 วัน ${est.waist} ซม. (${est.waistN} ครั้ง)`
+      : `สะดือล่าสุด ${est.waist} ซม.`;
+  const rfmSiteNote = 'RFM ต้นฉบับวัดที่ขอบบนกระดูกสะโพก (iliac crest / NHANES); แอปใช้รอบสะดือตามที่ผู้ใช้วัด จึงอาจคลาดได้เล็กน้อย — สูตร Navy วัดที่สะดือโดยตรงจึงสอดคล้องกับวิธีวัดนี้มากกว่า';
+  const navySiteHint = 'วัดขวางสะดือตามสูตร Navy';
   const chart = renderSeriesChartSvg(est.trendRfm || [], {
     unit: '%',
     digits: 1,
@@ -4783,7 +4790,9 @@ function renderBodyFatEstCardHtml(est, { expanded = false } = {}) {
   return `<article class="chs-card chs-bf-card is-pinnable" data-pin-id="card-bodyFatEst">
     <h3>ไขมันประมาณ</h3>
     <p class="chs-bf-line"><span class="chs-bf-tag">RFM</span> <strong>${esc(rfmLine)}</strong>${est.rfmRaw != null ? ` <span class="chs-hint">(ดิบ ${esc(est.rfmRaw)}%)</span>` : ''}</p>
+    <p class="chs-hint chs-bf-site" data-bf-rfm-site="1">${esc(rfmSiteNote)}</p>
     <p class="chs-bf-line"><span class="chs-bf-tag">Navy</span> <strong>${esc(navyLine)}</strong>${est.navyRaw != null ? ` <span class="chs-hint">(ดิบ ${esc(est.navyRaw)}%)</span>` : ''}</p>
+    <p class="chs-hint chs-bf-site" data-bf-navy-site="1">${esc(navySiteHint)}</p>
     <p class="chs-hint">${esc(waistHint)}${est.neck != null ? ` · คอ ${esc(est.neck)} ซม.` : ''} · สูง ${esc(est.heightCm ?? '—')} ซม.</p>
     <p class="chs-hint chs-bf-note">${esc(est.note || 'ค่าประมาณ ±3–4%')} · ไม่ใช่การวินิจฉัยทางการแพทย์</p>
     <div class="chs-bf-mult" role="group" aria-label="ตัวคูณประมาณการ">
@@ -4819,11 +4828,11 @@ export function renderHealthSheetHtml(snap) {
         ? '0.5–0.6 — ควรลดไขมันช่วงกลางตัว'
         : snap.whtrLevel === 'high'
           ? '≥ 0.6 — เสี่ยงสูงขึ้น'
-          : 'เอว ÷ ส่วนสูง';
+          : 'สะดือ ÷ ส่วนสูง';
   const waistV = snap.waist == null ? '—' : snap.waist;
   const waistHint = snap.waistZone
-    ? `${snap.waistZone.label} (เกณฑ์เอเชีย ${snap.sex === 'female' ? 'หญิง ≥80' : 'ชาย ≥90'} ซม.)`
-    : 'ยังไม่มีรอบเอว';
+    ? `${snap.waistZone.label} · เกณฑ์เอเชีย ${snap.sex === 'female' ? 'หญิง ≥80' : 'ชาย ≥90'} ซม. (อ้างอิงรอบเอว)`
+    : 'ยังไม่มีรอบสะดือ';
   const idealV = snap.ideal
     ? `${snap.ideal.low}–${snap.ideal.high} กก.`
     : '—';
@@ -4864,7 +4873,7 @@ export function renderHealthSheetHtml(snap) {
         <p class="chs-section-sub">${esc(rangeLabel)} · กดค้างกล่องเพื่อส่งไปหน้าแรก</p>
       </header>
       <div class="chs-chart-grid">
-        ${chartCardHtml('เอว', t.waist, { unit: 'ซม.', digits: 1, pinId: 'chart-waist', labels: t.labels, dates: t.dates, dayCount: t.dayCount })}
+        ${chartCardHtml('สะดือ', t.waist, { unit: 'ซม.', digits: 1, pinId: 'chart-waist', labels: t.labels, dates: t.dates, dayCount: t.dayCount })}
         ${chartCardHtml('น้ำหนัก', t.weight, { unit: 'กก.', digits: 1, pinId: 'chart-weight', labels: t.labels, dates: t.dates, dayCount: t.dayCount })}
         ${chartCardHtml('แคล', t.cal, { unit: 'kcal', digits: 0, pinId: 'chart-cal', labels: t.labels, dates: t.dates, cumulative: true, dayCount: t.dayCount, avgHtml: calAvgHtml })}
         ${chartCardHtml('โปรตีน', t.prot, {
@@ -4916,7 +4925,7 @@ export function renderHealthSheetHtml(snap) {
     : '';
 
   const goalSummary = summarizeBodyGoals(snap.goalWaist, snap.goalWeight);
-  const goalWaistHtml = renderGoalCardHtml('เอว', 'ซม.', snap.goalWaist, {
+  const goalWaistHtml = renderGoalCardHtml('สะดือ', 'ซม.', snap.goalWaist, {
     primary: true,
     hint: 'หัวใจหลัก',
   })
@@ -4933,7 +4942,7 @@ export function renderHealthSheetHtml(snap) {
         <h3 class="chs-section-title">กำลังมุ่งไป</h3>
         <p class="chs-section-sub">${esc(goalSummary)}</p>
       </header>
-      <p class="chs-goals-lead">ทิศที่ตั้งใจทำให้ได้ · เอวเป็นหัวใจหลัก · น้ำหนักเป็นเป้าเสริม</p>
+      <p class="chs-goals-lead">ทิศที่ตั้งใจทำให้ได้ · สะดือเป็นหัวใจหลัก · น้ำหนักเป็นเป้าเสริม</p>
       <div class="chs-grid chs-goal-grid">
         ${goalWaistHtml}
         ${goalWeightHtml}
@@ -4957,7 +4966,7 @@ export function renderHealthSheetHtml(snap) {
       <article class="chs-card is-pinnable" data-pin-id="card-body">
         <h3>ร่างกายล่าสุด</h3>
         <p>สูง <strong>${esc(snap.heightCm ?? '—')}</strong> ซม. · ${esc(sexLabel)} · อายุ <strong>${esc(snap.age ?? '—')}</strong> ปี</p>
-        <p>น้ำหนัก <strong>${esc(snap.weight ?? '—')}</strong> กก. · เอว <strong>${esc(waistV)}</strong> ซม.</p>
+        <p>น้ำหนัก <strong>${esc(snap.weight ?? '—')}</strong> กก. · สะดือ <strong>${esc(waistV)}</strong> ซม.</p>
         <p>ไขมัน <strong>${esc(fatV)}</strong>% · คอ <strong>${esc(neckV)}</strong> ซม.</p>
         <div class="chs-body-avgs">
           <div class="chs-avg-toolbar">
@@ -4966,7 +4975,7 @@ export function renderHealthSheetHtml(snap) {
           </div>
           <p class="chs-avg-label">น้ำหนัก</p>
           ${renderAvgChipsHtml(roll.weight, { expanded, group: 'weight', showExpand: false })}
-          <p class="chs-avg-label">เอว</p>
+          <p class="chs-avg-label">สะดือ</p>
           ${renderAvgChipsHtml(roll.waist, { expanded, group: 'waist', showExpand: false })}
           <p class="chs-avg-label">ไขมัน%</p>
           ${renderAvgChipsHtml(roll.bodyFat, { expanded, group: 'bodyFat', showExpand: false })}
@@ -4980,12 +4989,12 @@ export function renderHealthSheetHtml(snap) {
         <p class="chs-hint">น้ำหนัก ÷ ส่วนสูง²</p>
       </article>
       <article class="chs-card is-pinnable ${levelClass(snap.whtrLevel)}" data-pin-id="card-whtr">
-        <h3>WHtR เอว/สูง</h3>
+        <h3>WHtR สะดือ/สูง</h3>
         <p class="chs-big">${esc(whtrV)}</p>
         <p class="chs-hint">${esc(whtrHint)}</p>
       </article>
       <article class="chs-card is-pinnable ${levelClass(snap.waistZone?.level)}" data-pin-id="card-waistZone">
-        <h3>โซนรอบเอว</h3>
+        <h3>โซนรอบสะดือ</h3>
         <p class="chs-big">${esc(snap.waistZone?.label || '—')}</p>
         <p class="chs-hint">${esc(waistHint)}</p>
       </article>
@@ -5700,16 +5709,31 @@ function pickMeta(local, remote) {
 
 export function formatSigned(n, digits = 0) {
   if (n == null || !Number.isFinite(n)) return '';
-  const v = round(n, digits);
-  if (v > 0) return `+${v}`;
-  return String(v);
+  return formatCompactSigned(n, { digits, tight: true });
 }
 
 /** Parentheses for mus / burn column so they read apart from meal-row metrics. */
 export function formatBurnMusDisplay(val, { percent = false } = {}) {
   if (val == null || val === '') return '';
-  const inner = percent ? `${val}%` : String(val);
-  return `(${inner})`;
+  const n = Number(val);
+  if (!Number.isFinite(n)) return '';
+  const body = percent
+    ? `${formatFullNumber(n, { digits: 0 })}%`
+    : formatCompactNumber(n, { digits: 0, tight: true });
+  return `(${body})`;
+}
+
+/** Display-only derived table cell text + full title (never for inputs). */
+export function formatDerivedDisplay(n, { digits = 0, signed = false, unit = '' } = {}) {
+  if (n == null || n === '' || !Number.isFinite(Number(n))) {
+    return { text: '', title: '' };
+  }
+  const v = Number(n);
+  const text = signed
+    ? formatCompactSigned(v, { digits, tight: true })
+    : formatCompactNumber(v, { digits, tight: true });
+  const title = formatTitleNumber(v, { digits, signed, unit: unit ? ` ${unit}` : '' });
+  return { text, title };
 }
 
 function toneClass(n) {
@@ -5726,11 +5750,33 @@ function esc(s) {
 }
 
 export function renderCalorieTotalsHtml(totals, { monthLabel = '', avg7 = null } = {}) {
+  const fmtTot = (n, digits = 0) => {
+    if (n == null || n === '' || !Number.isFinite(Number(n))) return { text: '—', title: '' };
+    const v = Number(n);
+    return {
+      text: formatCompactNumber(v, { digits, tight: true }),
+      title: formatTitleNumber(v, { digits }),
+    };
+  };
+  const balSigned = totals.balance == null || !Number.isFinite(Number(totals.balance))
+    ? { text: '—', title: '' }
+    : {
+      text: formatCompactSigned(Number(totals.balance), { digits: 0, tight: true }),
+      title: formatTitleNumber(Number(totals.balance), { digits: 0, signed: true }),
+    };
+  const bsum = fmtTot(totals.bsum, 0);
+  const days = fmtTot(totals.days, 0);
+  const a7 = avg7 == null || !Number.isFinite(Number(avg7))
+    ? { text: '—', title: 'ดุลเฉลี่ย/วัน · 7 วันล่าสุด' }
+    : {
+      text: formatCompactSigned(Number(avg7), { digits: 0, tight: true }),
+      title: `ดุลเฉลี่ย/วัน · 7 วันล่าสุด · ${formatTitleNumber(Number(avg7), { digits: 0, signed: true })}`,
+    };
   const items = [
-    ['บาลานซ์', totals.balance, toneClass(totals.balance)],
-    ['Σ', totals.bsum, null],
-    ['วัน', totals.days, null],
-    ['7วัน', avg7 == null ? null : formatSigned(avg7, 0), toneClass(avg7), 'ดุลเฉลี่ย/วัน · 7 วันล่าสุด'],
+    ['บาลานซ์', balSigned.text, toneClass(totals.balance), balSigned.title],
+    ['Σ', bsum.text, null, bsum.title],
+    ['วัน', days.text, null, days.title],
+    ['7วัน', a7.text, toneClass(avg7), a7.title],
   ];
   const month = monthLabel
     ? `<span class="ct-month">${esc(monthLabel)}</span>`
@@ -5768,13 +5814,13 @@ export function renderCalorieMealHeaderHtml(mealCols = MIN_MEAL_SLOTS) {
             <tr class="cal-head-a">
               <th class="cal-col-date" scope="col">วันที่</th>
               <th class="cal-col-day" scope="col">ว</th>
-              <th class="cal-col-body" scope="col">เอว</th>
-              <th class="cal-col-body" scope="col">กก</th>
-              <th class="cal-col-sum cal-col-add" scope="col">แคล</th>
-              <th class="cal-col-sum" scope="col">โปรตีน</th>
-              <th class="cal-col-sum" scope="col">โปร±</th>
-              <th class="cal-col-sum" scope="col">บาลานซ์</th>
-              <th class="cal-col-sum" scope="col">±กก</th>
+              <th class="cal-col-body" scope="col" title="รอบสะดือ ซม.">สะดือ<small class="cal-th-unit">ซม</small></th>
+              <th class="cal-col-body" scope="col" title="น้ำหนัก กก.">กก</th>
+              <th class="cal-col-sum cal-col-add" scope="col" title="แคลอรี่ กิน">แคล</th>
+              <th class="cal-col-sum" scope="col" title="โปรตีน กรัม">โปร<small class="cal-th-unit">ก</small></th>
+              <th class="cal-col-sum" scope="col" title="โปรตีน ± กรัม">โปร±</th>
+              <th class="cal-col-sum" scope="col" title="บาลานซ์ แคล">บาล</th>
+              <th class="cal-col-sum" scope="col" title="ดุลเป็นกก.">±กก</th>
             </tr>
             <tr class="cal-head-b">
               <th class="cal-col-burn" scope="col">เบิร์นกาย</th>
@@ -5800,7 +5846,7 @@ function calBodyCellHtml(row, field, id, cellTitle, pastLock) {
       title = `ยกมา · ${cellTitle}`;
     }
   }
-  const aria = field === 'waist' ? 'รอบเอว' : 'น้ำหนัก';
+  const aria = field === 'waist' ? 'รอบสะดือ' : 'น้ำหนัก';
   return `<span class="cal-body-wrap"><input class="cal-cell" data-cal-field="${field}" data-day-id="${id}" value="${row[field] ?? ''}" inputmode="decimal" aria-label="${aria}" title="${esc(title)}"${pastLock}><span class="${atClass}" aria-hidden="true">${esc(atLabel)}</span></span>`;
 }
 
@@ -5844,11 +5890,18 @@ export function renderCalorieRowsHtml(rows, todayKey = toDateKey(), mealCols = M
         <td class="cal-col-day">${esc(row.dayName)}</td>
         <td class="cal-col-body">${calBodyCellHtml(row, 'waist', id, cellTitle, pastLock)}</td>
         <td class="cal-col-body">${calBodyCellHtml(row, 'weight', id, cellTitle, pastLock)}</td>
-        <td class="cal-col-sum cal-col-add cal-derived" data-cal-derived="addCal">${m.addCal ?? ''}</td>
-        <td class="cal-col-sum cal-derived" data-cal-derived="prot">${m.prot ?? ''}</td>
-        <td class="cal-col-sum cal-derived ${toneClass(m.pRm)}" data-cal-derived="pRm">${m.pRm == null ? '' : formatSigned(m.pRm, 1)}</td>
-        <td class="cal-col-sum cal-derived ${toneClass(m.balance)}" data-cal-derived="balance">${m.balance == null ? '' : formatSigned(m.balance, 0)}</td>
-        <td class="cal-col-sum cal-derived ${toneClass(m.blKg)}" data-cal-derived="blKg">${m.blKg == null ? '' : formatSigned(m.blKg, 2)}</td>
+        ${(() => {
+          const add = formatDerivedDisplay(m.addCal, { digits: 0, unit: 'แคล' });
+          const prot = formatDerivedDisplay(m.prot, { digits: 0, unit: 'ก' });
+          const pRm = formatDerivedDisplay(m.pRm, { digits: 1, signed: true, unit: 'ก' });
+          const bal = formatDerivedDisplay(m.balance, { digits: 0, signed: true, unit: 'แคล' });
+          const blKg = formatDerivedDisplay(m.blKg, { digits: 2, signed: true, unit: 'กก' });
+          return `<td class="cal-col-sum cal-col-add cal-derived" data-cal-derived="addCal" title="${esc(add.title)}">${esc(add.text)}</td>
+        <td class="cal-col-sum cal-derived" data-cal-derived="prot" title="${esc(prot.title)}">${esc(prot.text)}</td>
+        <td class="cal-col-sum cal-derived ${toneClass(m.pRm)}" data-cal-derived="pRm" title="${esc(pRm.title)}">${esc(pRm.text)}</td>
+        <td class="cal-col-sum cal-derived ${toneClass(m.balance)}" data-cal-derived="balance" title="${esc(bal.title)}">${esc(bal.text)}</td>
+        <td class="cal-col-sum cal-derived ${toneClass(m.blKg)}" data-cal-derived="blKg" title="${esc(blKg.title)}">${esc(blKg.text)}</td>`;
+        })()}
       </tr>
       <tr class="cal-row cal-day-b${today}${past}" data-day-id="${id}" data-month="${month}" data-date="${esc(row.date)}">
         <td class="cal-col-burn">${musCellWrapHtml(row, id, musTitle)}</td>

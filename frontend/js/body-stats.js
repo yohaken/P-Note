@@ -180,10 +180,16 @@ export function averageInWindow(dayMeans, endKey, days) {
   return { avg, n, display: formatAvgDisplay(avg, n), values };
 }
 
-/** `90.8 · 4 ครั้ง` or `—` when n<2. */
+/** `90.8 · 4 ครั้ง` or `—` when n<2. Never emit float residue like 91.100000. */
 export function formatAvgDisplay(avg, n, digits = 1) {
   if (!Number.isFinite(avg) || n < 2) return '—';
-  return `${round(avg, digits)} · ${n} ครั้ง`;
+  const d = Math.max(0, Math.min(4, Math.floor(digits)));
+  const r = round(avg, d);
+  if (r == null) return '—';
+  const body = (d === 0 || Number.isInteger(r))
+    ? String(Math.round(r))
+    : r.toFixed(d).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  return `${body} · ${n} ครั้ง`;
 }
 
 /**

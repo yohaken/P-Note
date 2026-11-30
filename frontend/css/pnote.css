@@ -1,4 +1,4 @@
-/* แคลโน้ต — Build 373 tokens. :root = dark; body.light = light (default). */
+/* แคลโน้ต — Build 374 tokens. :root = dark; body.light = light (default). */
 :root {
   /* type */
   --fs-display: 34px; --lh-display: 40px;
@@ -6620,7 +6620,7 @@ body.calorie-only .dock-action-primary {
 }
 
 .cd-sub {
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
@@ -6723,7 +6723,7 @@ body.reordering-active {
 
 .cd-pin-card .chs-hint {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: var(--fs-meta);
   line-height: 1.3;
 }
 
@@ -6779,7 +6779,7 @@ body.reordering-active {
 }
 
 .cd-pin-card.is-compact .chs-compact-val .chs-chart-unit {
-  font-size: 0.58rem;
+  font-size: var(--fs-legal);
   margin-left: 0.08rem;
 }
 
@@ -6791,11 +6791,11 @@ body.reordering-active {
 }
 
 .cd-pin-card.is-compact .chs-chart-svg .chs-chart-tick-y {
-  font-size: 7px;
+  font-size: var(--fs-meta);
 }
 
 .cd-pin-card.is-compact .chs-chart-svg .chs-chart-tick-x {
-  font-size: 7px;
+  font-size: var(--fs-meta);
 }
 
 .cd-pin-card.is-compact .chs-chart-scale {
@@ -7369,7 +7369,7 @@ body.calorie-hormone-pane .calorie-muscle-sheet {
   border-radius: 999px;
   background: #c2410c;
   color: #fff;
-  font-size: 0.55rem;
+  font-size: var(--fs-meta);
   font-weight: 800;
   line-height: 16px;
   text-align: center;
@@ -7877,7 +7877,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-sub {
   margin: 0.15rem 0 0;
-  font-size: 0.68rem;
+  font-size: var(--fs-meta);
   color: var(--text-muted);
 }
 
@@ -7893,7 +7893,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-goals-lead {
   margin: 0 0 0.45rem;
-  font-size: 0.7rem;
+  font-size: var(--fs-meta);
   line-height: 1.35;
   color: var(--text-muted);
 }
@@ -7921,7 +7921,7 @@ body:not(.calorie-only) .cal-topnav {
   position: absolute;
   top: 0.4rem;
   right: 0.45rem;
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--accent, #4a7c59);
@@ -8002,7 +8002,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-goal-bar-label {
   flex: 0 0 auto;
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
   color: var(--text-muted);
   white-space: nowrap;
@@ -8027,17 +8027,11 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-range {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0.25rem;
   margin-top: 0.4rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden; /* Build 374: fit at 390 */
   padding-bottom: 0.1rem;
-  scrollbar-width: none;
-}
-
-.chs-range::-webkit-scrollbar {
-  display: none;
 }
 
 .chs-range-btn {
@@ -8048,9 +8042,10 @@ body:not(.calorie-only) .cal-topnav {
   background: #fff;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
-  padding: 0.22rem 0.55rem;
+  padding: 0.35rem 0.55rem;
+  min-height: 44px;
   cursor: pointer;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
@@ -8082,7 +8077,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-card h3 {
   margin: 0 0 0.2rem;
-  font-size: 0.62rem;
+  font-size: var(--fs-label-sm);
   font-weight: 800;
   color: var(--text-muted);
 }
@@ -8135,7 +8130,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-foot {
   margin: 0.55rem 0 0;
-  font-size: 0.62rem;
+  font-size: var(--fs-legal);
   color: var(--text-muted);
   line-height: 1.35;
 }
@@ -8364,7 +8359,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-section-sub {
   margin: 0.1rem 0 0;
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   color: var(--text-muted);
 }
 
@@ -8452,6 +8447,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-chart-wrap {
   position: relative;
+  overflow: visible;
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
@@ -8494,6 +8490,7 @@ body:not(.calorie-only) .cal-topnav {
   display: block;
   width: 100%;
   height: 96px;
+  overflow: visible;
   color: #0f766e;
   pointer-events: none;
   touch-action: pan-y;
@@ -8599,7 +8596,7 @@ body:not(.calorie-only) .cal-topnav {
 }
 
 .chs-chart-svg .chs-chart-val {
-  font-size: 7.5px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   fill: color-mix(in srgb, currentColor 72%, #57534e);
   paint-order: stroke fill;
@@ -8610,7 +8607,7 @@ body:not(.calorie-only) .cal-topnav {
 }
 
 .cd-pin-card.is-compact .chs-chart-svg .chs-chart-val {
-  font-size: 6.5px;
+  font-size: var(--fs-meta);
   stroke-width: 2px;
 }
 
@@ -8648,7 +8645,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-chart-svg .chs-chart-refline-label {
   fill: #c2410c;
-  font-size: 8px;
+  font-size: var(--fs-meta);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -8656,7 +8653,7 @@ body:not(.calorie-only) .cal-topnav {
 
 .chs-chart-svg.is-enlarged .chs-chart-refline-label,
 .chs-chart-overlay .chs-chart-refline-label {
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 
 body.light .chs-chart-svg .chs-chart-refline,
@@ -8689,7 +8686,7 @@ body.light .chs-chart-scale .chs-chart-ref-legend {
 
 .chs-chart-svg .chs-chart-tick {
   fill: var(--text-muted, #6b7280);
-  font-size: 8px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -8697,7 +8694,7 @@ body.light .chs-chart-scale .chs-chart-ref-legend {
 .chs-chart-svg.is-enlarged .chs-chart-tick,
 .chs-chart-overlay .chs-chart-tick {
   fill: color-mix(in srgb, var(--text, #1c1917) 72%, #57534e);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   font-weight: 750;
 }
 
@@ -8710,13 +8707,13 @@ body.light .chs-chart-scale .chs-chart-ref-legend {
 
 .chs-chart-svg .chs-chart-axis-label {
   fill: var(--text-muted, #6b7280);
-  font-size: 8px;
+  font-size: var(--fs-meta);
   font-weight: 800;
 }
 
 .chs-chart-svg.is-enlarged .chs-chart-axis-label,
 .chs-chart-overlay .chs-chart-axis-label {
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 
 .chs-chart-svg .chs-chart-empty-text {
@@ -8955,7 +8952,8 @@ body.chs-chart-overlay-open {
   white-space: nowrap;
 }
 
-@media (max-width: 360px) {
+/* Full-width charts at phone widths (390×844); 2-col only on wider panes */
+@media (max-width: 430px) {
   .chs-chart-grid {
     grid-template-columns: 1fr;
   }
@@ -9589,8 +9587,8 @@ body.chs-chart-overlay-open {
   width: 100%;
   max-width: 100%;
   table-layout: fixed;
-  font-size: 0.58rem;
-  line-height: 1.1;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
   font-variant-numeric: tabular-nums;
 }
 
@@ -9601,7 +9599,7 @@ body.chs-chart-overlay-open {
   border-left: none;
   border-top: none;
   padding: 0 0.02rem;
-  height: 1.2rem;
+  height: 1.35rem;
   white-space: nowrap;
   text-align: center;
   vertical-align: middle;
@@ -9615,21 +9613,29 @@ body.chs-chart-overlay-open {
   z-index: 3;
   background: var(--cal-tone-burn-wash);
   color: var(--cal-tone-burn-ink);
-  font-size: 0.5rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
   letter-spacing: 0;
-  height: 1.05rem;
+  height: 1.25rem;
   padding: 0 0.04rem;
 }
 
 .calorie-table thead tr.cal-head-b th {
-  top: 1.05rem;
+  top: 1.25rem;
   z-index: 3;
   background: var(--cal-tone-burn-head);
   color: var(--cal-tone-burn-ink);
-  font-size: 0.48rem;
-  height: 1rem;
+  font-size: var(--fs-meta);
+  height: 1.2rem;
   border-bottom: 1px solid color-mix(in srgb, var(--cal-tone-row-line) 75%, transparent);
+}
+
+.calorie-table .cal-th-unit {
+  display: block;
+  font-size: var(--fs-legal);
+  font-weight: 600;
+  opacity: 0.75;
+  line-height: 1;
 }
 
 /* Text accent only — no per-column color blocks */
@@ -9644,13 +9650,13 @@ body.chs-chart-overlay-open {
 
 /* colgroup — #/วันที่แคบ; คอลัมน์ 3–8 กว้าง (ใต้แถบมื้อ colspan6) */
 .calorie-table .cal-cg-n { width: 3%; }
-.calorie-table .cal-cg-date { width: 8.5%; }
-.calorie-table .cal-cg-mealband { width: 10.75%; }
-.calorie-table .cal-cg-tail { width: 5.5%; }
+.calorie-table .cal-cg-date { width: 9%; }
+.calorie-table .cal-cg-mealband { width: 10.5%; }
+.calorie-table .cal-cg-tail { width: 6%; }
 
 .calorie-table .cal-col-n {
   color: var(--text-muted);
-  font-size: 0.48rem;
+  font-size: var(--fs-meta);
 }
 
 .calorie-table .cal-col-date {
@@ -9659,7 +9665,7 @@ body.chs-chart-overlay-open {
 
 .calorie-table .cal-col-day {
   color: var(--text-muted);
-  font-size: 0.48rem;
+  font-size: var(--fs-meta);
 }
 
 .calorie-table .cal-col-sum {
@@ -9715,16 +9721,13 @@ body.chs-chart-overlay-open {
 
 .calorie-table .cal-exercise-fit {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.1rem;
   max-width: 100%;
   margin: 0 0 1px;
-  overflow-x: auto;
+  overflow-x: hidden; /* Build 374: fit at 390 */
   overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  touch-action: pan-x;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -9733,17 +9736,13 @@ body.chs-chart-overlay-open {
   opacity: 0.82;
 }
 
-.calorie-table .cal-exercise-fit::-webkit-scrollbar {
-  display: none;
-}
-
 .calorie-table .cal-exercise-fit.is-scrollable {
-  mask-image: linear-gradient(90deg, #000 86%, transparent);
+  mask-image: none;
 }
 
 .calorie-table .cal-exercise-chip {
   flex: 0 0 auto;
-  font-size: 0.48rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
   line-height: 1.15;
   color: color-mix(in srgb, var(--accent, #2d6a4f) 88%, #000);
@@ -9768,18 +9767,18 @@ body.chs-chart-overlay-open {
 
 .calorie-table .cal-burn-stack .cal-base-auto {
   display: block;
-  font-size: 0.5rem;
+  font-size: var(--fs-meta);
 }
 
 .calorie-table .cal-burn-stack-sub {
   display: flex;
   justify-content: center;
   gap: 0.15rem;
-  font-size: 0.45rem;
+  font-size: var(--fs-meta);
 }
 
 .calorie-table .cal-burn-stack-sub .cal-derived {
-  font-size: 0.45rem;
+  font-size: var(--fs-meta);
   padding: 0;
 }
 
@@ -9792,7 +9791,7 @@ body.chs-chart-overlay-open {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 0.62rem;
+  font-size: var(--fs-meta);
   font-weight: 600;
   text-align: center;
   padding: 0;
@@ -9812,7 +9811,7 @@ body.chs-chart-overlay-open {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   font-weight: 750;
   letter-spacing: -0.02em;
   padding: 0;
@@ -9845,7 +9844,7 @@ body.chs-chart-overlay-open {
 
 .calorie-table input.cal-cell-meal {
   font-weight: 500;
-  font-size: 0.52rem;
+  font-size: var(--fs-meta);
   letter-spacing: -0.02em;
   height: 1.2rem;
   min-width: 0;
@@ -9854,25 +9853,25 @@ body.chs-chart-overlay-open {
 
 .calorie-table input.cal-cell-meal::placeholder {
   color: color-mix(in srgb, var(--text-muted) 65%, transparent);
-  font-size: 0.45rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
 }
 
 .calorie-table .cal-col-body input.cal-cell,
 .calorie-table .cal-col-burn input.cal-cell {
-  font-size: 0.55rem;
+  font-size: var(--fs-meta);
 }
 
 .calorie-table input.cal-cell-note {
   text-align: left;
   font-weight: 500;
   min-width: 0;
-  font-size: 0.52rem;
+  font-size: var(--fs-meta);
 }
 
 .calorie-table .cal-derived {
   font-weight: 700;
-  font-size: 0.52rem;
+  font-size: var(--fs-meta);
   font-variant-numeric: tabular-nums;
   padding: 0 0.02rem;
   letter-spacing: -0.02em;
@@ -9907,7 +9906,7 @@ body.chs-chart-overlay-open {
   min-width: 1.1rem;
   width: auto;
   max-width: 2rem;
-  font-size: 0.55rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
   letter-spacing: -0.02em;
   padding: 0 !important;
@@ -9915,7 +9914,7 @@ body.chs-chart-overlay-open {
   color: var(--text);
 }
 .calorie-table .cal-col-sum {
-  font-size: 0.52rem;
+  font-size: var(--fs-meta);
 }
 
 /* Mus cell: group names + cardio −kcal; the transparent input on top keeps tap-to-edit. */
@@ -9948,14 +9947,14 @@ body.chs-chart-overlay-open {
   -webkit-line-clamp: 2;
   overflow: hidden;
   max-width: 100%;
-  font-size: 0.5rem;
+  font-size: var(--fs-meta);
   font-weight: 700;
   text-align: center;
   color: var(--text);
   word-break: keep-all;
 }
 .calorie-table .cal-mus-cut {
-  font-size: 0.5rem;
+  font-size: var(--fs-meta);
   font-weight: 800;
   color: #c2410c;
   font-variant-numeric: tabular-nums;
@@ -10028,7 +10027,7 @@ body.chs-chart-overlay-open {
 }
 
 .calorie-table tr.cal-table-more-hint span {
-  font-size: 0.58rem;
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--text-muted);
   opacity: 0.8;
@@ -10041,7 +10040,7 @@ body.chs-chart-overlay-open {
   height: 1.1rem;
   padding: 0 0.25rem;
   text-align: left;
-  font-size: 0.55rem;
+  font-size: var(--fs-meta);
   font-weight: 800;
   color: var(--cal-tone-burn-ink);
   background: var(--cal-tone-burn-head);
@@ -10124,7 +10123,7 @@ body.chs-chart-overlay-open {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: var(--fs-meta);
   cursor: pointer;
   padding: 0;
   line-height: 1;
@@ -12624,14 +12623,11 @@ body.light .bm-halo {
 }
 .xp-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.3rem;
-  overflow-x: auto;
+  overflow-x: hidden; /* Build 374: fit at 390 */
   flex-shrink: 0;
   padding-bottom: 0.1rem;
-  scrollbar-width: none;
-}
-.xp-chips::-webkit-scrollbar {
-  display: none;
 }
 .xp-chip {
   flex-shrink: 0;
@@ -13880,9 +13876,13 @@ body.light .bm-halo {
 }
 
 .hormone-chart-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden; /* Build 374: charts must fit at 390 */
   max-width: 100%;
+}
+.hormone-chart-scroll svg,
+.hormone-chart-scroll .chs-chart-svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .chs-chart-band {
@@ -14338,8 +14338,10 @@ body.light .bm-halo {
 .lab-table {
   border-collapse: separate;
   border-spacing: 0;
-  min-width: 100%;
-  font-size: 0.8rem;
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  font-size: var(--fs-meta);
 }
 .lab-table th,
 .lab-table td {
@@ -14353,20 +14355,28 @@ body.light .bm-halo {
   left: 0;
   z-index: 2;
   background: var(--bg, #e8f0ea);
-  width: 108px;
-  min-width: 108px;
-  max-width: 108px;
+  width: 72px;
+  min-width: 72px;
+  max-width: 72px;
   border-right: 1px solid var(--border, rgba(0, 0, 0, 0.1));
   text-align: left;
 }
 .lab-table thead th.lab-mk {
-  padding: 0 0.5rem;
-  font-size: 0.7rem;
+  padding: 0 0.25rem;
+  font-size: var(--fs-meta);
   color: var(--text-muted);
 }
+/* 6 default columns fit at 390; "older" columns scroll inside .lab-table-scroll. */
 .lab-table th.lab-col,
 .lab-table td.lab-cell {
-  min-width: 76px;
+  min-width: 48px;
+  width: auto;
+}
+.lab-table .lab-col-btn,
+.lab-table .lab-cell-btn {
+  min-width: 48px;
+  padding-left: 0.15rem;
+  padding-right: 0.15rem;
 }
 .lab-col-btn,
 .lab-cell-btn,
@@ -15101,27 +15111,34 @@ body.calorie-muscle-pane .ctn-actions .ctn-meal {
 
 .ctc-body-avgs {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   min-width: 0;
   min-height: 28px;
   padding: 0 4px;
-  font-size: var(--fs-label-sm);
-  line-height: var(--lh-label-sm);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
   color: var(--text-2);
   white-space: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow-x: hidden; /* Build 374: must fit at 390 — no scroll escape */
+  max-width: 100%;
 }
-.ctc-body-avgs::-webkit-scrollbar { display: none; }
 .ctc-body-avgs[hidden] { display: none !important; }
 .ctc-avg-line {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
+  min-width: 0;
   min-height: 36px;
   position: relative;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.ctc-avg-line > span {
+  min-width: 0;
+  flex: 0 1 auto;
 }
 .ctc-avg-line b { color: var(--text); }
 .ctc-avg-more {
@@ -15481,4 +15498,156 @@ body.calorie-only:not(.calorie-health-pane):not(.calorie-muscle-pane):not(.calor
 }
 body.calorie-muscle-pane #calorie-view {
   padding-bottom: calc(80px + 56px + 16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* —— Build 374 type floor (≥12 / legal 11) + fit-at-390 overrides —— */
+.calorie-table,
+.calorie-table th,
+.calorie-table td,
+.calorie-table .cal-derived,
+.calorie-table .cal-col-sum,
+.calorie-table .cal-col-day,
+.calorie-table .cal-col-n,
+.calorie-table input.cal-cell,
+.calorie-table .cal-date-btn,
+.calorie-table .cal-burn-stack .cal-base-auto,
+.calorie-table thead th,
+.calorie-table thead tr.cal-head-b th {
+  font-size: var(--fs-meta) !important;
+  line-height: var(--lh-meta);
+}
+.calorie-table .cal-th-unit,
+.calorie-table .cal-body-at,
+.calorie-table .cal-meal-at,
+.calorie-table .cal-burn-stack-sub,
+.calorie-table .cal-burn-stack-sub .cal-derived,
+.chs-chart-unit,
+.chs-bf-site,
+.chs-foot {
+  font-size: var(--fs-legal) !important;
+  line-height: var(--lh-legal);
+}
+.calorie-table .cal-body-at,
+.calorie-table .cal-meal-at {
+  height: auto;
+  min-height: 11px;
+}
+.calorie-table th,
+.calorie-table td {
+  height: auto;
+  min-height: 1.45rem;
+  overflow: hidden;
+}
+.calorie-table .cal-burn-stack-sub {
+  flex-wrap: wrap;
+  gap: 0 0.1rem;
+  max-width: 100%;
+}
+.chs-card h3,
+.chs-goal-role,
+.chs-section-sub,
+.chs-goals-lead,
+.chs-hint,
+.chs-goal-bar-label,
+.chs-sub,
+.cd-sub,
+.cd-range-sub,
+.cd-title,
+.cd-range-toggle,
+.chs-goal-now,
+.chs-goal-arrow,
+.chs-goal-target,
+.hormone-due-badge,
+.chs-avg-label,
+.chs-avg-win,
+.chs-avg-val,
+.chs-avg-expand,
+.chs-avg-chip,
+.chs-body-stats,
+.chs-body-stats strong,
+.chs-card p,
+.chs-card strong {
+  font-size: var(--fs-meta) !important;
+  line-height: var(--lh-meta);
+}
+.chs-bf-site {
+  margin: 0.15rem 0 0.35rem;
+}
+.chs-avg-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.55rem;
+}
+.ctc-avg-line > span {
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+}
+.chs-bf-tag,
+.chs-bf-cal-label,
+.chs-bf-cal-btn,
+.chs-bf-mult-field,
+.chs-bf-cal label,
+.chs-chart-card h3,
+.chs-chart-nudge,
+.chs-chart-last,
+.chs-compact-title,
+.chs-pose-label,
+.chs-pose-count,
+.chs-pose-burn,
+.chs-pose-row,
+.chs-pose-bars {
+  font-size: var(--fs-meta) !important;
+  line-height: var(--lh-meta);
+}
+/* Chart axis chrome — prefer meta 12px (full-width grid at ≤430 keeps rendered size ≥11) */
+.chs-chart-svg .chs-chart-tick,
+.chs-chart-svg .chs-chart-axis-label,
+.chs-chart-svg .chs-chart-val,
+.chs-chart-svg .chs-chart-refline-label,
+.chs-chart-scale,
+.chs-chart-scale span,
+.chs-chart-ref-legend {
+  font-size: var(--fs-meta) !important;
+  line-height: var(--lh-meta);
+}
+.calorie-table .cal-mus-groups {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.calorie-table thead tr.cal-head-b th.cal-col-burn {
+  padding: 0;
+  letter-spacing: -0.03em;
+}
+/* Averages wrap between items instead of clipping them. */
+.ctc-body-avgs {
+  overflow-x: visible;
+}
+.ctc-avg-line {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 0;
+}
+.ctc-avg-line > span {
+  flex: 0 0 auto;
+  overflow: visible;
+  white-space: nowrap;
+}
+.ctc-avg-more,
+.chs-range-btn {
+  min-width: 44px;
+}
+.lab-col-d,
+.lab-col-ctx,
+.lab-mk-unit,
+.lab-cell-sub,
+.lab-from-cal,
+.lab-cat-n,
+.lab-cat-toggle,
+.lab-summary-meta,
+.lab-summary-ctx {
+  font-size: var(--fs-meta);
+}
+.lab-summary-disc {
+  font-size: var(--fs-legal);
 }

@@ -3,9 +3,9 @@
  * (primary/secondary muscles), per-region recovery defaults and readiness math.
  * Pure data + string rendering; no DOM and no imports from muscle-tree.js.
  */
-import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=373';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=373';
-import { bodyMeasureInfo } from './measure-time.js?v=373';
+import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=374';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=374';
+import { bodyMeasureInfo } from './measure-time.js?v=374';
 
 export const MUSCLE_GROUPS = [
   { id: 'chest', name: 'อก' },
@@ -649,7 +649,8 @@ export function renderBodyPairHaloHtml(paint, { compact = false, halo = null } =
 
 function fmtStat(v, digits = 1) {
   if (!Number.isFinite(v)) return '—';
-  return Number.isInteger(v) ? String(v) : v.toFixed(digits);
+  if (Number.isInteger(v) || digits === 0) return String(Math.round(v));
+  return v.toFixed(digits).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
 }
 
 /**
@@ -685,12 +686,12 @@ export function renderBodyStatsHtml(s = {}) {
     chip('อายุ', fmtStat(s.age, 0), 'ปี', 'คิดจากวันเกิด ณ วันนี้'),
     chip('เพศ', sexLabel),
     chip('หนัก', fmtStat(s.weight), 'กก.', atDay(s.weightDay, 'weight', s.weightAt)),
-    chip('เอว', fmtStat(s.waist), 'ซม.', atDay(s.waistDay, 'waist', s.waistAt)),
+    chip('สะดือ', fmtStat(s.waist), 'ซม.', atDay(s.waistDay, 'waist', s.waistAt)),
     chip(m && !m.estimated && !s.fatAt ? 'ไขมัน (ตั้งค่า)' : 'ไขมัน', fatVal, '%', fatTip),
     chip('BMI', fmtStat(s.bmi)),
     chip('มวลไขมัน', m ? `${est}${fmtStat(m.fatKg)}` : '—', 'กก.'),
     chip('ไร้ไขมัน', m ? `${est}${fmtStat(m.ffm)}` : '—', 'กก.', 'มวลไร้ไขมัน (FFM/LBM)'),
-    chip('เอว/สูง', Number.isFinite(s.whtr) ? s.whtr.toFixed(2) : '—', '', 'WHtR · ควร < 0.5'),
+    chip('สะดือ/สูง', Number.isFinite(s.whtr) ? s.whtr.toFixed(2) : '—', '', 'WHtR · ควร < 0.5'),
   ].join('');
 }
 

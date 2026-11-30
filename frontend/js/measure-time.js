@@ -2,7 +2,7 @@
  * Display-only measurement times for day-row body fields (weight/waist/bodyFat/neck).
  * *Mt is the user-facing measured time; *At stays the LWW edit stamp.
  */
-import { stampMs, clampStampMs, nowMs } from './clock.js?v=373';
+import { stampMs, clampStampMs, nowMs } from './clock.js?v=374';
 
 export const MEASURE_FIELDS = ['weight', 'waist', 'bodyFat', 'neck'];
 export const MEASURE_MIN_MS = Date.UTC(2020, 0, 1);
@@ -139,7 +139,7 @@ export function carryStampForField(day, f, sentinel = '1970-01-01T00:00:00.001Z'
 
 export const MEASURE_FIELD_LABELS = {
   weight: 'น้ำหนัก',
-  waist: 'รอบเอว',
+  waist: 'รอบสะดือ',
   bodyFat: 'ไขมัน',
   neck: 'รอบคอ',
 };
