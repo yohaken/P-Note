@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=375';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=375';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=375';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=375';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=375';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=375';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=376';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=376';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=376';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=376';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=376';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=376';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=375';
+} from './auth.js?v=376';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=375';
+} from './notes.js?v=376';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -152,14 +152,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=375';
+} from './calorie.js?v=376';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=375';
+} from './measure-time.js?v=376';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -228,7 +228,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=375';
+} from './muscle-tree.js?v=376';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -239,7 +239,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=375';
+} from './muscle-photos.js?v=376';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -259,9 +259,9 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=375';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=375';
-import { mountDrumPicker } from './drum-picker.js?v=375';
+} from './muscle-map.js?v=376';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=376';
+import { mountDrumPicker } from './drum-picker.js?v=376';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -302,14 +302,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=375';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=375';
+} from './schedule.js?v=376';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=376';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=375';
+} from './app-icons.js?v=376';
 import {
   allIcons,
   bestIconForLabel,
@@ -318,28 +318,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=375';
+} from './icons.js?v=376';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=375';
+} from './files.js?v=376';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=375');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=376');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=375');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=376');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=375');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=376');
   return userContextModPromise;
 }
 
@@ -363,7 +363,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=375';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=376';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -374,11 +374,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=375';
-import { normalizeNotesData } from './notes.js?v=375';
-import { SaveManager } from './sync.js?v=375';
-import { emptyDeletions } from './deletions.js?v=375';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=375';
+} from './remote.js?v=376';
+import { normalizeNotesData } from './notes.js?v=376';
+import { SaveManager } from './sync.js?v=376';
+import { emptyDeletions } from './deletions.js?v=376';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=376';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -390,7 +390,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=375';
+} from './pending-writes.js?v=376';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -403,11 +403,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=375';
+} from './logbook.js?v=376';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=375';
+} from './hormone-schedule.js?v=376';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -416,12 +416,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=375';
+} from './hormone-view.js?v=376';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=375';
+} from './body-stats.js?v=376';
 
 const state = {
   notesData: {
@@ -5831,6 +5831,7 @@ function paintMuscleSheet() {
     );
     try { next?.focus({ preventScroll: true }); } catch { /* ignore */ }
   }
+  host.classList.toggle('is-managing', Boolean(els.muscleManageOverlay && !els.muscleManageOverlay.hidden));
   if (els.muscleManageOverlay && !els.muscleManageOverlay.hidden) {
     paintMuscleSettingsList();
   }
@@ -5846,39 +5847,40 @@ function fitMuscleScrollHeight() {
   const navH = nav ? nav.getBoundingClientRect().height : 0;
   const vh = window.visualViewport?.height || window.innerHeight;
   host.style.setProperty('--muscle-scroll-max', `${Math.max(220, Math.floor(vh - topH - navH - 14))}px`);
+  const fab = els.calorieFabMus;
+  const fabH = fab && fab.getClientRects().length ? fab.getBoundingClientRect().height : 0;
+  host.style.setProperty('--mt-fab-clear', `${Math.ceil(fabH ? fabH + 16 : 0)}px`);
+  const table = host.querySelector('.muscle-table');
+  host.classList.toggle('is-vscroll', Boolean(table && table.offsetHeight > host.clientHeight + 1));
 }
 
-/** Size sticky name column to labels, capped so the page never needs L/R scroll. */
+/** Sticky name block: 206px, wider only for a long name or pill, capped so ≥3 date columns stay in view. */
 function fitMuscleNameColumn(host) {
   const table = host?.querySelector?.('.muscle-table');
   if (!table) return;
-  let max = 0;
-  let thumbs = 0;
-  table.querySelectorAll('.mt-name-text').forEach((el) => {
-    const nameRow = el.closest('.mt-name-row');
-    // Reserve the real 📷 tap box (44px) + gap so the name never covers the icon.
-    const thumb = (nameRow?.querySelector('.mt-ex-thumb') ? 34 : 0) + (nameRow?.querySelector('.mt-photo-btn') ? 48 : 0);
-    thumbs = Math.max(thumbs, thumb);
-    max = Math.max(max, (el.scrollWidth || 0) + thumb);
-  });
-  const hostW = host.clientWidth || 320;
-  // Keep count col (~26px) + at least ~3 date cols visible inside the scrollport.
-  const roomCap = Math.max(80, hostW - 26 - 90);
-  const px = Math.max(80, Math.min(170 + thumbs, roomCap, Math.ceil(max + 14)));
-  table.style.setProperty('--mt-name-w', `${px}px`);
   fitMuscleRestColumn(table);
+  table.classList.add('is-measuring');
+  let need = 0;
+  table.querySelectorAll('tbody .mt-row-name').forEach((th) => {
+    const main = th.querySelector('.mt-row-main');
+    if (!main) return;
+    const lead = th.classList.contains('is-group') ? 8 + 20 + 6 : 34;
+    const side = th.querySelector('.mt-row-side')?.getBoundingClientRect().width || 0;
+    // Leaves keep the real 44px 📷 tap box beside the name.
+    const photo = th.querySelector('.mt-photo-btn') ? 44 + 2 : 0;
+    need = Math.max(need, lead + main.getBoundingClientRect().width + (side ? 6 + side : 4) + photo + 8);
+  });
+  table.classList.remove('is-measuring');
+  const col = table.querySelector('thead .mt-col-date')?.getBoundingClientRect().width || 30;
+  const roomCap = Math.max(160, (host.clientWidth || 320) - 3 * col - 8);
+  table.style.setProperty('--mt-name-w', `${Math.round(Math.min(roomCap, Math.max(206, need)))}px`);
 }
 
-/** Rest column = widest pill (number + label), not a fixed width. */
+/** Right zone of group rows = widest rest pill / cardio tag, so pills line up under พัก. */
 function fitMuscleRestColumn(table) {
-  table.classList.add('is-measuring-rest');
   let max = 0;
-  table.querySelectorAll('.mt-col-rest .mt-rest-val').forEach((el) => {
-    max = Math.max(max, el.getBoundingClientRect().width);
-  });
-  table.classList.remove('is-measuring-rest');
-  if (!max) return;
-  table.style.setProperty('--mt-rest-w', `${Math.ceil(Math.max(max + 6, 34))}px`);
+  table.querySelectorAll('.mt-row-side').forEach((el) => { max = Math.max(max, el.scrollWidth); });
+  if (max) table.style.setProperty('--mt-side-w', `${Math.ceil(max)}px`);
 }
 
 /** Table groups that can fold (roots with rows under them). */
@@ -7361,8 +7363,13 @@ function onMuscleScrollClick(e) {
     const id = nameBtn.dataset.nodeId;
     // Group name tap → expand / collapse. Rename/delete only in Settings.
     if (nameBtn.dataset.groupToggle === '1') {
+      const byKey = e.detail === 0;
       muscleSelectedId = id;
       onMuscleToggleGroup(id);
+      if (byKey) {
+        const next = els.muscleScroll?.querySelector?.(`.mt-name-btn[data-node-id="${CSS.escape(id)}"]`);
+        try { next?.focus({ preventScroll: true }); } catch { /* ignore */ }
+      }
       return;
     }
     muscleSelectedId = id;
@@ -7908,11 +7915,13 @@ function openMuscleManage() {
   if (sel) muscleManageOpen.add(sel.parentId || sel.id);
   paintMuscleSettingsList();
   els.muscleManageOverlay.hidden = false;
+  els.muscleScroll?.classList.add('is-managing');
 }
 
 function closeMuscleManage() {
   endMuscleDrag();
   if (els.muscleManageOverlay) els.muscleManageOverlay.hidden = true;
+  els.muscleScroll?.classList.remove('is-managing');
 }
 
 /* ---------- Body map (รูปกล้าม) ---------- */

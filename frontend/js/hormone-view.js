@@ -45,7 +45,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=375';
+} from './logbook.js?v=376';
 import {
   activeDoseMg,
   activePhase,
@@ -73,8 +73,8 @@ import {
   suggestSite,
   tickLabel,
   upsertPhaseInMed,
-} from './hormone-schedule.js?v=375';
-import { bodyMeasureInfo } from './measure-time.js?v=375';
+} from './hormone-schedule.js?v=376';
+import { bodyMeasureInfo } from './measure-time.js?v=376';
 import {
   buildLabTable,
   compareToPrevious,
@@ -82,9 +82,9 @@ import {
   LAB_DISCLAIMER,
   parseLabValue,
   suggestedLabResultDate,
-} from './lab-results.js?v=375';
-import { nowMs } from './clock.js?v=375';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=375';
+} from './lab-results.js?v=376';
+import { nowMs } from './clock.js?v=376';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=376';
 import {
   buildMonthModel,
   canShiftMonth,
@@ -93,8 +93,8 @@ import {
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=375';
-import { STORAGE_KEYS } from './config.js?v=375';
+} from './hormone-calendar.js?v=376';
+import { STORAGE_KEYS } from './config.js?v=376';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -102,7 +102,7 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=375';
+} from './note-notify.js?v=376';
 
 /** @type {null | {
  *   getLogbook: () => object,

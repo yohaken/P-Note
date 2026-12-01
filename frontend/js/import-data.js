@@ -1,14 +1,14 @@
-import { normalizeNotesData, stripInlineAttachmentsForCloud } from './notes.js?v=375';
-import { calorieDayFingerprint, isBlankPlaceholderDay, mergeCalorieByUpdatedAt, normalizeHomePins } from './calorie.js?v=375';
-import { compareStamp, newerStampIso } from './clock.js?v=375';
-import { muscleTreeNeedsPush } from './muscle-tree.js?v=375';
-import { logbookHasContent, logbookNeedsPush } from './logbook.js?v=375';
+import { normalizeNotesData, stripInlineAttachmentsForCloud } from './notes.js?v=376';
+import { calorieDayFingerprint, isBlankPlaceholderDay, mergeCalorieByUpdatedAt, normalizeHomePins } from './calorie.js?v=376';
+import { compareStamp, newerStampIso } from './clock.js?v=376';
+import { muscleTreeNeedsPush } from './muscle-tree.js?v=376';
+import { logbookHasContent, logbookNeedsPush } from './logbook.js?v=376';
 import {
   applyDeletionFilter,
   isEntityTombstoned,
   mergeDeletions,
   normalizeDeletions,
-} from './deletions.js?v=375';
+} from './deletions.js?v=376';
 
 const LEGACY_STORAGE_KEYS = [
   'pnote_local_data',

@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=375';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=375';
+} from './muscle-map.js?v=376';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=376';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -2079,23 +2079,42 @@ function daySummaryRowHtml(t, dates, todayKey, marks, cardioIds) {
     return `<td class="mt-cell mt-day-cell${dk === todayKey ? ' is-today' : ''}" data-date="${esc(dk)}"${any ? ' data-day-sum="1" title="แตะเพื่อดูวันนั้น"' : ''}>${shown}${more}${cardio}</td>`;
   }).join('');
   return `<tr class="mt-row mt-day-row">
-    <th class="mt-row-name is-parent mt-day-name" scope="row"><div class="mt-name-row"><span class="mt-name-text">เล่นหลัก</span></div></th>
-    <td class="mt-col-count mt-day-blank"></td>
-    <td class="mt-col-rest mt-day-blank"></td>
+    <th class="mt-row-name is-parent mt-day-name" scope="row"><span class="mt-day-label">เล่นหลัก</span><span class="mt-day-hint">แตะวันเพื่อดูสรุป</span></th>
     ${cells}
   </tr>`;
 }
 
-function regionRestCellHtml(t, regionIds, cls, id, restMap, anyRestMap) {
+let thSeg;
+/** Name as word spans with break points between Thai words only; one span when the name must not wrap. */
+function nameWordsHtml(name, { nowrap = false } = {}) {
+  const s = String(name || '');
+  if (nowrap) return `<span class="mt-w">${esc(s)}</span>`;
+  if (thSeg === undefined) {
+    thSeg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+  }
+  const parts = thSeg ? [...thSeg.segment(s)].map((p) => p.segment) : s.split(/(\s+)/);
+  return parts.filter(Boolean).map((p) => (/^\s+$/.test(p) ? ' ' : `<span class="mt-w">${esc(p)}</span>`)).join('<wbr>');
+}
+
+const MT_CHEV_SVG = '<svg class="mt-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** Rest pill for the merged name block. Returns { html, text } for markup + aria-label. */
+function regionRestPillHtml(t, regionIds, restMap, anyRestMap, { sm = false } = {}) {
+  const smCls = sm ? ' is-sm' : '';
   const best = leastRecovered(regionIds, restMap);
-  const base = `mt-col-rest${cls}`;
   if (!best) {
     const sec = leastRecovered(regionIds, anyRestMap);
-    if (!sec) return `<td class="${base} is-none" data-node-id="${esc(id)}" title="ยังไม่เคยโดน"><span class="mt-rest-val">–</span></td>`;
+    if (!sec) {
+      return {
+        html: `<span class="mt-rest-pill${smCls} is-none" title="ยังไม่เคยโดน"><b class="mt-rest-n">–</b><span class="mt-rest-lb">ยังไม่เคยโดน</span></span>`,
+        text: 'ยังไม่เคยโดน',
+      };
+    }
     const tip = `ยังไม่เคยเป็นกล้ามหลัก · โดนเป็นกล้ามรอง${sec.info.days === 0 ? 'วันนี้' : `เมื่อ ${sec.info.days} วันก่อน`}`;
-    return `<td class="${base} is-secondary" data-node-id="${esc(id)}" title="${esc(tip)}">
-      <span class="mt-rest-val"><b class="mt-rest-n">${sec.info.days}</b><span class="mt-rest-lb">โดนรอง</span></span>
-    </td>`;
+    return {
+      html: `<span class="mt-rest-pill${smCls} is-secondary" title="${esc(tip)}"><b class="mt-rest-n">${sec.info.days}</b><span class="mt-rest-lb">โดนรอง</span></span>`,
+      text: `โดนรอง ${sec.info.days} วันก่อน`,
+    };
   }
   const { info } = best;
   const step = restStep(t.restScale, info.days);
@@ -2105,12 +2124,59 @@ function regionRestCellHtml(t, regionIds, cls, id, restMap, anyRestMap) {
     + `${left == null ? '' : ` · ${left > 0 ? `อีก ${fmtRest(left)} วัน` : 'พักครบแล้ว'}`} · ${step.label}`;
   const fadeCls = step.fade > 0 ? ' is-fading' : '';
   const fadeStyle = step.fade > 0 ? ` style="--rest-fade:${Math.round(step.fade * 100)}%"` : '';
-  return `<td class="${base} rest-tone-${esc(step.tone)}${fadeCls}"${fadeStyle} data-node-id="${esc(id)}" title="${esc(tip)}">
-    <span class="mt-rest-val"><b class="mt-rest-n">${info.days}</b><span class="mt-rest-lb">${esc(step.label)}</span></span>
-  </td>`;
+  const text = info.days === 0
+    ? `พักมา 0 วัน เพิ่งเล่น`
+    : `พักมา ${info.days} วัน ${step.label}`;
+  return {
+    html: `<span class="mt-rest-pill${smCls} rest-tone-${esc(step.tone)}${fadeCls}"${fadeStyle} title="${esc(tip)}"><b class="mt-rest-n">${info.days}</b><span class="mt-rest-lb">${esc(step.label)}</span></span>`,
+    text,
+  };
 }
 
-function nameCellHtml({ id, name, cls, attrs = '', toggle = false, extra = '', photo = false, photoFilled = false }) {
+/**
+ * Merged sticky name block (Build 376).
+ * kind 'group': whole-block toggle button with chevron + rest/cardio side.
+ * kind 'leaf': name button + optional sibling photo button (unchanged photo markup).
+ */
+function nameCellHtml(opts) {
+  const {
+    id, name, cls = '', attrs = '', kind = 'leaf',
+    open = false, controls = [], count = 0, countUnit = 'วัน',
+    restPill = null, sideHtml = '',
+    photo = false, photoFilled = false, nowrap = false, last = false,
+  } = opts;
+  const words = nameWordsHtml(name, { nowrap });
+  const countLabel = countUnit === 'ครั้ง' || kind === 'group'
+    ? `รวม ${count} ${countUnit}`
+    : `${count} ${countUnit}`;
+  const metaCount = count > 0
+    ? (kind === 'group'
+      ? `<span class="mt-row-meta">${countLabel}</span>`
+      : `<span class="mt-row-count">${countLabel}</span>`)
+    : '';
+
+  if (kind === 'group') {
+    const canToggle = Boolean(opts.toggle);
+    const expanded = open ? 'true' : 'false';
+    const ariaControls = open && controls.length
+      ? ` aria-controls="${controls.map((c) => esc(`mtr-${c}`)).join(' ')}"`
+      : '';
+    const chevron = canToggle ? MT_CHEV_SVG : '';
+    const ariaExpanded = canToggle ? ` aria-expanded="${expanded}"` : '';
+    const side = sideHtml || (restPill ? restPill.html : '');
+    const ariaBits = [name];
+    if (restPill?.text) ariaBits.push(restPill.text);
+    if (count > 0) ariaBits.push(countLabel);
+    const toggleCls = canToggle ? ' is-group-toggle' : '';
+    return `<th class="mt-row-name${cls}" scope="row" data-node-id="${esc(id)}">
+  <button type="button" class="mt-name-btn${toggleCls}" data-node-id="${esc(id)}"${attrs}${ariaExpanded}${ariaControls}
+    aria-label="${esc(ariaBits.join(' · '))}">
+    ${chevron}<span class="mt-row-main"><span class="mt-name-text">${words}</span>${metaCount}</span>
+    <span class="mt-row-side">${side}</span>
+  </button>
+</th>`;
+  }
+
   // Muscle leaves always pass photo=true; photoFilled (GCS / notes / sets) only styles the button.
   const emptyCls = photo && !photoFilled ? ' is-empty' : '';
   const aria = photoFilled
@@ -2119,13 +2185,18 @@ function nameCellHtml({ id, name, cls, attrs = '', toggle = false, extra = '', p
   const photoBtn = photo
     ? `<button type="button" class="mt-photo-btn${emptyCls}" data-photo-row="${esc(id)}" aria-label="${esc(aria)}" title="${esc(aria)}">📷</button>`
     : '';
-  return `<th class="mt-row-name${cls}" scope="row" data-node-id="${esc(id)}">
-    <div class="mt-name-row">
-      <button type="button" class="mt-name-btn${toggle ? ' is-group-toggle' : ''}" data-node-id="${esc(id)}"${attrs}>
-        <span class="mt-name-text">${esc(name)}</span>${extra}
-      </button>${photoBtn}
-    </div>
-  </th>`;
+  const leafMeta = `<span class="mt-row-meta">${restPill ? restPill.html : ''}${metaCount}</span>`;
+  const ariaBits = [name];
+  if (restPill?.text) ariaBits.push(restPill.text);
+  if (count > 0) ariaBits.push(countLabel);
+  const lastCls = last ? ' is-last' : '';
+  return `<th class="mt-row-name${cls}${lastCls}" scope="row" data-node-id="${esc(id)}">
+  <div class="mt-name-row">
+    <button type="button" class="mt-name-btn" data-node-id="${esc(id)}"${attrs} aria-label="${esc(ariaBits.join(' · '))}">
+      <span class="mt-row-main"><span class="mt-name-text">${words}</span>${leafMeta}</span>
+    </button>${photoBtn}
+  </div>
+</th>`;
 }
 
 /** Cardio groups and moves: kcal burned per day (feeds the calorie balance). */
@@ -2133,6 +2204,7 @@ function cardioRowsHtml(t, dates, todayKey, { expandAll, expanded, selectedId })
   const rows = flattenMuscleRows(t);
   const cardioIds = new Set(cardioLeafIds(t));
   const sessions = (id) => Object.keys(t.cells).filter((k) => k.startsWith(`${id}|`) && t.cells[k] > 0).length;
+  const cardioLeaves = rows.filter((r) => r.leaf && cardioIds.has(r.id));
   return rows.map((r) => {
     if (regionOfLeaf(r.id) || isCustomGroupId(r.id) || isCustomMuscleId(r.id) || BEGINNER_GROUPS.some((g) => g.id === r.id)) return '';
     const isGroup = !r.leaf;
@@ -2147,8 +2219,11 @@ function cardioRowsHtml(t, dates, todayKey, { expandAll, expanded, selectedId })
     const attrs = toggle
       ? ` data-group-toggle="1" title="${open ? 'แตะเพื่อหุบ' : 'แตะเพื่อขยาย'}"`
       : ' title="คาดิโอ · ใส่ kcal ที่เบิร์นจริง · หักออกจากดุลแคลวันนั้น"';
-    const tag = r.depth === 0 ? '<span class="mt-cardio-tag">kcal · หักดุล</span>' : '';
-    const n = isGroup ? 0 : sessions(r.id);
+    const n = isGroup
+      ? (r.childIds || []).reduce((sum, id) => sum + sessions(id), 0)
+      : sessions(r.id);
+    const siblings = isGroup ? [] : cardioLeaves.filter((c) => c.parentId === r.parentId);
+    const last = !isGroup && siblings.length > 0 && siblings[siblings.length - 1].id === r.id;
     const cells = dates.map((dk) => {
       if (isGroup) {
         const cut = cardioKcalOn(t, r.childIds || [], dk);
@@ -2163,10 +2238,20 @@ function cardioRowsHtml(t, dates, todayKey, { expandAll, expanded, selectedId })
           data-node-id="${esc(r.id)}" data-date="${esc(dk)}">
       </td>`;
     }).join('');
-    return `<tr class="mt-row${cls}" data-node-id="${esc(r.id)}"${r.parentId ? ` data-parent-id="${esc(r.parentId)}"` : ''}>
-      ${nameCellHtml({ id: r.id, name: r.name, cls, attrs, toggle, extra: tag })}
-      <td class="mt-col-count${depthCls}${leafCls}${n ? ' is-filled' : ''}" data-node-id="${esc(r.id)}"${isGroup ? '' : ` title="เล่นไป ${n} ครั้ง"`}><span class="mt-count-val">${n || ''}</span></td>
-      <td class="mt-col-rest${depthCls}${leafCls}" data-node-id="${esc(r.id)}"></td>
+    const nameHtml = isGroup
+      ? nameCellHtml({
+        id: r.id, name: r.name, cls, attrs, kind: 'group', toggle, open, nowrap: true,
+        controls: (r.childIds || []).map((id) => id),
+        count: n, countUnit: 'ครั้ง',
+        sideHtml: '<span class="mt-cardio-tag">kcal · หักดุล</span>',
+      })
+      : nameCellHtml({
+        id: r.id, name: r.name, cls, attrs, kind: 'leaf',
+        count: n, countUnit: 'ครั้ง', last,
+      });
+    const trId = isGroup ? '' : ` id="mtr-${esc(r.id)}"`;
+    return `<tr class="mt-row${cls}"${trId} data-node-id="${esc(r.id)}"${r.parentId ? ` data-parent-id="${esc(r.parentId)}"` : ''}>
+      ${nameHtml}
       ${cells}
     </tr>`;
   }).join('');
@@ -2210,11 +2295,13 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     .join('');
 
   const groupRow = (g, open) => {
-    const toggle = !expandAll;
+    const toggle = !expandAll && g.keys.length > 0;
     const sel = g.id === selectedId ? ' is-selected' : '';
     const cls = ` is-parent is-group${sel}${open ? ' is-open' : ''}`;
     const attrs = toggle ? ` data-group-toggle="1" title="${open ? 'แตะเพื่อหุบ' : 'แตะเพื่อขยายเป็นกล้ามย่อย'}"` : '';
     const count = mainDays(g.keys);
+    const restPill = regionRestPillHtml(t, g.keys, restMap, anyRestMap);
+    const controls = g.keys.map((rid) => keyRowId(rid));
     const cells = dates.map((dk) => {
       const n = g.keys.filter((rid) => marks.get(rid)?.get(dk) === MARK_MAIN).length;
       const sec = !n && g.keys.some((rid) => marks.get(rid)?.get(dk) === MARK_SECONDARY);
@@ -2222,14 +2309,15 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
       return `<td class="mt-cell is-sum${dk === todayKey ? ' is-today' : ''}${n || sec ? ' is-hit' : ''}" data-date="${esc(dk)}"${n || sec ? ` data-mv-group="${esc(g.id)}"` : ''}>${html}</td>`;
     }).join('');
     return `<tr class="mt-row${cls}" data-node-id="${esc(g.id)}">
-      ${nameCellHtml({ id: g.id, name: g.name, cls, attrs, toggle })}
-      <td class="mt-col-count is-parent is-group${count ? ' is-filled' : ''}" data-node-id="${esc(g.id)}" title="วันที่มีกล้ามในกลุ่มนี้เป็นกล้ามหลัก ${count} วัน"><span class="mt-count-val">${count || ''}</span></td>
-      ${regionRestCellHtml(t, g.keys, ' is-parent is-group', g.id, restMap, anyRestMap)}
+      ${nameCellHtml({
+        id: g.id, name: g.name, cls, attrs, kind: 'group', toggle, open, controls,
+        count, restPill,
+      })}
       ${cells}
     </tr>`;
   };
 
-  const muscleRow = (g, rid, solo = false) => {
+  const muscleRow = (g, rid, solo = false, last = false) => {
     const id = keyRowId(rid);
     const region = !isCustomMuscleId(rid);
     const name = regionLabel(t, rid);
@@ -2237,6 +2325,7 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     const pos = solo ? ' is-parent is-solo' : ' is-child';
     const cls = `${pos} is-leaf${sel}`;
     const count = mainDays([rid]);
+    const restPill = regionRestPillHtml(t, [rid], restMap, anyRestMap, { sm: true });
     const cells = dates.map((dk) => {
       const v = marks.get(rid)?.get(dk) || 0;
       const state = v === MARK_MAIN ? ' is-main' : v === MARK_SECONDARY ? ' is-sec' : '';
@@ -2269,10 +2358,12 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     }).join('');
     // Always show 📷 on muscle leaves (fixed r-* and custom um-*); style only depends on content.
     const photoFilled = photoRows.has(id) || noteRows.has(id) || setsRows.has(id);
-    return `<tr class="mt-row${cls}" data-node-id="${esc(id)}"${solo ? '' : ` data-parent-id="${esc(g.id)}"`}>
-      ${nameCellHtml({ id, name, cls, photo: true, photoFilled, attrs: region ? ` data-muscle-region="${esc(rid)}" title="แตะเพื่อดูท่าไกด์และตั้งวันพัก"` : ' title="กล้ามที่เพิ่มเอง · แก้ชื่อ/ลบ ที่ปุ่มจัดการ"' })}
-      <td class="mt-col-count${pos} is-leaf${count ? ' is-filled' : ''}" data-node-id="${esc(id)}" title="เป็นกล้ามหลัก ${count} วัน"><span class="mt-count-val">${count || ''}</span></td>
-      ${regionRestCellHtml(t, [rid], `${pos} is-leaf`, id, restMap, anyRestMap)}
+    const trId = solo ? '' : ` id="mtr-${esc(id)}"`;
+    return `<tr class="mt-row${cls}"${trId} data-node-id="${esc(id)}"${solo ? '' : ` data-parent-id="${esc(g.id)}"`}>
+      ${nameCellHtml({
+        id, name, cls, kind: 'leaf', photo: true, photoFilled, count, restPill, last: !solo && last,
+        attrs: region ? ` data-muscle-region="${esc(rid)}" title="แตะเพื่อดูท่าไกด์และตั้งวันพัก"` : ' title="กล้ามที่เพิ่มเอง · แก้ชื่อ/ลบ ที่ปุ่มจัดการ"',
+      })}
       ${cells}
     </tr>`;
   };
@@ -2280,16 +2371,16 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
   const body = tableGroups(t).map((g) => {
     if (g.solo) return muscleRow(g, g.keys[0], true);
     const open = expandAll || expanded.has(g.id);
-    return groupRow(g, open) + (open ? g.keys.map((rid) => muscleRow(g, rid)).join('') : '');
+    return groupRow(g, open) + (open
+      ? g.keys.map((rid, i) => muscleRow(g, rid, false, i === g.keys.length - 1)).join('')
+      : '');
   }).join('');
   const cardio = cardioRowsHtml(t, dates, todayKey, { expandAll, expanded, selectedId });
 
   return `<table class="muscle-table is-muscle-view" id="muscle-table" aria-label="ตารางกล้ามเนื้อรายวัน">
     <thead>
       <tr>
-        <th class="mt-corner" scope="col">กล้ามเนื้อ</th>
-        <th class="mt-col-count-head" scope="col" title="จำนวนวันที่เป็นกล้ามหลัก">วัน</th>
-        <th class="mt-col-rest-head" scope="col" title="พักมากี่วันแล้ว นับเฉพาะตอนเป็นกล้ามหลัก (กลุ่ม = กล้ามที่ยังล้าที่สุด)">พัก</th>
+        <th class="mt-corner" scope="col"><b>กล้ามเนื้อ <span>· รวมวัน</span></b><span>พัก</span></th>
         ${headDates}
       </tr>
     </thead>

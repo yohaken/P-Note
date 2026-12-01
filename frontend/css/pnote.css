@@ -11294,7 +11294,6 @@ body.calorie-muscle-pane #calorie-view {
 }
 
 .muscle-table {
-  --mt-name-w: 7.25rem;
   border-collapse: separate;
   border-spacing: 0;
   width: max-content;
@@ -11324,58 +11323,11 @@ body.calorie-muscle-pane #calorie-view {
   height: 2.15rem;
 }
 
-.muscle-table .mt-corner {
-  left: 0;
-  z-index: 5;
-  min-width: var(--mt-name-w);
-  width: var(--mt-name-w);
-  max-width: var(--mt-name-w);
-  padding: 0.2rem 0.35rem;
-  text-align: left;
-  font-size: 0.62rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
 
-.muscle-table .mt-col-count-head,
-.muscle-table .mt-col-count {
-  position: sticky;
-  left: var(--mt-name-w);
-  z-index: 2;
-  min-width: 2.1rem;
-  width: 2.1rem;
-  max-width: 2.1rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  background: var(--surface);
-  box-shadow: 1px 0 0 var(--border);
-  font-weight: 750;
-  color: var(--text-muted);
-}
 
-.muscle-table thead .mt-col-count-head {
-  z-index: 5;
-  top: 0;
-  font-size: 0.58rem;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-  padding: 0.12rem 0.05rem;
-}
 
-.muscle-table .mt-col-count.is-parent {
-  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
-  font-weight: 800;
-}
 
-.muscle-table .mt-col-count.is-filled {
-  color: var(--text);
-}
 
-.muscle-table .mt-count-val {
-  display: block;
-  font-size: 0.72rem;
-  line-height: 1.7rem;
-}
 
 .muscle-table .mt-col-date {
   min-width: 2.35rem;
@@ -11402,47 +11354,11 @@ body.calorie-muscle-pane #calorie-view {
   color: var(--text);
 }
 
-.muscle-table .mt-row-name {
-  position: sticky;
-  left: 0;
-  z-index: 2;
-  min-width: var(--mt-name-w);
-  width: var(--mt-name-w);
-  max-width: var(--mt-name-w);
-  background: var(--surface);
-  box-shadow: none;
-  text-align: left;
-  font-weight: 650;
-}
 
-.muscle-table thead .mt-corner {
-  z-index: 6;
-}
 
-.muscle-table .mt-row-name.is-parent {
-  font-weight: 800;
-  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
-}
 
-.muscle-table .mt-row-name.is-child .mt-name-text {
-  font-weight: 600;
-  color: var(--text);
-}
 
-.muscle-table .mt-row-name.is-selected,
-.muscle-table tr.is-selected .mt-row-name {
-  outline: 1.5px solid color-mix(in srgb, #16a34a 55%, var(--border));
-  outline-offset: -1.5px;
-}
 
-.mt-name-row {
-  display: flex;
-  align-items: center;
-  gap: 0.1rem;
-  min-height: 1.7rem;
-  padding-right: 0.15rem;
-  box-sizing: border-box;
-}
 
 .muscle-settings-list {
   position: relative;
@@ -11707,74 +11623,11 @@ body.muscle-dragging * {
   color: var(--text);
 }
 
-.mt-name-btn {
-  appearance: none;
-  display: flex;
-  align-items: center;
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 44px;
-  margin: 0;
-  padding: 0.28rem 0.1rem 0.28rem 0.05rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
 
-.mt-name-text {
-  display: block;
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-  word-break: break-word;
-  line-height: 1.25;
-  font-size: 0.72rem;
-}
 
-.mt-name-btn.is-group-toggle .mt-name-text::before {
-  content: '▸';
-  display: inline-block;
-  width: 1em;
-  font-size: 0.95em;
-  color: var(--text-muted);
-}
-.mt-row.is-open .mt-name-btn.is-group-toggle .mt-name-text::before {
-  content: '▾';
-}
 
-.mt-del-btn {
-  appearance: none;
-  position: absolute;
-  right: 0.05rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1.05rem;
-  height: 1.05rem;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0.35;
-  -webkit-tap-highlight-color: transparent;
-}
 
-.muscle-table .mt-row-name:hover .mt-del-btn,
-.muscle-table .mt-row-name:focus-within .mt-del-btn,
-.muscle-table .mt-row-name.is-selected .mt-del-btn {
-  opacity: 0.85;
-}
 
-.mt-del-btn:active {
-  color: #b91c1c;
-  background: color-mix(in srgb, #b91c1c 12%, transparent);
-}
 
 .muscle-table .mt-cell {
   min-width: 2.35rem;
@@ -11844,12 +11697,6 @@ body.muscle-dragging * {
   font-size: 0.62rem;
   line-height: 1.1;
 }
-.muscle-table .mt-col-count-head,
-.muscle-table .mt-col-count {
-  min-width: 1.6rem;
-  width: 1.6rem;
-  max-width: 1.6rem;
-}
 .muscle-table .mt-cell {
   height: auto;
   padding: 0.25rem 0;
@@ -11864,118 +11711,7 @@ body.muscle-dragging * {
   padding: 0;
   font-size: 0.66rem;
 }
-.muscle-table .mt-count-val {
-  font-size: 0.66rem;
-  line-height: 1.3rem;
-}
-.muscle-table .mt-name-row {
-  min-height: 1.3rem;
-}
-.muscle-table .mt-name-btn {
-  padding: 0.1rem 0.1rem 0.1rem 0.05rem;
-}
-.muscle-table .mt-name-text {
-  font-size: 0.68rem;
-  line-height: 1.15;
-}
-.muscle-table .mt-row-name.is-child .mt-name-btn {
-  padding-left: 0.45rem;
-}
-.muscle-table tr.is-group .mt-cell {
-  flex: 0 0 auto;
-  appearance: none;
-  border: 0;
-  margin: 0 0 0 auto;
-  min-width: 0.95rem;
-  height: 0.95rem;
-  padding: 0 0.2rem;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.6rem;
-  font-weight: 800;
-  line-height: 0.95rem;
-  text-align: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.muscle-table tr.is-group .mt-name-row {
-  height: 1.05rem;
-  min-height: 1.05rem;
-}
-.muscle-table tr.is-group .mt-count-val {
-  line-height: 1.05rem;
-}
-.muscle-table tr.is-group .mt-name-text {
-  font-size: 0.62rem;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-}
 
-/* พัก: days since last trained, sticky next to ครั้ง */
-.muscle-table .mt-col-rest-head,
-.muscle-table .mt-col-rest {
-  position: sticky;
-  left: calc(var(--mt-name-w) + 1.6rem);
-  z-index: 2;
-  min-width: var(--mt-rest-w, 4.9rem);
-  width: var(--mt-rest-w, 4.9rem);
-  max-width: var(--mt-rest-w, 4.9rem);
-  padding: 0 0.12rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  background: var(--surface);
-  box-shadow: 1px 0 0 var(--border);
-}
-.muscle-table thead .mt-col-rest-head {
-  z-index: 5;
-  top: 0;
-  font-size: 0.58rem;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-}
-.muscle-table .mt-col-rest.is-parent {
-  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
-}
-.muscle-table .mt-rest-val {
-  display: block;
-  margin: 0.12rem 0;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  font-weight: 800;
-  line-height: 1.05rem;
-  color: var(--mt-rest-fg, var(--text-muted));
-  background: var(--mt-rest-bg, transparent);
-}
-.muscle-table .mt-col-rest .mt-rest-val {
-  display: flex;
-  align-items: baseline;
-  gap: 0.2rem;
-  padding: 0 0.35rem;
-  text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.muscle-table.is-measuring-rest .mt-col-rest .mt-rest-val {
-  display: inline-flex;
-  overflow: visible;
-}
-.muscle-table.is-measuring-rest .mt-rest-lb {
-  overflow: visible;
-}
-.muscle-table .mt-rest-n {
-  flex: 0 0 auto;
-  font-weight: 850;
-}
-.muscle-table .mt-rest-lb {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.56rem;
-  font-weight: 700;
-}
-.muscle-table .mt-col-rest.is-none .mt-rest-val {
-  justify-content: center;
-}
 .muscle-table .mt-dose {
   display: block;
   font-size: 0.6rem;
@@ -11994,24 +11730,10 @@ body.muscle-dragging * {
   opacity: 0.55;
   font-size: 0.8rem;
 }
-.muscle-table .mt-col-rest.is-secondary {
-  --mt-rest-fg: var(--text-muted);
-  --mt-rest-bg: color-mix(in srgb, #94a3b8 18%, transparent);
-}
-.muscle-table .mt-col-rest.is-secondary .mt-rest-val {
-  background: var(--mt-rest-bg);
-  color: var(--mt-rest-fg);
-  font-weight: 650;
-}
 /* Top "เล่นหลัก" row: the day's main muscle groups */
 .muscle-table tr.mt-day-row > * {
   background: color-mix(in srgb, var(--accent) 5%, var(--surface, var(--bg)));
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-}
-.muscle-table .mt-day-name .mt-name-text {
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--accent);
 }
 .muscle-table .mt-day-cell {
   vertical-align: top;
@@ -12042,23 +11764,9 @@ body.muscle-dragging * {
 .muscle-table .mt-day-cardio {
   color: color-mix(in srgb, #ea580c 78%, var(--text));
 }
-.muscle-table tr.is-group .mt-rest-val {
-  margin: 0.05rem 0;
-  line-height: 0.9rem;
-  font-size: 0.6rem;
-}
-/* 7+: blend the tone toward gray as rest days pile up */
-.muscle-table .mt-col-rest.is-fading .mt-rest-val {
-  background: color-mix(in srgb, #64748b var(--rest-fade), var(--mt-rest-bg));
-  color: color-mix(in srgb, #fff var(--rest-fade), var(--mt-rest-fg));
-}
 .muscle-rest-legend .mrl-chip.is-fade,
 .rest-edit-tone.is-fade {
   background: linear-gradient(90deg, var(--mt-rest-bg) 35%, #64748b);
-}
-.muscle-table .mt-col-rest.is-none .mt-rest-val {
-  opacity: 0.45;
-  font-weight: 600;
 }
 /* Rest tones (shared by table badge, legend chip, editor swatch) */
 .rest-tone-red {
@@ -12515,15 +12223,9 @@ body.light .bm-halo {
   color: var(--text-muted);
 }
 
-/* Cardio = real kcal burned → cuts the day's calorie balance (orange burn tone) */
-.muscle-table tr.is-cardio .mt-row-name,
-.muscle-table tr.is-cardio .mt-col-count,
-.muscle-table tr.is-cardio .mt-col-rest {
+/* Cardio row tint (name block only; count/rest cols removed in 376) */
+.muscle-table tr.is-cardio .mt-row-name {
   background: color-mix(in srgb, #ea580c 10%, var(--surface));
-}
-.muscle-table tr.is-cardio .mt-name-text {
-  color: #c2410c;
-  font-weight: 750;
 }
 .muscle-table .mt-cell.is-cardio {
   background: color-mix(in srgb, #ea580c 5%, var(--surface));
@@ -12537,17 +12239,6 @@ body.light .bm-halo {
 .muscle-table .mt-cell.is-cardio .mt-kcal:focus {
   background: color-mix(in srgb, #ea580c 14%, var(--surface));
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #ea580c 55%, transparent);
-}
-.muscle-table .mt-cardio-tag {
-  margin-left: 0.3rem;
-  padding: 0 0.28rem;
-  border-radius: 999px;
-  font-size: 0.52rem;
-  font-weight: 750;
-  line-height: 1.35;
-  white-space: nowrap;
-  color: #fff;
-  background: #ea580c;
 }
 .muscle-table .mt-cardio-cut {
   display: block;
@@ -15921,4 +15612,335 @@ body.calorie-only:not(.calorie-health-pane):not(.calorie-muscle-pane):not(.calor
 }
 body.calorie-only:not(.calorie-health-pane):not(.calorie-muscle-pane):not(.calorie-hormone-pane) #calorie-view {
   padding-bottom: calc(80px + 56px + 16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* —— Build 376: muscle name rows —— */
+.muscle-table {
+  --mt-name-w: 206px;
+  --mt-row-h: 47px;
+  --mt-side-w: max-content;
+}
+
+.muscle-table .mt-corner {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  min-width: var(--mt-name-w);
+  width: var(--mt-name-w);
+  max-width: var(--mt-name-w);
+  box-shadow: 1px 0 0 var(--line);
+  padding: 0 8px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  line-height: 1.2;
+}
+.muscle-table .mt-corner b {
+  font-weight: 700;
+  color: var(--text-2);
+}
+.muscle-table .mt-corner b span,
+.muscle-table .mt-corner > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.muscle-table tbody tr.mt-row > * {
+  height: var(--mt-row-h);
+  box-sizing: border-box;
+}
+.muscle-table tbody tr.mt-day-row > * {
+  height: 44px;
+}
+
+.muscle-table .mt-row-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: var(--mt-name-w);
+  width: var(--mt-name-w);
+  max-width: var(--mt-name-w);
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--line);
+  text-align: left;
+  font-weight: 650;
+  font-size: 16px; /* override table 0.68rem so name block never inherits ~11px */
+  line-height: 1.25;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.muscle-table tr.is-group > .mt-row-name,
+.muscle-table tr.is-group > td.mt-cell.is-sum {
+  background: var(--surface);
+}
+.muscle-table tr.is-child > *,
+.muscle-table tr.is-solo > * {
+  background: var(--surface-2);
+}
+.muscle-table tr.is-child > .mt-row-name,
+.muscle-table tr.is-solo > .mt-row-name {
+  background: var(--surface-2);
+}
+
+.mt-name-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  min-height: var(--mt-row-h);
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 120ms ease;
+}
+.mt-name-btn:active {
+  background: var(--surface-3);
+}
+.mt-name-btn:focus {
+  outline: none;
+}
+.mt-name-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* Group: chevron · name · side */
+.mt-name-btn.is-group-toggle,
+.mt-row-name.is-group > .mt-name-btn {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) var(--mt-side-w);
+  column-gap: 6px;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.mt-chev {
+  width: 20px;
+  height: 20px;
+  color: var(--text-3);
+  transition: transform 0.18s ease, color 0.18s ease;
+  flex: 0 0 auto;
+}
+.mt-name-btn[aria-expanded="true"] .mt-chev {
+  transform: rotate(90deg);
+  color: var(--brand);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-chev {
+    transition: none;
+  }
+}
+
+.mt-row-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  gap: 0;
+}
+.mt-name-text {
+  display: block;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+.mt-w {
+  white-space: nowrap;
+}
+.mt-row-meta,
+.mt-row-count {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.mt-row-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: var(--mt-side-w);
+  flex: 0 0 auto;
+}
+
+.mt-rest-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  height: 22px;
+  padding: 0 0.4rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-label-sm);
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+  color: var(--mt-rest-fg, var(--text-muted));
+  background: var(--mt-rest-bg, transparent);
+  box-sizing: border-box;
+}
+.mt-rest-pill.is-sm {
+  height: 18px;
+  line-height: 18px;
+  font-size: 12px;
+  padding: 0 0.32rem;
+}
+.mt-rest-pill .mt-rest-n {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+.mt-rest-pill .mt-rest-lb {
+  font-weight: 600;
+}
+.mt-rest-pill.is-secondary {
+  --mt-rest-fg: var(--text-muted);
+  --mt-rest-bg: color-mix(in srgb, #94a3b8 18%, transparent);
+}
+.mt-rest-pill.is-fading {
+  background: color-mix(in srgb, #64748b var(--rest-fade), var(--mt-rest-bg));
+  color: color-mix(in srgb, #fff var(--rest-fade), var(--mt-rest-fg));
+}
+.mt-rest-pill.is-none {
+  opacity: 0.45;
+  font-weight: 600;
+}
+
+/* Leaf / solo name row */
+.mt-name-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--mt-row-h);
+  padding-left: 34px;
+  padding-right: 2px;
+  box-sizing: border-box;
+  position: relative;
+}
+.mt-row-name.is-child .mt-name-row::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-strong);
+}
+.mt-row-name.is-child.is-last .mt-name-row::before {
+  bottom: 50%;
+}
+.mt-row-name.is-child .mt-name-row::after {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--line-strong);
+}
+.mt-row-name.is-solo .mt-name-row {
+  padding-left: 34px;
+}
+.mt-row-name.is-leaf .mt-name-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 4px 2px 0;
+}
+.mt-row-name.is-leaf .mt-name-text {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 500;
+}
+.mt-row-name.is-leaf .mt-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cardio */
+.muscle-table tr.is-cardio.is-group .mt-name-text {
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+}
+.muscle-table .mt-cardio-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 0.4rem;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+  color: var(--text-2);
+  background: var(--accent-soft);
+}
+
+/* Selected only while จัดการ is open */
+.muscle-scroll.is-managing tr.is-selected > .mt-row-name {
+  background: var(--brand-softer);
+  box-shadow: inset 3px 0 0 var(--brand), 1px 0 0 var(--line);
+  outline: none;
+}
+
+/* Measure pass for fitMuscleNameColumn */
+.muscle-table.is-measuring .mt-row-main {
+  width: max-content;
+}
+.muscle-table.is-measuring .mt-name-text,
+.muscle-table.is-measuring .mt-row-meta {
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+/* FAB clearance when the table scrolls inside its box */
+.muscle-scroll.is-vscroll::after {
+  content: '';
+  display: block;
+  height: var(--mt-fab-clear, 72px);
+}
+
+/* Day summary name */
+.mt-day-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.mt-day-hint {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-3);
+}
+.muscle-table .mt-day-name {
+  padding: 4px 8px;
 }
