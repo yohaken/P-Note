@@ -23,7 +23,11 @@
       var IDS = ['leaf','apple','flame','heart','drop','sun','bowl','scale','sprout','cal'];
       var id = 'leaf';
       try {
-        var raw = localStorage.getItem('pnote_settings');
+        var space = String(localStorage.getItem('pnote_active_space') || '').trim();
+        var settingsKey = (!space || space === 'sp-pnote-shared')
+          ? 'pnote_settings'
+          : ('pnote_settings::' + space);
+        var raw = localStorage.getItem(settingsKey);
         if (raw) {
           var parsed = JSON.parse(raw);
           var cand = String(parsed && parsed.appIconId || '').trim();

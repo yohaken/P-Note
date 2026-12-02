@@ -1,3 +1,4 @@
+import { store } from './account-scope.js?v=381';
 /** Selectable PWA / in-app brand icons (10 options). */
 
 export const DEFAULT_APP_ICON_ID = 'leaf';
@@ -83,7 +84,7 @@ export function applyAppIcon(iconId) {
 /** Read appIconId from localStorage before modules load (also used by inline boot). */
 export function peekStoredAppIconId() {
   try {
-    const raw = localStorage.getItem('pnote_settings');
+    const raw = store.getItem('pnote_settings');
     if (!raw) return DEFAULT_APP_ICON_ID;
     const parsed = JSON.parse(raw);
     return normalizeAppIconId(parsed?.appIconId);

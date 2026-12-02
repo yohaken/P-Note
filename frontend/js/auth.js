@@ -22,6 +22,7 @@ import {
   setAuthProvider,
   shouldOfferCloudRelink,
 } from './auth-gate.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 export {
   AUTH_PROVIDER_KEY,
@@ -98,7 +99,7 @@ async function derivePinHash(pin, saltBuf, iter = PBKDF2_ITER) {
 
 function readVerifier() {
   try {
-    const raw = localStorage.getItem(GATE_VERIFIER_KEY);
+    const raw = store.getItem(GATE_VERIFIER_KEY);
     if (!raw) return null;
     const v = JSON.parse(raw);
     if (!v || typeof v.salt !== 'string' || typeof v.hash !== 'string') return null;
@@ -119,7 +120,7 @@ async function writeVerifier(pin) {
     hash,
   };
   try {
-    localStorage.setItem(GATE_VERIFIER_KEY, JSON.stringify(payload));
+    store.setItem(GATE_VERIFIER_KEY, JSON.stringify(payload));
   } catch {
     /* quota */
   }
@@ -135,7 +136,7 @@ async function verifyLocalPin(pin) {
 
 function setGateOk() {
   try {
-    localStorage.setItem(GATE_KEY, GATE_OK);
+    store.setItem(GATE_KEY, GATE_OK);
   } catch {
     /* ignore */
   }
@@ -211,7 +212,7 @@ export function isPinUnlocked() {
       /* ignore */
     }
     try {
-      const g = localStorage.getItem(GATE_KEY);
+      const g = store.getItem(GATE_KEY);
       return g === GATE_OK || (Boolean(g) && g.indexOf('v1:') === 0);
     } catch {
       return false;
@@ -225,7 +226,7 @@ export function isPinUnlocked() {
   }
   if (!isPinCloudFallbackEnabled()) return false;
   try {
-    const g = localStorage.getItem(GATE_KEY);
+    const g = store.getItem(GATE_KEY);
     return g === GATE_OK || (Boolean(g) && g.indexOf('v1:') === 0);
   } catch {
     return false;
@@ -234,7 +235,7 @@ export function isPinUnlocked() {
 
 function v1Suffix() {
   try {
-    const g = localStorage.getItem(GATE_KEY) || '';
+    const g = store.getItem(GATE_KEY) || '';
     if (g.indexOf('v1:') === 0) return g.slice(3);
   } catch {
     /* ignore */
@@ -516,7 +517,7 @@ export async function unlockWithPin(raw) {
 
 export function clearPinUnlock() {
   try {
-    localStorage.removeItem(GATE_KEY);
+    store.removeItem(GATE_KEY);
   } catch {
     /* ignore */
   }
@@ -630,7 +631,7 @@ export async function startLogin(pin) {
       }
     } else if (!isPinUnlocked()) {
       throw new Error('ใส่รหัสก่อน');
-    } else if (String(localStorage.getItem(GATE_KEY) || '').indexOf('v1:') === 0) {
+    } else if (String(store.getItem(GATE_KEY) || '').indexOf('v1:') === 0) {
       await migrateV1Marker();
     }
     authSuppressed = false;
@@ -653,7 +654,7 @@ export async function startLogin(pin) {
 export async function getAllowedUser() {
   if (!isPinUnlocked() || authSuppressed) return null;
   try {
-    if (String(localStorage.getItem(GATE_KEY) || '').indexOf('v1:') === 0) {
+    if (String(store.getItem(GATE_KEY) || '').indexOf('v1:') === 0) {
       await migrateV1Marker();
     }
     const user = await ensureCloudSession();

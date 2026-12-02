@@ -43,6 +43,7 @@ import { nowIso, compareStamp } from './clock.js?v=381';
 import { isQuotaError } from './local.js?v=381';
 import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=381';
 import { MEASURE_FIELDS, bodyMeasureInfo } from './measure-time.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
 const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'neck', 'base', 'addCal', 'water'];
@@ -56,7 +57,7 @@ function newOpId() {
 
 export function loadPendingWrites() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.PENDING_WRITES);
+    const raw = store.getItem(STORAGE_KEYS.PENDING_WRITES);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter((o) => o && typeof o === 'object' && o.kind) : [];
@@ -69,10 +70,10 @@ export function savePendingWrites(ops) {
   try {
     const list = Array.isArray(ops) ? ops : [];
     if (!list.length) {
-      localStorage.removeItem(STORAGE_KEYS.PENDING_WRITES);
+      store.removeItem(STORAGE_KEYS.PENDING_WRITES);
       return;
     }
-    localStorage.setItem(STORAGE_KEYS.PENDING_WRITES, JSON.stringify(list));
+    store.setItem(STORAGE_KEYS.PENDING_WRITES, JSON.stringify(list));
   } catch (e) {
     if (isQuotaError(e)) throw e;
   }

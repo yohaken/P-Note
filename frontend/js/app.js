@@ -340,6 +340,7 @@ import {
   getDownloadUrl,
   deleteCloudFile,
 } from './files.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
@@ -1459,7 +1460,7 @@ function writeLogbookShadow(logbook) {
   try {
     const lb = normalizeLogbook(logbook);
     if (!Object.keys(lb.types).length && !Object.keys(lb.entries).length) return;
-    localStorage.setItem(STORAGE_KEYS.LOGBOOK_SHADOW, JSON.stringify(lb));
+    store.setItem(STORAGE_KEYS.LOGBOOK_SHADOW, JSON.stringify(lb));
   } catch {
     /* quota / private mode */
   }
@@ -1469,7 +1470,7 @@ function writeLogbookShadow(logbook) {
 function applyLogbookShadowHeal(calorie) {
   let shadowRaw = null;
   try {
-    shadowRaw = localStorage.getItem(STORAGE_KEYS.LOGBOOK_SHADOW);
+    shadowRaw = store.getItem(STORAGE_KEYS.LOGBOOK_SHADOW);
   } catch {
     shadowRaw = null;
   }
@@ -4534,7 +4535,7 @@ let muscleWeekEdit = null;
 const MUSCLE_COLLAPSED_KEY = 'pnote_muscle_collapsed';
 const muscleCollapsedIds = new Set((() => {
   try {
-    const v = JSON.parse(localStorage.getItem(MUSCLE_COLLAPSED_KEY) || '[]');
+    const v = JSON.parse(store.getItem(MUSCLE_COLLAPSED_KEY) || '[]');
     return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
   } catch {
     return [];
@@ -4542,7 +4543,7 @@ const muscleCollapsedIds = new Set((() => {
 })());
 
 function saveMuscleCollapsed() {
-  try { localStorage.setItem(MUSCLE_COLLAPSED_KEY, JSON.stringify([...muscleCollapsedIds])); } catch { /* ignore */ }
+  try { store.setItem(MUSCLE_COLLAPSED_KEY, JSON.stringify([...muscleCollapsedIds])); } catch { /* ignore */ }
 }
 
 function unfoldMuscleGroup(id) {
@@ -4661,7 +4662,7 @@ let mealDrumBaseline = '';
 
 function loadMealBatch() {
   try {
-    const raw = JSON.parse(localStorage.getItem(MEAL_BATCH_KEY) || '[]');
+    const raw = JSON.parse(store.getItem(MEAL_BATCH_KEY) || '[]');
     return (Array.isArray(raw) ? raw : [])
       .map((x) => ({
         cal: Math.round(Number(x?.cal)),
@@ -4679,8 +4680,8 @@ function saveMealBatch() {
   // Edit-existing uses an in-memory pending list only — never clobber the FAB parked list.
   if (calorieQuickEdit) return;
   try {
-    if (mealBatch.length) localStorage.setItem(MEAL_BATCH_KEY, JSON.stringify(mealBatch));
-    else localStorage.removeItem(MEAL_BATCH_KEY);
+    if (mealBatch.length) store.setItem(MEAL_BATCH_KEY, JSON.stringify(mealBatch));
+    else store.removeItem(MEAL_BATCH_KEY);
   } catch (e) {
     if (isQuotaError(e)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
   }
@@ -5795,8 +5796,8 @@ function ensureMuscleLayout() {
   if (!r.changed) return { tree, saved: false, pending: false };
   if (!state.cloudHydrated || !navigator.onLine || !isSyncReady()) return { tree: r.tree, saved: false, pending: true };
   try {
-    if (!localStorage.getItem(MUSCLE_LAYOUT_BACKUP_KEY)) {
-      localStorage.setItem(MUSCLE_LAYOUT_BACKUP_KEY, JSON.stringify({ savedAt: nowIso(), tree }));
+    if (!store.getItem(MUSCLE_LAYOUT_BACKUP_KEY)) {
+      store.setItem(MUSCLE_LAYOUT_BACKUP_KEY, JSON.stringify({ savedAt: nowIso(), tree }));
     }
   } catch { /* storage full / private mode */ }
   persistMuscleTree(r.tree, {
@@ -5992,8 +5993,8 @@ const MUSCLE_PINS_RESTORED_KEY = 'pnote_muscle_pins_restored';
 /** One-time copy of the tree as it was before this build first saved it. */
 function backupMuscleTreeOnce(tree) {
   try {
-    if (localStorage.getItem(MUSCLE_TREE_BACKUP_KEY)) return;
-    localStorage.setItem(MUSCLE_TREE_BACKUP_KEY, JSON.stringify({ savedAt: nowIso(), tree }));
+    if (store.getItem(MUSCLE_TREE_BACKUP_KEY)) return;
+    store.setItem(MUSCLE_TREE_BACKUP_KEY, JSON.stringify({ savedAt: nowIso(), tree }));
   } catch {
     /* storage full / private mode */
   }
@@ -6006,7 +6007,7 @@ function saveMusclePins(tree) {
     tree.nodes.forEach((n) => {
       if (n.p || n.s) pins[n.id] = { name: n.name, p: n.p || [], s: n.s || [] };
     });
-    localStorage.setItem(MUSCLE_PINS_KEY, JSON.stringify({ pins, restProfile: tree.restProfile }));
+    store.setItem(MUSCLE_PINS_KEY, JSON.stringify({ pins, restProfile: tree.restProfile }));
   } catch {
     /* ignore */
   }
@@ -6016,11 +6017,11 @@ function saveMusclePins(tree) {
 function restoreMusclePins(tree) {
   let saved = null;
   try {
-    saved = JSON.parse(localStorage.getItem(MUSCLE_PINS_KEY) || 'null');
+    saved = JSON.parse(store.getItem(MUSCLE_PINS_KEY) || 'null');
   } catch {
     saved = null;
   }
-  if (!saved?.pins || localStorage.getItem(MUSCLE_PINS_RESTORED_KEY)) return null;
+  if (!saved?.pins || store.getItem(MUSCLE_PINS_RESTORED_KEY)) return null;
   // Only undo an old-build wipe (no pins and no rest settings at all), never a deliberate edit.
   const hasPins = tree.nodes.some((n) => n.p || n.s);
   const hasRest = Object.keys(tree.restProfile?.days || {}).length > 0;
@@ -6040,7 +6041,7 @@ function restoreMusclePins(tree) {
   }
   if (!changed) return null;
   // Once per device: a later all-unpinned tree is a deliberate edit from another device.
-  localStorage.setItem(MUSCLE_PINS_RESTORED_KEY, '1');
+  store.setItem(MUSCLE_PINS_RESTORED_KEY, '1');
   const base = Date.parse(tree.updatedAt || '') || Date.now();
   return normalizeMuscleTree({ ...tree, nodes, restProfile, updatedAt: new Date(base + 1).toISOString() });
 }
@@ -8264,7 +8265,7 @@ let lastBodyMapArgs = null;
 
 function bodyFatOverlayOn() {
   try {
-    return localStorage.getItem(BODY_FAT_OVERLAY_KEY) !== '0';
+    return store.getItem(BODY_FAT_OVERLAY_KEY) !== '0';
   } catch {
     return true;
   }
@@ -8328,7 +8329,7 @@ function paintMuscleBodyMap(tree, todayKey) {
 
 function toggleBodyFatOverlay() {
   try {
-    localStorage.setItem(BODY_FAT_OVERLAY_KEY, bodyFatOverlayOn() ? '0' : '1');
+    store.setItem(BODY_FAT_OVERLAY_KEY, bodyFatOverlayOn() ? '0' : '1');
   } catch { /* storage blocked */ }
   if (lastBodyMapArgs) paintMuscleBodyMap(...lastBodyMapArgs);
 }
@@ -8841,7 +8842,7 @@ let suggestSel = new Set();
 let lastSuggestArgs = null;
 
 function suggestDismissedToday(todayKey) {
-  try { return localStorage.getItem(MUSCLE_SUGGEST_DISMISS_KEY) === todayKey; } catch { return false; }
+  try { return store.getItem(MUSCLE_SUGGEST_DISMISS_KEY) === todayKey; } catch { return false; }
 }
 
 function renderPageLegendHtml(scale) {
@@ -9073,14 +9074,14 @@ function planMovesToday(ids) {
 
 function dismissMuscleSuggestToday() {
   const todayKey = toDateKey();
-  try { localStorage.setItem(MUSCLE_SUGGEST_DISMISS_KEY, todayKey); } catch { /* */ }
+  try { store.setItem(MUSCLE_SUGGEST_DISMISS_KEY, todayKey); } catch { /* */ }
   if (els.muscleSuggestOverlay) els.muscleSuggestOverlay.hidden = true;
   paintMuscleSheet();
   setStatus('ซ่อนคำแนะนำวันนี้แล้ว', {
     forceToast: true,
     ms: 2400,
     undo: () => {
-      try { localStorage.removeItem(MUSCLE_SUGGEST_DISMISS_KEY); } catch { /* */ }
+      try { store.removeItem(MUSCLE_SUGGEST_DISMISS_KEY); } catch { /* */ }
       paintMuscleSheet();
     },
   });
@@ -15904,7 +15905,7 @@ async function init({ fromBoot = false } = {}) {
     if (part) openMuscleRegion(part.getAttribute('data-region'));
   });
   els.muscleBodyFatToggle?.addEventListener('click', toggleBodyFatOverlay);
-  try { localStorage.removeItem('pnote_muscle_body_collapsed'); } catch { /* */ }
+  try { store.removeItem('pnote_muscle_body_collapsed'); } catch { /* */ }
   els.muscleMapTile?.addEventListener('click', () => openMuscleMapSheet());
   els.muscleWeekTile?.addEventListener('click', () => openMuscleWeekSheet());
   els.muscleWeekTabs?.addEventListener('click', (e) => {
@@ -16001,7 +16002,7 @@ async function init({ fromBoot = false } = {}) {
       return;
     }
     if (e.target?.closest?.('[data-suggest-undismiss]')) {
-      try { localStorage.removeItem(MUSCLE_SUGGEST_DISMISS_KEY); } catch { /* */ }
+      try { store.removeItem(MUSCLE_SUGGEST_DISMISS_KEY); } catch { /* */ }
       paintMuscleSheet();
     }
   });

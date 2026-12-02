@@ -7,6 +7,7 @@ import {
 } from './schedule-normalize.js?v=381';
 import { DEFAULT_PRIORITY_ICONS, normalizePriorityIcons } from './icons.js?v=381';
 import { DEFAULT_APP_ICON_ID, normalizeAppIconId } from './app-icons.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 export const DEFAULT_NOTIFY_PREFS = {
   enabled: false,
@@ -154,7 +155,7 @@ export function migrateLegacyExerciseFavs(current) {
   const base = normalizeExerciseFavs(current);
   let legacy = [];
   try {
-    const raw = JSON.parse(localStorage.getItem(LEGACY_EX_FAVS_KEY) || '[]');
+    const raw = JSON.parse(store.getItem(LEGACY_EX_FAVS_KEY) || '[]');
     legacy = Array.isArray(raw) ? raw : [];
   } catch { /* ignore */ }
   if (!legacy.length) return base;
@@ -163,7 +164,7 @@ export function migrateLegacyExerciseFavs(current) {
 
 /** Clear legacy localStorage fav key after migration. */
 export function clearLegacyExerciseFavsKey() {
-  try { localStorage.removeItem(LEGACY_EX_FAVS_KEY); } catch { /* ignore */ }
+  try { store.removeItem(LEGACY_EX_FAVS_KEY); } catch { /* ignore */ }
 }
 
 const EXERCISE_MEDIA_ITEMS_MAX = 12;
@@ -774,7 +775,7 @@ export function normalizeNotifyPrefs(raw, legacyEnabled) {
 
 export function loadSettings() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    const raw = store.getItem(STORAGE_KEYS.SETTINGS);
     if (!raw) {
       return withFixedUi({
         ...DEFAULTS,
@@ -912,7 +913,7 @@ export function saveSettings(settings, { fromCloud = false } = {}) {
     appIconId: normalizeAppIconId(settings.appIconId),
     ackNotes: normalizeAckNotes(settings.ackNotes),
   });
-  localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(next));
+  store.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(next));
   clearLegacyExerciseFavsKey();
 }
 

@@ -7,6 +7,7 @@ import { CONFIG } from './config.js?v=381';
 import { auth } from './firebase.js?v=381';
 import { getSpaceId } from './remote.js?v=381';
 import { getDownloadUrl } from './files.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 const INDEX_KEY = 'pnote_mphoto_index';
 
@@ -33,7 +34,7 @@ const pendingDeletes = new Set();
 
 function readCachedIndex() {
   try {
-    const v = JSON.parse(localStorage.getItem(INDEX_KEY) || '[]');
+    const v = JSON.parse(store.getItem(INDEX_KEY) || '[]');
     return Array.isArray(v) ? v.filter((p) => p && typeof p.storagePath === 'string') : [];
   } catch {
     return [];
@@ -45,7 +46,7 @@ function setIndex(next) {
   const json = JSON.stringify(sorted);
   if (json === JSON.stringify(index)) return;
   index = sorted;
-  try { localStorage.setItem(INDEX_KEY, json); } catch { /* quota: keep in memory */ }
+  try { store.setItem(INDEX_KEY, json); } catch { /* quota: keep in memory */ }
   listeners.forEach((fn) => { try { fn(); } catch { /* ignore */ } });
 }
 

@@ -15,6 +15,7 @@ import {
   reminderFireAtMs,
   remindBeforeLabel,
 } from './schedule.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 const NOTIFIED_KEY = 'pnote_notified_map';
 const SW_URL = './sw-notify.js';
@@ -34,7 +35,7 @@ let activePrefs = null;
 
 function loadNotified() {
   try {
-    const raw = localStorage.getItem(NOTIFIED_KEY);
+    const raw = store.getItem(NOTIFIED_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
@@ -44,7 +45,7 @@ function loadNotified() {
 
 function saveNotified(map) {
   try {
-    localStorage.setItem(NOTIFIED_KEY, JSON.stringify(map));
+    store.setItem(NOTIFIED_KEY, JSON.stringify(map));
   } catch {
     /* ignore */
   }
@@ -431,7 +432,7 @@ const GENERIC_HEALTH_BODY = 'ถึงเวลาบันทึกสุขภ
 
 function loadFiredLocalReminders() {
   try {
-    const raw = localStorage.getItem(LOCAL_REMINDER_FIRED_KEY);
+    const raw = store.getItem(LOCAL_REMINDER_FIRED_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
@@ -448,7 +449,7 @@ function markLocalReminderFired(id, fireAt) {
     for (const [k, v] of Object.entries(map)) {
       if (!Number.isFinite(v) || v < cut) delete map[k];
     }
-    localStorage.setItem(LOCAL_REMINDER_FIRED_KEY, JSON.stringify(map));
+    store.setItem(LOCAL_REMINDER_FIRED_KEY, JSON.stringify(map));
   } catch {
     /* ignore */
   }

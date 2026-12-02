@@ -3,6 +3,7 @@
  * Learns roughly from existing notes/tags and stores a compact .md profile.
  */
 import { NOTE_STATUS, notePriority, NOTE_PRIORITY } from './notes.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 /** Keep in sync with STORAGE_KEYS.USER_CONTEXT_MD in config.js */
 const CONTEXT_KEY = 'pnote_user_context_md';
@@ -267,7 +268,7 @@ export function matchAiTagRules(text, rules) {
 
 export function loadUserContextMd() {
   try {
-    return String(localStorage.getItem(CONTEXT_KEY) || '');
+    return String(store.getItem(CONTEXT_KEY) || '');
   } catch {
     return '';
   }
@@ -275,7 +276,7 @@ export function loadUserContextMd() {
 
 export function saveUserContextMd(md) {
   try {
-    localStorage.setItem(CONTEXT_KEY, String(md || ''));
+    store.setItem(CONTEXT_KEY, String(md || ''));
   } catch (err) {
     console.warn('save user context failed', err);
   }

@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 export const AUTH_PROVIDER_KEY = 'pnote_auth_provider';
 export const REJECTED_ACCOUNT_MSG = 'บัญชีนี้ไม่ได้รับอนุญาต';
@@ -38,7 +39,7 @@ export function allowedEmails() {
 
 export function getAuthProvider() {
   try {
-    return String(localStorage.getItem(AUTH_PROVIDER_KEY) || '').trim();
+    return String(store.getItem(AUTH_PROVIDER_KEY) || '').trim();
   } catch {
     return '';
   }
@@ -47,8 +48,8 @@ export function getAuthProvider() {
 export function setAuthProvider(value) {
   try {
     const v = String(value || '').trim();
-    if (!v) localStorage.removeItem(AUTH_PROVIDER_KEY);
-    else localStorage.setItem(AUTH_PROVIDER_KEY, v);
+    if (!v) store.removeItem(AUTH_PROVIDER_KEY);
+    else store.setItem(AUTH_PROVIDER_KEY, v);
   } catch {
     /* ignore */
   }

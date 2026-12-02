@@ -9,6 +9,7 @@ import {
   mergeDeletions,
   normalizeDeletions,
 } from './deletions.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 const LEGACY_STORAGE_KEYS = [
   'pnote_local_data',
@@ -223,7 +224,7 @@ export function localNeedsRemotePush(localRaw, remoteRaw) {
 
 export function recoverLegacyLocalStorage() {
   for (const key of LEGACY_STORAGE_KEYS) {
-    const data = parseMaybeNotes(localStorage.getItem(key));
+    const data = parseMaybeNotes(store.getItem(key));
     if (hasCloudContent(data)) {
       return { data, source: key };
     }
@@ -247,13 +248,13 @@ export async function tryAutoImport(currentData) {
     return { data: legacy.data, imported: true, source: legacy.source };
   }
 
-  if (localStorage.getItem(IMPORT_FLAG_KEY) === '1') {
+  if (store.getItem(IMPORT_FLAG_KEY) === '1') {
     return { data: currentData, imported: false };
   }
 
   const bundled = await fetchBundledImport();
   if (hasCloudContent(bundled)) {
-    localStorage.setItem(IMPORT_FLAG_KEY, '1');
+    store.setItem(IMPORT_FLAG_KEY, '1');
     return { data: bundled, imported: true, source: 'bundled' };
   }
 

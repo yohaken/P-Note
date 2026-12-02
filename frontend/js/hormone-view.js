@@ -103,6 +103,7 @@ import {
   sendTestHealthReminder,
   syncLocalHealthReminders,
 } from './note-notify.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 /** @type {null | {
  *   getLogbook: () => object,
@@ -333,7 +334,7 @@ function afterPaint(sheet) {
 
 function loadHormoneRemindPrefs() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.HORMONE_REMIND);
+    const raw = store.getItem(STORAGE_KEYS.HORMONE_REMIND);
     const parsed = raw ? JSON.parse(raw) : null;
     return {
       enabled: Boolean(parsed?.enabled),
@@ -345,7 +346,7 @@ function loadHormoneRemindPrefs() {
 
 function saveHormoneRemindPrefs(prefs) {
   try {
-    localStorage.setItem(STORAGE_KEYS.HORMONE_REMIND, JSON.stringify({
+    store.setItem(STORAGE_KEYS.HORMONE_REMIND, JSON.stringify({
       enabled: Boolean(prefs?.enabled),
       at: nowMs(),
     }));
@@ -754,7 +755,7 @@ function renderMedCard(lb, t) {
 
 function loadLabUi() {
   try {
-    const p = JSON.parse(localStorage.getItem(LAB_UI_KEY) || 'null');
+    const p = JSON.parse(store.getItem(LAB_UI_KEY) || 'null');
     const collapsed = {};
     if (p?.collapsed && typeof p.collapsed === 'object') {
       for (const [k, v] of Object.entries(p.collapsed)) if (v) collapsed[k] = true;
@@ -767,7 +768,7 @@ function loadLabUi() {
 
 function saveLabUi(p) {
   try {
-    localStorage.setItem(LAB_UI_KEY, JSON.stringify({
+    store.setItem(LAB_UI_KEY, JSON.stringify({
       collapsed: p?.collapsed || {},
       deltaMode: p?.deltaMode === 'pct' ? 'pct' : 'abs',
     }));

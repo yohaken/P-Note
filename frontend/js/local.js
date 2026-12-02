@@ -1,5 +1,6 @@
 import { STORAGE_KEYS } from './config.js?v=381';
 import { normalizeNotesData } from './notes.js?v=381';
+import { store } from './account-scope.js?v=381';
 
 export const LOCAL_DATA_KEY = STORAGE_KEYS.LOCAL_DATA;
 
@@ -15,7 +16,7 @@ function emptyPayload() {
 /** Raw version on disk before normalize (for one-shot migrations). */
 export function peekLocalNotesVersion() {
   try {
-    const raw = localStorage.getItem(LOCAL_DATA_KEY);
+    const raw = store.getItem(LOCAL_DATA_KEY);
     if (!raw) return 0;
     const parsed = JSON.parse(raw);
     return Number(parsed?.version) || 1;
@@ -26,7 +27,7 @@ export function peekLocalNotesVersion() {
 
 export function loadNotes() {
   try {
-    const raw = localStorage.getItem(LOCAL_DATA_KEY);
+    const raw = store.getItem(LOCAL_DATA_KEY);
     if (!raw) {
       return { data: emptyPayload() };
     }
@@ -39,7 +40,7 @@ export function loadNotes() {
 /** Persist to localStorage. Caller owns `updatedAt` — do not fabricate a stamp here. */
 export function saveNotes(notesData) {
   if (!notesData || typeof notesData !== 'object') return;
-  localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(notesData));
+  store.setItem(LOCAL_DATA_KEY, JSON.stringify(notesData));
 }
 
 export function exportNotesBlob(notesData) {
@@ -52,19 +53,19 @@ export function parseNotesImport(text) {
 
 export function markCloudPending() {
   try {
-    localStorage.setItem(STORAGE_KEYS.CLOUD_PENDING, '1');
+    store.setItem(STORAGE_KEYS.CLOUD_PENDING, '1');
   } catch { /* ignore */ }
 }
 
 export function clearCloudPending() {
   try {
-    localStorage.removeItem(STORAGE_KEYS.CLOUD_PENDING);
+    store.removeItem(STORAGE_KEYS.CLOUD_PENDING);
   } catch { /* ignore */ }
 }
 
 export function isCloudPending() {
   try {
-    return localStorage.getItem(STORAGE_KEYS.CLOUD_PENDING) === '1';
+    return store.getItem(STORAGE_KEYS.CLOUD_PENDING) === '1';
   } catch {
     return false;
   }

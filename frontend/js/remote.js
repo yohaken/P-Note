@@ -12,6 +12,7 @@ import {
   runTransaction,
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+import { store } from './account-scope.js?v=381';
 
 /** Test seam — harness may set window.__PNOTE_SYNC_TEST__ before modules run. */
 function syncTestHook() {
@@ -40,17 +41,17 @@ let clockAnchored = false;
 let lastClockWriteAt = 0;
 
 function persistSharedSpaceId() {
-  const previous = localStorage.getItem(STORAGE_KEYS.SPACE_ID);
+  const previous = store.getItem(STORAGE_KEYS.SPACE_ID);
   if (
     previous &&
     previous !== SHARED_SPACE_ID &&
     SPACE_RE.test(previous) &&
-    !localStorage.getItem(PREV_SPACE_KEY)
+    !store.getItem(PREV_SPACE_KEY)
   ) {
-    localStorage.setItem(PREV_SPACE_KEY, previous);
+    store.setItem(PREV_SPACE_KEY, previous);
   }
-  localStorage.setItem(STORAGE_KEYS.SPACE_ID, SHARED_SPACE_ID);
-  localStorage.setItem(STORAGE_KEYS.LEGACY_CALORIE_SPACE_ID, SHARED_SPACE_ID);
+  store.setItem(STORAGE_KEYS.SPACE_ID, SHARED_SPACE_ID);
+  store.setItem(STORAGE_KEYS.LEGACY_CALORIE_SPACE_ID, SHARED_SPACE_ID);
   return SHARED_SPACE_ID;
 }
 
@@ -64,12 +65,12 @@ export function setSpaceId(_id) {
 }
 
 export function getPreviousSpaceId() {
-  const prev = localStorage.getItem(PREV_SPACE_KEY);
+  const prev = store.getItem(PREV_SPACE_KEY);
   return prev && SPACE_RE.test(prev) && prev !== SHARED_SPACE_ID ? prev : null;
 }
 
 export function clearPreviousSpaceId() {
-  localStorage.removeItem(PREV_SPACE_KEY);
+  store.removeItem(PREV_SPACE_KEY);
 }
 
 function emptyPayload() {
