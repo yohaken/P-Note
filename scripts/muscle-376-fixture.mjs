@@ -12,7 +12,9 @@ import { pinDateInit, repinPageDate } from './pin-page-clock.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FRONTEND = path.join(ROOT, 'frontend');
-export const SHOTS = path.join(ROOT, '.tmp-artifacts/b376-plan/shots');
+export const SHOTS = process.env.PNOTE_SHOTS_DIR
+  ? path.resolve(ROOT, process.env.PNOTE_SHOTS_DIR)
+  : path.join(ROOT, '.tmp-artifacts/b376-plan/shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 export const PINNED_ISO = '2026-11-30T04:00:00.000Z';

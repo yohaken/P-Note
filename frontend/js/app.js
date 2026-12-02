@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=376';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=376';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=376';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=376';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=376';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=376';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=377';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=377';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=377';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=377';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=377';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=377';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=376';
+} from './auth.js?v=377';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=376';
+} from './notes.js?v=377';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -152,14 +152,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=376';
+} from './calorie.js?v=377';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=376';
+} from './measure-time.js?v=377';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -210,6 +210,12 @@ import {
   muscleLeafIndex,
   manageRows,
   setRowHidden,
+  regionRestMaps,
+  shortGroupLabel,
+  weekdayShortTh,
+  formatMuscleColDate,
+  setMuscleSuggestOff,
+  muscleSuggestOff,
   MARK_MAIN,
   CELL_NOTE_MAX,
   getCellNote,
@@ -228,7 +234,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=376';
+} from './muscle-tree.js?v=377';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -239,7 +245,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=376';
+} from './muscle-photos.js?v=377';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -252,6 +258,7 @@ import {
   regionRestDays,
   restRemaining,
   renderBodyPairHtml,
+  renderBodySvg,
   resolveMoveMuscles,
   BODY_FAT_MODEL_HINT,
   bodyFatHaloCaption,
@@ -259,9 +266,10 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=376';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=376';
-import { mountDrumPicker } from './drum-picker.js?v=376';
+} from './muscle-map.js?v=377';
+import { suggestToday } from './muscle-suggest.js?v=377';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=377';
+import { mountDrumPicker } from './drum-picker.js?v=377';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -302,14 +310,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=376';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=376';
+} from './schedule.js?v=377';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=377';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=376';
+} from './app-icons.js?v=377';
 import {
   allIcons,
   bestIconForLabel,
@@ -318,28 +326,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=376';
+} from './icons.js?v=377';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=376';
+} from './files.js?v=377';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=376');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=377');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=376');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=377');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=376');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=377');
   return userContextModPromise;
 }
 
@@ -363,7 +371,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=376';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=377';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -374,11 +382,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=376';
-import { normalizeNotesData } from './notes.js?v=376';
-import { SaveManager } from './sync.js?v=376';
-import { emptyDeletions } from './deletions.js?v=376';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=376';
+} from './remote.js?v=377';
+import { normalizeNotesData } from './notes.js?v=377';
+import { SaveManager } from './sync.js?v=377';
+import { emptyDeletions } from './deletions.js?v=377';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=377';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -390,7 +398,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=376';
+} from './pending-writes.js?v=377';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -403,11 +411,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=376';
+} from './logbook.js?v=377';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=376';
+} from './hormone-schedule.js?v=377';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -416,12 +424,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=376';
+} from './hormone-view.js?v=377';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=376';
+} from './body-stats.js?v=377';
 
 const state = {
   notesData: {
@@ -797,8 +805,17 @@ const els = {
   muscleRestList: document.getElementById('muscle-rest-list'),
   muscleRestReset: document.getElementById('muscle-rest-reset'),
   muscleRestLegend: document.getElementById('muscle-rest-legend'),
+  muscleSuggest: document.getElementById('muscle-suggest'),
+  muscleSuggestOverlay: document.getElementById('muscle-suggest-overlay'),
+  muscleSuggestBody: document.getElementById('muscle-suggest-body'),
+  muscleSuggestPlan: document.getElementById('muscle-suggest-plan'),
+  muscleSuggestDismiss: document.getElementById('muscle-suggest-dismiss'),
+  muscleSuggestSwitch: document.getElementById('muscle-suggest-switch'),
+  muscleMapTile: document.getElementById('muscle-map-tile'),
+  muscleMapOverlay: document.getElementById('muscle-map-overlay'),
+  musclePageLegend: document.getElementById('muscle-page-legend'),
+  muscleLegendEdit: document.getElementById('muscle-legend-edit'),
   muscleBodyCard: document.getElementById('muscle-body-card'),
-  muscleBodyCollapse: document.getElementById('muscle-body-collapse'),
   muscleBodyMap: document.getElementById('muscle-body-map'),
   muscleBodyStats: document.getElementById('muscle-body-stats'),
   muscleBodyFatNote: document.getElementById('muscle-body-fat-note'),
@@ -5741,7 +5758,7 @@ function syncMuscleRangeUi(dates) {
   if (els.muscleRange) {
     const last = dates[dates.length - 1];
     els.muscleRange.textContent = last
-      ? `แสดง ${dates.length} วัน · ถึง ${formatDateDisplay(last)} · ครั้ง = รวมทุกเดือน`
+      ? `แสดง ${dates.length} วัน · ถึง ${formatDateDisplay(last)} · “รวม…วัน” นับทุกเดือน`
       : '';
   }
 }
@@ -5823,7 +5840,11 @@ function paintMuscleSheet() {
   host.scrollTop = prevTop;
   if (els.muscleRestLegend) els.muscleRestLegend.innerHTML = renderRestLegendHtml(tree.restScale);
   paintMusclePlanToday(tree, todayKey);
-  paintMuscleBodyMap(tree, todayKey);
+  paintMuscleSuggest(tree, todayKey);
+  paintMuscleMapTile(tree, todayKey);
+  if (els.musclePageLegend) els.musclePageLegend.innerHTML = renderPageLegendHtml(tree.restScale);
+  if (els.muscleMapOverlay && !els.muscleMapOverlay.hidden) paintMuscleBodyMap(tree, todayKey);
+  if (els.muscleSuggestOverlay && !els.muscleSuggestOverlay.hidden) paintMuscleSuggestSheet();
   if (els.muscleRegionOverlay && !els.muscleRegionOverlay.hidden) paintMuscleRegionSheet();
   if (focusNode && focusDate) {
     const next = host.querySelector(
@@ -5871,8 +5892,12 @@ function fitMuscleNameColumn(host) {
     need = Math.max(need, lead + main.getBoundingClientRect().width + (side ? 6 + side : 4) + photo + 8);
   });
   table.classList.remove('is-measuring');
-  const col = table.querySelector('thead .mt-col-date')?.getBoundingClientRect().width || 30;
-  const roomCap = Math.max(160, (host.clientWidth || 320) - 3 * col - 8);
+  const col = 44;
+  const hostW = host.clientWidth || 320;
+  // Prefer 4×44 at 390 (cap 206); when wider, leave room for 5×44 if possible.
+  let roomCap = Math.max(206, hostW - 4 * col - 8);
+  const for5 = hostW - 5 * col - 8;
+  if (for5 >= 180) roomCap = Math.min(roomCap, for5);
   table.style.setProperty('--mt-name-w', `${Math.round(Math.min(roomCap, Math.max(206, need)))}px`);
 }
 
@@ -7914,6 +7939,10 @@ function openMuscleManage() {
   const sel = muscleSelectedId ? manageRows(muscleLayoutView()).find((r) => r.id === muscleSelectedId) : null;
   if (sel) muscleManageOpen.add(sel.parentId || sel.id);
   paintMuscleSettingsList();
+  if (els.muscleSuggestSwitch) {
+    const off = muscleSuggestOff(normalizeMuscleTree(ensureCaloriePayload().muscleTree));
+    els.muscleSuggestSwitch.setAttribute('aria-checked', off ? 'false' : 'true');
+  }
   els.muscleManageOverlay.hidden = false;
   els.muscleScroll?.classList.add('is-managing');
 }
@@ -7994,24 +8023,6 @@ function muscleBodySnapshot(todayKey) {
     weightDay: wDay, waistDay: waDay, fatDay: fDay,
     weightAt: wDay?.date || '', waistAt: waDay?.date || '', fatAt: fDay?.date || '',
   };
-}
-
-const MUSCLE_BODY_COLLAPSED_KEY = 'pnote_muscle_body_collapsed';
-
-function syncMuscleBodyCollapsed() {
-  const collapsed = localStorage.getItem(MUSCLE_BODY_COLLAPSED_KEY) === '1';
-  els.muscleBodyCard?.classList.toggle('is-collapsed', collapsed);
-  if (els.muscleBodyCollapse) {
-    els.muscleBodyCollapse.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    const title = els.muscleBodyCollapse.querySelector('.mbc-title');
-    if (title) title.textContent = collapsed ? 'รูปกล้าม · แตะเพื่อแสดง' : 'รูปกล้าม · แตะกล้ามเพื่อดูท่าและตั้งวันพัก';
-  }
-}
-
-function toggleMuscleBodyCollapsed() {
-  const collapsed = localStorage.getItem(MUSCLE_BODY_COLLAPSED_KEY) === '1';
-  try { localStorage.setItem(MUSCLE_BODY_COLLAPSED_KEY, collapsed ? '0' : '1'); } catch { /* ignore */ }
-  syncMuscleBodyCollapsed();
 }
 
 function paintMuscleBodyMap(tree, todayKey) {
@@ -8550,6 +8561,232 @@ function paintMusclePlanToday(tree, todayKey) {
   }).join('');
   host.hidden = false;
   host.innerHTML = `<div class="mt-plan-head"><span>แผนวันนี้</span><button type="button" class="mt-plan-clear" data-plan-clear>ล้างแผน</button></div><div class="mt-plan-chips">${chips}</div>`;
+}
+
+const MUSCLE_SUGGEST_DISMISS_KEY = 'pnote_muscle_suggest_dismissed';
+let suggestSel = new Set();
+let lastSuggestArgs = null;
+
+function suggestDismissedToday(todayKey) {
+  try { return localStorage.getItem(MUSCLE_SUGGEST_DISMISS_KEY) === todayKey; } catch { return false; }
+}
+
+function waitCountdownLabel(daysLeft) {
+  if (daysLeft <= 1) return 'พรุ่งนี้';
+  return `อีก ${daysLeft} วัน`;
+}
+
+function renderPageLegendHtml(scale) {
+  return `${renderRestLegendHtml(scale)}`
+    + '<span class="mrl-chip is-neutral" title="โดนเป็นกล้ามรอง"><b>•</b> โดนรอง</span>'
+    + '<span class="mrl-chip is-neutral" title="ยังไม่เคยเป็นกล้ามหลัก"><b>–</b> ยังไม่เล่น</span>';
+}
+
+function paintMuscleSuggest(tree, todayKey) {
+  const host = els.muscleSuggest;
+  if (!host) return;
+  if (muscleSuggestOff(tree)) {
+    host.hidden = true;
+    host.innerHTML = '';
+    return;
+  }
+  host.hidden = false;
+  const planIds = movePlanIds(tree, todayKey);
+  const data = suggestToday(tree, todayKey, { planIds });
+  lastSuggestArgs = { tree, todayKey, data, planIds };
+
+  if (suggestDismissedToday(todayKey)) {
+    const sum = muscleDaySummary(tree, todayKey);
+    const parts = [...(sum.main || [])];
+    const cardioKcal = (sum.cardio || []).reduce((s, c) => s + (c.kcal || 0), 0);
+    if (cardioKcal > 0) parts.push(`คาร์ดิโอ ${cardioKcal} kcal`);
+    const status = parts.length ? `วันนี้: ${parts.join(' · ')}` : 'วันนี้ยังไม่ได้บันทึก';
+    host.classList.add('is-quiet');
+    host.innerHTML = `<div class="ms-quiet-row"><span class="ms-quiet">${escapeHtml(status)}</span>`
+      + '<button type="button" class="ms-undismiss" data-suggest-undismiss>แสดงคำแนะนำ</button></div>';
+    return;
+  }
+
+  host.classList.remove('is-quiet');
+  if (data.empty) {
+    host.innerHTML = '<p class="ms-quiet">ยังไม่มีบันทึกพอให้แนะนำ · ติ๊กกล้ามที่เล่นในตาราง</p>';
+    return;
+  }
+
+  const dateLabel = `${weekdayShortTh(todayKey)} ${formatMuscleColDate(todayKey)}`;
+  const why = data.picks.length
+    ? '<button type="button" class="ms-why" data-suggest-why>ดูเหตุผล ›</button>'
+    : '';
+  const picks = data.picks.length
+    ? `<div class="ms-picks">${data.picks.map((p) => {
+      const tone = p.step?.tone ? ` rest-tone-${escapeHtml(p.step.tone)}` : '';
+      return `<button type="button" class="ms-pick" data-suggest-group="${escapeHtml(p.groupId)}" `
+        + `aria-label="${escapeHtml(p.name)}" title="${escapeHtml(p.name)}">`
+        + `<span class="ms-dot${tone}" aria-hidden="true"></span>`
+        + `<span class="ms-pick-text"><b>${escapeHtml(p.short)}</b><small>พัก ${p.days} วัน</small></span>`
+        + '</button>';
+    }).join('')}</div>`
+    : (() => {
+      const near = data.waits[0];
+      if (!near) return '<p class="ms-quiet">ยังไม่มีกลุ่มที่พักครบ</p>';
+      return `<p class="ms-quiet">ยังไม่มีกลุ่มที่พักครบ · ใกล้สุด ${escapeHtml(near.name)} ${escapeHtml(waitCountdownLabel(near.daysLeft))}</p>`;
+    })();
+  const waits = data.waits.length
+    ? `<div class="ms-wait"><span class="ms-wait-k">รอพัก</span>${data.waits.slice(0, 3).map((w) => {
+      const tone = w.step?.tone ? ` rest-tone-${escapeHtml(w.step.tone)}` : '';
+      return `<span title="${escapeHtml(w.name)}" aria-label="${escapeHtml(w.name)}">`
+        + `<span class="ms-dot${tone}" aria-hidden="true"></span>`
+        + `${escapeHtml(w.short)} ${escapeHtml(waitCountdownLabel(w.daysLeft))}</span>`;
+    }).join('')}</div>`
+    : '';
+
+  host.innerHTML = `<div class="ms-top"><span class="ms-kicker">✦ แนะนำวันนี้</span>`
+    + `<span class="ms-date">${escapeHtml(dateLabel)}</span>${why}</div>${picks}${waits}`;
+}
+
+function openMuscleSuggestSheet() {
+  const todayKey = toDateKey();
+  const tree = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
+  const planIds = movePlanIds(tree, todayKey);
+  const data = suggestToday(tree, todayKey, { planIds });
+  lastSuggestArgs = { tree, todayKey, data, planIds };
+  suggestSel = new Set();
+  const first = data.picks[0]?.move;
+  if (first && !planIds.includes(first.id)) suggestSel.add(first.id);
+  paintMuscleSuggestSheet();
+  if (els.muscleSuggestOverlay) els.muscleSuggestOverlay.hidden = false;
+}
+
+function paintMuscleSuggestSheet() {
+  const body = els.muscleSuggestBody;
+  if (!body || !lastSuggestArgs) return;
+  const { data, planIds } = lastSuggestArgs;
+  const cards = data.picks.map((p, i) => {
+    const tone = p.step?.tone ? ` rest-tone-${escapeHtml(p.step.tone)}` : '';
+    const reasons = (p.reasons || []).map((r) => `<span class="ms-reason">${escapeHtml(r)}</span>`).join('');
+    const move = p.move;
+    let moveHtml = '<p class="ms-quiet">ยังไม่มีท่าแนะนำ</p>';
+    if (move) {
+      const inPlan = planIds.includes(move.id);
+      const pressed = inPlan || suggestSel.has(move.id);
+      const imgs = exerciseImages(move) || [];
+      const thumb = imgs[0]
+        ? `<img class="ms-thumb" src="${escapeHtml(imgs[0])}" alt="" width="44" height="44" loading="lazy">`
+        : '<span class="ms-thumb is-empty" aria-hidden="true"></span>';
+      const eq = EQUIPMENT_TH[move.eq] || move.eq || '';
+      const prim = (move.p || []).map((rid) => regionById(rid)?.name || rid).filter(Boolean).join(', ');
+      const sub = [eq, prim ? `หลัก: ${prim}` : ''].filter(Boolean).join(' · ');
+      const tickDis = inPlan ? ' disabled' : '';
+      const tickLabel = inPlan ? 'อยู่ในแผนแล้ว' : 'เลือกใส่แผน';
+      moveHtml = `<div class="ms-move">`
+        + `<button type="button" class="ms-detail" data-suggest-detail="${escapeHtml(move.id)}" aria-label="${escapeHtml(move.name)}">${thumb}</button>`
+        + `<div class="ms-move-text"><b>${escapeHtml(move.name)}</b><span>${escapeHtml(sub)}</span></div>`
+        + `<button type="button" class="ms-tick" data-suggest-tick="${escapeHtml(move.id)}" aria-pressed="${pressed ? 'true' : 'false'}"`
+        + `${tickDis} title="${escapeHtml(tickLabel)}" aria-label="${escapeHtml(tickLabel)}"><span class="ms-tick-box" aria-hidden="true">✓</span></button>`
+        + '</div>';
+    }
+    return `<article class="ms-card${i === 0 ? ' is-top' : ''}">`
+      + `<div class="ms-card-top"><span class="ms-rank">${i + 1}</span>`
+      + `<b class="ms-card-name">${escapeHtml(p.name)}</b>`
+      + `<span class="mt-rest-pill${tone}"><b class="mt-rest-n">${p.days}</b><span class="mt-rest-lb">${escapeHtml(p.step?.label || '')}</span></span>`
+      + `</div><div class="ms-reasons">${reasons}</div>${moveHtml}</article>`;
+  }).join('');
+
+  const waits = data.waits.length
+    ? `<div class="ms-waits"><span class="ms-waits-k">รอพักก่อน</span><div class="ms-wait-pills">${data.waits.map((w) => {
+      const tone = w.step?.tone ? ` rest-tone-${escapeHtml(w.step.tone)}` : '';
+      return `<span class="ms-wait-pill${tone}">${escapeHtml(w.name)} ${escapeHtml(waitCountdownLabel(w.daysLeft))}</span>`;
+    }).join('')}</div></div>`
+    : '';
+
+  body.innerHTML = `${cards || '<p class="ms-quiet">ยังไม่มีกลุ่มที่พักครบ</p>'}${waits}`;
+  if (els.muscleSuggestPlan) {
+    const n = suggestSel.size;
+    els.muscleSuggestPlan.disabled = n === 0;
+    els.muscleSuggestPlan.textContent = n ? `เพิ่มในแผนวันนี้ · ${n} ท่า` : 'เพิ่มในแผนวันนี้';
+  }
+}
+
+function planMovesToday(ids) {
+  if (!requireSyncReady()) return null;
+  const list = [...new Set((ids || []).map((id) => String(id || '').trim()).filter(Boolean))];
+  if (!list.length) return null;
+  const todayKey = toDateKey();
+  const tree = muscleLayoutForEdit();
+  if (!tree) return null;
+  const beforeCells = JSON.stringify(tree.cells || {});
+  const beforeLog = JSON.stringify(tree.moveLog?.[todayKey] || null);
+  const prevIds = movePlanIds(tree, todayKey);
+  let next = tree;
+  const added = [];
+  list.forEach((id) => {
+    const lib = ALL_EXERCISES.find((e) => e.id === id);
+    if (!lib) return;
+    const result = addMovePlanId(next, todayKey, id);
+    next = result.tree;
+    if (result.added) added.push(lib.name);
+  });
+  if (JSON.stringify(next.cells || {}) !== beforeCells
+    || JSON.stringify(next.moveLog?.[todayKey] || null) !== beforeLog) {
+    console.warn('planMovesToday unexpectedly touched muscles');
+  }
+  if (!added.length) {
+    setStatus('อยู่ในแผนแล้ว', { forceToast: true, ms: 1800 });
+    return { added: 0 };
+  }
+  persistMuscleTree(next, { touchDates: [], status: '' });
+  paintMuscleSheet();
+  setStatus(`ใส่ ${added.length} ท่าในแผนวันนี้`, {
+    forceToast: true,
+    ms: 2600,
+    undo: () => {
+      const cur = muscleLayoutForEdit();
+      if (!cur) return;
+      persistMuscleTree(setMovePlanIds(cur, todayKey, prevIds), { touchDates: [], status: 'คืนแผนวันนี้แล้ว' });
+      paintMuscleSheet();
+    },
+  });
+  return { added: added.length };
+}
+
+function dismissMuscleSuggestToday() {
+  const todayKey = toDateKey();
+  try { localStorage.setItem(MUSCLE_SUGGEST_DISMISS_KEY, todayKey); } catch { /* */ }
+  if (els.muscleSuggestOverlay) els.muscleSuggestOverlay.hidden = true;
+  paintMuscleSheet();
+  setStatus('ซ่อนคำแนะนำวันนี้แล้ว', {
+    forceToast: true,
+    ms: 2400,
+    undo: () => {
+      try { localStorage.removeItem(MUSCLE_SUGGEST_DISMISS_KEY); } catch { /* */ }
+      paintMuscleSheet();
+    },
+  });
+}
+
+function paintMuscleMapTile(tree, todayKey) {
+  const host = els.muscleMapTile;
+  if (!host) return;
+  const paint = musclePaintRest(tree, regionRestMap(tree, todayKey));
+  const fig = `<span class="mmt-fig" aria-hidden="true">${renderBodySvg('front', paint, { mini: true })}${renderBodySvg('back', paint, { mini: true })}</span>`;
+  let sub = 'สีตามวันพัก';
+  try {
+    const snap = muscleBodySnapshot(todayKey);
+    const bits = [];
+    if (snap?.model && Number.isFinite(snap.model.bodyFatPct)) {
+      bits.push(`ไขมัน ${snap.model.estimated ? '~' : ''}${snap.model.bodyFatPct}%`);
+    }
+    if (Number.isFinite(snap?.waist) && snap.waist > 0) bits.push(`สะดือ ${snap.waist} ซม.`);
+    if (bits.length) sub = bits.join(' · ');
+  } catch { /* */ }
+  host.innerHTML = `${fig}<span class="mmt-text"><b class="mmt-title">รูปกล้าม</b><span class="mmt-sub">${escapeHtml(sub)}</span></span><span class="mmt-chev" aria-hidden="true">›</span>`;
+}
+
+function openMuscleMapSheet() {
+  const todayKey = toDateKey();
+  const tree = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
+  paintMuscleBodyMap(tree, todayKey);
+  if (els.muscleMapOverlay) els.muscleMapOverlay.hidden = false;
 }
 
 /**
@@ -15160,8 +15397,51 @@ async function init({ fromBoot = false } = {}) {
     if (part) openMuscleRegion(part.getAttribute('data-region'));
   });
   els.muscleBodyFatToggle?.addEventListener('click', toggleBodyFatOverlay);
-  els.muscleBodyCollapse?.addEventListener('click', toggleMuscleBodyCollapsed);
-  syncMuscleBodyCollapsed();
+  try { localStorage.removeItem('pnote_muscle_body_collapsed'); } catch { /* */ }
+  els.muscleMapTile?.addEventListener('click', () => openMuscleMapSheet());
+  els.muscleLegendEdit?.addEventListener('click', () => openMuscleRest());
+  els.muscleSuggest?.addEventListener('click', (e) => {
+    const g = e.target?.closest?.('[data-suggest-group]');
+    if (g) {
+      openExercisePicker({ groupId: g.getAttribute('data-suggest-group') });
+      return;
+    }
+    if (e.target?.closest?.('[data-suggest-why]')) {
+      openMuscleSuggestSheet();
+      return;
+    }
+    if (e.target?.closest?.('[data-suggest-undismiss]')) {
+      try { localStorage.removeItem(MUSCLE_SUGGEST_DISMISS_KEY); } catch { /* */ }
+      paintMuscleSheet();
+    }
+  });
+  els.muscleSuggestBody?.addEventListener('click', (e) => {
+    const tick = e.target?.closest?.('[data-suggest-tick]');
+    if (tick && !tick.disabled) {
+      const id = tick.getAttribute('data-suggest-tick');
+      if (suggestSel.has(id)) suggestSel.delete(id);
+      else suggestSel.add(id);
+      paintMuscleSuggestSheet();
+      return;
+    }
+    const detail = e.target?.closest?.('[data-suggest-detail]');
+    if (detail) openExerciseDetail(detail.getAttribute('data-suggest-detail'));
+  });
+  els.muscleSuggestPlan?.addEventListener('click', () => {
+    planMovesToday([...suggestSel]);
+    if (els.muscleSuggestOverlay) els.muscleSuggestOverlay.hidden = true;
+  });
+  els.muscleSuggestDismiss?.addEventListener('click', () => dismissMuscleSuggestToday());
+  els.muscleSuggestSwitch?.addEventListener('click', () => {
+    if (!requireSyncReady()) return;
+    const tree = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
+    const off = !muscleSuggestOff(tree);
+    persistMuscleTree(setMuscleSuggestOff(tree, off), {
+      status: off ? 'ปิดคำแนะนำถาวรแล้ว' : 'เปิดคำแนะนำแล้ว',
+    });
+    if (els.muscleSuggestSwitch) els.muscleSuggestSwitch.setAttribute('aria-checked', off ? 'false' : 'true');
+    paintMuscleSheet();
+  });
   els.muscleRegionBody?.addEventListener('click', (e) => {
     const step = e.target?.closest?.('[data-region-rest]');
     if (step) {
@@ -15226,6 +15506,16 @@ async function init({ fromBoot = false } = {}) {
     if (els.muscleRegionOverlay && !els.muscleRegionOverlay.hidden) {
       e.preventDefault();
       els.muscleRegionOverlay.hidden = true;
+      return;
+    }
+    if (els.muscleMapOverlay && !els.muscleMapOverlay.hidden) {
+      e.preventDefault();
+      els.muscleMapOverlay.hidden = true;
+      return;
+    }
+    if (els.muscleSuggestOverlay && !els.muscleSuggestOverlay.hidden) {
+      e.preventDefault();
+      els.muscleSuggestOverlay.hidden = true;
       return;
     }
     if (els.muscleRestOverlay && !els.muscleRestOverlay.hidden) {

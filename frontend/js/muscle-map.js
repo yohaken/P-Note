@@ -3,9 +3,9 @@
  * (primary/secondary muscles), per-region recovery defaults and readiness math.
  * Pure data + string rendering; no DOM and no imports from muscle-tree.js.
  */
-import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=376';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=376';
-import { bodyMeasureInfo } from './measure-time.js?v=376';
+import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=377';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=377';
+import { bodyMeasureInfo } from './measure-time.js?v=377';
 
 export const MUSCLE_GROUPS = [
   { id: 'chest', name: 'อก' },
@@ -555,7 +555,7 @@ function esc(s) {
  * Inline SVG for one side. paint(regionId) → { cls?: string, style?: string } for muscle parts.
  * @param {'front'|'back'} side
  */
-export function renderBodySvg(side, paint = () => ({}), { label = '' } = {}) {
+export function renderBodySvg(side, paint = () => ({}), { label = '', mini = false } = {}) {
   const parts = side === 'back' ? BODY_BACK : BODY_FRONT;
   const viewBox = side === 'back' ? '37 0 35 93' : '0 0 35 93';
   const paths = parts
@@ -565,9 +565,15 @@ export function renderBodySvg(side, paint = () => ({}), { label = '' } = {}) {
       const p = paint(region) || {};
       const cls = p.cls ? ` ${p.cls}` : '';
       const style = p.style ? ` style="${esc(p.style)}"` : '';
+      if (mini) {
+        return `<path class="bm-part is-muscle${cls}"${style} d="${d}"></path>`;
+      }
       return `<path class="bm-part is-muscle${cls}"${style} data-region="${region}" d="${d}"><title>${esc(regionById(region)?.name || '')}</title></path>`;
     })
     .join('');
+  if (mini) {
+    return `<svg class="bm-svg is-mini" viewBox="${viewBox}" aria-hidden="true">${paths}</svg>`;
+  }
   return `<svg class="bm-svg" viewBox="${viewBox}" role="img" aria-label="${esc(label || (side === 'back' ? 'ด้านหลัง' : 'ด้านหน้า'))}">${paths}</svg>`;
 }
 

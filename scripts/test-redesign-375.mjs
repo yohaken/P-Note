@@ -801,9 +801,9 @@ const browser = await chromium.launch({ headless: true });
 let webkitNote = 'webkit not attempted';
 
 try {
-  assert(BUILD === '376', `build meta is 376 (got ${BUILD})`);
+  assert(BUILD === '377', `build meta is 376 (got ${BUILD})`);
   assert(
-    fs.readFileSync(path.join(FRONTEND, 'js/app-icons.js'), 'utf8').includes("ICON_ASSET_V = '376'"),
+    fs.readFileSync(path.join(FRONTEND, 'js/app-icons.js'), 'utf8').includes("ICON_ASSET_V = '377'"),
     'ICON_ASSET_V is 376',
   );
 

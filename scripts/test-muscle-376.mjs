@@ -43,7 +43,7 @@ function assert(cond, msg) {
 }
 
 async function nodeStringChecks() {
-  const modUrl = pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + '?v=376';
+  const modUrl = pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + '?v=377';
   const m = await import(modUrl);
   const at = Date.parse(`${DATE_KEY}T04:00:00.000Z`);
   const tree = m.normalizeMuscleTree({
@@ -156,18 +156,18 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
     if (scheme === 'dark') await applyDarkBody(page);
 
     const buildMeta = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-    assert(buildMeta === '376', `${label}: build meta 376 (got ${buildMeta})`);
+    assert(buildMeta === '377', `${label}: build meta 376 (got ${buildMeta})`);
     const iconV = await page.evaluate(async () => {
       const mod = await import(`/js/app-icons.js?v=${document.querySelector('meta[name="pnote-build"]')?.content}`);
       return mod.ICON_ASSET_V || null;
     }).catch(() => null);
     // ICON_ASSET_V may not be exported — check source via evaluate of script text fallback
     const iconOk = await page.evaluate(async () => {
-      const res = await fetch(`/js/app-icons.js?v=376`);
+      const res = await fetch(`/js/app-icons.js?v=377`);
       const txt = await res.text();
-      return txt.includes("ICON_ASSET_V = '376'");
+      return txt.includes("ICON_ASSET_V = '377'");
     });
-    assert(iconOk, `${label}: ICON_ASSET_V = '376'`);
+    assert(iconOk, `${label}: ICON_ASSET_V = '377'`);
 
     await openMuscle(page);
     await scrollTableIntoView(page);
@@ -389,6 +389,7 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
       const fabR = fab && !fab.hidden ? fab.getBoundingClientRect() : null;
       const nav = document.getElementById('calorie-topnav');
       const navR = nav?.getBoundingClientRect();
+      const hostR = document.getElementById('muscle-scroll')?.getBoundingClientRect();
       const inRect = (x, y, r) => r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       const bad = [];
       const hitBad = [];
@@ -401,6 +402,8 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
           const x = r.left + r.width / 2;
           const y = r.top + r.height / 2;
           if (inRect(x, y, fabR) || inRect(x, y, navR)) return;
+          // Centre clipped by the scroller (content follows it since 377): not tappable there.
+          if (!inRect(x, y, hostR)) return;
           const topEl = document.elementFromPoint(x, y);
           if (!topEl) return;
           const hit = kind === 'photo'
@@ -686,7 +689,7 @@ function writePairs() {
 
 async function main() {
   console.log('build:', BUILD, 'PINNED_ISO', PINNED_ISO);
-  assert(BUILD === '376', `build meta is 376 (got ${BUILD})`);
+  assert(BUILD === '377', `build meta is 376 (got ${BUILD})`);
   await nodeStringChecks();
 
   const browser = await chromium.launch({ headless: true });
@@ -734,7 +737,11 @@ async function main() {
   }
 
   writePairs();
-  fs.writeFileSync(path.join(ROOT, '.tmp-artifacts/b376-plan/webkit-note.txt'), `${webkitNote}\n`);
+  const webkitNoteDir = process.env.PNOTE_SHOTS_DIR
+    ? path.resolve(ROOT, process.env.PNOTE_SHOTS_DIR)
+    : path.join(ROOT, '.tmp-artifacts/b376-plan');
+  fs.mkdirSync(webkitNoteDir, { recursive: true });
+  fs.writeFileSync(path.join(webkitNoteDir, 'webkit-note.txt'), `${webkitNote}\n`);
   console.log('\nwebkit-note:', webkitNote);
   console.log(failed ? `\nFAILED ${failed}` : '\nALL PASS');
   process.exit(failed ? 1 : 0);

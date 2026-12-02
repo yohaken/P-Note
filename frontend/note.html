@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="376">
+  <meta name="pnote-build" content="377">
   <meta name="pnote-built" content="2026-11-29T21:20:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=376"></script>
+  <script src="js/cache-bootstrap.js?v=377"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -30,7 +30,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=376';
+      var src = 'icons/app/' + id + '-192.png?v=377';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -43,7 +43,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=376');
+      setLink('manifest', 'manifests/' + id + '.json?v=377');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -53,19 +53,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=376">
-  <link rel="modulepreload" href="js/boot.js?v=376">
-  <link rel="modulepreload" href="js/list-paint.js?v=376">
-  <link rel="modulepreload" href="js/settings.js?v=376">
-  <link rel="modulepreload" href="js/config.js?v=376">
-  <link rel="modulepreload" href="js/clock.js?v=376">
-  <link rel="modulepreload" href="js/bars.js?v=376">
-  <link rel="modulepreload" href="js/icons.js?v=376">
-  <link rel="modulepreload" href="js/app-icons.js?v=376">
-  <link rel="modulepreload" href="js/app.js?v=376">
-  <link rel="modulepreload" href="js/calorie.js?v=376">
-  <link rel="modulepreload" href="js/local.js?v=376">
-  <link rel="modulepreload" href="js/firebase.js?v=376">
+  <link rel="stylesheet" href="css/pnote.css?v=377">
+  <link rel="modulepreload" href="js/boot.js?v=377">
+  <link rel="modulepreload" href="js/list-paint.js?v=377">
+  <link rel="modulepreload" href="js/settings.js?v=377">
+  <link rel="modulepreload" href="js/config.js?v=377">
+  <link rel="modulepreload" href="js/clock.js?v=377">
+  <link rel="modulepreload" href="js/bars.js?v=377">
+  <link rel="modulepreload" href="js/icons.js?v=377">
+  <link rel="modulepreload" href="js/app-icons.js?v=377">
+  <link rel="modulepreload" href="js/app.js?v=377">
+  <link rel="modulepreload" href="js/calorie.js?v=377">
+  <link rel="modulepreload" href="js/local.js?v=377">
+  <link rel="modulepreload" href="js/firebase.js?v=377">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -157,7 +157,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=376" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=377" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -317,32 +317,70 @@
 
       <!-- Muscle tree × date matrix -->
       <div id="calorie-muscle-sheet" class="calorie-muscle-sheet" hidden aria-label="ตารางกล้ามเนื้อ">
-        <div class="muscle-toolbar">
+        <section id="muscle-suggest" class="ms-hero" aria-label="แนะนำวันนี้" hidden></section>
+        <div id="muscle-plan-today" class="mt-plan" hidden aria-label="แผนวันนี้"></div>
+        <div class="muscle-toolbar" role="toolbar" aria-label="เครื่องมือตารางกล้าม">
           <div class="muscle-toolbar-actions">
             <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-manage-btn" title="จัดการทุกแถว: เพิ่ม · แก้ชื่อ · ลบ · จัดลำดับ">จัดการ</button>
             <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-rest-btn" title="ตั้งชื่อและสีของแต่ละวันพัก">วันพัก</button>
             <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-expand-all" title="หุบหรือกางทุกกลุ่มในตาราง">หุบทั้งหมด</button>
             <button type="button" class="btn btn-primary muscle-tool-btn" id="muscle-add-exercise" title="ดูท่าจากคลังพร้อมรูป · กดเล่นแล้วเพื่อติ๊กกล้ามให้เอง">ท่าไกด์</button>
-            <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-load-older" title="โหลดวันเก่าเพิ่มอีก 30 วัน · หรือเลื่อนตารางไปขวาสุด" hidden>ย้อนหลังเพิ่ม ›</button>
           </div>
+        </div>
+        <div class="muscle-scroll" id="muscle-scroll"></div>
+        <button type="button" class="muscle-map-tile" id="muscle-map-tile" aria-haspopup="dialog" aria-controls="muscle-map-overlay"></button>
+        <section class="muscle-legend-card" aria-label="สเกลวันพัก">
+          <div class="mlc-head">
+            <h3>สเกลวันพัก</h3>
+            <span>นับจากวันที่เป็นกล้ามหลัก</span>
+            <button type="button" class="mlc-edit" id="muscle-legend-edit">แก้ไข</button>
+          </div>
+          <div class="muscle-rest-legend" id="muscle-page-legend"></div>
+        </section>
+        <div class="muscle-range-row">
           <span class="muscle-range" id="muscle-range"></span>
+          <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-load-older" title="โหลดวันเก่าเพิ่มอีก 30 วัน · หรือเลื่อนตารางไปขวาสุด" hidden>ย้อนหลังเพิ่ม</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="muscle-map-overlay" class="muscle-manage-overlay" hidden>
+      <div class="muscle-manage-backdrop" data-close-overlay="muscle-map-overlay"></div>
+      <div class="muscle-manage-sheet mm-sheet" role="dialog" aria-modal="true" aria-labelledby="muscle-map-title">
+        <div class="muscle-manage-head">
+          <div class="mm-head">
+            <h3 id="muscle-map-title" class="muscle-manage-title">รูปกล้าม</h3>
+            <p class="mm-sub">สีตามวันพัก · แตะกล้ามเพื่อดูท่าไกด์และตั้งวันพัก</p>
+          </div>
+          <button type="button" class="btn btn-secondary muscle-tool-btn" data-close-overlay="muscle-map-overlay" aria-label="ปิด">ปิด</button>
         </div>
         <div class="muscle-body-card" id="muscle-body-card">
-          <div class="mbc-head">
-            <button type="button" class="mbc-collapse" id="muscle-body-collapse" aria-expanded="true" aria-controls="muscle-body-map">
-              <span class="mbc-chev" aria-hidden="true">▾</span>
-              <span class="mbc-title">รูปกล้าม · แตะกล้ามเพื่อดูท่าไกด์และตั้งวันพัก</span>
-            </button>
+          <div id="muscle-body-map" class="mbc-map"></div>
+          <div class="mbc-fat-row">
+            <span class="mbc-fat-text">เงาไขมัน<small id="muscle-body-fat-note" class="mbc-fat-note" hidden></small></span>
             <button type="button" class="mbc-fat-toggle" id="muscle-body-fat-toggle" aria-pressed="true" title="แสดง/ซ่อนเงาไขมันเทียบร่างลีน">เงาไขมัน</button>
           </div>
           <div id="muscle-body-stats" class="mbc-stats" aria-label="ข้อมูลร่างกาย"></div>
-          <div id="muscle-body-map" class="mbc-map"></div>
-          <p id="muscle-body-fat-note" class="mbc-fat-note" hidden></p>
         </div>
-        <div id="muscle-plan-today" class="mt-plan" hidden aria-label="แผนวันนี้"></div>
-        <div class="muscle-scroll" id="muscle-scroll"></div>
       </div>
-    </section>
+    </div>
+
+    <div id="muscle-suggest-overlay" class="muscle-manage-overlay" hidden>
+      <div class="muscle-manage-backdrop" data-close-overlay="muscle-suggest-overlay"></div>
+      <div class="muscle-manage-sheet ms-sheet" role="dialog" aria-modal="true" aria-labelledby="muscle-suggest-title">
+        <div class="muscle-manage-head">
+          <div class="mm-head">
+            <h3 id="muscle-suggest-title" class="muscle-manage-title">แนะนำวันนี้</h3>
+            <p class="mm-sub">คิดจากวันพักและกล้ามรองที่โดนล่าสุด</p>
+          </div>
+          <button type="button" class="btn btn-secondary muscle-tool-btn" data-close-overlay="muscle-suggest-overlay" aria-label="ปิด">ปิด</button>
+        </div>
+        <div id="muscle-suggest-body" class="ms-body"></div>
+        <button type="button" class="btn btn-primary ms-plan" id="muscle-suggest-plan" disabled>เพิ่มในแผนวันนี้</button>
+        <button type="button" class="btn btn-secondary ms-dismiss" id="muscle-suggest-dismiss">ไม่ใช้คำแนะนำวันนี้</button>
+        <p class="ms-note">คำแนะนำไม่บันทึกการเล่นให้เอง · ปิดถาวรได้ที่ จัดการ</p>
+      </div>
+    </div>
 
     <div id="muscle-manage-overlay" class="muscle-manage-overlay" hidden>
       <div class="muscle-manage-backdrop" id="muscle-manage-backdrop"></div>
@@ -352,6 +390,7 @@
         </div>
         <p class="rest-edit-hint">ลากจุดหน้าแถวเพื่อย้าย/สลับกลุ่ม · + เพิ่มกล้ามในกลุ่ม · ลบกลุ่มได้เมื่อว่าง</p>
         <div id="muscle-settings-list" class="muscle-settings-list" aria-label="รายการแถวในตารางกล้าม"></div>
+        <button type="button" class="ms-switch-row" id="muscle-suggest-switch" role="switch" aria-checked="true">แนะนำวันนี้ <span>ซ่อนการ์ดแนะนำถาวร</span></button>
         <div class="muscle-toolbar-actions muscle-manage-actions">
           <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-add-group">+ กลุ่มกล้าม</button>
           <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-add-child">+ ท่าคาร์ดิโอ</button>
@@ -857,7 +896,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=376" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=377" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
@@ -1013,7 +1052,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=376"></script>
-  <script src="js/update-watch.js?v=376"></script>
+  <script type="module" src="js/boot.js?v=377"></script>
+  <script src="js/update-watch.js?v=377"></script>
 </body>
 </html>

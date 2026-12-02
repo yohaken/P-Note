@@ -11236,10 +11236,10 @@ body.calorie-muscle-pane #calorie-view {
 
 .muscle-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.35rem 0.55rem;
-  padding: 0 0.45rem;
+  gap: 8px;
+  padding: 0;
 }
 
 .muscle-hint {
@@ -11261,15 +11261,15 @@ body.calorie-muscle-pane #calorie-view {
 }
 
 .muscle-range {
-  margin-left: auto;
-  font-size: 0.64rem;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 .muscle-tool-btn {
   padding: 0.5rem 0.6rem !important;
-  font-size: 0.72rem !important;
+  font-size: 13px !important;
   font-weight: 650 !important;
   min-height: 44px !important;
   border-radius: 8px !important;
@@ -11329,30 +11329,7 @@ body.calorie-muscle-pane #calorie-view {
 
 
 
-.muscle-table .mt-col-date {
-  min-width: 2.35rem;
-  width: 2.35rem;
-  padding: 0.12rem 0.1rem;
-}
-
-.muscle-table .mt-col-date.is-today,
-.muscle-table .mt-cell.is-today {
-  background: color-mix(in srgb, #16a34a 10%, var(--surface));
-}
-
-.muscle-table .mt-col-wd {
-  display: block;
-  font-size: 0.55rem;
-  font-weight: 600;
-  opacity: 0.75;
-}
-
-.muscle-table .mt-col-dm {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 750;
-  color: var(--text);
-}
+/* .mt-col-date / wd / dm / today — Build 377 EOF block */
 
 
 
@@ -11630,9 +11607,6 @@ body.muscle-dragging * {
 
 
 .muscle-table .mt-cell {
-  min-width: 2.35rem;
-  width: 2.35rem;
-  height: 1.7rem;
   text-align: center;
 }
 
@@ -11640,7 +11614,7 @@ body.muscle-dragging * {
   font-weight: 700;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-  font-size: 0.65rem;
+  font-size: 13px;
   background: color-mix(in srgb, var(--bg) 40%, var(--surface));
 }
 
@@ -11677,93 +11651,7 @@ body.muscle-dragging * {
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #2563eb 50%, transparent);
 }
 
-/* Compact fit: short rows, narrow cols, slim group headers */
-.muscle-table thead th {
-  height: 1.7rem;
-}
-.muscle-table .mt-col-date,
-.muscle-table .mt-cell {
-  min-width: 1.85rem;
-  width: 1.85rem;
-}
-.muscle-table .mt-col-date {
-  padding: 0.05rem 0;
-}
-.muscle-table .mt-col-wd {
-  font-size: 0.5rem;
-  line-height: 1;
-}
-.muscle-table .mt-col-dm {
-  font-size: 0.62rem;
-  line-height: 1.1;
-}
-.muscle-table .mt-cell {
-  height: auto;
-  padding: 0.25rem 0;
-  box-sizing: border-box;
-}
-.muscle-table tr:not(.is-group) .mt-cell {
-  min-height: 36px;
-}
-.muscle-table .mt-kcal {
-  height: auto;
-  min-height: 36px;
-  padding: 0;
-  font-size: 0.66rem;
-}
-
-.muscle-table .mt-dose {
-  display: block;
-  font-size: 0.6rem;
-  font-weight: 800;
-  line-height: 1.05rem;
-  text-align: center;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.muscle-table .mt-dose.is-half,
-.muscle-table .mt-dose.is-sec {
-  color: var(--text-muted);
-  font-weight: 700;
-}
-.muscle-table .mt-dose.is-sec {
-  opacity: 0.55;
-  font-size: 0.8rem;
-}
-/* Top "เล่นหลัก" row: the day's main muscle groups */
-.muscle-table tr.mt-day-row > * {
-  background: color-mix(in srgb, var(--accent) 5%, var(--surface, var(--bg)));
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-}
-.muscle-table .mt-day-cell {
-  vertical-align: top;
-  padding: 0.1rem 0;
-  line-height: 1;
-  cursor: pointer;
-}
-.muscle-table .mt-day-g,
-.muscle-table .mt-day-more,
-.muscle-table .mt-day-cardio {
-  display: block;
-  font-size: 0.58rem;
-  font-weight: 750;
-  line-height: 0.8rem;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
-  max-width: 2.6rem;
-  margin: 0 auto;
-}
-.muscle-table .mt-day-g {
-  color: var(--text);
-}
-.muscle-table .mt-day-more {
-  color: var(--text-muted);
-}
-.muscle-table .mt-day-cardio {
-  color: color-mix(in srgb, #ea580c 78%, var(--text));
-}
+/* Compact-fit widths/fonts removed in Build 377 — see EOF block */
 .muscle-rest-legend .mrl-chip.is-fade,
 .rest-edit-tone.is-fade {
   background: linear-gradient(90deg, var(--mt-rest-bg) 35%, #64748b);
@@ -11816,7 +11704,7 @@ body.muscle-dragging * {
   align-items: center;
   gap: 0.3rem;
   margin: 0 0 0.4rem;
-  font-size: 0.6rem;
+  font-size: 12px;
 }
 .muscle-rest-legend .mrl-title {
   font-weight: 750;
@@ -11836,64 +11724,12 @@ body.muscle-dragging * {
   background: var(--mt-rest-bg);
 }
 
-/* Body map (รูปกล้าม) */
+/* Body map (รูปกล้าม) — card chrome moved to map sheet in Build 377 */
 .muscle-body-card {
-  margin: 0 0 0.45rem;
-  padding: 0.45rem 0.5rem 0.3rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-}
-.mbc-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.3rem 0.5rem;
-  margin-bottom: 0.2rem;
-}
-.mbc-title {
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-.mbc-collapse {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 36px;
-  margin: -0.2rem 0;
-  padding: 0 0.2rem;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.mbc-chev {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--surface-2, rgba(0, 0, 0, 0.06));
-  color: var(--text);
-  font-size: 0.8rem;
-  transition: transform 0.15s ease;
-}
-.muscle-body-card.is-collapsed .mbc-chev {
-  transform: rotate(-90deg);
-}
-.muscle-body-card.is-collapsed .mbc-head {
-  margin-bottom: 0;
-}
-.muscle-body-card.is-collapsed #muscle-body-stats,
-.muscle-body-card.is-collapsed #muscle-body-map,
-.muscle-body-card.is-collapsed #muscle-body-fat-note,
-.muscle-body-card.is-collapsed .mbc-fat-toggle {
-  display: none !important;
 }
 .bm-pair {
   display: flex;
@@ -11908,7 +11744,7 @@ body.muscle-dragging * {
   gap: 0.1rem;
 }
 .bm-side figcaption {
-  font-size: 0.6rem;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -11962,13 +11798,14 @@ body.muscle-dragging * {
   --bm-halo: #f59e0b;
 }
 .mbc-fat-toggle {
-  padding: 0.08rem 0.45rem;
+  min-height: 44px;
+  padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.6rem;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -11993,7 +11830,7 @@ body.muscle-dragging * {
   padding: 0.05rem 0.32rem;
   border-radius: 999px;
   background: var(--surface-2);
-  font-size: 0.58rem;
+  font-size: 12px;
   line-height: 1.35;
   color: var(--text);
   white-space: nowrap;
@@ -12030,7 +11867,7 @@ body.light .bm-halo {
 .mbc-fat-note {
   margin: 0.15rem 0 0;
   text-align: center;
-  font-size: 0.6rem;
+  font-size: 12px;
   font-weight: 700;
   color: color-mix(in srgb, var(--bm-halo) 70%, var(--text));
   cursor: help;
@@ -12242,10 +12079,10 @@ body.light .bm-halo {
 }
 .muscle-table .mt-cardio-cut {
   display: block;
-  font-size: 0.6rem;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1.05rem;
-  color: #c2410c;
+  color: var(--accent-strong, #9A4410);
   font-variant-numeric: tabular-nums;
 }
 .cq-ex-readout.is-cardio {
@@ -12873,7 +12710,7 @@ body.light .bm-halo {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   margin-bottom: 0.3rem;
   color: var(--text);
@@ -12943,9 +12780,9 @@ body.light .bm-halo {
   background: var(--surface);
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 13px;
   font-weight: 650;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0.3rem 0.65rem;
   border-radius: 8px;
   cursor: pointer;
@@ -12965,7 +12802,7 @@ body.light .bm-halo {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 1.3rem;
+  min-height: 44px;
   border: 0;
   margin: 0;
   padding: 0;
@@ -13110,7 +12947,7 @@ body.light .bm-halo {
 }
 .mt-plan-sub {
   display: block;
-  font-size: 0.65rem;
+  font-size: 12px;
   line-height: 1.2;
   color: var(--text-muted, #64748b);
   margin-top: 0.1rem;
@@ -15943,4 +15780,478 @@ body.calorie-only:not(.calorie-health-pane):not(.calorie-muscle-pane):not(.calor
 }
 .muscle-table .mt-day-name {
   padding: 4px 8px;
+}
+
+/* —— Build 377: muscle page structure + แนะนำวันนี้ —— */
+:root {
+  --today-col: #182A20;
+  --accent-strong: #F0A46C;
+  --m-col-w: 44px;
+}
+body.light {
+  --today-col: #EEF6F1;
+  --accent-strong: #9A4410;
+}
+
+.calorie-muscle-sheet { display: flex; flex-direction: column; gap: 8px; }
+
+.muscle-toolbar .muscle-toolbar-actions {
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 8px;
+}
+.muscle-toolbar .muscle-tool-btn { font-size: 14px !important; }
+#muscle-add-exercise { flex: 1; }
+
+.muscle-scroll {
+  margin: 0 -0.55rem 0.6rem;
+  width: calc(100% + 1.1rem);
+  max-width: none;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.muscle-table thead th { height: 34px; }
+.muscle-table .mt-col-date,
+.muscle-table .mt-cell {
+  width: var(--m-col-w);
+  min-width: var(--m-col-w);
+  max-width: var(--m-col-w);
+  box-sizing: border-box;
+  border-right: 0;
+}
+.muscle-table th,
+.muscle-table td { border-right: 0; }
+.muscle-table .mt-col-date.is-today,
+.muscle-table .mt-cell.is-today { background: var(--today-col); }
+.muscle-table .mt-col-date.is-today .mt-col-wd,
+.muscle-table .mt-col-date.is-today .mt-col-dm { color: var(--brand-strong, var(--accent)); }
+.muscle-table .mt-col-wd {
+  display: block;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--text-3, var(--text-muted));
+}
+.muscle-table .mt-col-dm {
+  display: block;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--text-2, var(--text));
+}
+
+.muscle-table .mt-dose {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--brand, var(--accent));
+  color: var(--on-brand, #fff);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.muscle-table .mt-dose.is-sec {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-4, var(--text-muted));
+  color: transparent;
+  font-size: 0;
+  padding: 0;
+}
+
+.muscle-table tr.mt-day-row > * {
+  height: 44px;
+  background: var(--surface-2, color-mix(in srgb, var(--bg) 40%, var(--surface)));
+  border-bottom: 1px solid var(--line, var(--border));
+}
+.muscle-table .mt-day-cell {
+  vertical-align: middle;
+  padding: 0;
+  cursor: pointer;
+}
+.muscle-table .mt-day-g,
+.muscle-table .mt-day-more {
+  display: block;
+  margin: 1px auto;
+  height: 17px;
+  padding: 0 3px;
+  max-width: 42px;
+  border-radius: 6px;
+  font: 700 12px/17px var(--font, inherit);
+  white-space: nowrap;
+  overflow: visible;
+  background: var(--accent-soft, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+  color: var(--accent-strong);
+  text-align: center;
+}
+.muscle-table .mt-day-flame {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-left: 1px;
+  color: var(--accent-strong);
+}
+.muscle-table .mt-kcal {
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 44px;
+}
+.muscle-table .mt-mark-btn { min-height: 44px; }
+
+.muscle-rest-legend .mrl-chip {
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.muscle-rest-legend .mrl-chip.is-neutral {
+  background: var(--surface-2, var(--bg));
+  color: var(--text-2, var(--text));
+  --mt-rest-bg: transparent;
+  --mt-rest-fg: inherit;
+}
+
+/* Suggest hero */
+.ms-hero {
+  border-radius: 24px;
+  padding: 10px 16px 8px;
+  background: var(--hero-bg, linear-gradient(155deg, #30704F 0%, #225640 100%));
+  color: var(--hero-text, #fff);
+  border: 1px solid var(--hero-line, transparent);
+  box-shadow: var(--hero-shadow, 0 8px 24px rgba(34, 86, 64, .22));
+}
+.ms-hero[hidden] { display: none !important; }
+.ms-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  white-space: nowrap;
+}
+.ms-kicker { font-size: 14px; line-height: 20px; font-weight: 700; }
+.ms-date { font-size: 13px; line-height: 20px; color: var(--hero-sub, rgba(255,255,255,.82)); }
+.ms-why {
+  position: relative;
+  margin: -12px -8px -12px auto;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--hero-text, #fff);
+  font: 600 14px/20px inherit;
+  cursor: pointer;
+}
+.ms-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.ms-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  text-align: left;
+  background: var(--hero-chip, rgba(255,255,255,.16));
+  color: var(--hero-text, #fff);
+  cursor: pointer;
+}
+.ms-pick b { display: block; font-size: 16px; line-height: 21px; font-weight: 700; white-space: nowrap; }
+.ms-pick small { display: block; font-size: 12px; line-height: 16px; color: var(--hero-sub, rgba(255,255,255,.82)); white-space: nowrap; }
+.ms-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mt-rest-bg, #94a3b8);
+}
+.ms-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--hero-sub, rgba(255,255,255,.82));
+  white-space: nowrap;
+  overflow: visible;
+}
+.ms-wait-k { font-weight: 700; color: var(--hero-text, #fff); }
+.ms-wait > span { display: inline-flex; align-items: center; gap: 5px; }
+.ms-wait .ms-dot { width: 8px; height: 8px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.55); }
+.ms-quiet { margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--hero-sub, rgba(255,255,255,.82)); }
+.ms-hero.is-quiet { padding: 10px 16px; }
+.ms-quiet-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.ms-undismiss {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--hero-text, #fff);
+  font: 600 13px/18px inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Suggest sheet */
+.ms-sheet { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.ms-body { display: flex; flex-direction: column; gap: 10px; }
+.ms-card {
+  border: 1px solid var(--line, var(--border));
+  border-radius: var(--r-tile, 16px);
+  background: var(--surface);
+  padding: 8px 8px 8px 12px;
+}
+.ms-card.is-top { border-color: var(--brand, var(--accent)); background: var(--brand-softer, color-mix(in srgb, var(--accent) 8%, var(--surface))); }
+.ms-card-top { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.ms-rank {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-3, var(--bg)); color: var(--text-2, var(--text));
+  font-size: 13px; font-weight: 700;
+}
+.ms-card.is-top .ms-rank { background: var(--brand, var(--accent)); color: var(--on-brand, #fff); }
+.ms-card-name { font-size: 18px; line-height: 26px; font-weight: 700; }
+.ms-reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ms-reason {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px;
+  background: var(--surface-2, var(--bg)); border: 1px solid var(--line, var(--border));
+  font-size: 12px; font-weight: 500; color: var(--text-2, var(--text)); white-space: nowrap;
+}
+.ms-move { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 48px; }
+.ms-detail { border: 0; background: transparent; padding: 0; cursor: pointer; }
+.ms-thumb {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--surface-3, var(--bg)); object-fit: cover;
+}
+.ms-thumb.is-empty { color: var(--text-3, var(--text-muted)); }
+.ms-move-text { flex: 1; min-width: 0; text-align: left; }
+.ms-move-text b { display: block; font-size: 15px; line-height: 21px; font-weight: 600; white-space: nowrap; }
+.ms-move-text span { display: block; font-size: 12px; line-height: 17px; color: var(--text-3, var(--text-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-tick {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 12px; background: transparent; cursor: pointer; color: transparent;
+}
+.ms-tick-box {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px;
+  border: 2px solid var(--line-strong, var(--border)); background: var(--surface); color: transparent; font-size: 14px; font-weight: 700;
+}
+.ms-tick[aria-pressed="true"] .ms-tick-box {
+  background: var(--brand, var(--accent)); border-color: var(--brand, var(--accent)); color: var(--on-brand, #fff);
+}
+.ms-tick:disabled { opacity: 0.7; cursor: default; }
+.ms-waits { margin-top: 4px; }
+.ms-waits-k { display: block; font-size: 13px; font-weight: 700; color: var(--text-2, var(--text)); margin-bottom: 6px; }
+.ms-wait-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-wait-pill {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px;
+  background: var(--mt-rest-bg, var(--surface-3, var(--bg))); color: var(--mt-rest-fg, var(--text));
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.ms-plan { width: 100%; min-height: 48px; font-size: 15px !important; }
+.ms-dismiss { width: 100%; min-height: 44px; }
+.ms-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--text-3, var(--text-muted)); text-align: center; }
+.ms-switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; margin: 0 0 8px; padding: 8px 12px;
+  border: 1px solid var(--line, var(--border)); border-radius: 14px;
+  background: var(--surface); color: var(--text); font: 600 15px/20px inherit; text-align: left; cursor: pointer;
+}
+.ms-switch-row span { font-size: 12px; font-weight: 500; color: var(--text-3, var(--text-muted)); }
+.ms-switch-row[aria-checked="false"] { opacity: 0.72; }
+
+/* Map tile + sheet */
+.muscle-map-tile {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; height: 56px;
+  padding: 0 12px; text-align: left;
+  border-radius: var(--r-tile, 16px); background: var(--surface);
+  border: 1px solid var(--line, var(--border)); box-shadow: var(--shadow-card, none);
+  color: var(--text); font: inherit; cursor: pointer;
+}
+.mmt-fig { flex: none; display: flex; gap: 2px; height: 44px; }
+.mmt-fig .bm-svg.is-mini { height: 44px; width: auto; }
+.mmt-text { flex: 1; min-width: 0; }
+.mmt-title { display: block; font-size: 15px; line-height: 21px; font-weight: 600; }
+.mmt-sub { display: block; font-size: 12px; line-height: 17px; color: var(--text-3, var(--text-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mmt-chev { flex: none; font-size: 18px; color: var(--text-3, var(--text-muted)); }
+.mm-sheet { overflow-y: auto; }
+.mm-head { flex: 1; min-width: 0; }
+.mm-sub { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--text-3, var(--text-muted)); }
+.mbc-fat-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; margin: 8px 0;
+}
+.mbc-fat-text { font-size: 13px; font-weight: 600; color: var(--text-2, var(--text)); }
+#muscle-map-overlay .bm-side figcaption { font-size: 12px; }
+#muscle-map-overlay .muscle-body-card { margin: 0; padding: 0; border: 0; background: transparent; }
+
+/* Legend + range */
+.muscle-legend-card {
+  padding: 12px 14px 14px;
+  border-radius: var(--r-tile, 16px);
+  background: var(--surface);
+  border: 1px solid var(--line, var(--border));
+}
+.mlc-head {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 6px;
+}
+.mlc-head h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; }
+.mlc-head span { font-size: 12px; line-height: 18px; color: var(--text-3, var(--text-muted)); }
+.mlc-edit {
+  margin-left: auto; min-height: 44px; min-width: 44px; padding: 0 12px;
+  border: 1px solid var(--line, var(--border)); border-radius: 12px;
+  background: var(--surface); color: var(--brand, var(--accent));
+  font: 600 13px/18px inherit; cursor: pointer;
+}
+.muscle-range-row {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+}
+
+/* —— Build 377 fixes (tiny text / today tint / chips / ms-top) —— */
+.muscle-table {
+  font-size: 12px;
+  line-height: 1.2;
+}
+.muscle-table .mt-col-date.is-today,
+.muscle-table .mt-cell.is-today,
+.muscle-table .mt-cell.is-sum.is-today,
+.muscle-table .mt-cell.is-mark.is-today,
+.muscle-table tr.mt-day-row .mt-cell.is-today {
+  background: var(--today-col) !important;
+}
+.ms-top {
+  overflow: visible;
+  min-width: 0;
+}
+.ms-why {
+  margin: 0 0 0 auto;
+  flex: none;
+  min-height: 44px;
+  padding: 12px 8px;
+}
+.ms-kicker, .ms-date { min-width: 0; }
+.ms-pick,
+.ms-pick-text,
+.ms-undismiss,
+.ms-tick {
+  font-size: 12px !important;
+}
+.ms-pick b { font-size: 16px !important; line-height: 21px; }
+.ms-pick small { font-size: 12px !important; }
+.ms-why { font-size: 14px !important; }
+.muscle-table .mt-day-g,
+.muscle-table .mt-day-more {
+  padding: 0 2px;
+  max-width: 44px;
+}
+
+/* —— Build 377 WebKit tweaks —— */
+.mlc-edit { font-size: 13px !important; }
+#calorie-muscle-sheet { overflow-x: clip; }
+.muscle-scroll {
+  width: auto;
+  max-width: none;
+  margin-left: -0.55rem;
+  margin-right: -0.55rem;
+}
+
+/* —— Build 377: full-bleed without WebKit scrollWidth growth —— */
+.calorie-muscle-sheet {
+  padding-left: 0;
+  padding-right: 0;
+  overflow-x: hidden;
+}
+.calorie-muscle-sheet > .ms-hero,
+.calorie-muscle-sheet > .mt-plan,
+.calorie-muscle-sheet > .muscle-toolbar,
+.calorie-muscle-sheet > .muscle-map-tile,
+.calorie-muscle-sheet > .muscle-legend-card,
+.calorie-muscle-sheet > .muscle-range-row {
+  margin-left: 0.55rem;
+  margin-right: 0.55rem;
+}
+.calorie-muscle-sheet > .muscle-scroll {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+}
+
+/* —— Build 377: correct full-bleed (override prior attempt) —— */
+.calorie-muscle-sheet {
+  padding-left: 0.55rem;
+  padding-right: 0.55rem;
+  overflow-x: hidden;
+}
+.calorie-muscle-sheet > .ms-hero,
+.calorie-muscle-sheet > .mt-plan,
+.calorie-muscle-sheet > .muscle-toolbar,
+.calorie-muscle-sheet > .muscle-map-tile,
+.calorie-muscle-sheet > .muscle-legend-card,
+.calorie-muscle-sheet > .muscle-range-row {
+  margin-left: 0;
+  margin-right: 0;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+}
+.calorie-muscle-sheet > .muscle-scroll {
+  margin-left: -0.55rem;
+  margin-right: -0.55rem;
+  width: auto;
+  max-width: none;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+.muscle-map-tile {
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* —— Build 377: full-bleed scroll without negative margins (WebKit-safe) —— */
+.calorie-muscle-sheet {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow-x: hidden;
+}
+.calorie-muscle-sheet > .ms-hero,
+.calorie-muscle-sheet > .mt-plan:not([hidden]),
+.calorie-muscle-sheet > .muscle-toolbar,
+.calorie-muscle-sheet > .muscle-map-tile,
+.calorie-muscle-sheet > .muscle-legend-card,
+.calorie-muscle-sheet > .muscle-range-row {
+  margin-left: 0.55rem !important;
+  margin-right: 0.55rem !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+}
+.calorie-muscle-sheet > .muscle-scroll {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.muscle-map-tile {
+  width: auto !important;
+  max-width: none !important;
 }

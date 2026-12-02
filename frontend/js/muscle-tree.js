@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=376';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=376';
+} from './muscle-map.js?v=377';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=377';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -293,7 +293,26 @@ function normalizeMuscleTreeFresh(raw) {
   if (hidden) out.hidden = hidden;
   if (orderMap) out.orderMap = orderMap;
   if (parentMap) out.parentMap = parentMap;
+  const suggest = normalizeSuggest(src.suggest);
+  if (suggest) out.suggest = suggest;
   return out;
+}
+
+/** { off, at } — the one suggestion preference that syncs. `at` is the per-field LWW stamp. */
+function normalizeSuggest(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const at = stampMs(raw.at);
+  if (!at) return null;
+  return { off: raw.off === true, at };
+}
+
+export function setMuscleSuggestOff(tree, off, nowMs = clockNowMs()) {
+  const t = normalizeMuscleTree(tree);
+  return normalizeMuscleTree({ ...t, suggest: { off: Boolean(off), at: nowMs }, updatedAt: nowIsoLocal() });
+}
+
+export function muscleSuggestOff(tree) {
+  return normalizeMuscleTree(tree).suggest?.off === true;
 }
 
 /** Fixed muscle rows moved to another muscle group: { 'r-<regionId>': { parent, at } }. */
@@ -1221,6 +1240,7 @@ function treeContentKey(tree) {
     t.hidden || null,
     t.orderMap || null,
     t.parentMap || null,
+    t.suggest || null,
   ]);
 }
 
@@ -1231,7 +1251,7 @@ export function muscleTreeNeedsPush(localCalorie, remoteCalorie) {
   return treeContentKey(merged) !== treeContentKey(remoteCalorie?.muscleTree);
 }
 
-const hasStamps = (t) => Boolean(t.cellAt || t.removed || t.aliases || t.moveLog || t.movePlan || t.cellNotes || t.sets || t.regionNames || t.groupNames || t.hidden || t.orderMap || t.parentMap || t.nodes.some((n) => n.at));
+const hasStamps = (t) => Boolean(t.cellAt || t.removed || t.aliases || t.moveLog || t.movePlan || t.cellNotes || t.sets || t.regionNames || t.groupNames || t.hidden || t.orderMap || t.parentMap || t.suggest || t.nodes.some((n) => n.at));
 
 /**
  * A tree from a build before stamps (it strips them) that was saved last: every row and cell
@@ -1322,7 +1342,8 @@ export function mergeMuscleTrees(aRaw, bRaw, aAtMs = 0) {
   Object.entries(a.orderMap || {}).forEach(([k, v]) => { if (!orderMap[k] || orderMap[k].at <= v.at) orderMap[k] = v; });
   const parentMap = { ...(b.parentMap || {}) };
   Object.entries(a.parentMap || {}).forEach(([k, v]) => { if (!parentMap[k] || parentMap[k].at <= v.at) parentMap[k] = v; });
-  return normalizeMuscleTree({ ...a, nodes, cells, cellAt, removed, aliases, moveLog, movePlan, cellNotes, sets, regionNames, groupNames, hidden, orderMap, parentMap });
+  const suggest = !b.suggest || (a.suggest && a.suggest.at >= b.suggest.at) ? a.suggest : b.suggest;
+  return normalizeMuscleTree({ ...a, nodes, cells, cellAt, removed, aliases, moveLog, movePlan, cellNotes, sets, regionNames, groupNames, hidden, orderMap, parentMap, suggest });
 }
 
 export function isLeafNode(node, nodes) {
@@ -1960,6 +1981,14 @@ export function regionRestMap(tree, todayKey = muscleToDateKey()) {
   return computeRegionRest(restStates(t, todayKey), t.restProfile);
 }
 
+/** Main-only rest (what the pills use) and any-hit rest, from the same states the table renders. */
+export function regionRestMaps(tree, todayKey = muscleToDateKey()) {
+  const t = normalizeMuscleTree(tree);
+  const states = restStates(t, todayKey);
+  return { main: primaryRestMap(states, t.restProfile), any: computeRegionRest(states, t.restProfile) };
+}
+
+export { leastRecovered as leastRecoveredRegion, tableGroups as muscleTableGroups };
 
 /** Regions hit as a main muscle only (secondary hits don't set the rest colour). */
 function primaryRestMap(states, profile) {
@@ -1976,6 +2005,52 @@ function leastRecovered(regionIds, restMap) {
     if (!best || left > best.left || (left === best.left && info.days < best.info.days)) best = { rid, info, left };
   });
   return best;
+}
+
+let graphemeSeg;
+function graphemeCount(s) {
+  const str = String(s || '');
+  if (graphemeSeg === undefined) {
+    graphemeSeg = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter('th', { granularity: 'grapheme' })
+      : null;
+  }
+  if (graphemeSeg) return [...graphemeSeg.segment(str)].length;
+  return [...str].length;
+}
+
+function cutGraphemes(s, max) {
+  const str = String(s || '');
+  if (graphemeSeg === undefined) {
+    graphemeSeg = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter('th', { granularity: 'grapheme' })
+      : null;
+  }
+  if (!graphemeSeg) return [...str].slice(0, max).join('');
+  return [...graphemeSeg.segment(str)].slice(0, max).map((p) => p.segment).join('');
+}
+
+/** Short group label for 44px day cells and card chips: never clipped, full name goes in aria/title. */
+export function shortGroupLabel(t, gid, { max = 6 } = {}) {
+  const name = groupLabel(t, gid);
+  const short = DAY_GROUP_SHORT[name] || name;
+  if (graphemeCount(short) <= max) return short;
+  const fixed = BEGINNER_GROUPS.find((g) => g.id === gid);
+  if (fixed) {
+    const defShort = DAY_GROUP_SHORT[fixed.name] || fixed.name;
+    if (graphemeCount(defShort) <= max) return defShort;
+    return cutGraphemes(defShort, max);
+  }
+  let wordSeg;
+  try {
+    wordSeg = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter('th', { granularity: 'word' })
+      : null;
+  } catch { wordSeg = null; }
+  const first = wordSeg
+    ? ([...wordSeg.segment(name)].find((p) => p.isWordLike)?.segment || name)
+    : name.split(/\s+/)[0] || name;
+  return cutGraphemes(first, max);
 }
 
 /** Rest days as a main-hit equivalent, so a ½-rest secondary hit is toned by what's left. */
@@ -2062,21 +2137,42 @@ function tableGroups(t) {
   return out;
 }
 
+const MT_FLAME_SVG = '<svg class="mt-day-flame" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 3c1.5 3 1 5.5-.5 7.5 2 .5 4.5 2.5 4.5 6a5 5 0 0 1-10 0c0-2.5 1.5-4.5 3-6-.5 2 1 3 2 3 0-2.5 0-5.5 1-10.5z" fill="currentColor"/></svg>';
+
 /** Top "เล่นหลัก" row: the groups each day was mainly about (tap = that day in words). */
 function daySummaryRowHtml(t, dates, todayKey, marks, cardioIds) {
   const groupsAll = tableGroups(t);
   const cells = dates.map((dk) => {
     const groups = groupsAll
-      .map((g) => ({ name: g.name, n: g.keys.filter((rid) => marks.get(rid)?.get(dk) === MARK_MAIN).length }))
+      .map((g) => ({
+        id: g.id,
+        name: g.name,
+        short: shortGroupLabel(t, g.id),
+        n: g.keys.filter((rid) => marks.get(rid)?.get(dk) === MARK_MAIN).length,
+      }))
       .filter((g) => g.n)
       .sort((a, b) => b.n - a.n);
     const cut = cardioKcalOn(t, cardioIds, dk);
-    const shown = groups.slice(0, 2).map((g) => `<span class="mt-day-g">${esc(DAY_GROUP_SHORT[g.name] || g.name)}</span>`).join('');
-    const more = groups.length > 2 ? `<span class="mt-day-more">+${groups.length - 2}</span>` : '';
-    const cardio = cut > 0 ? '<span class="mt-day-cardio" aria-label="มีคาดิโอ">คาดิโอ</span>' : '';
+    const flame = cut > 0 ? MT_FLAME_SVG : '';
+    let chips = '';
+    if (groups.length === 0 && cut > 0) {
+      chips = `<span class="mt-day-g is-cardio-only" aria-hidden="true">${flame}</span>`;
+    } else if (groups.length === 1) {
+      chips = `<span class="mt-day-g">${esc(groups[0].short)}${flame}</span>`;
+    } else if (groups.length === 2) {
+      chips = `<span class="mt-day-g">${esc(groups[0].short)}</span>`
+        + `<span class="mt-day-g">${esc(groups[1].short)}${flame}</span>`;
+    } else if (groups.length > 2) {
+      chips = `<span class="mt-day-g">${esc(groups[0].short)}</span>`
+        + `<span class="mt-day-g mt-day-more">+${groups.length - 1}${flame}</span>`;
+    }
+    const fullParts = groups.map((g) => g.name);
+    if (cut > 0) fullParts.push(`คาร์ดิโอ ${cut} kcal`);
+    const full = fullParts.join(', ');
     const daySets = Object.entries(t.sets || {}).some(([k, e]) => k.endsWith(`|${dk}`) && e?.v);
     const any = groups.length || cut > 0 || t.moveLog?.[dk]?.names?.length || daySets;
-    return `<td class="mt-cell mt-day-cell${dk === todayKey ? ' is-today' : ''}" data-date="${esc(dk)}"${any ? ' data-day-sum="1" title="แตะเพื่อดูวันนั้น"' : ''}>${shown}${more}${cardio}</td>`;
+    const aria = any && full ? ` aria-label="${esc(full)}" title="${esc(full)}"` : (any ? ' title="แตะเพื่อดูวันนั้น"' : '');
+    return `<td class="mt-cell mt-day-cell${dk === todayKey ? ' is-today' : ''}" data-date="${esc(dk)}"${any ? ' data-day-sum="1"' : ''}${aria}>${chips}</td>`;
   }).join('');
   return `<tr class="mt-row mt-day-row">
     <th class="mt-row-name is-parent mt-day-name" scope="row"><span class="mt-day-label">เล่นหลัก</span><span class="mt-day-hint">แตะวันเพื่อดูสรุป</span></th>
@@ -2288,7 +2384,7 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
   };
 
   const headDates = dates
-    .map((dk) => `<th class="mt-col-date${dk === todayKey ? ' is-today' : ''}" data-date="${esc(dk)}">
+    .map((dk) => `<th class="mt-col-date${dk === todayKey ? ' is-today' : ''}" data-date="${esc(dk)}"${dk === todayKey ? ' aria-current="date"' : ''}>
         <span class="mt-col-wd">${esc(weekdayShortTh(dk))}</span>
         <span class="mt-col-dm">${esc(formatMuscleColDate(dk))}</span>
       </th>`)
@@ -2305,7 +2401,11 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     const cells = dates.map((dk) => {
       const n = g.keys.filter((rid) => marks.get(rid)?.get(dk) === MARK_MAIN).length;
       const sec = !n && g.keys.some((rid) => marks.get(rid)?.get(dk) === MARK_SECONDARY);
-      const html = n ? `<span class="mt-dose">${n}</span>` : sec ? '<span class="mt-dose is-sec" aria-label="โดนเป็นกล้ามรอง">•</span>' : '';
+      const html = n
+        ? `<span class="mt-dose">${n}</span>`
+        : sec
+          ? '<span class="mt-dose is-sec" role="img" aria-label="โดนเป็นกล้ามรอง"></span>'
+          : '';
       return `<td class="mt-cell is-sum${dk === todayKey ? ' is-today' : ''}${n || sec ? ' is-hit' : ''}" data-date="${esc(dk)}"${n || sec ? ` data-mv-group="${esc(g.id)}"` : ''}>${html}</td>`;
     }).join('');
     return `<tr class="mt-row${cls}" data-node-id="${esc(g.id)}">
