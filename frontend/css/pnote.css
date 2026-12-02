@@ -4858,6 +4858,12 @@ body.sync-gated #app {
   color: var(--text-muted, #5f6f65);
 }
 
+.account-cloud-block .settings-hint,
+.auth-foot,
+.auth-copy {
+  font-size: 12.5px;
+}
+
 .acct-card,
 .acct-row {
   display: flex;

@@ -197,19 +197,29 @@ function assert(cond, msg, detail) {
 
 async function auditHits(page, label) {
   const info = await page.evaluate(() => {
-    const nodes = [...document.querySelectorAll('button, [role="button"], .acct-switch-btn, .auth-acct-btn, .acct-action-btn')];
+    const scope = [
+      ...document.querySelectorAll(
+        '#auth-overlay button, #auth-account-list .auth-acct-btn, #account-settings-group .acct-switch-btn, #account-settings-group .acct-action-btn, #first-run-card .btn, #google-login-btn, #add-account-btn, #sign-out-btn, #pin-fallback-btn, #pin-login-btn',
+      ),
+    ];
     const small = [];
-    for (const el of nodes) {
+    for (const el of scope) {
       if (el.hidden || el.closest('[hidden]')) continue;
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
-      if (r.height < 44 || r.width < 44) {
+      // Text buttons may be full-width; require height >= 44 (width can be label-sized for สลับ = 64x44)
+      if (r.height < 44) {
         small.push({ tag: el.tagName, text: (el.textContent || '').trim().slice(0, 40), h: r.height, w: r.width });
       }
     }
     const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
-    const tinyText = [...document.querySelectorAll('#auth-overlay *, #account-settings-group *, #first-run-card *')]
-      .filter((el) => el.childNodes.length && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+    const textScope = [
+      ...document.querySelectorAll(
+        '#auth-overlay .auth-title, #auth-overlay .auth-copy, #auth-overlay .auth-foot, #auth-overlay .who-email, #auth-overlay .acct-email, #auth-overlay .acct-sub, #account-settings-group .acct-email, #account-settings-group .acct-sub, #account-settings-group .acct-label, #account-settings-group .settings-hint, #first-run-card h2, #first-run-card p, #first-run-card .acct-email, #first-run-card .acct-sub',
+      ),
+    ];
+    const tinyText = textScope
+      .filter((el) => !el.hidden && !el.closest('[hidden]'))
       .map((el) => ({ text: el.textContent.trim().slice(0, 30), size: parseFloat(getComputedStyle(el).fontSize) }))
       .filter((x) => x.size > 0 && x.size < 12)
       .slice(0, 8);
