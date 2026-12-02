@@ -901,16 +901,33 @@
           </div>
         </details>
 
-        <details class="settings-group" open>
+        <details class="settings-group" open id="account-settings-group">
           <summary class="settings-group-summary">บัญชี / คลาวด์</summary>
           <div class="settings-group-body">
-            <div class="settings-row settings-row-last">
-              <p class="settings-hint" style="margin-top:0">
-                เข้าด้วย Google · ซิงค์คลาวด์อัตโนมัติ · PIN เป็นทางสำรองชั่วคราว
-              </p>
+            <div class="settings-row settings-row-last account-cloud-block">
+              <p class="acct-label">บัญชีที่ใช้อยู่</p>
+              <div class="acct-card is-current" id="acct-current" hidden>
+                <span class="acct-avatar" id="acct-current-avatar">?</span>
+                <span class="acct-who">
+                  <span class="acct-email" id="acct-current-email"></span>
+                  <span class="acct-sub" id="acct-current-sub"></span>
+                </span>
+                <span class="acct-pill">กำลังใช้</span>
+              </div>
               <p class="settings-hint" id="auth-account-hint">ยังไม่ได้เข้าสู่ระบบ</p>
-              <p class="settings-hint" id="db-sync-hint">สถานะ: กำลังเชื่อม…</p>
-              <button id="sign-out-btn" class="btn btn-secondary" type="button" style="margin-top:0.45rem" hidden>ออกจากระบบ</button>
+              <p class="settings-hint acct-sync-row" id="db-sync-hint">สถานะ: กำลังเชื่อม…</p>
+
+              <div id="acct-other-block" hidden>
+                <p class="acct-label">บัญชีอื่นในเครื่องนี้</p>
+                <div id="acct-other-list" class="acct-other-list"></div>
+                <p class="settings-hint">แตะสลับ · Google จะให้ยืนยันตัวตนอีกครั้ง</p>
+              </div>
+
+              <div class="acct-actions">
+                <button id="add-account-btn" class="btn btn-secondary acct-action-btn" type="button">เพิ่มบัญชี (Google)</button>
+                <button id="sign-out-btn" class="btn btn-danger acct-action-btn" type="button" hidden>ออกจากระบบ</button>
+              </div>
+              <p class="settings-hint">ออกเฉพาะบัญชีที่ใช้อยู่ · ข้อมูลในเครื่องของทุกบัญชียังอยู่<br>ใช้ได้เฉพาะบัญชี @gmail.com</p>
             </div>
           </div>
         </details>
@@ -929,8 +946,9 @@
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=381" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
-        <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น</p>
+        <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · ใช้ได้เฉพาะ @gmail.com</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
+        <div id="auth-account-list" class="auth-account-list" hidden></div>
         <button id="google-login-btn" class="btn btn-primary auth-login-btn" type="button">เข้าด้วย Google</button>
         <button id="pin-fallback-btn" class="auth-pin-text-btn" type="button">ใช้รหัส PIN</button>
         <div id="auth-pin-block" class="auth-pin-block" hidden>
@@ -941,8 +959,24 @@
           <button id="pin-login-btn" class="btn btn-secondary auth-login-btn" type="button">เข้าด้วย PIN</button>
         </div>
         <p id="auth-error" class="auth-error" hidden></p>
+        <p class="auth-foot" id="auth-foot">ใช้ได้เฉพาะบัญชี @gmail.com</p>
       </div>
     </div>
+    <section id="first-run-card" class="first-run-card" hidden>
+      <h2>ยินดีต้อนรับ</h2>
+      <p>บัญชีใหม่เริ่มจากพื้นที่ว่าง ข้อมูลของคุณแยกจากบัญชีอื่นในเครื่องนี้ และซิงค์ทุกเครื่องที่เข้าด้วยบัญชีเดียวกัน</p>
+      <div class="first-run-who">
+        <span class="acct-avatar" id="first-run-avatar">?</span>
+        <span class="acct-who">
+          <span class="acct-email" id="first-run-email"></span>
+          <span class="acct-sub">พื้นที่ส่วนตัว · Google</span>
+        </span>
+      </div>
+      <div class="first-run-actions">
+        <button id="first-run-add-btn" class="btn btn-primary" type="button">เพิ่มโน้ตแรก</button>
+        <button id="first-run-switch-btn" class="btn btn-secondary" type="button">สลับบัญชี</button>
+      </div>
+    </section>
     <button id="cloud-relink-chip" class="cloud-relink-chip" type="button" hidden>เชื่อมคลาวด์อีกครั้ง</button>
     <script>
       /* First paint: Google session or existing PIN gate hides the wall. */

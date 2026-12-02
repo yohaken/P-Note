@@ -341,7 +341,11 @@ import {
   getDownloadUrl,
   deleteCloudFile,
 } from './files.js?v=381';
-import { store } from './account-scope.js?v=381';
+import {
+  listAccounts,
+  spaceForUser,
+  store,
+} from './account-scope.js?v=381';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
@@ -706,6 +710,21 @@ const els = {
   dbSyncHint: document.getElementById('db-sync-hint'),
   authAccountHint: document.getElementById('auth-account-hint'),
   signOutBtn: document.getElementById('sign-out-btn'),
+  addAccountBtn: document.getElementById('add-account-btn'),
+  acctCurrent: document.getElementById('acct-current'),
+  acctCurrentAvatar: document.getElementById('acct-current-avatar'),
+  acctCurrentEmail: document.getElementById('acct-current-email'),
+  acctCurrentSub: document.getElementById('acct-current-sub'),
+  acctOtherBlock: document.getElementById('acct-other-block'),
+  acctOtherList: document.getElementById('acct-other-list'),
+  accountSettingsGroup: document.getElementById('account-settings-group'),
+  authAccountList: document.getElementById('auth-account-list'),
+  authFoot: document.getElementById('auth-foot'),
+  firstRunCard: document.getElementById('first-run-card'),
+  firstRunAvatar: document.getElementById('first-run-avatar'),
+  firstRunEmail: document.getElementById('first-run-email'),
+  firstRunAddBtn: document.getElementById('first-run-add-btn'),
+  firstRunSwitchBtn: document.getElementById('first-run-switch-btn'),
   exportNotesBtn: document.getElementById('export-notes-btn'),
   importNotesBtn: document.getElementById('import-notes-btn'),
   importNotesFile: document.getElementById('import-notes-file'),
@@ -1004,6 +1023,58 @@ function setLoading(visible, message = 'กำลังโหลด...') {
   if (msg) msg.textContent = message;
 }
 
+function emailInitial(email) {
+  const ch = String(email || '').trim().charAt(0).toUpperCase();
+  return /[A-Z0-9]/.test(ch) ? ch : '?';
+}
+
+function formatAccountSub(account, { current = false } = {}) {
+  if (current) {
+    if (account?.role === 'owner' || account?.spaceId === SHARED_SPACE_ID) {
+      return getAuthProvider() === 'pin' ? 'PIN (ชั่วคราว) · พื้นที่หลัก' : 'พื้นที่หลัก · Google';
+    }
+    return 'พื้นที่ส่วนตัว · Google';
+  }
+  if (account?.spaceId === SHARED_SPACE_ID) return 'ใช้ล่าสุด · พื้นที่หลัก';
+  const last = String(account?.lastAt || '');
+  if (!last) return 'พื้นที่ส่วนตัว';
+  try {
+    const d = new Date(last);
+    if (!Number.isFinite(d.getTime())) return 'พื้นที่ส่วนตัว';
+    return `ใช้ล่าสุด ${d.getDate()} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]}`;
+  } catch {
+    return 'พื้นที่ส่วนตัว';
+  }
+}
+
+function renderGateAccountList() {
+  const listEl = els.authAccountList;
+  if (!listEl) return;
+  const accounts = listAccounts();
+  listEl.innerHTML = '';
+  if (!accounts.length) {
+    listEl.hidden = true;
+    return;
+  }
+  listEl.hidden = false;
+  accounts.forEach((acct, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `auth-acct-btn${idx === 0 ? ' is-last' : ''}`;
+    btn.dataset.email = acct.email;
+    btn.dataset.uid = acct.uid;
+    btn.setAttribute('aria-label', acct.email);
+    btn.innerHTML = `<span class="acct-avatar${idx ? ' alt' : ''}">${emailInitial(acct.email)}</span>`
+      + `<span class="acct-who"><span class="acct-email" title="${acct.email}">${acct.email}</span>`
+      + `<span class="acct-sub">${formatAccountSub(acct)}</span></span>`
+      + '<span class="acct-chev" aria-hidden="true">›</span>';
+    btn.addEventListener('click', () => {
+      handleGoogleLoginClick({ loginHint: acct.email });
+    });
+    listEl.appendChild(btn);
+  });
+}
+
 function applyAuthOverlayChrome({ relink = false, pinMode = false } = {}) {
   const pinOn = isPinCloudFallbackEnabled();
   const overlay = els.authOverlay;
@@ -1011,22 +1082,35 @@ function applyAuthOverlayChrome({ relink = false, pinMode = false } = {}) {
     overlay.dataset.authMode = pinOn && pinMode ? 'pin' : 'google';
     overlay.classList.toggle('is-relink', Boolean(relink));
   }
+  const accounts = listAccounts();
+  const hasAccounts = accounts.length > 0 && !relink;
   if (els.authTitle) {
-    els.authTitle.textContent = relink ? 'เชื่อมคลาวด์อีกครั้ง' : 'เข้าสู่ระบบ';
+    els.authTitle.textContent = relink
+      ? 'เชื่อมคลาวด์อีกครั้ง'
+      : (hasAccounts ? 'เลือกบัญชี' : 'เข้าสู่ระบบ');
   }
   if (els.authCopy) {
     els.authCopy.textContent = relink
       ? 'เข้าด้วย Google เพื่อซิงค์ต่อ · ข้อมูลในเครื่องยังอยู่'
-      : 'เข้าด้วย Google เพื่อซิงค์คลาวด์ · บัญชีที่อนุญาตเท่านั้น';
+      : (hasAccounts
+        ? 'เข้าด้วย Google เพื่อซิงค์คลาวด์'
+        : 'เข้าด้วย Google เพื่อซิงค์คลาวด์ · ใช้ได้เฉพาะ @gmail.com');
   }
   if (els.authNudge) {
-    els.authNudge.hidden = false;
+    els.authNudge.hidden = hasAccounts;
     els.authNudge.textContent = relink
       ? 'ถ้ายังใช้ PIN อยู่ เข้าด้วย Google จะไม่เจอเซสชันหมดอายุบน iPhone'
       : 'เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ';
   }
+  renderGateAccountList();
+  if (els.googleLoginBtn) {
+    els.googleLoginBtn.textContent = hasAccounts ? 'ใช้บัญชี Google อื่น' : 'เข้าด้วย Google';
+    els.googleLoginBtn.classList.toggle('btn-primary', !hasAccounts);
+    els.googleLoginBtn.classList.toggle('btn-secondary', hasAccounts);
+  }
   if (els.pinFallbackBtn) els.pinFallbackBtn.hidden = !pinOn;
   if (els.authPinBlock) els.authPinBlock.hidden = !(pinOn && pinMode);
+  if (els.authFoot) els.authFoot.hidden = false;
 }
 
 function setAuthOverlayVisible(visible, opts = {}) {
@@ -1784,26 +1868,110 @@ function setAuthError(message = '') {
   els.authError.hidden = !message;
 }
 
-function refreshAuthAccountHint() {
-  if (!els.authAccountHint) return;
+function refreshAccountSwitcherUi() {
   const cloudOk = state.authUser && state.authUser.uid && state.authUser.uid !== 'local';
-  const provider = getAuthProvider();
   const email = String(state.authUser?.email || '').trim();
-  if (cloudOk && isPinUnlocked() && provider === 'google') {
-    els.authAccountHint.textContent = email
-      ? `Google: ${email}`
-      : 'Google: yohaken@gmail.com';
-  } else if (cloudOk && isPinUnlocked() && (provider === 'pin' || state.authUser?.uid === 'pnote-owner')) {
-    els.authAccountHint.textContent = 'PIN (ชั่วคราว)';
-  } else if (isPinUnlocked()) {
-    els.authAccountHint.textContent = needsCloudRelink()
-      ? 'ปลดล็อกแล้ว · คลาวด์ยังไม่เชื่อม — กด "เชื่อมคลาวด์อีกครั้ง"'
-      : 'ปลดล็อกแล้ว · กำลังเชื่อมคลาวด์…';
-  } else {
-    els.authAccountHint.textContent = 'ยังไม่ได้เข้าสู่ระบบ — คลาวด์จะซิงค์หลังเข้าด้วย Google';
+  const mapped = cloudOk ? spaceForUser(state.authUser) : null;
+  const unlocked = isPinUnlocked();
+
+  if (els.acctCurrent) {
+    const showCard = unlocked && cloudOk && (email || mapped?.role === 'owner');
+    els.acctCurrent.hidden = !showCard;
+    if (showCard) {
+      const displayEmail = email || (mapped?.role === 'owner' ? 'yohaken@gmail.com' : '');
+      if (els.acctCurrentAvatar) els.acctCurrentAvatar.textContent = emailInitial(displayEmail);
+      if (els.acctCurrentEmail) {
+        els.acctCurrentEmail.textContent = displayEmail;
+        els.acctCurrentEmail.title = displayEmail;
+      }
+      if (els.acctCurrentSub) {
+        els.acctCurrentSub.textContent = formatAccountSub({
+          role: mapped?.role,
+          spaceId: mapped?.spaceId || ACTIVE_SPACE,
+        }, { current: true });
+      }
+    }
   }
-  if (els.signOutBtn) els.signOutBtn.hidden = !isPinUnlocked();
+
+  if (els.authAccountHint) {
+    if (els.acctCurrent && !els.acctCurrent.hidden) {
+      els.authAccountHint.hidden = true;
+    } else {
+      els.authAccountHint.hidden = false;
+      if (unlocked && needsCloudRelink()) {
+        els.authAccountHint.textContent = 'ปลดล็อกแล้ว · คลาวด์ยังไม่เชื่อม — กด "เชื่อมคลาวด์อีกครั้ง"';
+      } else if (unlocked) {
+        els.authAccountHint.textContent = 'ปลดล็อกแล้ว · กำลังเชื่อมคลาวด์…';
+      } else {
+        els.authAccountHint.textContent = 'ยังไม่ได้เข้าสู่ระบบ — คลาวด์จะซิงค์หลังเข้าด้วย Google';
+      }
+    }
+  }
+
+  const others = listAccounts().filter((a) => a.uid !== state.authUser?.uid);
+  if (els.acctOtherBlock && els.acctOtherList) {
+    els.acctOtherList.innerHTML = '';
+    if (!others.length || !unlocked) {
+      els.acctOtherBlock.hidden = true;
+    } else {
+      els.acctOtherBlock.hidden = false;
+      others.forEach((acct, idx) => {
+        const row = document.createElement('div');
+        row.className = 'acct-row';
+        row.innerHTML = `<span class="acct-avatar${idx ? ' alt' : ''}">${emailInitial(acct.email)}</span>`
+          + `<span class="acct-who"><span class="acct-email" title="${acct.email}">${acct.email}</span>`
+          + `<span class="acct-sub">${formatAccountSub(acct)}</span></span>`;
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.className = 'acct-switch-btn';
+        sw.textContent = 'สลับ';
+        sw.addEventListener('click', () => {
+          handleGoogleLoginClick({ loginHint: acct.email });
+        });
+        row.appendChild(sw);
+        els.acctOtherList.appendChild(row);
+      });
+    }
+  }
+
+  if (els.signOutBtn) els.signOutBtn.hidden = !unlocked;
+  if (els.addAccountBtn) els.addAccountBtn.hidden = !unlocked;
+}
+
+function refreshAuthAccountHint() {
+  refreshAccountSwitcherUi();
   refreshCloudRelinkChip();
+  refreshFirstRunCard();
+}
+
+const FIRST_RUN_DISMISS_KEY = 'pnote_first_run_dismissed';
+
+function refreshFirstRunCard() {
+  const card = els.firstRunCard;
+  if (!card) return;
+  const mapped = spaceForUser(state.authUser);
+  const email = String(state.authUser?.email || '').trim();
+  const empty = !hasCloudContent(state.notesData);
+  const dismissed = store.getItem(FIRST_RUN_DISMISS_KEY) === '1';
+  const show = Boolean(
+    mapped?.role === 'user'
+    && empty
+    && !dismissed
+    && isPinUnlocked()
+    && email,
+  );
+  card.hidden = !show;
+  if (!show) return;
+  if (els.firstRunAvatar) els.firstRunAvatar.textContent = emailInitial(email);
+  if (els.firstRunEmail) {
+    els.firstRunEmail.textContent = email;
+    els.firstRunEmail.title = email;
+  }
+}
+
+function dismissFirstRunCard() {
+  try { store.setItem(FIRST_RUN_DISMISS_KEY, '1'); } catch { /* ignore */ }
+  if (els.firstRunCard) els.firstRunCard.hidden = true;
 }
 
 function onSignedIn(user) {
@@ -1844,13 +2012,16 @@ async function requireCloudAuth() {
   return null;
 }
 
-function handleGoogleLoginClick() {
+function handleGoogleLoginClick(opts = {}) {
   setAuthError('');
   if (els.googleLoginBtn) els.googleLoginBtn.disabled = true;
   const prevUid = state.authUser?.uid || null;
+  const loginOpts = opts.selectAccount
+    ? { selectAccount: true }
+    : (opts.loginHint ? { loginHint: opts.loginHint } : (listAccounts().length ? { selectAccount: true } : {}));
   let loginPromise;
   try {
-    loginPromise = startGoogleLogin();
+    loginPromise = startGoogleLogin(loginOpts);
   } catch (err) {
     if (els.googleLoginBtn) els.googleLoginBtn.disabled = false;
     setAuthError(err?.message || 'เข้าสู่ระบบไม่สำเร็จ');
@@ -1868,11 +2039,14 @@ function handleGoogleLoginClick() {
         return;
       }
       onSignedIn(user);
+      const email = String(user.email || '').trim();
+      if (email) setStatus(`เข้าด้วย ${email} แล้ว`, { forceToast: true, ms: 2800 });
       if (prevUid && prevUid !== user.uid) {
         stopSpaceRemoteWatch();
         void flushPendingWritesToCloud();
       }
       await ensureCloudReady({ force: true, announce: true });
+      refreshFirstRunCard();
     })
     .catch((err) => {
       const msg = err?.message || 'เข้าสู่ระบบไม่สำเร็จ';
@@ -12986,6 +13160,8 @@ function openSettings() {
   refreshScheduleSelectOptions();
   syncTitlesOnlyListClass();
   renderAckNotesSettings();
+  refreshAuthAccountHint();
+  void flushBeforeGoogleSwitch();
 }
 
 /* ---- Must-ack page notes (settings → popup on enter) ---- */
@@ -15693,6 +15869,7 @@ async function init({ fromBoot = false } = {}) {
 
   els.addNoteBtn?.addEventListener('click', () => {
     if (isCalorieMode()) return; // days auto-create
+    dismissFirstRunCard();
     if (isNoteMode()) promptNewNotepad();
     else openAddNoteModal();
   });
@@ -17247,7 +17424,26 @@ async function init({ fromBoot = false } = {}) {
   initAiScheduleControls();
   bindAiFormDirtyWatchers();
   els.googleLoginBtn?.addEventListener('click', () => {
-    void handleGoogleLoginClick();
+    const hasAccounts = listAccounts().length > 0;
+    void handleGoogleLoginClick(hasAccounts ? { selectAccount: true } : {});
+  });
+  els.addAccountBtn?.addEventListener('click', () => {
+    void flushBeforeGoogleSwitch();
+    void handleGoogleLoginClick({ selectAccount: true });
+  });
+  els.firstRunAddBtn?.addEventListener('click', () => {
+    dismissFirstRunCard();
+    if (isNoteMode()) promptNewNotepad();
+    else openAddNoteModal();
+  });
+  els.firstRunSwitchBtn?.addEventListener('click', () => {
+    dismissFirstRunCard();
+    openSettings();
+    try {
+      const group = els.accountSettingsGroup;
+      if (group && !group.open) group.open = true;
+      group?.scrollIntoView?.({ block: 'nearest' });
+    } catch { /* ignore */ }
   });
   els.pinFallbackBtn?.addEventListener('click', () => {
     if (!isPinCloudFallbackEnabled()) return;
@@ -17270,10 +17466,16 @@ async function init({ fromBoot = false } = {}) {
     }
   });
   els.signOutBtn?.addEventListener('click', async () => {
-    const ok = await showConfirm('ออกจากระบบ? ต้องเข้าด้วย Google ใหม่เมื่อเปิดแอพ · ข้อมูลในเครื่องยังอยู่', {
-      okLabel: 'ออกจากระบบ',
-      danger: true,
-    });
+    const email = String(state.authUser?.email || '').trim();
+    const ok = await showConfirm(
+      email
+        ? `ออกจากระบบ ${email}? ข้อมูลในเครื่องของทุกบัญชียังอยู่`
+        : 'ออกจากระบบ? ข้อมูลในเครื่องของทุกบัญชียังอยู่',
+      {
+        okLabel: 'ออกจากระบบ',
+        danger: true,
+      },
+    );
     if (!ok) return;
     // Stop cloud work before tearing down auth (settings sits above old PIN z-index).
     state.authUser = null;

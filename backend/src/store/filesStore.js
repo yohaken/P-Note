@@ -279,3 +279,36 @@ export async function listMusclePhotos(input) {
 
 export const FILES_MAX_BYTES = MAX_BYTES;
 export const MUSCLE_PHOTO_MAX_BYTES = PHOTO_MAX_BYTES;
+
+/** Per-user-space file quota (sp-u-* only). Env-tunable. */
+export const USER_SPACE_MAX_BYTES = Number(process.env.USER_SPACE_MAX_BYTES) || 200 * 1024 * 1024;
+export const USER_SPACE_MAX_OBJECTS = Number(process.env.USER_SPACE_MAX_OBJECTS) || 400;
+
+/** Total bytes + object count under spaces/{spaceId}/. */
+export async function measureSpaceUsage(spaceId) {
+  const sid = sanitizeSpaceId(spaceId);
+  if (!sid) throw badRequest('Invalid space id');
+  const prefix = `spaces/${sid}/`;
+  let objects;
+  if (localMode()) {
+    objects = await listLocal(prefix);
+  } else if (!config.filesBucket) {
+    return { bytes: 0, objects: 0 };
+  } else {
+    const [files] = await requireBucket().getFiles({ prefix, autoPaginate: true });
+    objects = files.map((f) => ({ name: f.name, size: Number(f.metadata?.size) || 0 }));
+  }
+  const bytes = objects.reduce((sum, o) => sum + (Number(o.size) || 0), 0);
+  return { bytes, objects: objects.length };
+}
+
+export async function assertUserSpaceQuota(spaceId) {
+  if (!String(spaceId || '').startsWith('sp-u-')) return;
+  const usage = await measureSpaceUsage(spaceId);
+  if (usage.bytes >= USER_SPACE_MAX_BYTES || usage.objects >= USER_SPACE_MAX_OBJECTS) {
+    const err = badRequest('quota_exceeded', 413);
+    err.code = 'quota_exceeded';
+    err.usage = usage;
+    throw err;
+  }
+}

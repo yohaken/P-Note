@@ -1,8 +1,9 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import express, { Router } from 'express';
-import { requireOwner } from '../middleware/auth.js';
+import { requireSpaceAccess } from '../middleware/auth.js';
 import {
+  assertUserSpaceQuota,
   createDownloadUrl,
   createMusclePhotoUploadUrl,
   createUploadUrl,
@@ -17,7 +18,7 @@ import {
 
 const router = Router();
 
-router.use('/spaces/:spaceId', requireOwner);
+router.use('/spaces/:spaceId', requireSpaceAccess);
 
 function asyncHandler(fn) {
   return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -42,6 +43,15 @@ router.post(
   '/spaces/:spaceId/files/upload-url',
   asyncHandler(async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
+    try {
+      await assertUserSpaceQuota(req.params.spaceId);
+    } catch (err) {
+      if (err?.status === 413 || err?.code === 'quota_exceeded') {
+        res.status(413).json({ error: 'quota_exceeded', usage: err.usage || null });
+        return;
+      }
+      throw err;
+    }
     const result = await createUploadUrl({
       spaceId: req.params.spaceId,
       fileId: body.fileId,
@@ -91,6 +101,15 @@ router.post(
   '/spaces/:spaceId/muscle-photos/upload-url',
   asyncHandler(async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
+    try {
+      await assertUserSpaceQuota(req.params.spaceId);
+    } catch (err) {
+      if (err?.status === 413 || err?.code === 'quota_exceeded') {
+        res.status(413).json({ error: 'quota_exceeded', usage: err.usage || null });
+        return;
+      }
+      throw err;
+    }
     const result = await createMusclePhotoUploadUrl({
       spaceId: req.params.spaceId,
       rowId: body.rowId,

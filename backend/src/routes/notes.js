@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireOwner } from '../middleware/auth.js';
+import { requireSpaceAccess } from '../middleware/auth.js';
 import { getSpaceNotes } from '../store/notesStore.js';
 
 const router = Router();
@@ -9,7 +9,7 @@ function asyncHandler(fn) {
 }
 
 // Path-scoped so this router does not 401 /spaces/.../files before filesRoutes.
-router.use('/spaces/:spaceId/notes', requireOwner);
+router.use('/spaces/:spaceId/notes', requireSpaceAccess);
 
 router.get(
   '/spaces/:spaceId/notes',

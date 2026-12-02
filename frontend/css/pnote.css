@@ -4803,6 +4803,213 @@ body.sync-gated #app {
   color: #b42318;
 }
 
+.auth-foot {
+  margin: 0.85rem 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted, #5f6f65);
+}
+
+.auth-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0.85rem 0 0.35rem;
+  text-align: left;
+}
+
+.auth-account-list[hidden] {
+  display: none !important;
+}
+
+.auth-acct-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, #c2d0c7);
+  background: var(--surface, #fff);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.auth-acct-btn.is-last {
+  border-color: var(--brand, #2e6b4e);
+  box-shadow: inset 0 0 0 1px var(--brand, #2e6b4e);
+}
+
+.auth-acct-btn .acct-chev {
+  flex: 0 0 auto;
+  color: var(--text-muted, #5f6f65);
+  font-size: 18px;
+}
+
+/* Settings · บัญชี / คลาวด์ */
+.acct-label {
+  margin: 10px 2px 6px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--text-muted, #5f6f65);
+}
+
+.acct-card,
+.acct-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #dce6df);
+}
+
+.acct-card.is-current {
+  border-color: var(--brand, #2e6b4e);
+  box-shadow: inset 0 0 0 1px var(--brand, #2e6b4e);
+}
+
+.acct-card[hidden],
+.acct-other-list:empty {
+  display: none !important;
+}
+
+.acct-avatar {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--brand-soft, #dcebe2);
+  color: var(--brand-strong, #1f4f39);
+}
+
+.acct-avatar.alt {
+  background: var(--accent-soft, #fbeee2);
+  color: var(--accent, #b4541a);
+}
+
+.acct-who {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.acct-email {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acct-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted, #5f6f65);
+  margin-top: 1px;
+}
+
+.acct-pill {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--brand-soft, #dcebe2);
+  color: var(--brand-strong, #1f4f39);
+}
+
+.acct-switch-btn {
+  flex: 0 0 auto;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, #c2d0c7);
+  background: var(--surface-2, #f4f8f5);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  color: inherit;
+}
+
+.acct-other-list .acct-row + .acct-row {
+  margin-top: 6px;
+}
+
+.acct-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.acct-action-btn {
+  min-height: 48px;
+}
+
+.btn.btn-danger {
+  background: transparent;
+  color: var(--danger, #b23a2e);
+  border: 1px solid var(--danger, #b23a2e);
+}
+
+/* First-run welcome card (user space, empty) */
+.first-run-card {
+  margin: 12px 14px 8px;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border, #dce6df);
+  background: var(--surface, #fff);
+  box-shadow: 0 1px 2px rgba(21, 34, 27, 0.04);
+}
+
+.first-run-card[hidden] {
+  display: none !important;
+}
+
+.first-run-card h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.first-run-card > p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-muted, #5f6f65);
+}
+
+.first-run-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.first-run-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.first-run-actions .btn {
+  min-height: 44px;
+}
+
 .spinner {
   width: 32px;
   height: 32px;
