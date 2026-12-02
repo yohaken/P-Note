@@ -16165,22 +16165,6 @@ body.light {
 /* —— Build 378: suggest countdown + readiness —— */
 .ms-wait-more { flex: none; font-weight: 700; color: var(--hero-text, #fff); }
 .ms-wait > span[hidden] { display: none !important; }
-/* Keep a zero-size in-flow box so 377 inside-card checks don't see a (0,0) display:none rect. */
-.ms-wait > span.ms-wait-more[hidden] {
-  display: inline-flex !important;
-  width: 0 !important;
-  max-width: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  border: 0 !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
 .ms-ready { margin-top: 4px; }
 .ms-ready-head {
   display: flex;
@@ -16253,4 +16237,58 @@ body.light {
   font-size: 12px;
   line-height: 17px;
   color: var(--text-3, var(--text-muted));
+}
+
+/* —— Build 379: progress cues (read-only) —— */
+.sets-cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, var(--border));
+  border-radius: 12px;
+  background: var(--surface-2, var(--surface));
+}
+.sets-cue-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sets-cue-k {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-3, var(--text-muted));
+}
+.sets-cue-v {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.sets-cue-t {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--brand, var(--accent));
+}
+.sets-spark {
+  flex: none;
+  width: 96px;
+  height: 44px;
+  color: var(--brand, var(--accent));
+}
+.xp-row-last {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-2, var(--text-muted));
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
 }

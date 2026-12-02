@@ -12,12 +12,13 @@ import {
   renderBodyPairHtml,
   renderBodySvg,
   restRemaining,
-} from './muscle-map.js?v=378';
-import { regionRestMap } from './muscle-tree.js?v=378';
+} from './muscle-map.js?v=379';
+import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=379';
+import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=379';
 import {
   parseYoutubeVideoId,
   youtubeNocookieEmbedUrl,
-} from './settings.js?v=378';
+} from './settings.js?v=379';
 
 const FAV_GROUP = 'fav';
 const SEARCH_LIMIT = 60;
@@ -318,15 +319,18 @@ function groupsHtml(tree, favs) {
     <p class="xp-legend"><i class="xp-dot is-ok"></i>พักครบ <i class="xp-dot is-rest"></i>กำลังพัก <i class="xp-dot is-never"></i>ยังไม่เคยเล่น</p>`;
 }
 
-function rowHtml(e, tree, favs) {
+function rowHtml(e, tree, favs, lastBy) {
   const fav = favs.has(e.id);
   const meta = [e.en, EQUIPMENT_TH[e.eq] || ''].filter(Boolean).join(' · ');
+  const s = lastBy?.get(moveSetsRowKey(e.name));
+  const lastLine = s ? `<span class="xp-row-last">${esc(guideLastText(s))}</span>` : '';
   return `<div class="xp-row">
       <button type="button" class="xp-thumb" data-xp-detail="${esc(e.id)}" aria-label="${esc(`ดูท่า ${e.name}`)}">${thumbHtml(e)}</button>
       <button type="button" class="xp-row-main" data-xp-detail="${esc(e.id)}" title="ดูท่าและกล้ามที่ใช้">
         <span class="xp-row-text">
           <span class="xp-row-name">${esc(e.name)}</span>
           <span class="xp-row-meta">${esc(meta)}</span>
+          ${lastLine}
         </span>
       </button>
       <button type="button" class="xp-star${fav ? ' is-on' : ''}" data-xp-fav="${esc(e.id)}" aria-pressed="${fav}" aria-label="${fav ? 'เอาออกจากท่าโปรด' : 'เพิ่มเป็นท่าโปรด'}">${fav ? '★' : '☆'}</button>
@@ -335,8 +339,9 @@ function rowHtml(e, tree, favs) {
 }
 
 function listHtml(list, tree, favs, { limit = 0 } = {}) {
+  const lastBy = tree ? lastSessionsByRow(tree, deps.getTodayKey()) : new Map();
   const shown = limit ? list.slice(0, limit) : list;
-  const rows = shown.map((e) => rowHtml(e, tree, favs)).join('');
+  const rows = shown.map((e) => rowHtml(e, tree, favs, lastBy)).join('');
   const more = limit && list.length > limit
     ? `<p class="xp-empty">แสดง ${limit} จาก ${list.length} ท่า · พิมพ์ให้เจาะจงขึ้น</p>` : '';
   const empty = list.length ? '' : `<p class="xp-empty">${eqSel.size ? 'ไม่พบท่าที่ตรงกับอุปกรณ์ที่เลือก' : 'ไม่พบท่า'}</p>`;
@@ -517,7 +522,7 @@ async function loadCuesIntoDetail(exercise) {
     return;
   }
   try {
-    const mod = await import(`./exercise-cues.js?v=378`);
+    const mod = await import(`./exercise-cues.js?v=379`);
     if (token !== cuesToken) return;
     const steps = await mod.loadExerciseInstructions(fedbId);
     if (token !== cuesToken) return;

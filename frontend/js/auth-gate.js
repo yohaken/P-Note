@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js?v=378';
+import { CONFIG } from './config.js?v=379';
 
 export const AUTH_PROVIDER_KEY = 'pnote_auth_provider';
 export const REJECTED_ACCOUNT_MSG = 'บัญชีนี้ไม่ได้รับอนุญาต';

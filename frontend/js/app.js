@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=378';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=378';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=378';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=378';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=378';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=378';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=379';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=379';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=379';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=379';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=379';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=379';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=378';
+} from './auth.js?v=379';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=378';
+} from './notes.js?v=379';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -152,14 +152,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=378';
+} from './calorie.js?v=379';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=378';
+} from './measure-time.js?v=379';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -234,7 +234,7 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=378';
+} from './muscle-tree.js?v=379';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -245,7 +245,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=378';
+} from './muscle-photos.js?v=379';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -266,10 +266,11 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=378';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=378';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=378';
-import { mountDrumPicker } from './drum-picker.js?v=378';
+} from './muscle-map.js?v=379';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=379';
+import { progressCue } from './muscle-progress.js?v=379';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=379';
+import { mountDrumPicker } from './drum-picker.js?v=379';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -310,14 +311,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=378';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=378';
+} from './schedule.js?v=379';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=379';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=378';
+} from './app-icons.js?v=379';
 import {
   allIcons,
   bestIconForLabel,
@@ -326,28 +327,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=378';
+} from './icons.js?v=379';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=378';
+} from './files.js?v=379';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=378');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=379');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=378');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=379');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=378');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=379');
   return userContextModPromise;
 }
 
@@ -371,7 +372,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=378';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=379';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -382,11 +383,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=378';
-import { normalizeNotesData } from './notes.js?v=378';
-import { SaveManager } from './sync.js?v=378';
-import { emptyDeletions } from './deletions.js?v=378';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=378';
+} from './remote.js?v=379';
+import { normalizeNotesData } from './notes.js?v=379';
+import { SaveManager } from './sync.js?v=379';
+import { emptyDeletions } from './deletions.js?v=379';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=379';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -398,7 +399,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=378';
+} from './pending-writes.js?v=379';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -411,11 +412,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=378';
+} from './logbook.js?v=379';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=378';
+} from './hormone-schedule.js?v=379';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -424,12 +425,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=378';
+} from './hormone-view.js?v=379';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=378';
+} from './body-stats.js?v=379';
 
 const state = {
   notesData: {
@@ -6391,11 +6392,32 @@ function formatSetsSumThai(list) {
   return `${s.sets} เซ็ต · ${s.reps} ครั้ง · ${kgStr} กก.`;
 }
 
-function setsEditorHtml(rowKey, date, idPrefix) {
+function cueHtml(p) {
+  if (!p) return '';
+  const series = p.series;
+  const trend = series ? `<span class="sets-cue-t">${escapeHtml(series.trend)}</span>` : '';
+  const spark = series
+    ? `<svg class="sets-spark" viewBox="0 0 96 44" role="img" aria-label="${escapeHtml(series.aria)}">
+      <polyline points="${escapeHtml(series.points)}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${escapeHtml(String(series.last.x))}" cy="${escapeHtml(String(series.last.y))}" r="3" fill="currentColor"/>
+    </svg>`
+    : '';
+  return `<div class="sets-cue" data-sets-cue>
+    <div class="sets-cue-text">
+      <span class="sets-cue-k">${escapeHtml(p.k)}</span>
+      <span class="sets-cue-v">${escapeHtml(p.v)}</span>
+      ${trend}
+    </div>
+    ${spark}
+  </div>`;
+}
+
+function setsEditorHtml(rowKey, date, idPrefix, { cue = false } = {}) {
   const key = setsKey(rowKey, date);
   const draft = ensureSetsDraft(rowKey, date);
   const last = lastSetSpec(ensureCaloriePayload().muscleTree, rowKey);
   const lastSum = last ? formatSetSummary(last) : '';
+  const progress = cue ? progressCue(ensureCaloriePayload().muscleTree, rowKey, date) : null;
   const noteText = savedMuscleNote(rowKey, date);
   const fromNote = !savedExSets(rowKey, date) && parseSetsFromNoteText(noteText);
   const rows = draft.map((s, i) => {
@@ -6415,11 +6437,18 @@ function setsEditorHtml(rowKey, date, idPrefix) {
       <button type="button" class="btn btn-secondary sets-del" data-sets-del aria-label="ลบเซ็ตนี้">✕</button>
     </div>`;
   }).join('');
+  const lastSpan = lastSum && !progress?.last
+    ? `<span class="sets-last">ครั้งก่อน: ${escapeHtml(lastSum)}</span>`
+    : '';
+  const prefBtn = last
+    ? `<button type="button" class="btn btn-secondary sets-note-chip" data-sets-pref-last>ใส่ครั้งก่อน</button>`
+    : '';
   return `<div class="sets-block" data-sets-key="${escapeHtml(key)}" data-sets-prefix="${escapeHtml(idPrefix)}">
+      ${cueHtml(progress)}
       <div class="sets-block-head">
         <strong>บันทึกเซ็ต</strong>
-        ${lastSum ? `<span class="sets-last">ครั้งก่อน: ${escapeHtml(lastSum)}</span>
-          <button type="button" class="btn btn-secondary sets-note-chip" data-sets-pref-last>ใส่ครั้งก่อน</button>` : ''}
+        ${lastSpan}
+        ${prefBtn}
         ${fromNote ? `<button type="button" class="btn btn-secondary sets-note-chip" data-sets-from-note>ใช้ตัวเลขจากโน้ต</button>` : ''}
         <button type="button" class="btn btn-secondary sets-note-chip" data-sets-bw>น้ำหนักตัว</button>
       </div>
@@ -6491,7 +6520,7 @@ function paintSetsEditor() {
   const skip = skippable
     ? `<button type="button" class="btn btn-secondary" data-sets-skip>ข้าม</button>`
     : '';
-  els.muscleSetsBody.innerHTML = `${setsEditorHtml(rowKey, date, 'msets')}
+  els.muscleSetsBody.innerHTML = `${setsEditorHtml(rowKey, date, 'msets', { cue: true })}
     ${muscleNoteHtml(rowKey, date, 'msets', { skipSets: true })}
     ${photo}
     <div class="sets-actions">${skip}<button type="button" class="btn btn-primary" data-sets-done>เสร็จ</button></div>`;
@@ -8632,7 +8661,7 @@ function paintMuscleSuggest(tree, todayKey) {
       return `<span title="${escapeHtml(w.name)}" aria-label="${escapeHtml(w.name)}">`
         + `<span class="ms-dot${tone}" aria-hidden="true"></span>`
         + `${escapeHtml(w.short)} ${escapeHtml(countdownLabel(w.daysLeft))}</span>`;
-    }).join('')}<span class="ms-wait-more" hidden></span></div>`
+    }).join('')}</div>`
     : '';
 
   host.innerHTML = `<div class="ms-top"><span class="ms-kicker">✦ แนะนำวันนี้</span>`
@@ -8643,13 +8672,9 @@ function paintMuscleSuggest(tree, todayKey) {
 function fitSuggestWaits(host, total) {
   const line = host?.querySelector?.('.ms-wait');
   if (!line || line.clientWidth === 0) return;
+  line.querySelector('.ms-wait-more')?.remove();
   const items = [...line.querySelectorAll(':scope > span[title]')];
-  const more = line.querySelector('.ms-wait-more');
   items.forEach((el) => { el.hidden = false; });
-  if (more) {
-    more.hidden = true;
-    more.textContent = '';
-  }
   const visibleCount = () => items.filter((el) => !el.hidden).length;
   while (line.scrollWidth > line.clientWidth + 1 && visibleCount() > 1) {
     const last = [...items].reverse().find((el) => !el.hidden);
@@ -8657,15 +8682,19 @@ function fitSuggestWaits(host, total) {
     last.hidden = true;
   }
   const applyMore = (n) => {
-    if (!more) return;
-    more.hidden = n <= 0;
-    more.textContent = n > 0 ? `+${n}` : '';
+    line.querySelector('.ms-wait-more')?.remove();
+    if (n <= 0) return null;
+    const more = document.createElement('span');
+    more.className = 'ms-wait-more';
+    more.textContent = `+${n}`;
+    line.appendChild(more);
+    return more;
   };
-  applyMore(Math.max(0, (total || items.length) - visibleCount()));
-  if (more && !more.hidden && line.scrollWidth > line.clientWidth + 1 && visibleCount() > 1) {
+  let more = applyMore(Math.max(0, (total || items.length) - visibleCount()));
+  if (more && line.scrollWidth > line.clientWidth + 1 && visibleCount() > 1) {
     const last = [...items].reverse().find((el) => !el.hidden);
     if (last) last.hidden = true;
-    applyMore(Math.max(0, (total || items.length) - visibleCount()));
+    more = applyMore(Math.max(0, (total || items.length) - visibleCount()));
   }
 }
 
@@ -15550,6 +15579,11 @@ async function init({ fromBoot = false } = {}) {
     if (els.mphotoOverlay && !els.mphotoOverlay.hidden) {
       e.preventDefault();
       void closeMusclePhotoViewer();
+      return;
+    }
+    if (els.muscleSetsOverlay && !els.muscleSetsOverlay.hidden) {
+      e.preventDefault();
+      void closeMuscleSetsSheet();
       return;
     }
     if (els.muscleRegionOverlay && !els.muscleRegionOverlay.hidden) {

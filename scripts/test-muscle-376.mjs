@@ -43,7 +43,7 @@ function assert(cond, msg) {
 }
 
 async function nodeStringChecks() {
-  const modUrl = pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + '?v=378';
+  const modUrl = pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + '?v=379';
   const m = await import(modUrl);
   const at = Date.parse(`${DATE_KEY}T04:00:00.000Z`);
   const tree = m.normalizeMuscleTree({
@@ -156,18 +156,18 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
     if (scheme === 'dark') await applyDarkBody(page);
 
     const buildMeta = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-    assert(buildMeta === '378', `${label}: build meta 378 (got ${buildMeta})`);
+    assert(buildMeta === '379', `${label}: build meta 379 (got ${buildMeta})`);
     const iconV = await page.evaluate(async () => {
       const mod = await import(`/js/app-icons.js?v=${document.querySelector('meta[name="pnote-build"]')?.content}`);
       return mod.ICON_ASSET_V || null;
     }).catch(() => null);
     // ICON_ASSET_V may not be exported — check source via evaluate of script text fallback
     const iconOk = await page.evaluate(async () => {
-      const res = await fetch(`/js/app-icons.js?v=378`);
+      const res = await fetch(`/js/app-icons.js?v=379`);
       const txt = await res.text();
-      return txt.includes("ICON_ASSET_V = '378'");
+      return txt.includes("ICON_ASSET_V = '379'");
     });
-    assert(iconOk, `${label}: ICON_ASSET_V = '378'`);
+    assert(iconOk, `${label}: ICON_ASSET_V = '379'`);
 
     await openMuscle(page);
     await scrollTableIntoView(page);
@@ -689,7 +689,7 @@ function writePairs() {
 
 async function main() {
   console.log('build:', BUILD, 'PINNED_ISO', PINNED_ISO);
-  assert(BUILD === '378', `build meta is 378 (got ${BUILD})`);
+  assert(BUILD === '379', `build meta is 379 (got ${BUILD})`);
   await nodeStringChecks();
 
   const browser = await chromium.launch({ headless: true });

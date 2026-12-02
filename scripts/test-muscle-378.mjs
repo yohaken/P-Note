@@ -37,6 +37,10 @@ import {
 import { repinPageDate } from './pin-page-clock.mjs';
 
 const PLAN_DIR = path.join(ROOT, '.tmp-artifacts/b378-plan');
+/** When PNOTE_SHOTS_DIR is set, write webkit-note there so reruns don't clobber b378-plan. */
+const NOTE_DIR = process.env.PNOTE_SHOTS_DIR
+  ? path.resolve(ROOT, process.env.PNOTE_SHOTS_DIR)
+  : PLAN_DIR;
 const BEFORE_METRICS = path.join(PLAN_DIR, 'before-metrics.json');
 const NEXT_DAY_ISO = '2026-12-01T04:00:00.000Z';
 const NEXT_DAY_KEY = '2026-12-01';
@@ -586,7 +590,7 @@ async function checkDefaultCard(page, label, exp, { vw, dark, stepLabel = 'top' 
   });
   const want = Math.min(3, data.waits.length);
   assert(visible.length === want, `${label} ${stepLabel}: all ${want} waits visible (got ${visible.length})`);
-  assert(card.more && !card.more.visible, `${label} ${stepLabel}: .ms-wait-more hidden (${JSON.stringify(card.more)})`);
+  assert(card.more === null, `${label} ${stepLabel}: .ms-wait-more absent when N=0 (${JSON.stringify(card.more)})`);
 
   assert(card.line && card.line.sw <= card.line.cw + 1, `${label} ${stepLabel}: .ms-wait not clipped (${card.line?.sw}/${card.line?.cw})`);
   assert(card.line?.inside && visible.every((w) => w.inside), `${label} ${stepLabel}: wait items inside the card`);
@@ -730,12 +734,12 @@ async function checkSheet(page, label, exp, { variant, vw }) {
 
 async function checkBuild(page, label) {
   const buildMeta = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  assert(buildMeta === '378', `${label}: build meta 378 (got ${buildMeta})`);
+  assert(buildMeta === '379', `${label}: build meta 379 (got ${buildMeta})`);
   const iconOk = await page.evaluate(async () => {
-    const res = await fetch('/js/app-icons.js?v=378');
-    return (await res.text()).includes("ICON_ASSET_V = '378'");
+    const res = await fetch('/js/app-icons.js?v=379');
+    return (await res.text()).includes("ICON_ASSET_V = '379'");
   });
-  assert(iconOk, `${label}: ICON_ASSET_V = '378'`);
+  assert(iconOk, `${label}: ICON_ASSET_V = '379'`);
   const res = await page.evaluate(() => performance.getEntriesByType('resource')
     .map((e) => e.name)
     .filter((u) => {
@@ -745,9 +749,9 @@ async function checkBuild(page, label) {
       } catch { return false; }
     })
     .map((u) => { const x = new URL(u); return { p: x.pathname, v: x.searchParams.get('v') }; }));
-  const stale = res.filter((r) => r.v !== '378');
+  const stale = res.filter((r) => r.v !== '379');
   assert(res.length > 5, `${label}: /js + /css resources loaded (${res.length})`);
-  assert(stale.length === 0, `${label}: every /js /css URL carries ?v=378 (stale ${JSON.stringify(stale.slice(0, 5))})`);
+  assert(stale.length === 0, `${label}: every /js /css URL carries ?v=379 (stale ${JSON.stringify(stale.slice(0, 5))})`);
 }
 
 async function runSuite(engine, base, { width, height, scheme, device, takeShots = true }) {
@@ -1015,7 +1019,7 @@ async function rollover(page, label, same) {
   assert(visible.every((w, i) => w.title === expWaits[i]?.name), `${L}: wait titles = full names`);
   assert(!card.waits.some((w) => w.title === 'ก้น' || w.text.startsWith('ก้น ')) && !exp.data.waits.some((w) => w.groupId === 'bg-glutes'),
     `${L}: ก้น left the waits`);
-  assert(card.more && !card.more.visible, `${L}: .ms-wait-more hidden`);
+  assert(card.more === null, `${L}: .ms-wait-more absent when N=0`);
   await shot(page, `${P}-rollover.png`);
   await same('rollover paint (via calorie log)', { ignoreLogDays: true });
 
@@ -1316,7 +1320,7 @@ function writePairs() {
 
 async function main() {
   console.log('build:', BUILD, 'PINNED_ISO', PINNED_ISO, 'shots →', SHOTS);
-  assert(BUILD === '378', `build meta is 378 (got ${BUILD})`);
+  assert(BUILD === '379', `build meta is 379 (got ${BUILD})`);
   assert(!!beforeMetrics, `before-metrics.json readable (${BEFORE_METRICS})`);
   assert(JSON.stringify(ALLOW_X_SCROLL) === beforeMetrics?.allowlist,
     `ALLOW_X_SCROLL unchanged vs before-metrics.allowlist (${JSON.stringify(ALLOW_X_SCROLL)})`);
@@ -1378,8 +1382,8 @@ async function main() {
   assert(external.uploadThrows === 0 && external.deleteThrows === 0, `suite: 0 upload/delete throws`);
 
   writePairs();
-  fs.mkdirSync(PLAN_DIR, { recursive: true });
-  fs.writeFileSync(path.join(PLAN_DIR, 'webkit-note.txt'), `${webkitNote}\n`);
+  fs.mkdirSync(NOTE_DIR, { recursive: true });
+  fs.writeFileSync(path.join(NOTE_DIR, 'webkit-note.txt'), `${webkitNote}\n`);
   console.log('\nwebkit-note:', webkitNote);
   console.log(`\n${passed} ok / ${failed} fail`);
   process.exit(failed ? 1 : 0);

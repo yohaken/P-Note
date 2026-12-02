@@ -2,7 +2,7 @@
  * Display-only measurement times for day-row body fields (weight/waist/bodyFat/neck).
  * *Mt is the user-facing measured time; *At stays the LWW edit stamp.
  */
-import { stampMs, clampStampMs, nowMs } from './clock.js?v=378';
+import { stampMs, clampStampMs, nowMs } from './clock.js?v=379';
 
 export const MEASURE_FIELDS = ['weight', 'waist', 'bodyFat', 'neck'];
 export const MEASURE_MIN_MS = Date.UTC(2020, 0, 1);
