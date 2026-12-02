@@ -12,6 +12,7 @@ import {
   FRONTEND,
   BUILD,
   PLAN_DIR,
+  BEFORE_DIR,
   DATE_KEY,
   MIXED_LEAF,
   exampleLocalData379,
@@ -29,7 +30,7 @@ function assert(cond, msg) {
   }
 }
 
-assert(BUILD === '379', `build meta is 379 (got ${BUILD})`);
+assert(BUILD === '380', `build meta is 380 (got ${BUILD})`);
 
 const treeMod = await import(
   pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + `?v=${BUILD}`
@@ -53,7 +54,7 @@ const {
 } = prog;
 
 const beforeMetrics = JSON.parse(
-  fs.readFileSync(path.join(PLAN_DIR, 'before-metrics.json'), 'utf8'),
+  fs.readFileSync(path.join(BEFORE_DIR, 'before-metrics.json'), 'utf8'),
 );
 
 function progressTree() {
@@ -326,10 +327,12 @@ function sessionFromRaw(v) {
   lastSessionsByRow(raw, DATE_KEY);
   const after = Object.keys(normalizeMuscleTree(raw)).sort().join(',');
   assert(before === after, 'P10 normalize keys unchanged');
+  const NEW_380 = ['setMuscleTarget', 'TARGET_MAX'];
   assert(
-    Object.keys(treeMod).length === beforeMetrics.treeExports,
-    `P10 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}`,
+    Object.keys(treeMod).length === beforeMetrics.treeExports + NEW_380.length,
+    `P10 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports + NEW_380.length}`,
   );
+  assert(NEW_380.every((k) => k in treeMod), `P10 new 380 exports present (${NEW_380.join(',')})`);
   const exportNames = Object.keys(prog).sort();
   const want = [
     'PROGRESS_POINTS',

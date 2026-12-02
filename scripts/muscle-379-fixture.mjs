@@ -73,6 +73,9 @@ export {
 
 export const boot379 = boot378;
 
+/** Fixed 379 before-metrics home — not redirected by PNOTE_SHOTS_DIR. */
+export const BEFORE_DIR = path.join(ROOT, '.tmp-artifacts/b379-plan');
+
 export const PLAN_DIR = process.env.PNOTE_SHOTS_DIR
   ? path.resolve(ROOT, process.env.PNOTE_SHOTS_DIR)
   : path.join(ROOT, '.tmp-artifacts/b379-plan');

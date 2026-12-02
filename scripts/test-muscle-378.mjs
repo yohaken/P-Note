@@ -734,12 +734,12 @@ async function checkSheet(page, label, exp, { variant, vw }) {
 
 async function checkBuild(page, label) {
   const buildMeta = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  assert(buildMeta === '379', `${label}: build meta 379 (got ${buildMeta})`);
+  assert(buildMeta === '380', `${label}: build meta 380 (got ${buildMeta})`);
   const iconOk = await page.evaluate(async () => {
-    const res = await fetch('/js/app-icons.js?v=379');
-    return (await res.text()).includes("ICON_ASSET_V = '379'");
+    const res = await fetch('/js/app-icons.js?v=380');
+    return (await res.text()).includes("ICON_ASSET_V = '380'");
   });
-  assert(iconOk, `${label}: ICON_ASSET_V = '379'`);
+  assert(iconOk, `${label}: ICON_ASSET_V = '380'`);
   const res = await page.evaluate(() => performance.getEntriesByType('resource')
     .map((e) => e.name)
     .filter((u) => {
@@ -749,9 +749,9 @@ async function checkBuild(page, label) {
       } catch { return false; }
     })
     .map((u) => { const x = new URL(u); return { p: x.pathname, v: x.searchParams.get('v') }; }));
-  const stale = res.filter((r) => r.v !== '379');
+  const stale = res.filter((r) => r.v !== '380');
   assert(res.length > 5, `${label}: /js + /css resources loaded (${res.length})`);
-  assert(stale.length === 0, `${label}: every /js /css URL carries ?v=379 (stale ${JSON.stringify(stale.slice(0, 5))})`);
+  assert(stale.length === 0, `${label}: every /js /css URL carries ?v=380 (stale ${JSON.stringify(stale.slice(0, 5))})`);
 }
 
 async function runSuite(engine, base, { width, height, scheme, device, takeShots = true }) {
@@ -1320,7 +1320,7 @@ function writePairs() {
 
 async function main() {
   console.log('build:', BUILD, 'PINNED_ISO', PINNED_ISO, 'shots →', SHOTS);
-  assert(BUILD === '379', `build meta is 379 (got ${BUILD})`);
+  assert(BUILD === '380', `build meta is 380 (got ${BUILD})`);
   assert(!!beforeMetrics, `before-metrics.json readable (${BEFORE_METRICS})`);
   assert(JSON.stringify(ALLOW_X_SCROLL) === beforeMetrics?.allowlist,
     `ALLOW_X_SCROLL unchanged vs before-metrics.allowlist (${JSON.stringify(ALLOW_X_SCROLL)})`);

@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=379';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=379';
+} from './muscle-map.js?v=380';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=380';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -295,6 +295,8 @@ function normalizeMuscleTreeFresh(raw) {
   if (parentMap) out.parentMap = parentMap;
   const suggest = normalizeSuggest(src.suggest);
   if (suggest) out.suggest = suggest;
+  const targets = normalizeTargets(src.targets, cutoff);
+  if (targets) out.targets = targets;
   return out;
 }
 
@@ -306,6 +308,25 @@ function normalizeSuggest(raw) {
   return { off: raw.off === true, at };
 }
 
+/** Optional per-group volume targets. `n: null` is a cleared tombstone. */
+export const TARGET_MAX = Object.freeze({ sets: 99, days: 7 });
+
+function normalizeTargets(raw, cutoff) {
+  if (!raw || typeof raw !== 'object') return null;
+  const out = {};
+  Object.keys(raw).sort().forEach((gid) => {
+    if (!isMuscleGroupId(gid)) return;
+    const at = stampMs(raw[gid]?.at);
+    if (!at) return;
+    const unit = raw[gid]?.unit === 'days' ? 'days' : 'sets';
+    const r = Math.round(Number(raw[gid]?.n));
+    const n = Number.isFinite(r) && r >= 1 ? Math.min(r, TARGET_MAX[unit]) : null;
+    if (n == null && !(at > cutoff)) return;
+    out[gid] = { n, unit, at };
+  });
+  return Object.keys(out).length ? out : null;
+}
+
 export function setMuscleSuggestOff(tree, off, nowMs = clockNowMs()) {
   const t = normalizeMuscleTree(tree);
   return normalizeMuscleTree({ ...t, suggest: { off: Boolean(off), at: nowMs }, updatedAt: nowIsoLocal() });
@@ -313,6 +334,14 @@ export function setMuscleSuggestOff(tree, off, nowMs = clockNowMs()) {
 
 export function muscleSuggestOff(tree) {
   return normalizeMuscleTree(tree).suggest?.off === true;
+}
+
+export function setMuscleTarget(tree, gid, n, unit = 'sets', nowMs = clockNowMs()) {
+  const t = normalizeMuscleTree(tree);
+  if (!isMuscleGroupId(gid)) return t;
+  const u = unit === 'days' ? 'days' : 'sets';
+  const targets = { ...(t.targets || {}), [gid]: { n: n ?? null, unit: u, at: nowMs } };
+  return normalizeMuscleTree({ ...t, targets, updatedAt: nowIsoLocal() });
 }
 
 /** Fixed muscle rows moved to another muscle group: { 'r-<regionId>': { parent, at } }. */
@@ -982,8 +1011,23 @@ export function stampMuscleTreeChanges(prevRaw, nextRaw, nowMs = clockNowMs()) {
     cellAt[k] = nowMs;
     changed = true;
   });
+  const targets = { ...(next.targets || {}) };
+  Object.entries(next.targets || {}).forEach(([gid, e]) => {
+    const p = prev.targets?.[gid];
+    if (!p || !e) return;
+    if (p.at === e.at && (p.n !== e.n || p.unit !== e.unit)) {
+      targets[gid] = { ...e, at: nowMs };
+      changed = true;
+    }
+  });
+  // Strip guard: a missing key means a stale module dropped it — keep the previous entry.
+  Object.entries(prev.targets || {}).forEach(([gid, e]) => {
+    if (targets[gid]) return;
+    targets[gid] = e;
+    changed = true;
+  });
   if (!changed) return next;
-  return normalizeMuscleTree({ ...next, nodes, cellAt, removed });
+  return normalizeMuscleTree({ ...next, nodes, cellAt, removed, targets });
 }
 
 /** Rest scale: index = days since last trained (last slot = that many days or more). */
@@ -1241,6 +1285,7 @@ function treeContentKey(tree) {
     t.orderMap || null,
     t.parentMap || null,
     t.suggest || null,
+    t.targets || null,
   ]);
 }
 
@@ -1251,7 +1296,7 @@ export function muscleTreeNeedsPush(localCalorie, remoteCalorie) {
   return treeContentKey(merged) !== treeContentKey(remoteCalorie?.muscleTree);
 }
 
-const hasStamps = (t) => Boolean(t.cellAt || t.removed || t.aliases || t.moveLog || t.movePlan || t.cellNotes || t.sets || t.regionNames || t.groupNames || t.hidden || t.orderMap || t.parentMap || t.suggest || t.nodes.some((n) => n.at));
+const hasStamps = (t) => Boolean(t.cellAt || t.removed || t.aliases || t.moveLog || t.movePlan || t.cellNotes || t.sets || t.regionNames || t.groupNames || t.hidden || t.orderMap || t.parentMap || t.suggest || t.targets || t.nodes.some((n) => n.at));
 
 /**
  * A tree from a build before stamps (it strips them) that was saved last: every row and cell
@@ -1343,7 +1388,9 @@ export function mergeMuscleTrees(aRaw, bRaw, aAtMs = 0) {
   const parentMap = { ...(b.parentMap || {}) };
   Object.entries(a.parentMap || {}).forEach(([k, v]) => { if (!parentMap[k] || parentMap[k].at <= v.at) parentMap[k] = v; });
   const suggest = !b.suggest || (a.suggest && a.suggest.at >= b.suggest.at) ? a.suggest : b.suggest;
-  return normalizeMuscleTree({ ...a, nodes, cells, cellAt, removed, aliases, moveLog, movePlan, cellNotes, sets, regionNames, groupNames, hidden, orderMap, parentMap, suggest });
+  const targets = { ...(b.targets || {}) };
+  Object.entries(a.targets || {}).forEach(([k, v]) => { if (!targets[k] || targets[k].at <= v.at) targets[k] = v; });
+  return normalizeMuscleTree({ ...a, nodes, cells, cellAt, removed, aliases, moveLog, movePlan, cellNotes, sets, regionNames, groupNames, hidden, orderMap, parentMap, suggest, targets });
 }
 
 export function isLeafNode(node, nodes) {
@@ -2240,6 +2287,7 @@ function nameCellHtml(opts) {
     open = false, controls = [], count = 0, countUnit = 'วัน',
     restPill = null, sideHtml = '',
     photo = false, photoFilled = false, nowrap = false, last = false,
+    vol = null,
   } = opts;
   const words = nameWordsHtml(name, { nowrap });
   const countLabel = countUnit === 'ครั้ง' || kind === 'group'
@@ -2259,16 +2307,17 @@ function nameCellHtml(opts) {
       : '';
     const chevron = canToggle ? MT_CHEV_SVG : '';
     const ariaExpanded = canToggle ? ` aria-expanded="${expanded}"` : '';
-    const side = sideHtml || (restPill ? restPill.html : '');
+    const side = (sideHtml || restPill?.html || '') + (vol ? vol.html : '');
     const ariaBits = [name];
     if (restPill?.text) ariaBits.push(restPill.text);
     if (count > 0) ariaBits.push(countLabel);
+    if (vol?.text) ariaBits.push(vol.text);
     const toggleCls = canToggle ? ' is-group-toggle' : '';
     return `<th class="mt-row-name${cls}" scope="row" data-node-id="${esc(id)}">
   <button type="button" class="mt-name-btn${toggleCls}" data-node-id="${esc(id)}"${attrs}${ariaExpanded}${ariaControls}
     aria-label="${esc(ariaBits.join(' · '))}">
     ${chevron}<span class="mt-row-main"><span class="mt-name-text">${words}</span>${metaCount}</span>
-    <span class="mt-row-side">${side}</span>
+    <span class="mt-row-side${vol ? ' has-vol' : ''}">${side}</span>
   </button>
 </th>`;
   }
@@ -2398,6 +2447,7 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     const count = mainDays(g.keys);
     const restPill = regionRestPillHtml(t, g.keys, restMap, anyRestMap);
     const controls = g.keys.map((rid) => keyRowId(rid));
+    const vol = opts.volumeByGroup?.get(g.id) || null;
     const cells = dates.map((dk) => {
       const n = g.keys.filter((rid) => marks.get(rid)?.get(dk) === MARK_MAIN).length;
       const sec = !n && g.keys.some((rid) => marks.get(rid)?.get(dk) === MARK_SECONDARY);
@@ -2411,7 +2461,7 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     return `<tr class="mt-row${cls}" data-node-id="${esc(g.id)}">
       ${nameCellHtml({
         id: g.id, name: g.name, cls, attrs, kind: 'group', toggle, open, controls,
-        count, restPill,
+        count, restPill, vol,
       })}
       ${cells}
     </tr>`;
@@ -2480,7 +2530,7 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
   return `<table class="muscle-table is-muscle-view" id="muscle-table" aria-label="ตารางกล้ามเนื้อรายวัน">
     <thead>
       <tr>
-        <th class="mt-corner" scope="col"><b>กล้ามเนื้อ <span>· รวมวัน</span></b><span>พัก</span></th>
+        <th class="mt-corner" scope="col"><b>กล้ามเนื้อ <span>· รวมวัน</span></b><span>พัก · 7 วัน</span></th>
         ${headDates}
       </tr>
     </thead>

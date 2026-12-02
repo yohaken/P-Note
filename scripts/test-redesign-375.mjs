@@ -801,10 +801,10 @@ const browser = await chromium.launch({ headless: true });
 let webkitNote = 'webkit not attempted';
 
 try {
-  assert(BUILD === '379', `build meta is 379 (got ${BUILD})`);
+  assert(BUILD === '380', `build meta is 380 (got ${BUILD})`);
   assert(
-    fs.readFileSync(path.join(FRONTEND, 'js/app-icons.js'), 'utf8').includes("ICON_ASSET_V = '379'"),
-    "ICON_ASSET_V is 379",
+    fs.readFileSync(path.join(FRONTEND, 'js/app-icons.js'), 'utf8').includes("ICON_ASSET_V = '380'"),
+    "ICON_ASSET_V is 380",
   );
 
   await runViewportSuite(browser, { width: 390, height: 844, colorScheme: 'light' });

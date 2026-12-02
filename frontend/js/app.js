@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=379';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=379';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=379';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=379';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=379';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=379';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=380';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=380';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=380';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=380';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=380';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=380';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=379';
+} from './auth.js?v=380';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=379';
+} from './notes.js?v=380';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -152,14 +152,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=379';
+} from './calorie.js?v=380';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=379';
+} from './measure-time.js?v=380';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -234,7 +234,9 @@ import {
   lastSetSpec,
   summarizeSetsList,
   labelKey,
-} from './muscle-tree.js?v=379';
+  setMuscleTarget,
+  TARGET_MAX,
+} from './muscle-tree.js?v=380';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -245,7 +247,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=379';
+} from './muscle-photos.js?v=380';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -266,11 +268,12 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=379';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=379';
-import { progressCue } from './muscle-progress.js?v=379';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=379';
-import { mountDrumPicker } from './drum-picker.js?v=379';
+} from './muscle-map.js?v=380';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=380';
+import { progressCue } from './muscle-progress.js?v=380';
+import { groupVolumes } from './muscle-volume.js?v=380';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=380';
+import { mountDrumPicker } from './drum-picker.js?v=380';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -311,14 +314,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=379';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=379';
+} from './schedule.js?v=380';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=380';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=379';
+} from './app-icons.js?v=380';
 import {
   allIcons,
   bestIconForLabel,
@@ -327,28 +330,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=379';
+} from './icons.js?v=380';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=379';
+} from './files.js?v=380';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=379');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=380');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=379');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=380');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=379');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=380');
   return userContextModPromise;
 }
 
@@ -372,7 +375,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=379';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=380';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -383,11 +386,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=379';
-import { normalizeNotesData } from './notes.js?v=379';
-import { SaveManager } from './sync.js?v=379';
-import { emptyDeletions } from './deletions.js?v=379';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=379';
+} from './remote.js?v=380';
+import { normalizeNotesData } from './notes.js?v=380';
+import { SaveManager } from './sync.js?v=380';
+import { emptyDeletions } from './deletions.js?v=380';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=380';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -399,7 +402,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=379';
+} from './pending-writes.js?v=380';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -412,11 +415,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=379';
+} from './logbook.js?v=380';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=379';
+} from './hormone-schedule.js?v=380';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -425,12 +428,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=379';
+} from './hormone-view.js?v=380';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=379';
+} from './body-stats.js?v=380';
 
 const state = {
   notesData: {
@@ -814,6 +817,12 @@ const els = {
   muscleSuggestSwitch: document.getElementById('muscle-suggest-switch'),
   muscleMapTile: document.getElementById('muscle-map-tile'),
   muscleMapOverlay: document.getElementById('muscle-map-overlay'),
+  muscleWeekTile: document.getElementById('muscle-week-tile'),
+  muscleWeekOverlay: document.getElementById('muscle-week-overlay'),
+  muscleWeekBody: document.getElementById('muscle-week-body'),
+  muscleWeekSub: document.getElementById('muscle-week-sub'),
+  muscleWeekKpi: document.getElementById('muscle-week-kpi'),
+  muscleWeekTabs: document.getElementById('muscle-week-tabs'),
   musclePageLegend: document.getElementById('muscle-page-legend'),
   muscleLegendEdit: document.getElementById('muscle-legend-edit'),
   muscleBodyCard: document.getElementById('muscle-body-card'),
@@ -4514,6 +4523,10 @@ let calorieQuickMode = null; // 'meal' | 'mus'
 let calorieQuickEdit = null;
 /** Selected muscle tree node id (for +ย่อย / rename). */
 let muscleSelectedId = null;
+/** In-memory only — resets to 7d on reload. */
+let muscleWeekMode = '7d';
+/** @type {{ gid: string, raw: string, unit: 'sets'|'days', err?: string } | null} */
+let muscleWeekEdit = null;
 /** Groups folded in the muscle table (all open by default); per device, not synced. */
 const MUSCLE_COLLAPSED_KEY = 'pnote_muscle_collapsed';
 const muscleCollapsedIds = new Set((() => {
@@ -5821,12 +5834,17 @@ function paintMuscleSheet() {
   const dates = muscleDateKeys({ today: todayKey, count: muscleDateCount });
   const oldest = oldestMuscleDate(tree);
   muscleHasOlder = Boolean(oldest && oldest < dates[dates.length - 1]) && muscleDateCount < MUSCLE_DATE_MAX;
+  const vol = groupVolumes(tree, todayKey, { mode: '7d' });
+  const volumeByGroup = new Map(
+    vol.groups.filter((g) => g.row).map((g) => [g.id, { html: volumeCueHtml(g), text: g.aria }]),
+  );
   host.innerHTML = renderMuscleLogTableHtml(tree, {
     dates,
     selectedId: muscleSelectedId || '',
     todayKey,
     expandAll: false,
     expandedIds: muscleOpenGroupIds(),
+    volumeByGroup,
     ...(() => {
       const { rows, cells } = musclePhotoKeys();
       return { photoRows: rows, photoCells: cells };
@@ -5843,6 +5861,8 @@ function paintMuscleSheet() {
   paintMusclePlanToday(tree, todayKey);
   paintMuscleSuggest(tree, todayKey);
   paintMuscleMapTile(tree, todayKey);
+  paintMuscleWeekTile(vol);
+  if (els.muscleWeekOverlay && !els.muscleWeekOverlay.hidden) paintMuscleWeekSheet();
   if (els.musclePageLegend) els.musclePageLegend.innerHTML = renderPageLegendHtml(tree.restScale);
   if (els.muscleMapOverlay && !els.muscleMapOverlay.hidden) paintMuscleBodyMap(tree, todayKey);
   if (els.muscleSuggestOverlay && !els.muscleSuggestOverlay.hidden) paintMuscleSuggestSheet();
@@ -8858,6 +8878,187 @@ function paintMuscleMapTile(tree, todayKey) {
     if (bits.length) sub = bits.join(' · ');
   } catch { /* */ }
   host.innerHTML = `${fig}<span class="mmt-text"><b class="mmt-title">รูปกล้าม</b><span class="mmt-sub">${escapeHtml(sub)}</span></span><span class="mmt-chev" aria-hidden="true">›</span>`;
+}
+
+const MWT_TARGET_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+  + '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/>'
+  + '<circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.75"/>'
+  + '<circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
+
+function volumeCueHtml(g) {
+  const metCls = g.met ? ' is-met' : '';
+  const ring = g.ring != null
+    ? `<i class="mt-ring" style="--p:${Math.round(g.ring)}"></i>`
+    : '';
+  const den = g.den != null ? `/${escapeHtml(String(g.den))}` : '';
+  const num = escapeHtml(String(g.num > 99 ? '99+' : g.num));
+  return `<span class="mt-vol${metCls}" data-vol-group="${escapeHtml(g.id)}" aria-hidden="true">${ring}`
+    + `<span class="mt-vol-t"><b>${num}</b>${den} ${escapeHtml(g.unitLabel)}</span></span>`;
+}
+
+function paintMuscleWeekTile(vol) {
+  const host = els.muscleWeekTile;
+  if (!host) return;
+  const sub = vol?.tileSub || '0 เซ็ต';
+  host.setAttribute('aria-label', vol?.tileAria || `ปริมาณ 7 วันล่าสุด · ${sub}`);
+  host.innerHTML = `<span class="mwt-ico" aria-hidden="true">${MWT_TARGET_SVG}</span>`
+    + `<span class="mmt-text"><b class="mmt-title">7 วันล่าสุด</b><span class="mmt-sub">${escapeHtml(sub)}</span></span>`
+    + '<span class="mmt-chev" aria-hidden="true">›</span>';
+}
+
+function openMuscleWeekSheet() {
+  muscleWeekEdit = null;
+  paintMuscleWeekSheet();
+  if (els.muscleWeekOverlay) els.muscleWeekOverlay.hidden = false;
+}
+
+function closeMuscleWeekSheet() {
+  muscleWeekEdit = null;
+  if (els.muscleWeekOverlay) els.muscleWeekOverlay.hidden = true;
+}
+
+function paintMuscleWeekSheet() {
+  if (!els.muscleWeekBody) return;
+  const tree = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
+  const vol = groupVolumes(tree, toDateKey(), { mode: muscleWeekMode });
+  if (els.muscleWeekSub) els.muscleWeekSub.textContent = vol.sub || '';
+  if (els.muscleWeekKpi) els.muscleWeekKpi.textContent = vol.kpi || '';
+  if (els.muscleWeekTabs) {
+    els.muscleWeekTabs.querySelectorAll('[data-week-mode]').forEach((btn) => {
+      const on = btn.getAttribute('data-week-mode') === muscleWeekMode;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+  }
+  const editGid = muscleWeekEdit?.gid || '';
+  els.muscleWeekBody.innerHTML = vol.groups.map((g) => {
+    const live = g.target;
+    const editing = editGid === g.id;
+    const bar = g.ring != null
+      ? `<div class="mw-bar${g.met ? ' is-met' : ''}" aria-hidden="true"><i style="width:${Math.round(g.ring)}%"></i></div>`
+      : '';
+    const editLabel = live
+      ? `แก้หรือล้างเป้าของ ${g.name}`
+      : `ตั้งเป้าให้ ${g.name}`;
+    const editIcon = live ? '✎' : '+';
+    const valCls = g.met ? ' mw-val is-met' : ' mw-val';
+    const den = g.den != null ? `/${escapeHtml(String(g.den))}` : '';
+    const num = escapeHtml(String(g.num > 99 ? '99+' : (g.num ?? 0)));
+    let editor = '';
+    if (editing) {
+      const unit = muscleWeekEdit.unit === 'days' ? 'days' : 'sets';
+      const max = TARGET_MAX[unit];
+      const err = muscleWeekEdit.err
+        ? `<p class="mw-err" role="alert">${escapeHtml(muscleWeekEdit.err)}</p>`
+        : '';
+      const clearBtn = live
+        ? '<button type="button" class="btn btn-secondary" data-week-clear>ล้างเป้า</button>'
+        : '';
+      editor = `<div class="mw-editor" id="mw-ed-${escapeHtml(g.id)}">
+        <div class="mw-ed-row">
+          <button type="button" class="mw-step" data-week-step="-1" aria-label="ลด">−</button>
+          <input class="mw-input" type="text" inputmode="numeric" maxlength="2" value="${escapeHtml(muscleWeekEdit.raw)}" aria-label="เป้า">
+          <button type="button" class="mw-step" data-week-step="1" aria-label="เพิ่ม">+</button>
+          <span class="mw-unit" role="group" aria-label="หน่วย">
+            <button type="button" data-week-unit="sets" aria-pressed="${unit === 'sets' ? 'true' : 'false'}">เซ็ต</button>
+            <button type="button" data-week-unit="days" aria-pressed="${unit === 'days' ? 'true' : 'false'}">วัน</button>
+          </span>
+        </div>
+        <p class="mw-hint">เว้นว่างแล้วกดบันทึก = ไม่ตั้งเป้า · เซ็ต 1–${TARGET_MAX.sets} · วัน 1–${TARGET_MAX.days}</p>
+        ${err}
+        <div class="mw-ed-actions">
+          <button type="button" class="btn btn-primary" data-week-save>บันทึก</button>
+          <button type="button" class="btn btn-secondary" data-week-cancel>ยกเลิก</button>
+          ${clearBtn}
+        </div>
+      </div>`;
+    }
+    return `<div class="mw-row" data-week-row="${escapeHtml(g.id)}">
+      <div class="mw-main">
+        <div class="mw-name">${escapeHtml(g.name)}</div>
+        <div class="mw-sub">${escapeHtml(g.sheetSub)}</div>
+        ${bar}
+      </div>
+      <div class="${valCls.trim()}" aria-label="${escapeHtml(g.aria)}"><b>${num}</b>${den} ${escapeHtml(g.unitLabel)}</div>
+      <button type="button" class="mw-edit" data-week-edit="${escapeHtml(g.id)}"
+        aria-label="${escapeHtml(editLabel)}" aria-expanded="${editing ? 'true' : 'false'}"
+        aria-controls="mw-ed-${escapeHtml(g.id)}">${editIcon}</button>
+    </div>${editor}`;
+  }).join('');
+  if (editGid) {
+    const input = els.muscleWeekBody.querySelector('.mw-input');
+    try { input?.focus({ preventScroll: true }); } catch { /* */ }
+  }
+}
+
+function saveMuscleWeekTarget({ clear = false } = {}) {
+  if (!muscleWeekEdit) return;
+  const gid = muscleWeekEdit.gid;
+  const tree = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
+  const live = tree.targets?.[gid];
+  const liveN = live && live.n != null ? live.n : null;
+  const liveUnit = live?.unit === 'days' ? 'days' : 'sets';
+  let n;
+  let unit = muscleWeekEdit.unit === 'days' ? 'days' : 'sets';
+  if (clear) {
+    if (liveN == null) {
+      muscleWeekEdit = null;
+      paintMuscleWeekSheet();
+      return;
+    }
+    n = null;
+    unit = liveUnit;
+  } else {
+    const raw = String(muscleWeekEdit.raw || '').trim();
+    if (raw === '') {
+      n = null;
+    } else if (/^\d{1,2}$/.test(raw)) {
+      n = Number(raw);
+      const max = TARGET_MAX[unit];
+      if (!(n >= 1 && n <= max)) {
+        muscleWeekEdit = {
+          ...muscleWeekEdit,
+          err: unit === 'days' ? 'ใส่ตัวเลข 1–7' : 'ใส่ตัวเลข 1–99',
+        };
+        // Update error in place without full repaint when possible
+        const errEl = els.muscleWeekBody?.querySelector('.mw-err');
+        if (errEl) {
+          errEl.textContent = muscleWeekEdit.err;
+        } else {
+          paintMuscleWeekSheet();
+        }
+        return;
+      }
+    } else {
+      muscleWeekEdit = {
+        ...muscleWeekEdit,
+        err: unit === 'days' ? 'ใส่ตัวเลข 1–7' : 'ใส่ตัวเลข 1–99',
+      };
+      const errEl = els.muscleWeekBody?.querySelector('.mw-err');
+      if (errEl) errEl.textContent = muscleWeekEdit.err;
+      else paintMuscleWeekSheet();
+      return;
+    }
+  }
+  if (n == null && liveN == null) {
+    muscleWeekEdit = null;
+    paintMuscleWeekSheet();
+    return;
+  }
+  if (liveN != null && n === liveN && unit === liveUnit) {
+    muscleWeekEdit = null;
+    paintMuscleWeekSheet();
+    return;
+  }
+  if (!requireSyncReady()) return;
+  persistMuscleTree(setMuscleTarget(tree, gid, n, unit), {
+    status: n == null ? 'ล้างเป้าแล้ว' : 'บันทึกเป้าแล้ว',
+  });
+  muscleWeekEdit = null;
+  paintMuscleSheet();
+  paintMuscleWeekSheet();
+  const btn = els.muscleWeekBody?.querySelector(`[data-week-edit="${CSS.escape(gid)}"]`);
+  try { btn?.focus({ preventScroll: true }); } catch { /* */ }
 }
 
 function openMuscleMapSheet() {
@@ -15419,6 +15620,10 @@ async function init({ fromBoot = false } = {}) {
         closeMeasureTimeOverlay();
         return;
       }
+      if (id === 'muscle-week-overlay') {
+        closeMuscleWeekSheet();
+        return;
+      }
       const ov = document.getElementById(id);
       if (ov) ov.hidden = true;
     });
@@ -15477,6 +15682,89 @@ async function init({ fromBoot = false } = {}) {
   els.muscleBodyFatToggle?.addEventListener('click', toggleBodyFatOverlay);
   try { localStorage.removeItem('pnote_muscle_body_collapsed'); } catch { /* */ }
   els.muscleMapTile?.addEventListener('click', () => openMuscleMapSheet());
+  els.muscleWeekTile?.addEventListener('click', () => openMuscleWeekSheet());
+  els.muscleWeekTabs?.addEventListener('click', (e) => {
+    const tab = e.target?.closest?.('[data-week-mode]');
+    if (!tab) return;
+    const mode = tab.getAttribute('data-week-mode') === 'week' ? 'week' : '7d';
+    if (mode === muscleWeekMode) return;
+    muscleWeekMode = mode;
+    muscleWeekEdit = null;
+    paintMuscleWeekSheet();
+  });
+  els.muscleWeekBody?.addEventListener('click', (e) => {
+    const edit = e.target?.closest?.('[data-week-edit]');
+    if (edit) {
+      const gid = edit.getAttribute('data-week-edit') || '';
+      const tree = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
+      const live = tree.targets?.[gid];
+      muscleWeekEdit = {
+        gid,
+        raw: live && live.n != null ? String(live.n) : '',
+        unit: live?.unit === 'days' ? 'days' : 'sets',
+      };
+      paintMuscleWeekSheet();
+      return;
+    }
+    const step = e.target?.closest?.('[data-week-step]');
+    if (step && muscleWeekEdit) {
+      const dir = Number(step.getAttribute('data-week-step')) || 0;
+      const unit = muscleWeekEdit.unit === 'days' ? 'days' : 'sets';
+      const max = TARGET_MAX[unit];
+      const def = unit === 'days' ? 2 : 10;
+      let raw = String(muscleWeekEdit.raw || '').trim();
+      let n = /^\d{1,2}$/.test(raw) ? Number(raw) : null;
+      if (n == null) {
+        muscleWeekEdit = { ...muscleWeekEdit, raw: dir > 0 ? String(def) : '', err: undefined };
+      } else {
+        n = Math.min(max, Math.max(1, n + dir));
+        muscleWeekEdit = { ...muscleWeekEdit, raw: String(n), err: undefined };
+      }
+      const input = els.muscleWeekBody?.querySelector('.mw-input');
+      if (input) input.value = muscleWeekEdit.raw;
+      const err = els.muscleWeekBody?.querySelector('.mw-err');
+      if (err) err.remove();
+      return;
+    }
+    const unitBtn = e.target?.closest?.('[data-week-unit]');
+    if (unitBtn && muscleWeekEdit) {
+      const unit = unitBtn.getAttribute('data-week-unit') === 'days' ? 'days' : 'sets';
+      const max = TARGET_MAX[unit];
+      let raw = String(muscleWeekEdit.raw || '').trim();
+      if (/^\d{1,2}$/.test(raw)) {
+        const n = Math.min(max, Math.max(1, Number(raw)));
+        raw = String(n);
+      }
+      muscleWeekEdit = { ...muscleWeekEdit, unit, raw, err: undefined };
+      paintMuscleWeekSheet();
+      return;
+    }
+    if (e.target?.closest?.('[data-week-save]')) {
+      saveMuscleWeekTarget();
+      return;
+    }
+    if (e.target?.closest?.('[data-week-clear]')) {
+      saveMuscleWeekTarget({ clear: true });
+      return;
+    }
+    if (e.target?.closest?.('[data-week-cancel]')) {
+      muscleWeekEdit = null;
+      paintMuscleWeekSheet();
+    }
+  });
+  els.muscleWeekBody?.addEventListener('input', (e) => {
+    const input = e.target?.closest?.('.mw-input');
+    if (!input || !muscleWeekEdit) return;
+    muscleWeekEdit = { ...muscleWeekEdit, raw: input.value, err: undefined };
+    const err = els.muscleWeekBody?.querySelector('.mw-err');
+    if (err) err.remove();
+  });
+  els.muscleWeekBody?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (!e.target?.closest?.('.mw-input')) return;
+    e.preventDefault();
+    saveMuscleWeekTarget();
+  });
   els.muscleLegendEdit?.addEventListener('click', () => openMuscleRest());
   els.muscleSuggest?.addEventListener('click', (e) => {
     const g = e.target?.closest?.('[data-suggest-group]');
@@ -15584,6 +15872,16 @@ async function init({ fromBoot = false } = {}) {
     if (els.muscleSetsOverlay && !els.muscleSetsOverlay.hidden) {
       e.preventDefault();
       void closeMuscleSetsSheet();
+      return;
+    }
+    if (els.muscleWeekOverlay && !els.muscleWeekOverlay.hidden) {
+      e.preventDefault();
+      if (muscleWeekEdit) {
+        muscleWeekEdit = null;
+        paintMuscleWeekSheet();
+      } else {
+        closeMuscleWeekSheet();
+      }
       return;
     }
     if (els.muscleRegionOverlay && !els.muscleRegionOverlay.hidden) {

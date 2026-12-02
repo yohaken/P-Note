@@ -518,8 +518,10 @@ function baseTree(extra = {}) {
   const keysAfter = Object.keys(normalizeMuscleTree(fixture)).sort();
   ok(deepEq(keysBefore, keysAfter), '18 normalize keys unchanged');
   const treeMod = await import(treeUrl);
-  ok(Object.keys(treeMod).length === beforeMetrics.treeExports,
-    `18 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}`);
+  const NEW_380 = ['setMuscleTarget', 'TARGET_MAX'];
+  ok(Object.keys(treeMod).length === beforeMetrics.treeExports + NEW_380.length,
+    `18 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports + NEW_380.length}`);
+  ok(NEW_380.every((k) => k in treeMod), `18 new 380 exports present (${NEW_380.join(',')})`);
 }
 
 

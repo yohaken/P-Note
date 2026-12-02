@@ -2,7 +2,7 @@
  * Incremental pending-write queue for pre-hydrate / offline calorie edits.
  * Survives reload in localStorage; flushed by replaying ops on cloud base.
  */
-import { STORAGE_KEYS } from './config.js?v=379';
+import { STORAGE_KEYS } from './config.js?v=380';
 import {
   appendQuickMeal,
   appendQuickExercise,
@@ -23,7 +23,7 @@ import {
   normalizeExOrder,
   parseExAtEntry,
   expandStamp,
-} from './calorie.js?v=379';
+} from './calorie.js?v=380';
 import {
   normalizeMuscleTree,
   mergeMuscleTrees,
@@ -32,15 +32,17 @@ import {
   muscleLeafIndex,
   encodeSetSpec,
   parseSetSpec,
-} from './muscle-tree.js?v=379';
+  setMuscleTarget,
+  isMuscleGroupId,
+} from './muscle-tree.js?v=380';
 import {
   normalizeExerciseFavs,
   normalizeExerciseMedia,
-} from './settings.js?v=379';
-import { nowIso, compareStamp } from './clock.js?v=379';
-import { isQuotaError } from './local.js?v=379';
-import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=379';
-import { MEASURE_FIELDS, bodyMeasureInfo } from './measure-time.js?v=379';
+} from './settings.js?v=380';
+import { nowIso, compareStamp } from './clock.js?v=380';
+import { isQuotaError } from './local.js?v=380';
+import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=380';
+import { MEASURE_FIELDS, bodyMeasureInfo } from './measure-time.js?v=380';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
 const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'neck', 'base', 'addCal', 'water'];
@@ -402,6 +404,25 @@ function diffMuscleTreeToPendingOps(prevRaw, nextRaw, at) {
     }
   }
 
+  const targetIds = new Set([
+    ...Object.keys(prev.targets || {}),
+    ...Object.keys(next.targets || {}),
+  ]);
+  for (const gid of targetIds) {
+    if (JSON.stringify(prev.targets?.[gid]) === JSON.stringify(next.targets?.[gid])) continue;
+    const e = next.targets?.[gid];
+    if (!e) continue;
+    ops.push({
+      id: newOpId(),
+      kind: 'setMuscleTarget',
+      groupId: gid,
+      n: e.n,
+      unit: e.unit,
+      targetAt: e.at,
+      at: new Date(e.at).toISOString(),
+    });
+  }
+
   const cellKeys = new Set([...Object.keys(prev.cells), ...Object.keys(next.cells)]);
   const cells = {};
   let cellChanged = false;
@@ -681,7 +702,8 @@ export function applyOneOp(calorie, op) {
   }
 
   if (op.kind === 'setMovePlan' || op.kind === 'setMoveLog' || op.kind === 'patchMuscleCells'
-    || op.kind === 'patchMuscleTreeStruct' || op.kind === 'patchMuscleSets') {
+    || op.kind === 'patchMuscleTreeStruct' || op.kind === 'patchMuscleSets'
+    || op.kind === 'setMuscleTarget') {
     return applyMuscleOp(calorie, op);
   }
 
@@ -892,6 +914,13 @@ function applyMuscleOp(calorie, op) {
       sets[k] = incoming;
     });
     tree = normalizeMuscleTree({ ...tree, sets, updatedAt: nowIso() });
+  } else if (op.kind === 'setMuscleTarget') {
+    const gid = String(op.groupId || '');
+    if (!isMuscleGroupId(gid)) return sheet;
+    const inAt = typeof op.targetAt === 'number' && op.targetAt > 0 ? op.targetAt : atMs;
+    const cur = tree.targets?.[gid];
+    if (cur && cur.at > inAt) return sheet;
+    tree = setMuscleTarget(tree, gid, op.n ?? null, op.unit === 'days' ? 'days' : 'sets', inAt);
   } else {
     return sheet;
   }
