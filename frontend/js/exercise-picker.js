@@ -12,13 +12,14 @@ import {
   renderBodyPairHtml,
   renderBodySvg,
   restRemaining,
-} from './muscle-map.js?v=380';
-import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=380';
-import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=380';
+} from './muscle-map.js?v=381';
+import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=381';
+import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=381';
+import { searchExercises } from './muscle-samples.js?v=381';
 import {
   parseYoutubeVideoId,
   youtubeNocookieEmbedUrl,
-} from './settings.js?v=380';
+} from './settings.js?v=381';
 
 const FAV_GROUP = 'fav';
 const SEARCH_LIMIT = 60;
@@ -228,47 +229,6 @@ function groupExercises(group, list = libraryFiltered()) {
   return [...main, ...more];
 }
 
-/**
- * Loose key so common spellings meet: no spaces/dashes, no tone marks or ์,
- * ช/ต/ส/ซ→ท, ค→ก, doubled ล collapsed (สควอช = สควอส = สควอท, ดัมเบลล์ = ดัมเบล).
- */
-const normQ = (s) => String(s || '')
-  .toLowerCase()
-  .replace(/[\s\-_/().,·]+/g, '')
-  .replace(/[\u0E47-\u0E4E]/g, '')
-  .replace(/[ชตสซศษ]/g, 'ท')
-  .replace(/ค/g, 'ก')
-  .replace(/ลล/g, 'ล');
-
-const nameKeys = new Map();
-function keysOf(e) {
-  if (!nameKeys.has(e.id)) {
-    const words = [e.name, e.en, ...(e.aka || [])].map(normQ).filter(Boolean);
-    const areas = e.p.flatMap((id) => [regionById(id)?.name, ...(regionById(id)?.aka || []), ...BEGINNER_GROUPS.filter((g) => g.regions.includes(id)).map((g) => g.name)])
-      .map(normQ).filter(Boolean);
-    nameKeys.set(e.id, { words, areas });
-  }
-  return nameKeys.get(e.id);
-}
-
-function searchExercises(q, list = libraryFiltered()) {
-  const key = normQ(q);
-  if (!key) return [];
-  const rank = (e) => {
-    const { words, areas } = keysOf(e);
-    if (words.some((n) => n === key)) return 0;
-    if (words.some((n) => n.startsWith(key))) return 1;
-    if (words.some((n) => n.includes(key))) return 2;
-    if (areas.some((n) => n.includes(key))) return e.extra ? 4 : 3;
-    return -1;
-  };
-  return list
-    .map((e, i) => ({ e, r: rank(e), i }))
-    .filter((x) => x.r >= 0)
-    .sort((a, b) => a.r - b.r || a.i - b.i)
-    .map((x) => x.e);
-}
-
 function favFirst(list, favs) {
   return [...list.filter((e) => favs.has(e.id)), ...list.filter((e) => !favs.has(e.id))];
 }
@@ -439,7 +399,7 @@ function paint() {
     html = detailHtml(detail, tree, favs);
   } else if (query.trim()) {
     title = 'ค้นหาท่า';
-    html = listHtml(favFirst(searchExercises(query), favs), tree, favs, { limit: SEARCH_LIMIT });
+    html = listHtml(favFirst(searchExercises(query, libraryFiltered()), favs), tree, favs, { limit: SEARCH_LIMIT });
   } else if (groupId === FAV_GROUP) {
     title = '★ ท่าโปรด';
     html = listHtml(libraryFiltered().filter((e) => favs.has(e.id)), tree, favs);
@@ -522,7 +482,7 @@ async function loadCuesIntoDetail(exercise) {
     return;
   }
   try {
-    const mod = await import(`./exercise-cues.js?v=380`);
+    const mod = await import(`./exercise-cues.js?v=381`);
     if (token !== cuesToken) return;
     const steps = await mod.loadExerciseInstructions(fedbId);
     if (token !== cuesToken) return;

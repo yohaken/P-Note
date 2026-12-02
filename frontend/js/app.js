@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=380';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=380';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=380';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=380';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=380';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=380';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=381';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=381';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=381';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=381';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=381';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=381';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -19,7 +19,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=380';
+} from './auth.js?v=381';
 import {
   addTag,
   addNotepad,
@@ -64,7 +64,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=380';
+} from './notes.js?v=381';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -152,14 +152,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=380';
+} from './calorie.js?v=381';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=380';
+} from './measure-time.js?v=381';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -181,6 +181,8 @@ import {
   isCustomMuscleId,
   addCustomGroup,
   addCustomMuscle,
+  setMuscleNodeEx,
+  MUSCLE_EX_MAX,
   nextMark,
   markMoveMuscles,
   muscleDaySummary,
@@ -236,7 +238,7 @@ import {
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=380';
+} from './muscle-tree.js?v=381';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -247,7 +249,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=380';
+} from './muscle-photos.js?v=381';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -268,12 +270,13 @@ import {
   renderBodyPairHaloHtml,
   renderBodyStatsHtml,
   exerciseImages,
-} from './muscle-map.js?v=380';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=380';
-import { progressCue } from './muscle-progress.js?v=380';
-import { groupVolumes } from './muscle-volume.js?v=380';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=380';
-import { mountDrumPicker } from './drum-picker.js?v=380';
+} from './muscle-map.js?v=381';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=381';
+import { progressCue } from './muscle-progress.js?v=381';
+import { groupVolumes } from './muscle-volume.js?v=381';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=381';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=381';
+import { mountDrumPicker } from './drum-picker.js?v=381';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -314,14 +317,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=380';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=380';
+} from './schedule.js?v=381';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=381';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=380';
+} from './app-icons.js?v=381';
 import {
   allIcons,
   bestIconForLabel,
@@ -330,28 +333,28 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=380';
+} from './icons.js?v=381';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=380';
+} from './files.js?v=381';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=380');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=381');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=380');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=381');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=380');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=381');
   return userContextModPromise;
 }
 
@@ -375,7 +378,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=380';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=381';
 import {
   fetchRemoteNotes,
   getSpaceId,
@@ -386,11 +389,11 @@ import {
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
   __probeAnchorClock,
-} from './remote.js?v=380';
-import { normalizeNotesData } from './notes.js?v=380';
-import { SaveManager } from './sync.js?v=380';
-import { emptyDeletions } from './deletions.js?v=380';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=380';
+} from './remote.js?v=381';
+import { normalizeNotesData } from './notes.js?v=381';
+import { SaveManager } from './sync.js?v=381';
+import { emptyDeletions } from './deletions.js?v=381';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=381';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -402,7 +405,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=380';
+} from './pending-writes.js?v=381';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -415,11 +418,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=380';
+} from './logbook.js?v=381';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=380';
+} from './hormone-schedule.js?v=381';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -428,12 +431,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=380';
+} from './hormone-view.js?v=381';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=380';
+} from './body-stats.js?v=381';
 
 const state = {
   notesData: {
@@ -6094,17 +6097,79 @@ function cardioParentFor(tree, selectedId) {
 }
 
 let muscleNameResolve = null;
+/**
+ * Samples mode of the name sheet (user-added muscle rows only), null = plain name sheet.
+ * picked = sample ids to save; pinned = the ones listed on top (refreshed when the text changes,
+ * so a tapped row never jumps).
+ */
+let muscleNameSamples = null;
+
+/** Sample ids this build can show (ids from a newer catalog are kept in the row, not counted). */
+const sampleCount = (ex) => (ex || []).filter((id) => sampleById(id)).length;
 
 function closeMuscleNameSheet(value) {
   const ov = document.getElementById('muscle-name-overlay');
   if (ov) ov.hidden = true;
   const r = muscleNameResolve;
+  const s = muscleNameSamples;
   muscleNameResolve = null;
-  if (r) r(value);
+  muscleNameSamples = null;
+  if (!r) return;
+  // Samples mode resolves { name, ex }; the plain sheet still resolves the name string.
+  r(s && value != null ? { name: value, ex: [...s.picked] } : value);
 }
 
-/** In-app name sheet replacing window.prompt for muscle add/rename. */
-function askMuscleName({ title, where, value = '', placeholder = 'ชื่อท่า' } = {}) {
+/** Name-sheet sample list: picked moves on top, then search results or suggestions for the typed name. */
+function paintMuscleSamples() {
+  const s = muscleNameSamples;
+  const list = document.getElementById('muscle-sample-list');
+  const save = document.getElementById('muscle-name-save');
+  if (!s || !list) {
+    if (list) list.innerHTML = '';
+    if (save) save.textContent = 'บันทึก';
+    return;
+  }
+  const m = sampleListModel({
+    picked: s.pinned,
+    name: document.getElementById('muscle-name-input')?.value || '',
+    groupId: s.groupId,
+    groupName: s.groupName,
+    query: document.getElementById('muscle-sample-search')?.value || '',
+    showAll: s.showAll,
+  });
+  const on = new Set(s.picked);
+  const row = (e) => {
+    const id = escapeHtml(e.id);
+    const picked = on.has(e.id);
+    return `<div class="mn-ex${picked ? ' is-on' : ''}">
+      <button type="button" class="mn-ex-pick" data-ex-toggle="${id}" aria-pressed="${picked}">
+        <span class="mn-ex-mark" aria-hidden="true">${picked ? '✓' : '+'}</span>
+        <span class="mn-ex-text"><span class="mn-ex-name">${escapeHtml(e.name)}</span><span class="mn-ex-meta">${escapeHtml(sampleMeta(e))}</span></span>
+      </button>
+      <button type="button" class="mn-ex-info" data-ex-info="${id}" aria-label="${escapeHtml(`ดูท่า ${e.name}`)}">ดูท่า</button>
+    </div>`;
+  };
+  const top = list.scrollTop;
+  list.innerHTML = [
+    m.pinned.length
+      ? `<h4 class="mn-ex-head">ท่าในกล้ามนี้ · ${m.pinned.filter((e) => on.has(e.id)).length} ท่า</h4>${m.pinned.map(row).join('')}`
+      : '',
+    m.head ? `<h4 class="mn-ex-head">${escapeHtml(m.head)}</h4>` : '',
+    m.rows.map(row).join(''),
+    m.more > 0 ? `<button type="button" class="mn-ex-more" data-ex-more>ดูเพิ่มอีก ${m.more} ท่า</button>` : '',
+    m.hint ? `<p class="mn-ex-hint">${escapeHtml(m.hint)}</p>` : '',
+  ].join('');
+  list.scrollTop = top;
+  const n = sampleCount(s.picked);
+  if (save) save.textContent = n ? `บันทึก · ${n} ท่า` : 'บันทึก';
+}
+
+/**
+ * In-app name sheet replacing window.prompt for muscle add/rename.
+ * samples = { groupId, groupName, ex, foot, focus } adds the sample-move picker and resolves
+ * { name, ex } instead of the name string (null on cancel either way).
+ */
+function askMuscleName({ title, where, value = '', placeholder = 'ชื่อท่า', samples = null } = {}) {
   if (muscleNameResolve) closeMuscleNameSheet(null);
   const ov = document.getElementById('muscle-name-overlay');
   const titleEl = document.getElementById('muscle-name-title');
@@ -6116,6 +6181,25 @@ function askMuscleName({ title, where, value = '', placeholder = 'ชื่อ�
   if (whereEl) whereEl.textContent = where || '';
   input.value = String(value || '');
   input.placeholder = placeholder || 'ชื่อท่า';
+  const box = document.getElementById('muscle-name-samples');
+  const search = document.getElementById('muscle-sample-search');
+  muscleNameSamples = samples && box
+    ? {
+      groupId: samples.groupId || '',
+      groupName: samples.groupName || '',
+      picked: [...(samples.ex || [])],
+      pinned: [...(samples.ex || [])],
+      showAll: false,
+    }
+    : null;
+  const foot = document.getElementById('muscle-sample-foot');
+  if (foot) foot.textContent = samples?.foot || '';
+  ov.querySelector('.mn-sheet')?.classList.toggle('has-samples', Boolean(muscleNameSamples));
+  if (box) box.hidden = !muscleNameSamples;
+  if (search) search.value = '';
+  paintMuscleSamples();
+  const list = document.getElementById('muscle-sample-list');
+  if (list) list.scrollTop = 0;
   const syncCount = () => {
     const len = String(input.value || '').length;
     if (count) {
@@ -6127,6 +6211,8 @@ function askMuscleName({ title, where, value = '', placeholder = 'ชื่อ�
   ov.hidden = false;
   return new Promise((resolve) => {
     muscleNameResolve = resolve;
+    // Editing a row opens on its sample list, without the keyboard.
+    if (samples?.focus === false) return;
     // Focus sync so iOS raises the keyboard; rAF focus often fails.
     try {
       input.focus();
@@ -6147,9 +6233,65 @@ function wireMuscleNameSheet() {
       count.classList.toggle('is-max', len >= 40);
     }
   };
-  input?.addEventListener('input', syncCount);
+  const search = document.getElementById('muscle-sample-search');
+  const list = document.getElementById('muscle-sample-list');
+  // The typed name or the search changed: list again, with the picked moves on top.
+  const relistSamples = () => {
+    const s = muscleNameSamples;
+    if (!s) return;
+    s.pinned = [...s.picked];
+    s.showAll = false;
+    paintMuscleSamples();
+    if (list) list.scrollTop = 0;
+  };
+  input?.addEventListener('input', () => {
+    syncCount();
+    relistSamples();
+  });
+  search?.addEventListener('input', relistSamples);
+  search?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      search.blur();
+    }
+  });
+  list?.addEventListener('click', (e) => {
+    const s = muscleNameSamples;
+    if (!s) return;
+    const info = e.target?.closest?.('[data-ex-info]');
+    if (info) {
+      openExerciseDetail(info.dataset.exInfo);
+      return;
+    }
+    if (e.target?.closest?.('[data-ex-more]')) {
+      s.showAll = true;
+      paintMuscleSamples();
+      return;
+    }
+    const pick = e.target?.closest?.('[data-ex-toggle]');
+    if (!pick) return;
+    const id = pick.dataset.exToggle;
+    if (s.picked.includes(id)) {
+      s.picked = s.picked.filter((x) => x !== id);
+    } else if (s.picked.length >= MUSCLE_EX_MAX) {
+      setStatus(`ใส่ได้สูงสุด ${MUSCLE_EX_MAX} ท่าต่อกล้าม`, { forceToast: true, ms: 1800 });
+      return;
+    } else {
+      s.picked = [...s.picked, id];
+    }
+    paintMuscleSamples();
+    if (e.detail === 0) {
+      try { list.querySelector(`[data-ex-toggle="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); } catch { /* ignore */ }
+    }
+  });
   save?.addEventListener('click', () => {
     if (!muscleNameResolve) return;
+    if (muscleNameSamples && !String(input?.value || '').trim()) {
+      // Keep the sheet (and the picked moves) open until the row has a name.
+      setStatus('ใส่ชื่อกล้ามก่อน', { forceToast: true, ms: 1400 });
+      try { input.focus(); } catch { /* ignore */ }
+      return;
+    }
     closeMuscleNameSheet(String(input?.value || ''));
   });
   cancel?.addEventListener('click', () => closeMuscleNameSheet(null));
@@ -6157,6 +6299,11 @@ function wireMuscleNameSheet() {
     if (e.key === 'Enter') {
       e.preventDefault();
       if (!muscleNameResolve) return;
+      // Samples mode: Enter only puts the keyboard away so the list shows; บันทึก saves.
+      if (muscleNameSamples) {
+        input.blur();
+        return;
+      }
       closeMuscleNameSheet(String(input.value || ''));
     } else if (e.key === 'Escape') {
       e.preventDefault();
@@ -6262,22 +6409,32 @@ async function onMuscleAddIn(parentId) {
   if (!row) return;
   const cardio = row.kind === 'cardioGroup';
   let draft = '';
+  let draftEx = [];
   while (true) {
-    const name = await askMuscleName({
+    const answer = await askMuscleName({
       title: cardio ? 'เพิ่มท่าคาร์ดิโอ' : 'เพิ่มกล้ามเนื้อ',
       where: cardio
         ? `อยู่ใน「${row.name}」 · ใส่ kcal ที่เบิร์นได้ในตารางภายหลัง`
         : `อยู่ใน「${row.name}」`,
       value: draft,
       placeholder: cardio ? 'ชื่อท่า' : 'ชื่อกล้าม',
+      samples: cardio ? null : {
+        groupId: parentId,
+        groupName: row.name,
+        ex: draftEx,
+        foot: 'ไม่เลือกก็ได้ · เพิ่มทีหลังได้โดยแตะชื่อกล้ามในตาราง',
+      },
     });
-    if (name == null) return;
+    if (answer == null) return;
+    const name = cardio ? answer : answer.name;
+    const ex = cardio ? [] : answer.ex;
     noteCommaToast(name);
     const cur = muscleLayoutForEdit();
     if (!cur) return;
-    const res = cardio ? addMuscleChild(cur, parentId, name) : addCustomMuscle(cur, parentId, name);
+    const res = cardio ? addMuscleChild(cur, parentId, name) : addCustomMuscle(cur, parentId, name, ex);
     if (res.dup) {
       draft = name;
+      draftEx = ex;
       setStatus('มีท่านี้แล้ว', { forceToast: true, ms: 1600 });
       continue;
     }
@@ -6288,7 +6445,65 @@ async function onMuscleAddIn(parentId) {
     muscleSelectedId = res.node.id;
     muscleManageOpen.add(parentId);
     unfoldMuscleGroup(parentId);
-    persistMuscleTree(res.tree, { status: `เพิ่ม ${res.node.name}` });
+    persistMuscleTree(res.tree, {
+      status: `เพิ่ม ${res.node.name}${sampleCount(res.node.ex) ? ` · ${sampleCount(res.node.ex)} ท่าตัวอย่าง` : ''}`,
+    });
+    paintMuscleSheet();
+    paintMuscleSettingsList();
+    return;
+  }
+}
+
+/** Edit a user-added muscle row: its name and its sample moves, saved together (nothing changed = no write). */
+async function editCustomMuscle(id) {
+  if (!isCustomMuscleId(id) || !requireSyncReady()) return;
+  const tree0 = muscleLayoutForEdit();
+  const node0 = tree0?.nodes.find((n) => n.id === id);
+  if (!node0) return;
+  const groupName = manageRows(tree0).find((r) => r.id === node0.parentId)?.name || '';
+  let draft = node0.name;
+  let draftEx = node0.ex || [];
+  while (true) {
+    const answer = await askMuscleName({
+      title: 'แก้ไขกล้ามเนื้อ',
+      where: groupName ? `อยู่ใน「${groupName}」` : '',
+      value: draft,
+      placeholder: 'ชื่อกล้าม',
+      samples: {
+        groupId: node0.parentId || '',
+        groupName,
+        ex: draftEx,
+        foot: 'แตะ + เพื่อเพิ่ม · แตะ ✓ เพื่อเอาออก',
+        focus: false,
+      },
+    });
+    if (answer == null) return;
+    noteCommaToast(answer.name);
+    // Re-read after await so a mid-sheet snapshot is not wiped by stamp diffs.
+    const cur = muscleLayoutForEdit();
+    const before = cur?.nodes.find((n) => n.id === id);
+    if (!before) return;
+    const named = renameMuscleNode(cur, id, answer.name);
+    if (named.dup) {
+      draft = answer.name;
+      draftEx = answer.ex;
+      setStatus('มีท่านี้แล้ว', { forceToast: true, ms: 1600 });
+      continue;
+    }
+    const renamed = named.changed && named.tree.nodes.find((n) => n.id === id)?.name !== before.name;
+    const sampled = setMuscleNodeEx(renamed ? named.tree : cur, id, answer.ex);
+    if (!renamed && !sampled.changed) return;
+    const tree = sampled.tree;
+    const touch = renamed
+      ? [...new Set(Object.keys(tree.cells).filter((k) => k.split('|')[0] === id).map((k) => k.split('|')[1]))]
+      : [];
+    const after = tree.nodes.find((n) => n.id === id);
+    const count = sampleCount(after?.ex);
+    // No "บันทึก" in these: setStatus would file them under the quiet sync dot instead of a toast.
+    const status = !sampled.changed
+      ? 'เปลี่ยนชื่อแล้ว'
+      : count ? `${after.name} · ${count} ท่าตัวอย่าง` : `${after.name} · ไม่มีท่าตัวอย่างแล้ว`;
+    persistMuscleTree(tree, { touchDates: touch, status });
     paintMuscleSheet();
     paintMuscleSettingsList();
     return;
@@ -7448,11 +7663,17 @@ function onMuscleScrollClick(e) {
     }
     muscleSelectedId = id;
     paintMuscleSheet();
+    // User-added muscle row: the name opens its edit sheet (name + sample moves), like ท่าไกด์ on fixed rows.
+    if (isCustomMuscleId(id)) void editCustomMuscle(id);
   }
 }
 
 /** Manage-sheet rename for any row: fixed group / fixed muscle keep a standard name to fall back to. */
 async function onMuscleManageRename(id) {
+  if (isCustomMuscleId(id)) {
+    await editCustomMuscle(id);
+    return;
+  }
   if (!requireSyncReady()) return;
   const tree0 = muscleLayoutForEdit();
   if (!tree0) return;
@@ -7653,6 +7874,9 @@ function paintMuscleSettingsList() {
         open ? 'is-open' : '',
         r.id === muscleSelectedId ? 'is-selected' : '',
       ].filter(Boolean).join(' ');
+      const custom = isCustomMuscleId(r.id);
+      const exCount = custom ? sampleCount(tree.nodes.find((n) => n.id === r.id)?.ex) : 0;
+      const exChip = exCount ? `<span class="muscle-settings-ex">${exCount} ท่า</span>` : '';
       const chev = r.depth ? '' : `<span class="muscle-settings-chev" aria-hidden="true">${open ? '▾' : '▸'}</span>`;
       const count = !r.depth && childCount.get(r.id) ? `<span class="muscle-settings-count">${childCount.get(r.id)}</span>` : '';
       const add = r.canAddChild
@@ -7671,10 +7895,10 @@ function paintMuscleSettingsList() {
         ${grip}
         <button type="button" class="muscle-settings-pick" data-muscle-pick="${id}"${r.depth ? '' : ` aria-expanded="${open}"`} title="${r.depth ? 'เลือก' : 'เลือก · เปิด/ปิดกลุ่ม'}">
           ${chev}<span class="muscle-settings-kind">${KIND[r.kind] || ''}</span>
-          <span class="muscle-settings-name">${name}</span>${count}
+          <span class="muscle-settings-name">${name}</span>${count}${exChip}
         </button>
         ${add}
-        <button type="button" class="btn btn-secondary muscle-settings-rename" data-muscle-rename="${id}" title="แก้ชื่อ">แก้ชื่อ</button>
+        <button type="button" class="btn btn-secondary muscle-settings-rename${custom ? ' is-edit' : ''}" data-muscle-rename="${id}" title="${custom ? 'แก้ชื่อ · ท่าตัวอย่าง' : 'แก้ชื่อ'}">${custom ? 'แก้ไข' : 'แก้ชื่อ'}</button>
         ${del}
         ${move}
       </div>`;

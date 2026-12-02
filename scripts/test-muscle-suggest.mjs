@@ -519,9 +519,12 @@ function baseTree(extra = {}) {
   ok(deepEq(keysBefore, keysAfter), '18 normalize keys unchanged');
   const treeMod = await import(treeUrl);
   const NEW_380 = ['setMuscleTarget', 'TARGET_MAX'];
-  ok(Object.keys(treeMod).length === beforeMetrics.treeExports + NEW_380.length,
-    `18 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports + NEW_380.length}`);
+  const NEW_381 = ['setMuscleNodeEx', 'MUSCLE_EX_MAX'];
+  const wantExports = beforeMetrics.treeExports + NEW_380.length + NEW_381.length;
+  ok(Object.keys(treeMod).length === wantExports,
+    `18 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}+${NEW_380.length}+${NEW_381.length}=${wantExports}`);
   ok(NEW_380.every((k) => k in treeMod), `18 new 380 exports present (${NEW_380.join(',')})`);
+  ok(NEW_381.every((k) => k in treeMod), `18 new 381 exports present (${NEW_381.join(',')})`);
 }
 
 

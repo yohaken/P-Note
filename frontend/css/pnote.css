@@ -16498,3 +16498,186 @@ body.light {
   margin-top: 10px;
 }
 .mw-ed-actions .btn { min-height: 44px; }
+/* —— Build 381: sample moves on user-added muscle rows —— */
+.mn-sheet.has-samples .mn-count {
+  font-size: 12px;
+  line-height: 16px;
+}
+.mn-sheet.has-samples {
+  height: min(calc(100dvh - 3rem), 47.5rem);
+  max-height: none;
+}
+.mn-samples {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mn-samples[hidden] { display: none; }
+.mn-search {
+  flex: none;
+  min-height: 44px;
+  color: var(--text);
+}
+.mn-search::placeholder,
+.mn-sheet.has-samples .mn-input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+.mn-ex-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.mn-ex-head {
+  flex: none;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.mn-ex {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 56px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.mn-ex.is-on { background: var(--brand-soft); }
+.mn-ex-pick {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 4px 6px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mn-ex-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 700;
+}
+.mn-ex.is-on .mn-ex-mark {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.mn-ex-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mn-ex-name {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.mn-ex-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.mn-ex-info {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mn-ex-more {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  min-height: 44px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mn-ex-hint {
+  flex: none;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-2);
+}
+.mn-foot {
+  flex: none;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-3);
+  text-align: center;
+}
+.mn-sheet.has-samples .mn-save {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.mn-ex-pick:focus-visible,
+.mn-ex-info:focus-visible,
+.mn-ex-more:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+/* จัดการ: the two doors into the sample sheet (+ on a group, แก้ไข on a user-added row) → 44px. */
+.muscle-settings-add { min-height: 44px; }
+.muscle-settings-rename.is-edit {
+  min-height: 44px;
+  font-size: 12px;
+}
+.muscle-settings-ex {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}

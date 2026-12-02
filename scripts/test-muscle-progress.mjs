@@ -30,7 +30,7 @@ function assert(cond, msg) {
   }
 }
 
-assert(BUILD === '380', `build meta is 380 (got ${BUILD})`);
+assert(BUILD === '381', `build meta is 381 (got ${BUILD})`);
 
 const treeMod = await import(
   pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + `?v=${BUILD}`
@@ -328,11 +328,14 @@ function sessionFromRaw(v) {
   const after = Object.keys(normalizeMuscleTree(raw)).sort().join(',');
   assert(before === after, 'P10 normalize keys unchanged');
   const NEW_380 = ['setMuscleTarget', 'TARGET_MAX'];
+  const NEW_381 = ['setMuscleNodeEx', 'MUSCLE_EX_MAX'];
+  const wantExports = beforeMetrics.treeExports + NEW_380.length + NEW_381.length;
   assert(
-    Object.keys(treeMod).length === beforeMetrics.treeExports + NEW_380.length,
-    `P10 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports + NEW_380.length}`,
+    Object.keys(treeMod).length === wantExports,
+    `P10 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}+${NEW_380.length}+${NEW_381.length}=${wantExports}`,
   );
   assert(NEW_380.every((k) => k in treeMod), `P10 new 380 exports present (${NEW_380.join(',')})`);
+  assert(NEW_381.every((k) => k in treeMod), `P10 new 381 exports present (${NEW_381.join(',')})`);
   const exportNames = Object.keys(prog).sort();
   const want = [
     'PROGRESS_POINTS',

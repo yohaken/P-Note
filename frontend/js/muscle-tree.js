@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=380';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=380';
+} from './muscle-map.js?v=381';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=381';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -137,6 +137,19 @@ export function muscleToDateKey(d = new Date()) {
   return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
 }
 
+/** Sample moves kept on a user-added muscle row (um-*): ท่าไกด์ library ids, in pick order. */
+export const MUSCLE_EX_MAX = 12;
+const EX_ID_MAX = 80;
+
+function sanitizeExIds(raw) {
+  const out = [];
+  (Array.isArray(raw) ? raw : []).forEach((v) => {
+    const id = typeof v === 'string' ? v.trim() : '';
+    if (id && id.length <= EX_ID_MAX && !out.includes(id) && out.length < MUSCLE_EX_MAX) out.push(id);
+  });
+  return out;
+}
+
 export function normalizeMuscleNode(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const id = String(raw.id || '').trim();
@@ -152,6 +165,8 @@ export function normalizeMuscleNode(raw) {
     node.p = sanitizeRegionIds(raw.p);
     node.s = sanitizeRegionIds(raw.s).filter((r) => !node.p.includes(r));
   }
+  // ex present (even empty) = sample moves edited by the user; absent = never set (or dropped by an older build).
+  if (isCustomMuscleId(id) && Array.isArray(raw.ex)) node.ex = sanitizeExIds(raw.ex);
   const at = stampMs(raw.at);
   if (at) node.at = at;
   return node;
@@ -539,14 +554,27 @@ export function addCustomGroup(tree, name) {
   return { tree: normalizeMuscleTree({ ...t, nodes: [...t.nodes, node], updatedAt: nowIsoLocal() }), node };
 }
 
-export function addCustomMuscle(tree, groupId, name) {
+export function addCustomMuscle(tree, groupId, name, ex = null) {
   const t = normalizeMuscleTree(tree);
   const label = clampName(name);
   if (!label || !isMuscleGroupId(groupId) || !t.nodes.some((n) => n.id === groupId && !n.parentId)) return { tree: t, node: null };
   const siblings = t.nodes.filter((n) => n.parentId === groupId);
   if (siblings.some((n) => n.name === label)) return { tree: t, node: null, dup: true };
   const node = { id: newId('um'), name: label, parentId: groupId, order: siblings.length };
+  const picks = sanitizeExIds(ex);
+  if (picks.length) node.ex = picks;
   return { tree: normalizeMuscleTree({ ...t, nodes: [...t.nodes, node], updatedAt: nowIsoLocal() }), node };
+}
+
+/** Replace the sample moves of a user-added muscle row. Same list → same tree, changed: false. */
+export function setMuscleNodeEx(tree, nodeId, ids) {
+  const t = normalizeMuscleTree(tree);
+  const cur = t.nodes.find((n) => n.id === nodeId);
+  if (!cur || !isCustomMuscleId(nodeId)) return { tree: t, changed: false };
+  const ex = sanitizeExIds(ids);
+  if ((cur.ex || []).join(',') === ex.join(',')) return { tree: t, changed: false };
+  const nodes = t.nodes.map((n) => (n.id === nodeId ? { ...n, ex } : n));
+  return { tree: normalizeMuscleTree({ ...t, nodes, updatedAt: nowIsoLocal() }), changed: true };
 }
 
 /** User names for muscle rows: { regionId: { name, at } }; an empty name = back to the standard one. */
@@ -943,7 +971,7 @@ function normalizeAliases(raw, idSet, cutoff) {
   return Object.keys(out).length ? out : null;
 }
 
-const nodeSig = (n) => `${n.name}|${n.parentId || ''}|${n.p ? n.p.join(',') : '-'}|${n.s ? n.s.join(',') : '-'}`;
+const nodeSig = (n) => `${n.name}|${n.parentId || ''}|${n.p ? n.p.join(',') : '-'}|${n.s ? n.s.join(',') : '-'}|${n.ex ? n.ex.join(',') : '-'}`;
 
 /**
  * Siblings (kept in both versions) placed before a node. Deleting or moving a neighbour
@@ -991,8 +1019,11 @@ export function stampMuscleTreeChanges(prevRaw, nextRaw, nowMs = clockNowMs()) {
   const nextIds = new Set(next.nodes.map((n) => n.id));
   const inBoth = new Set(prev.nodes.filter((n) => nextIds.has(n.id)).map((n) => n.id));
   const removed = { ...(next.removed || {}) };
-  const nodes = next.nodes.map((n) => {
-    const p = prevById.get(n.id);
+  const nodes = next.nodes.map((n0) => {
+    const p = prevById.get(n0.id);
+    // Strip guard: sample moves are cleared by writing [], never by dropping the key.
+    const n = p?.ex && !n0.ex ? { ...n0, ex: p.ex } : n0;
+    if (n !== n0) changed = true;
     const same = p && nodeSig(p) === nodeSig(n)
       && siblingsBefore(prev, p, inBoth) === siblingsBefore(next, n, inBoth);
     if (same) return n.at || !p.at ? n : { ...n, at: p.at };
@@ -1354,6 +1385,9 @@ export function mergeMuscleTrees(aRaw, bRaw, aAtMs = 0) {
       revived.push([win, an ? aById : bById]);
     }
     if (!win) return;
+    // Sample moves survive a row saved by a build that drops the key (clearing writes []).
+    const lost = win === an ? bn : an;
+    if (lost?.ex && !win.ex) win = { ...win, ex: lost.ex };
     nodes.push(win);
     kept.add(id);
   });
@@ -2512,7 +2546,7 @@ export function renderMuscleLogTableHtml(tree, opts = {}) {
     return `<tr class="mt-row${cls}"${trId} data-node-id="${esc(id)}"${solo ? '' : ` data-parent-id="${esc(g.id)}"`}>
       ${nameCellHtml({
         id, name, cls, kind: 'leaf', photo: true, photoFilled, count, restPill, last: !solo && last,
-        attrs: region ? ` data-muscle-region="${esc(rid)}" title="แตะเพื่อดูท่าไกด์และตั้งวันพัก"` : ' title="กล้ามที่เพิ่มเอง · แก้ชื่อ/ลบ ที่ปุ่มจัดการ"',
+        attrs: region ? ` data-muscle-region="${esc(rid)}" title="แตะเพื่อดูท่าไกด์และตั้งวันพัก"` : ' title="กล้ามที่เพิ่มเอง · แตะเพื่อดูหรือเพิ่มท่าตัวอย่าง"',
       })}
       ${cells}
     </tr>`;

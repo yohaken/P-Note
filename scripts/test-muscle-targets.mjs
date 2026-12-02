@@ -358,9 +358,12 @@ function calWith(tree, at = '2026-11-30T04:00:00.000Z') {
   const beforeMetrics = JSON.parse(fs.readFileSync(BEFORE_METRICS, 'utf8'));
   const treeMod = await import(treeUrl);
   const NEW_380 = ['setMuscleTarget', 'TARGET_MAX'];
-  ok(Object.keys(treeMod).length === beforeMetrics.treeExports + NEW_380.length,
-    `T8 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}+${NEW_380.length}`);
+  const NEW_381 = ['setMuscleNodeEx', 'MUSCLE_EX_MAX'];
+  const wantExports = beforeMetrics.treeExports + NEW_380.length + NEW_381.length;
+  ok(Object.keys(treeMod).length === wantExports,
+    `T8 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}+${NEW_380.length}+${NEW_381.length}=${wantExports}`);
   ok(NEW_380.every((k) => k in treeMod), 'T8 NEW_380 present');
+  ok(NEW_381.every((k) => k in treeMod), 'T8 NEW_381 present');
   ok(isMuscleGroupId('bg-chest') && !isMuscleGroupId('bg-cardio'), 'T8 isMuscleGroupId sanity');
 }
 
