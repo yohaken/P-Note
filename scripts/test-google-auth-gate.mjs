@@ -75,12 +75,22 @@ const unverified = {
 const owner = { uid: 'pnote-owner', isAnonymous: false };
 
 assert(isAllowedCloudUser(allowedGoogle) === true, 'allowed Google yohaken@gmail.com');
-assert(isAllowedCloudUser(otherGoogle) === false, 'other Google rejected');
+assert(isAllowedCloudUser(otherGoogle) === true, 'other Gmail allowed (own space)');
 assert(isAllowedCloudUser(unverified) === false, 'unverified allowed-email rejected');
 assert(isAllowedCloudUser({ ...allowedGoogle, providerData: [] }) === false, 'no google.com provider rejected');
 assert(isAllowedCloudUser(owner, { pinFallback: true }) === true, 'pnote-owner allowed while fallback on');
 assert(isAllowedCloudUser(owner, { pinFallback: false }) === false, 'pnote-owner rejected while fallback off');
 assert(isAllowedCloudUser({ uid: 'sync-test-user', isAnonymous: true }) === false, 'anonymous rejected');
+assert(
+  isAllowedCloudUser({
+    uid: 'ws',
+    email: 'x@company.com',
+    emailVerified: true,
+    isAnonymous: false,
+    providerData: [{ providerId: 'google.com' }],
+  }) === false,
+  'Workspace Google rejected',
+);
 
 CONFIG.PIN_CLOUD_FALLBACK_ENABLED = false;
 assert(isPinCloudFallbackEnabled() === false, 'flag false hides PIN fallback');

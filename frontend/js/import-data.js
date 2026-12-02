@@ -9,7 +9,7 @@ import {
   mergeDeletions,
   normalizeDeletions,
 } from './deletions.js?v=381';
-import { store } from './account-scope.js?v=381';
+import { ACTIVE_SPACE, SHARED_SPACE_ID, store } from './account-scope.js?v=381';
 
 const LEGACY_STORAGE_KEYS = [
   'pnote_local_data',
@@ -240,6 +240,11 @@ export async function fetchBundledImport() {
 
 export async function tryAutoImport(currentData) {
   if (hasCloudContent(currentData)) {
+    return { data: currentData, imported: false };
+  }
+
+  // Never import owner legacy / bundled data into a user space.
+  if (ACTIVE_SPACE !== SHARED_SPACE_ID) {
     return { data: currentData, imported: false };
   }
 

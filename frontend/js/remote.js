@@ -5,6 +5,13 @@ import { emptyDeletions, normalizeDeletions } from './deletions.js?v=381';
 import { notesDataForCloudPush } from './import-data.js?v=381';
 import { compactCalorieForStorage } from './calorie.js?v=381';
 import {
+  ACTIVE_SPACE,
+  SHARED_SPACE_ID,
+  SPACE_RE,
+  spaceForUser,
+  store,
+} from './account-scope.js?v=381';
+import {
   doc,
   getDoc,
   setDoc,
@@ -12,7 +19,8 @@ import {
   runTransaction,
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
-import { store } from './account-scope.js?v=381';
+
+export { SHARED_SPACE_ID, ACTIVE_SPACE, SPACE_RE };
 
 /** Test seam — harness may set window.__PNOTE_SYNC_TEST__ before modules run. */
 function syncTestHook() {
@@ -25,13 +33,9 @@ function syncTestHook() {
 
 /**
  * Direct Firestore sync (no Express API).
- * One shared cloud doc for the owner account — local-first paint, then warm/sync.
+ * Active space is pinned for the page lifetime (see account-scope ACTIVE_SPACE).
  */
 
-/** Fixed personal space — phone + desktop always use this Firestore doc. */
-export const SHARED_SPACE_ID = 'sp-pnote-shared';
-
-const SPACE_RE = /^[A-Za-z0-9_-]{6,64}$/;
 const PREV_SPACE_KEY = 'pnote_prev_space_id';
 const COLLECTION = 'spaces';
 /** Server-stamped sibling field used only to anchor the local clock. */
@@ -40,6 +44,7 @@ let clockAnchored = false;
 /** Client ms of the last write we sent carrying a serverTimestamp() sentinel. */
 let lastClockWriteAt = 0;
 
+/** Shared-space bookkeeping only (legacy per-device id → prev pointer). */
 function persistSharedSpaceId() {
   const previous = store.getItem(STORAGE_KEYS.SPACE_ID);
   if (
@@ -56,21 +61,56 @@ function persistSharedSpaceId() {
 }
 
 export function getSpaceId() {
-  return persistSharedSpaceId();
+  if (ACTIVE_SPACE === SHARED_SPACE_ID) persistSharedSpaceId();
+  return ACTIVE_SPACE;
 }
 
-/** @deprecated Sync codes removed — always returns shared space. */
+/** @deprecated Sync codes removed — returns active space. */
 export function setSpaceId(_id) {
-  return persistSharedSpaceId();
+  return getSpaceId();
 }
 
 export function getPreviousSpaceId() {
+  if (ACTIVE_SPACE !== SHARED_SPACE_ID) return null;
   const prev = store.getItem(PREV_SPACE_KEY);
   return prev && SPACE_RE.test(prev) && prev !== SHARED_SPACE_ID ? prev : null;
 }
 
 export function clearPreviousSpaceId() {
   store.removeItem(PREV_SPACE_KEY);
+}
+
+function spaceMismatchError() {
+  const err = new Error('SPACE_MISMATCH');
+  err.code = 'SPACE_MISMATCH';
+  return err;
+}
+
+function resolveGuardUser() {
+  const hook = syncTestHook();
+  if (hook?.skipAuth && typeof hook.getUser === 'function') {
+    try { return hook.getUser(); } catch { return null; }
+  }
+  return auth?.currentUser || null;
+}
+
+/** Every remote op must target ACTIVE_SPACE and the signed-in user's mapped space. */
+function assertSpaceAccess(spaceId) {
+  const id = String(spaceId || '').trim();
+  if (id !== ACTIVE_SPACE) throw spaceMismatchError();
+  const mapped = spaceForUser(resolveGuardUser());
+  if (!mapped || mapped.spaceId !== id) throw spaceMismatchError();
+  return id;
+}
+
+function resolveSpaceId(spaceId) {
+  const id = String(spaceId == null || spaceId === '' ? ACTIVE_SPACE : spaceId).trim();
+  if (!SPACE_RE.test(id)) {
+    const err = new Error(`invalid space id: ${id}`);
+    err.code = 'INVALID_SPACE';
+    throw err;
+  }
+  return assertSpaceAccess(id);
 }
 
 function emptyPayload() {
@@ -158,7 +198,7 @@ function requireSignedIn() {
 }
 
 function spaceRef(spaceId) {
-  const id = SPACE_RE.test(spaceId) ? spaceId : SHARED_SPACE_ID;
+  const id = resolveSpaceId(spaceId);
   return doc(getDb(), COLLECTION, id);
 }
 
@@ -224,14 +264,19 @@ export async function anchorClockFromHttpDate() {
   }
 }
 
-export async function fetchRemoteNotes(spaceId) {
+async function readSpaceDoc(id) {
   const hook = syncTestHook();
   if (hook && typeof hook.fetchRemoteNotes === 'function') {
-    return normalizePayload(await hook.fetchRemoteNotes(spaceId || SHARED_SPACE_ID));
+    return normalizePayload(await hook.fetchRemoteNotes(id));
   }
   await initFirebase();
   requireSignedIn();
-  const snap = await getDoc(spaceRef(spaceId || SHARED_SPACE_ID));
+  if (!SPACE_RE.test(id)) {
+    const err = new Error(`invalid space id: ${id}`);
+    err.code = 'INVALID_SPACE';
+    throw err;
+  }
+  const snap = await getDoc(doc(getDb(), COLLECTION, id));
   anchorClockFromSnap(snap, lastClockWriteAt);
   if (!snap.exists()) {
     return emptyPayload();
@@ -239,11 +284,34 @@ export async function fetchRemoteNotes(spaceId) {
   return normalizePayload(snap.data());
 }
 
+export async function fetchRemoteNotes(spaceId) {
+  const id = resolveSpaceId(spaceId);
+  return readSpaceDoc(id);
+}
+
+/**
+ * One-shot owner migration: read a legacy per-device space into the shared payload.
+ * Only when ACTIVE_SPACE is shared and the caller is the owner. Never sp-u-*.
+ */
+export async function fetchLegacySpaceForMigration(spaceId) {
+  if (ACTIVE_SPACE !== SHARED_SPACE_ID) throw spaceMismatchError();
+  const mapped = spaceForUser(resolveGuardUser());
+  if (!mapped || mapped.role !== 'owner' || mapped.spaceId !== SHARED_SPACE_ID) {
+    throw spaceMismatchError();
+  }
+  const id = String(spaceId || '').trim();
+  if (!SPACE_RE.test(id) || id === SHARED_SPACE_ID || id.startsWith('sp-u-')) {
+    throw spaceMismatchError();
+  }
+  return readSpaceDoc(id);
+}
+
 export async function pushRemoteNotes(spaceId, data) {
+  const id = resolveSpaceId(spaceId);
   await initFirebase();
   requireSignedIn();
   const payload = toFirestorePayload(data);
-  await setDoc(spaceRef(spaceId || SHARED_SPACE_ID), withClockStamp(payload));
+  await setDoc(spaceRef(id), withClockStamp(payload));
   return payload;
 }
 
@@ -268,11 +336,12 @@ export async function pushRemoteNotesMerged(spaceId, resolveMerged) {
   if (typeof resolveMerged !== 'function') {
     throw new Error('resolveMerged required');
   }
+  const id = resolveSpaceId(spaceId);
   const hook = syncTestHook();
   if (hook && typeof hook.pushRemoteNotesMerged === 'function') {
     const remote = normalizePayload(
       typeof hook.getRemote === 'function'
-        ? hook.getRemote(spaceId || SHARED_SPACE_ID)
+        ? hook.getRemote(id)
         : emptyPayload(),
     );
     const decision = resolveMerged(remote);
@@ -295,7 +364,7 @@ export async function pushRemoteNotesMerged(spaceId, resolveMerged) {
       settingsSync: decision.settingsSync,
     });
     if (typeof hook.commitRemote === 'function') {
-      hook.commitRemote(spaceId || SHARED_SPACE_ID, payload);
+      hook.commitRemote(id, payload);
     }
     if (typeof hook.__afterCommit === 'function') {
       try {
@@ -309,7 +378,7 @@ export async function pushRemoteNotesMerged(spaceId, resolveMerged) {
   }
   await initFirebase();
   requireSignedIn();
-  const ref = spaceRef(spaceId || SHARED_SPACE_ID);
+  const ref = spaceRef(id);
   // runTransaction = optimistic concurrency + automatic retry on conflict.
   return runTransaction(getDb(), async (transaction) => {
     const snap = await transaction.get(ref);
@@ -340,16 +409,17 @@ export async function pushRemoteNotesMerged(spaceId, resolveMerged) {
  * @param {(err: Error) => void} [onError]
  */
 export async function watchRemoteNotes(spaceId, onData, onError) {
+  const id = resolveSpaceId(spaceId);
   const hook = syncTestHook();
   if (hook && typeof hook.watchRemoteNotes === 'function') {
-    return hook.watchRemoteNotes(spaceId || SHARED_SPACE_ID, (raw) => {
+    return hook.watchRemoteNotes(id, (raw) => {
       onData(normalizePayload(raw));
     }, onError);
   }
   await initFirebase();
   requireSignedIn();
   return onSnapshot(
-    spaceRef(spaceId || SHARED_SPACE_ID),
+    spaceRef(id),
     (snap) => {
       anchorClockFromSnap(snap, lastClockWriteAt);
       if (!snap.exists()) {

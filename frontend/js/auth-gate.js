@@ -1,9 +1,15 @@
 import { CONFIG } from './config.js?v=381';
-import { store } from './account-scope.js?v=381';
+import {
+  OWNER_UID,
+  isGmailUser,
+  spaceForUser,
+  store,
+} from './account-scope.js?v=381';
 
+export { OWNER_UID };
 export const AUTH_PROVIDER_KEY = 'pnote_auth_provider';
 export const REJECTED_ACCOUNT_MSG = 'บัญชีนี้ไม่ได้รับอนุญาต';
-export const OWNER_UID = 'pnote-owner';
+export const REJECTED_NON_GMAIL_MSG = 'บัญชีนี้ไม่ได้รับอนุญาต · ใช้ได้เฉพาะ @gmail.com';
 
 /** Local keys that auth reject / Google switch must never wipe. */
 export const PRESERVE_ON_AUTH_REJECT = ['pnote_local_data', 'pnote_pending_writes'];
@@ -59,29 +65,23 @@ export function clearAuthProvider() {
   setAuthProvider('');
 }
 
-function hasGoogleProvider(user) {
-  if (!user) return false;
-  if (String(user.providerId || '') === 'google.com') return true;
-  const rows = Array.isArray(user.providerData) ? user.providerData : [];
-  return rows.some((p) => p && String(p.providerId || '') === 'google.com');
-}
-
 /**
- * Cloud session allowlist:
- * (a) uid pnote-owner while PIN cloud fallback is enabled
- * (b) ALLOWED_EMAILS + emailVerified + google.com provider
+ * Cloud session allowlist: any identity that maps to a space
+ * (owner / PIN / verified Gmail). Non-Gmail and unverified stay rejected.
  */
 export function isAllowedCloudUser(user, opts = {}) {
-  if (!user || typeof user !== 'object') return false;
-  if (user.isAnonymous) return false;
-  const pinFallback = opts.pinFallback !== undefined
-    ? Boolean(opts.pinFallback)
-    : isPinCloudFallbackEnabled();
-  if (String(user.uid || '') === OWNER_UID) return pinFallback;
-  const email = String(user.email || '').trim().toLowerCase();
-  if (!email || !allowedEmails().includes(email)) return false;
-  if (user.emailVerified !== true) return false;
-  return hasGoogleProvider(user);
+  return spaceForUser(user, opts) !== null;
+}
+
+/** Prefer the non-Gmail copy when the identity is not a verified consumer Gmail. */
+export function rejectMessageForUser(user) {
+  if (user && isGmailUser(user) && CONFIG.MULTI_ACCOUNT_ENABLED === false) {
+    return REJECTED_ACCOUNT_MSG;
+  }
+  if (user && !isGmailUser(user) && String(user.uid || '') !== OWNER_UID) {
+    return REJECTED_NON_GMAIL_MSG;
+  }
+  return REJECTED_ACCOUNT_MSG;
 }
 
 /**
@@ -103,4 +103,3 @@ export function shouldOfferCloudRelink({
   }
   return true;
 }
-

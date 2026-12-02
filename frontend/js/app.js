@@ -16,6 +16,7 @@ import {
   isPinCloudFallbackEnabled,
   flushBeforeGoogleSwitch,
   setPendingWritesFlushFn,
+  setStopSyncBeforeReloadFn,
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
@@ -382,6 +383,7 @@ function refreshUserContextLazy(data) {
 import { DEFAULT_BAR_LAYOUT } from './bars.js?v=381';
 import {
   fetchRemoteNotes,
+  fetchLegacySpaceForMigration,
   getSpaceId,
   getPreviousSpaceId,
   clearPreviousSpaceId,
@@ -389,6 +391,7 @@ import {
   watchRemoteNotes,
   anchorClockFromHttpDate,
   SHARED_SPACE_ID,
+  ACTIVE_SPACE,
   __probeAnchorClock,
 } from './remote.js?v=381';
 import { normalizeNotesData } from './notes.js?v=381';
@@ -1523,7 +1526,7 @@ let lastRemoteCalorie = null;
 
 async function startSpaceRemoteWatch() {
   if (!state.authUser) return;
-  const spaceId = state.spaceId || SHARED_SPACE_ID;
+  const spaceId = state.spaceId || getSpaceId();
   const watchKey = `${state.authUser.uid || ''}::${spaceId}`;
   if (remoteWatchStartedFor === watchKey && stopRemoteWatch) return;
   stopSpaceRemoteWatch();
@@ -1535,6 +1538,12 @@ async function startSpaceRemoteWatch() {
       (remoteRaw) => { applyRemotePayload(remoteRaw); },
       (err) => {
         console.warn('space watch failed', err);
+        if (err?.code === 'SPACE_MISMATCH' || String(err?.message || '') === 'SPACE_MISMATCH') {
+          stopSpaceRemoteWatch();
+          stopSpacePolling();
+          try { location.reload(); } catch { /* ignore */ }
+          return;
+        }
         // Listener died — allow restart on next ensureCloudReady / visibility.
         remoteWatchStartedFor = null;
         stopRemoteWatch = null;
@@ -15086,10 +15095,11 @@ function setListGroup(group) {
  * payload so phone/desktop data is not orphaned after removing sync codes.
  */
 async function mergePreviousDeviceSpace(localData) {
+  if (ACTIVE_SPACE !== SHARED_SPACE_ID) return { data: localData, fromPrev: false };
   const prevId = getPreviousSpaceId();
   if (!prevId) return { data: localData, fromPrev: false };
   try {
-    const prevRaw = await fetchRemoteNotes(prevId);
+    const prevRaw = await fetchLegacySpaceForMigration(prevId);
     const prev = normalizeNotesData(prevRaw);
     if (!hasCloudContent(prev)) {
       clearPreviousSpaceId();
@@ -15384,7 +15394,7 @@ function syncSpaceInBackground({ localVerBefore = null, force = false, announce 
         saveNotes(state.notesData);
         if (announce) setSyncStatus('busy', 'กำลังรวมข้อมูล…');
       }
-      const result = await loadSpaceData(state.spaceId || SHARED_SPACE_ID, state.notesData);
+      const result = await loadSpaceData(state.spaceId || getSpaceId(), state.notesData);
       const changed = await applySpaceSyncResult(result, { localVerBefore, announce });
       if (result.online && getPreviousSpaceId()) {
         clearPreviousSpaceId();
@@ -15392,6 +15402,12 @@ function syncSpaceInBackground({ localVerBefore = null, force = false, announce 
       lastSpaceSyncAt = Date.now();
       return Boolean(changed) || Boolean(prevMerge.fromPrev);
     } catch (err) {
+      if (err?.code === 'SPACE_MISMATCH' || String(err?.message || '') === 'SPACE_MISMATCH') {
+        stopSpaceRemoteWatch();
+        stopSpacePolling();
+        try { location.reload(); } catch { /* ignore */ }
+        return false;
+      }
       console.warn('background sync failed', err);
       state.online = false;
       if (announce) setDbStatusMessage('รอซิงค์…');
@@ -15638,6 +15654,17 @@ function initSwipeBack() {
 async function init({ fromBoot = false } = {}) {
   setAuthToastHandler((msg) => setStatus(msg, { forceToast: true, ms: 3200 }));
   setPendingWritesFlushFn(() => flushPendingWritesToCloud());
+  setStopSyncBeforeReloadFn(() => {
+    stopSpaceRemoteWatch();
+    stopSpacePolling();
+  });
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'pnote_active_space' && ev.newValue && ev.newValue !== ACTIVE_SPACE) {
+      stopSpaceRemoteWatch();
+      stopSpacePolling();
+      try { location.reload(); } catch { /* ignore */ }
+    }
+  });
   if (els.authOverlay && !els.authOverlay.hidden) {
     applyAuthOverlayChrome({ relink: false, pinMode: false });
     void flushBeforeGoogleSwitch();

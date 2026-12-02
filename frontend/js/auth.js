@@ -14,24 +14,35 @@ import {
   AUTH_PROVIDER_KEY,
   OWNER_UID,
   REJECTED_ACCOUNT_MSG,
+  REJECTED_NON_GMAIL_MSG,
   clearAuthProvider,
   getAuthProvider,
   isAllowedCloudUser,
   isPinCloudFallbackEnabled,
   isStandalonePwa,
+  rejectMessageForUser,
   setAuthProvider,
   shouldOfferCloudRelink,
 } from './auth-gate.js?v=381';
-import { store } from './account-scope.js?v=381';
+import {
+  ACTIVE_SPACE,
+  listAccounts,
+  rememberAccount,
+  spaceForUser,
+  store,
+  writeActiveSpace,
+} from './account-scope.js?v=381';
 
 export {
   AUTH_PROVIDER_KEY,
   REJECTED_ACCOUNT_MSG,
+  REJECTED_NON_GMAIL_MSG,
   clearAuthProvider,
   getAuthProvider,
   isAllowedCloudUser,
   isPinCloudFallbackEnabled,
   isStandalonePwa,
+  rejectMessageForUser,
   setAuthProvider,
   shouldOfferCloudRelink,
 };
@@ -41,6 +52,8 @@ const GATE_VERIFIER_KEY = 'pnote_gate_v';
 const GATE_OK = 'v2:ok';
 const PBKDF2_ITER = 150000;
 const GOOGLE_REDIRECT_FLAG = 'pnote_google_redirect';
+const SPACE_RELOAD_KEY = 'pnote_space_reload_n';
+const SPACE_RELOAD_MAX = 2;
 const FLUSH_OWNER_TIMEOUT_MS = 5000;
 const REDIRECT_RESULT_TIMEOUT_MS = 8000;
 
@@ -53,6 +66,7 @@ let cloudPending = false;
 /** Raw PIN held briefly for background cloud exchange after local unlock. */
 let pendingPin = null;
 let pendingWritesFlushFn = null;
+let stopSyncBeforeReloadFn = null;
 const skipAuthWatchers = new Set();
 let authToastHandler = null;
 
@@ -174,6 +188,10 @@ export function setPendingWritesFlushFn(fn) {
   pendingWritesFlushFn = typeof fn === 'function' ? fn : null;
 }
 
+export function setStopSyncBeforeReloadFn(fn) {
+  stopSyncBeforeReloadFn = typeof fn === 'function' ? fn : null;
+}
+
 function emitAuthToast(message) {
   const msg = String(message || '');
   if (!msg) return;
@@ -243,12 +261,18 @@ function v1Suffix() {
   return '';
 }
 
-function buildGoogleProvider() {
+function buildGoogleProvider({ loginHint, selectAccount } = {}) {
   const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({
-    prompt: 'select_account',
-    login_hint: 'yohaken@gmail.com',
-  });
+  const params = {};
+  if (selectAccount) params.prompt = 'select_account';
+  let hint = loginHint;
+  if (hint === undefined) {
+    const remembered = listAccounts();
+    hint = remembered[0]?.email || '';
+  }
+  const hintStr = String(hint || '').trim();
+  if (hintStr) params.login_hint = hintStr;
+  if (Object.keys(params).length) provider.setCustomParameters(params);
   return provider;
 }
 
@@ -292,22 +316,88 @@ async function firebaseSignOutSafe() {
  * Reject a non-allowlisted account. Never touches pnote_local_data / pnote_pending_writes.
  */
 let lastRejectAt = 0;
-async function rejectUnauthorizedUser() {
+async function rejectUnauthorizedUser(user = null) {
   const now = Date.now();
   const quiet = now - lastRejectAt < 1500;
   lastRejectAt = now;
-  if (!quiet) emitAuthToast(REJECTED_ACCOUNT_MSG);
+  if (!quiet) emitAuthToast(rejectMessageForUser(user));
   await firebaseSignOutSafe();
   notifySkipAuthWatchers();
+}
+
+function spaceReloadCount() {
+  try {
+    return Number(sessionStorage.getItem(SPACE_RELOAD_KEY) || 0) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function bumpSpaceReload() {
+  try {
+    sessionStorage.setItem(SPACE_RELOAD_KEY, String(spaceReloadCount() + 1));
+  } catch {
+    /* ignore */
+  }
+}
+
+function clearSpaceReloadGuard() {
+  try { sessionStorage.removeItem(SPACE_RELOAD_KEY); } catch { /* ignore */ }
+}
+
+function switchActiveSpaceAndReload(spaceId) {
+  try {
+    if (typeof stopSyncBeforeReloadFn === 'function') stopSyncBeforeReloadFn();
+  } catch {
+    /* ignore */
+  }
+  if (spaceReloadCount() >= SPACE_RELOAD_MAX) {
+    emitAuthToast(REJECTED_NON_GMAIL_MSG);
+    return false;
+  }
+  bumpSpaceReload();
+  try {
+    writeActiveSpace(spaceId);
+  } catch (err) {
+    console.warn('writeActiveSpace failed', err);
+    return false;
+  }
+  try {
+    location.reload();
+  } catch {
+    /* ignore */
+  }
+  return true;
 }
 
 async function adoptCloudUser(user, { enforceAllowlist = false } = {}) {
   if (!user) return null;
   const checkAllowlist = enforceAllowlist || !hookSkipsAuth();
   if (checkAllowlist && !isAllowedCloudUser(user)) {
-    await rejectUnauthorizedUser();
+    await rejectUnauthorizedUser(user);
     return null;
   }
+  const mapped = spaceForUser(user);
+  if (mapped && String(user.uid) !== OWNER_UID) {
+    rememberAccount({
+      uid: user.uid,
+      email: user.email,
+      spaceId: mapped.spaceId,
+      lastAt: new Date().toISOString(),
+    });
+  } else if (mapped && mapped.role === 'owner' && String(user.email || '')) {
+    rememberAccount({
+      uid: user.uid,
+      email: user.email,
+      spaceId: mapped.spaceId,
+      lastAt: new Date().toISOString(),
+    });
+  }
+  if (mapped && mapped.spaceId !== ACTIVE_SPACE) {
+    switchActiveSpaceAndReload(mapped.spaceId);
+    return null;
+  }
+  clearSpaceReloadGuard();
   authSuppressed = false;
   cloudPending = false;
   try { sessionStorage.removeItem(JUST_LOCKED_KEY); } catch { /* ignore */ }
@@ -376,11 +466,12 @@ async function handleGooglePopupFailure(error, provider) {
 /**
  * Google popup only. Never signInWithRedirect in standalone PWA.
  * Caller must not await anything else before this on iOS (Firebase pre-inited).
+ * @param {{ loginHint?: string, selectAccount?: boolean }} [opts]
  */
-export function startGoogleLogin() {
+export function startGoogleLogin(opts = {}) {
   const hook = syncTestHook();
   if (hook && typeof hook.startGoogleLogin === 'function') {
-    return Promise.resolve(hook.startGoogleLogin())
+    return Promise.resolve(hook.startGoogleLogin(opts))
       .then((user) => adoptCloudUser(user, { enforceAllowlist: true }));
   }
   if (hook && hook.skipAuth) {
@@ -389,8 +480,8 @@ export function startGoogleLogin() {
   if (!auth) {
     return Promise.reject(new Error('กำลังเตรียมการเข้าสู่ระบบ · แตะอีกครั้ง'));
   }
-  const provider = buildGoogleProvider();
-    return signInWithPopup(auth, provider)
+  const provider = buildGoogleProvider(opts);
+  return signInWithPopup(auth, provider)
     .then((cred) => adoptCloudUser(cred?.user || null, { enforceAllowlist: true }))
     .catch((err) => handleGooglePopupFailure(err, provider));
 }
@@ -561,8 +652,10 @@ async function ensureCloudSession() {
   await initFirebase();
   await dropStaleAnonymous();
   if (auth.currentUser) {
-    if (isAllowedCloudUser(auth.currentUser)) return auth.currentUser;
-    await rejectUnauthorizedUser();
+    if (isAllowedCloudUser(auth.currentUser)) {
+      return adoptCloudUser(auth.currentUser);
+    }
+    await rejectUnauthorizedUser(auth.currentUser);
     return null;
   }
 
@@ -660,7 +753,7 @@ export async function getAllowedUser() {
     const user = await ensureCloudSession();
     if (hookSkipsAuth()) return user;
     if (user && !isAllowedCloudUser(user)) {
-      await rejectUnauthorizedUser();
+      await rejectUnauthorizedUser(user);
       return null;
     }
     return user;
@@ -694,7 +787,7 @@ export function watchAuth(callback) {
       return;
     }
     if (user && !isAllowedCloudUser(user)) {
-      await rejectUnauthorizedUser();
+      await rejectUnauthorizedUser(user);
       callback(null);
       return;
     }
@@ -711,7 +804,12 @@ export function watchAuth(callback) {
       }
       return;
     }
-    callback(user);
+    const adopted = await adoptCloudUser(user);
+    if (!adopted) {
+      callback(null);
+      return;
+    }
+    callback(adopted);
   });
 }
 
