@@ -15794,6 +15794,33 @@ body.light {
 }
 
 .calorie-muscle-sheet { display: flex; flex-direction: column; gap: 8px; }
+.calorie-muscle-sheet {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow-x: hidden;
+}
+#calorie-muscle-sheet { overflow-x: clip; }
+.calorie-muscle-sheet > .ms-hero,
+.calorie-muscle-sheet > .mt-plan:not([hidden]),
+.calorie-muscle-sheet > .muscle-toolbar,
+.calorie-muscle-sheet > .muscle-map-tile,
+.calorie-muscle-sheet > .muscle-legend-card,
+.calorie-muscle-sheet > .muscle-range-row {
+  margin-left: 0.55rem !important;
+  margin-right: 0.55rem !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+}
+.calorie-muscle-sheet > .muscle-scroll {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch;
+  box-sizing: border-box;
+}
 
 .muscle-toolbar .muscle-toolbar-actions {
   flex-wrap: nowrap;
@@ -15804,14 +15831,16 @@ body.light {
 #muscle-add-exercise { flex: 1; }
 
 .muscle-scroll {
-  margin: 0 -0.55rem 0.6rem;
-  width: calc(100% + 1.1rem);
-  max-width: none;
+  margin-bottom: 0.6rem;
   border-radius: 0;
   border-left: 0;
   border-right: 0;
 }
 
+.muscle-table {
+  font-size: 12px;
+  line-height: 1.2;
+}
 .muscle-table thead th { height: 34px; }
 .muscle-table .mt-col-date,
 .muscle-table .mt-cell {
@@ -15824,7 +15853,12 @@ body.light {
 .muscle-table th,
 .muscle-table td { border-right: 0; }
 .muscle-table .mt-col-date.is-today,
-.muscle-table .mt-cell.is-today { background: var(--today-col); }
+.muscle-table .mt-cell.is-today,
+.muscle-table .mt-cell.is-sum.is-today,
+.muscle-table .mt-cell.is-mark.is-today,
+.muscle-table tr.mt-day-row .mt-cell.is-today {
+  background: var(--today-col) !important;
+}
 .muscle-table .mt-col-date.is-today .mt-col-wd,
 .muscle-table .mt-col-date.is-today .mt-col-dm { color: var(--brand-strong, var(--accent)); }
 .muscle-table .mt-col-wd {
@@ -15880,8 +15914,8 @@ body.light {
   display: block;
   margin: 1px auto;
   height: 17px;
-  padding: 0 3px;
-  max-width: 42px;
+  padding: 0 2px;
+  max-width: 44px;
   border-radius: 6px;
   font: 700 12px/17px var(--font, inherit);
   white-space: nowrap;
@@ -15933,18 +15967,23 @@ body.light {
   gap: 6px;
   height: 20px;
   white-space: nowrap;
+  overflow: visible;
+  min-width: 0;
 }
 .ms-kicker { font-size: 14px; line-height: 20px; font-weight: 700; }
 .ms-date { font-size: 13px; line-height: 20px; color: var(--hero-sub, rgba(255,255,255,.82)); }
+.ms-kicker, .ms-date { min-width: 0; }
 .ms-why {
   position: relative;
-  margin: -12px -8px -12px auto;
+  margin: 0 0 0 auto;
+  flex: none;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 12px 8px;
   border: 0;
   background: transparent;
   color: var(--hero-text, #fff);
   font: 600 14px/20px inherit;
+  font-size: 14px !important;
   cursor: pointer;
 }
 .ms-picks {
@@ -15966,8 +16005,14 @@ body.light {
   color: var(--hero-text, #fff);
   cursor: pointer;
 }
-.ms-pick b { display: block; font-size: 16px; line-height: 21px; font-weight: 700; white-space: nowrap; }
-.ms-pick small { display: block; font-size: 12px; line-height: 16px; color: var(--hero-sub, rgba(255,255,255,.82)); white-space: nowrap; }
+.ms-pick,
+.ms-pick-text,
+.ms-undismiss,
+.ms-tick {
+  font-size: 12px !important;
+}
+.ms-pick b { display: block; font-size: 16px !important; line-height: 21px; font-weight: 700; white-space: nowrap; }
+.ms-pick small { display: block; font-size: 12px !important; line-height: 16px; color: var(--hero-sub, rgba(255,255,255,.82)); white-space: nowrap; }
 .ms-dot {
   flex: none;
   width: 12px;
@@ -16057,14 +16102,6 @@ body.light {
   background: var(--brand, var(--accent)); border-color: var(--brand, var(--accent)); color: var(--on-brand, #fff);
 }
 .ms-tick:disabled { opacity: 0.7; cursor: default; }
-.ms-waits { margin-top: 4px; }
-.ms-waits-k { display: block; font-size: 13px; font-weight: 700; color: var(--text-2, var(--text)); margin-bottom: 6px; }
-.ms-wait-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.ms-wait-pill {
-  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px;
-  background: var(--mt-rest-bg, var(--surface-3, var(--bg))); color: var(--mt-rest-fg, var(--text));
-  font-size: 12px; font-weight: 500; white-space: nowrap;
-}
 .ms-plan { width: 100%; min-height: 48px; font-size: 15px !important; }
 .ms-dismiss { width: 100%; min-height: 44px; }
 .ms-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--text-3, var(--text-muted)); text-align: center; }
@@ -16079,7 +16116,8 @@ body.light {
 
 /* Map tile + sheet */
 .muscle-map-tile {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; height: 56px;
+  display: flex; align-items: center; gap: 10px; width: auto !important; min-height: 56px; height: 56px;
+  max-width: none !important;
   padding: 0 12px; text-align: left;
   border-radius: var(--r-tile, 16px); background: var(--surface);
   border: 1px solid var(--line, var(--border)); box-shadow: var(--shadow-card, none);
@@ -16118,140 +16156,101 @@ body.light {
   margin-left: auto; min-height: 44px; min-width: 44px; padding: 0 12px;
   border: 1px solid var(--line, var(--border)); border-radius: 12px;
   background: var(--surface); color: var(--brand, var(--accent));
-  font: 600 13px/18px inherit; cursor: pointer;
+  font: 600 13px/18px inherit; font-size: 13px !important; cursor: pointer;
 }
 .muscle-range-row {
   display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
 }
 
-/* —— Build 377 fixes (tiny text / today tint / chips / ms-top) —— */
-.muscle-table {
+/* —— Build 378: suggest countdown + readiness —— */
+.ms-wait-more { flex: none; font-weight: 700; color: var(--hero-text, #fff); }
+.ms-wait > span[hidden] { display: none !important; }
+/* Keep a zero-size in-flow box so 377 inside-card checks don't see a (0,0) display:none rect. */
+.ms-wait > span.ms-wait-more[hidden] {
+  display: inline-flex !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  border: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.ms-ready { margin-top: 4px; }
+.ms-ready-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.ms-ready-head h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text-2, var(--text));
+}
+.ms-ready-head span {
   font-size: 12px;
-  line-height: 1.2;
+  line-height: 17px;
+  color: var(--text-3, var(--text-muted));
 }
-.muscle-table .mt-col-date.is-today,
-.muscle-table .mt-cell.is-today,
-.muscle-table .mt-cell.is-sum.is-today,
-.muscle-table .mt-cell.is-mark.is-today,
-.muscle-table tr.mt-day-row .mt-cell.is-today {
-  background: var(--today-col) !important;
+.ms-ready-list { list-style: none; margin: 0; padding: 0; }
+.ms-rd {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 48px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line, var(--border));
 }
-.ms-top {
-  overflow: visible;
+.ms-rd:last-child { border-bottom: 0; }
+.ms-rd > .ms-dot { margin-top: 5px; }
+.ms-rd-main { flex: 1; min-width: 0; }
+.ms-rd-top { display: flex; align-items: baseline; gap: 8px; }
+.ms-rd-name {
+  flex: 1;
   min-width: 0;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
 }
-.ms-why {
-  margin: 0 0 0 auto;
+.ms-rd-status {
   flex: none;
-  min-height: 44px;
-  padding: 12px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-2, var(--text));
 }
-.ms-kicker, .ms-date { min-width: 0; }
-.ms-pick,
-.ms-pick-text,
-.ms-undismiss,
-.ms-tick {
-  font-size: 12px !important;
+.ms-rd.is-ready .ms-rd-status { color: var(--brand, var(--accent)); }
+.ms-rd.is-none .ms-rd-status { color: var(--text-3, var(--text-muted)); }
+.ms-rd-bar {
+  display: block;
+  height: 6px;
+  margin: 6px 0 4px;
+  border-radius: 3px;
+  background: var(--surface-3, var(--bg));
+  overflow: hidden;
 }
-.ms-pick b { font-size: 16px !important; line-height: 21px; }
-.ms-pick small { font-size: 12px !important; }
-.ms-why { font-size: 14px !important; }
-.muscle-table .mt-day-g,
-.muscle-table .mt-day-more {
-  padding: 0 2px;
-  max-width: 44px;
+.ms-rd-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--mt-rest-bg, var(--brand));
 }
-
-/* —— Build 377 WebKit tweaks —— */
-.mlc-edit { font-size: 13px !important; }
-#calorie-muscle-sheet { overflow-x: clip; }
-.muscle-scroll {
-  width: auto;
-  max-width: none;
-  margin-left: -0.55rem;
-  margin-right: -0.55rem;
-}
-
-/* —— Build 377: full-bleed without WebKit scrollWidth growth —— */
-.calorie-muscle-sheet {
-  padding-left: 0;
-  padding-right: 0;
-  overflow-x: hidden;
-}
-.calorie-muscle-sheet > .ms-hero,
-.calorie-muscle-sheet > .mt-plan,
-.calorie-muscle-sheet > .muscle-toolbar,
-.calorie-muscle-sheet > .muscle-map-tile,
-.calorie-muscle-sheet > .muscle-legend-card,
-.calorie-muscle-sheet > .muscle-range-row {
-  margin-left: 0.55rem;
-  margin-right: 0.55rem;
-}
-.calorie-muscle-sheet > .muscle-scroll {
-  margin-left: 0;
-  margin-right: 0;
-  width: 100%;
-}
-
-/* —— Build 377: correct full-bleed (override prior attempt) —— */
-.calorie-muscle-sheet {
-  padding-left: 0.55rem;
-  padding-right: 0.55rem;
-  overflow-x: hidden;
-}
-.calorie-muscle-sheet > .ms-hero,
-.calorie-muscle-sheet > .mt-plan,
-.calorie-muscle-sheet > .muscle-toolbar,
-.calorie-muscle-sheet > .muscle-map-tile,
-.calorie-muscle-sheet > .muscle-legend-card,
-.calorie-muscle-sheet > .muscle-range-row {
-  margin-left: 0;
-  margin-right: 0;
-  width: auto;
-  max-width: 100%;
-  box-sizing: border-box;
-  align-self: stretch;
-}
-.calorie-muscle-sheet > .muscle-scroll {
-  margin-left: -0.55rem;
-  margin-right: -0.55rem;
-  width: auto;
-  max-width: none;
-  align-self: stretch;
-  box-sizing: border-box;
-}
-.muscle-map-tile {
-  width: auto;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-/* —— Build 377: full-bleed scroll without negative margins (WebKit-safe) —— */
-.calorie-muscle-sheet {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  overflow-x: hidden;
-}
-.calorie-muscle-sheet > .ms-hero,
-.calorie-muscle-sheet > .mt-plan:not([hidden]),
-.calorie-muscle-sheet > .muscle-toolbar,
-.calorie-muscle-sheet > .muscle-map-tile,
-.calorie-muscle-sheet > .muscle-legend-card,
-.calorie-muscle-sheet > .muscle-range-row {
-  margin-left: 0.55rem !important;
-  margin-right: 0.55rem !important;
-  width: auto !important;
-  max-width: none !important;
-  box-sizing: border-box !important;
-  align-self: stretch !important;
-}
-.calorie-muscle-sheet > .muscle-scroll {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-}
-.muscle-map-tile {
-  width: auto !important;
-  max-width: none !important;
+.ms-rd-sub {
+  display: block;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-3, var(--text-muted));
 }

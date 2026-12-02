@@ -6,7 +6,7 @@ import {
   listLiveEntriesForType,
   listLiveMedTypes,
   listLiveTypesByTpl,
-} from './logbook.js?v=377';
+} from './logbook.js?v=378';
 import {
   addDays,
   bangkokDateKey,
@@ -19,7 +19,7 @@ import {
   nextDoses,
   nextLabDue,
   weekday,
-} from './hormone-schedule.js?v=377';
+} from './hormone-schedule.js?v=378';
 
 export const WEEKDAY_TH_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 export const MONTH_TH_LONG = [

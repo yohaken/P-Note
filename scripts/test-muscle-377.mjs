@@ -35,7 +35,9 @@ import {
 } from './muscle-377-fixture.mjs';
 import { repinPageDate } from './pin-page-clock.mjs';
 
-const PLAN_DIR = path.join(ROOT, '.tmp-artifacts/b377-plan');
+const PLAN_DIR = process.env.PNOTE_SHOTS_DIR
+  ? path.resolve(ROOT, process.env.PNOTE_SHOTS_DIR)
+  : path.join(ROOT, '.tmp-artifacts/b377-plan');
 const NEXT_DAY_ISO = '2026-12-01T04:00:00.000Z';
 const AUDIT_ROOTS = ['#board-topbar', '#calorie-muscle-sheet', '#calorie-topnav'];
 
@@ -355,12 +357,12 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
 
     // B1 build + module versions
     const buildMeta = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-    assert(buildMeta === '377', `${label}: build meta 377 (got ${buildMeta})`);
+    assert(buildMeta === '378', `${label}: build meta 378 (got ${buildMeta})`);
     const iconOk = await page.evaluate(async () => {
-      const res = await fetch('/js/app-icons.js?v=377');
-      return (await res.text()).includes("ICON_ASSET_V = '377'");
+      const res = await fetch('/js/app-icons.js?v=378');
+      return (await res.text()).includes("ICON_ASSET_V = '378'");
     });
-    assert(iconOk, `${label}: ICON_ASSET_V = '377'`);
+    assert(iconOk, `${label}: ICON_ASSET_V = '378'`);
 
     await openMuscle(page);
     await scrollTop0(page);
@@ -374,9 +376,9 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
         } catch { return false; }
       })
       .map((u) => { const x = new URL(u); return { p: x.pathname, v: x.searchParams.get('v') }; }));
-    const stale = res.filter((r) => r.v !== '377');
+    const stale = res.filter((r) => r.v !== '378');
     assert(res.length > 5, `${label}: /js + /css resources loaded (${res.length})`);
-    assert(stale.length === 0, `${label}: every /js /css URL carries ?v=377 (stale ${JSON.stringify(stale.slice(0, 5))})`);
+    assert(stale.length === 0, `${label}: every /js /css URL carries ?v=378 (stale ${JSON.stringify(stale.slice(0, 5))})`);
 
     // B2 order
     const order = await page.evaluate(() => {
@@ -844,8 +846,11 @@ async function openApp(browserEngine, localData, { width = 390, height = 844, sc
   }
 }
 
-function countdown(daysLeft) {
-  return daysLeft <= 1 ? 'พรุ่งนี้' : `อีก ${daysLeft} วัน`;
+async function loadCountdownLabel() {
+  const { countdownLabel } = await import(
+    pathToFileURL(path.join(FRONTEND, 'js/muscle-suggest.js')).href + `?v=${BUILD}`
+  );
+  return countdownLabel;
 }
 
 async function readCard(page) {
@@ -906,6 +911,7 @@ async function openSheet(page) {
 async function suggestSuite(browserEngine, expected) {
   console.log('\n=== suggest (390 light) ===');
   const L = 'suggest';
+  const countdown = await loadCountdownLabel();
   const { context, page, server } = await openApp(browserEngine, exampleLocalData377());
   try {
     await scrollTop0(page);
@@ -1408,7 +1414,7 @@ function writePairs() {
 
 async function main() {
   console.log('build:', BUILD, 'PINNED_ISO', PINNED_ISO, 'allow-x', ALLOW_X_SCROLL.length);
-  assert(BUILD === '377', `build meta is 377 (got ${BUILD})`);
+  assert(BUILD === '378', `build meta is 378 (got ${BUILD})`);
   await guarded('node string checks', nodeStringChecks);
   const expected = await expectedSuggest();
   assert(expected.picks.length >= 1 && expected.picks.length <= 3, `expectedSuggest picks 1–3 (${expected.picks.map((p) => p.groupId).join(',')})`);

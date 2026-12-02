@@ -538,7 +538,7 @@ const browser = await chromium.launch({ headless: true });
 const notes = {};
 
 try {
-  assert(BUILD === '377', `build meta is 376 (got ${BUILD})`);
+  assert(BUILD === '378', `build meta is 378 (got ${BUILD})`);
 
   const localData = exampleLocalData({ withManualFat: true });
   const { context, page } = await boot(browser, localData);

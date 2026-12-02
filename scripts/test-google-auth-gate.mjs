@@ -32,7 +32,7 @@ try {
   /* ignore */
 }
 
-const { CONFIG } = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/config.js')).href}?v=377`);
+const { CONFIG } = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/config.js')).href}?v=378`);
 const {
   PRESERVE_ON_AUTH_REJECT,
   REJECTED_ACCOUNT_MSG,
@@ -40,7 +40,7 @@ const {
   isPinCloudFallbackEnabled,
   isStandalonePwa,
   shouldOfferCloudRelink,
-} = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/auth-gate.js')).href}?v=377`);
+} = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/auth-gate.js')).href}?v=378`);
 const { isOwner } = await import(pathToFileURL(path.join(ROOT, 'backend/src/middleware/auth.js')).href);
 
 let failed = 0;

@@ -62,7 +62,9 @@ export {
   devices,
 };
 
-export const SHOTS = path.join(ROOT, '.tmp-artifacts/b377-plan/shots');
+export const SHOTS = process.env.PNOTE_SHOTS_DIR
+  ? path.resolve(ROOT, process.env.PNOTE_SHOTS_DIR)
+  : path.join(ROOT, '.tmp-artifacts/b377-plan/shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 function daysAgo(n) {
