@@ -6,8 +6,16 @@ export const CONFIG = {
   EDITOR_SYNC_DELAY_MS: 450,
   UPDATE_CHECK_MS: 20000,
 
-  /** Only this Google account may use the shared P-Note space. */
+  /**
+   * Identities that map to the shared space (`sp-pnote-shared`).
+   * Other verified @gmail.com users get `sp-u-{uid}` when MULTI_ACCOUNT_ENABLED.
+   */
   ALLOWED_EMAILS: ['yohaken@gmail.com'],
+
+  /**
+   * Multi-account (Build 382+). false restores Build 381 behaviour (owner only).
+   */
+  MULTI_ACCOUNT_ENABLED: true,
 
   /**
    * Cloud PIN fallback (`POST /api/auth/pin` → uid pnote-owner).
