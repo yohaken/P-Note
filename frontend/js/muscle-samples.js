@@ -13,7 +13,7 @@ import {
   guessMusclesFromName,
   libraryExerciseByName,
   curatedLibraryId,
-} from './muscle-map.js?v=381';
+} from './muscle-map.js?v=382';
 
 export const SAMPLE_SHOWN = 6;
 export const SAMPLE_MORE_MAX = 30;

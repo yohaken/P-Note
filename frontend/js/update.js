@@ -1,4 +1,4 @@
-import { STORAGE_KEYS } from './config.js?v=381';
+import { STORAGE_KEYS } from './config.js?v=382';
 
 const BUILD_META_RE = /meta\s+name=["']pnote-build["']\s+content=["'](\d+)["']/i;
 

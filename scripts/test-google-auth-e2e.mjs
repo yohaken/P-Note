@@ -116,13 +116,14 @@ const ALLOWED_USER = {
   providerId: 'google.com',
   providerData: [{ providerId: 'google.com', email: 'yohaken@gmail.com' }],
 };
+/** Non-Gmail Google account — must still be rejected (Workspace). */
 const OTHER_USER = {
-  uid: 'google-other-test',
-  email: 'other.person@gmail.com',
+  uid: 'google-workspace-test',
+  email: 'other.person@company.com',
   emailVerified: true,
   isAnonymous: false,
   providerId: 'google.com',
-  providerData: [{ providerId: 'google.com', email: 'other.person@gmail.com' }],
+  providerData: [{ providerId: 'google.com', email: 'other.person@company.com' }],
 };
 const OWNER_USER = {
   uid: 'pnote-owner',
@@ -374,6 +375,49 @@ try {
     });
     record('reject-other-google', kept.overlayOn && kept.hasNote, kept);
     await shot(page, '302-rejected-account.png');
+  });
+
+  // Other verified @gmail.com is allowed (own space) — overlay should clear after adopt.
+  await withPage(browser, {
+    base, localData, startLocked: true, initialUser: null, googleUser: {
+      uid: 'AbCdEfGhIjKlMnOpQrStUvWxYz12',
+      email: 'friend.demo@gmail.com',
+      emailVerified: true,
+      isAnonymous: false,
+      providerId: 'google.com',
+      providerData: [{ providerId: 'google.com', email: 'friend.demo@gmail.com' }],
+    },
+  }, async (page) => {
+    await waitHydrated(page);
+    // Pre-pin active space so adopt does not need a mid-test reload for this smoke check.
+    await page.evaluate(() => {
+      localStorage.setItem('pnote_active_space', 'sp-u-AbCdEfGhIjKlMnOpQrStUvWxYz12');
+    });
+    // Reload so ACTIVE_SPACE module picks up the pointer.
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitHydrated(page);
+    await page.locator('#google-login-btn').click();
+    await page.waitForFunction(() => {
+      const overlay = document.getElementById('auth-overlay');
+      const err = document.getElementById('auth-error');
+      const t = err?.textContent || '';
+      return (overlay && overlay.hidden === true) || t.includes('บัญชีนี้ไม่ได้รับอนุญาต');
+    }, { timeout: 12000 }).catch(() => {});
+    const out = await page.evaluate(() => ({
+      overlayHidden: document.getElementById('auth-overlay')?.hidden === true,
+      provider: localStorage.getItem('pnote_auth_provider'),
+      accounts: localStorage.getItem('pnote_accounts'),
+      err: document.getElementById('auth-error')?.textContent || '',
+      space: localStorage.getItem('pnote_active_space'),
+    }));
+    record(
+      'other-gmail-allowed',
+      out.overlayHidden === true
+        && out.provider === 'google'
+        && String(out.space || '').startsWith('sp-u-')
+        && !out.err.includes('ไม่ได้รับอนุญาต'),
+      out,
+    );
   });
 
   await withPage(browser, {

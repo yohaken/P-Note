@@ -2,6 +2,7 @@ rules_version = '2';
 // SHARED RULES for Firebase project mynote-f1bbc.
 // This exact file must be identical in: p-note, myApps/iRich iLucky, myApps/TL-Chart.
 // Any deploy of firestore:rules from one repo replaces the rules for ALL apps.
+// P-Note multi-account (Build 382+): /spaces allows verified @gmail.com → sp-u-{uid}.
 service cloud.firestore {
   match /databases/{database}/documents {
     // App gate is a local PIN; cloud sync uses Firebase Auth (anonymous or Google).
@@ -16,14 +17,37 @@ service cloud.firestore {
             && request.auth.token.email_verified == true));
     }
 
+    // P-Note multi-account (Build 382+): consumer Gmail only — Google sign-in,
+    // verified email, domain exactly gmail.com (no googlemail.com / Workspace).
+    function isGmailUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '').lower().matches('[^@]+@gmail[.]com');
+    }
+
+    // Per-account spaces are named sp-u-{uid}. Every other id (sp-pnote-shared
+    // and legacy per-device ids) stays owner-only exactly as before.
+    function isUserSpace(spaceId) {
+      return spaceId.matches('sp-u-.+');
+    }
+
+    function canAccessSpace(spaceId) {
+      return (isPnoteOwner() && !isUserSpace(spaceId))
+        || (isGmailUser() && spaceId == 'sp-u-' + request.auth.uid);
+    }
+
     // P-Note: personal notes payload (client SDK writes here directly).
     match /spaces/{spaceId} {
-      allow read: if isPnoteOwner();
-      // create: owner only (clockAt merge on a missing doc must succeed).
+      // Single-doc get only (getDoc / onSnapshot / transaction). No client lists
+      // /spaces; the Admin SDK is not affected by rules.
+      allow get: if canAccessSpace(spaceId);
+      allow list: if false;
+      // create: space owner only (clockAt merge on a missing doc must succeed).
       // update: clock-only merge OR full payload with version (hasOnly on the
       // merged result would reject clockAt writes when legacy keys exist).
-      allow create: if isPnoteOwner();
-      allow update: if isPnoteOwner() && (
+      allow create: if canAccessSpace(spaceId);
+      allow update: if canAccessSpace(spaceId) && (
         request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['clockAt', 'updatedAt'])
         || (request.resource.data.keys().hasOnly([
@@ -40,15 +64,28 @@ service cloud.firestore {
       allow list: if false;
     }
 
-    // iRich iLucky vault — doc id = sha256("irich:"+accessCode)[:32]
+    // iRich iLucky — Google account yohaken@gmail.com only
     match /irichIlucky/{docId} {
-      allow read: if docId == '9bdec800cbc33f09bfe2e362c324cf57';
-      allow create, update: if docId == '9bdec800cbc33f09bfe2e362c324cf57'
+      allow read: if request.auth != null
+        && request.auth.token.email == 'yohaken@gmail.com'
+        && request.auth.token.email_verified == true
+        && docId == '9bdec800cbc33f09bfe2e362c324cf57';
+      allow create, update: if request.auth != null
+        && request.auth.token.email == 'yohaken@gmail.com'
+        && request.auth.token.email_verified == true
+        && docId == '9bdec800cbc33f09bfe2e362c324cf57'
         && request.resource.data.keys().hasOnly(['state', 'updatedAt', 'version'])
         && request.resource.data.state is map
         && request.resource.data.updatedAt is string
         && request.resource.data.version is string;
       allow delete: if false;
+
+      match /snapshots/{snapId} {
+        allow read, create, update, delete: if request.auth != null
+          && request.auth.token.email == 'yohaken@gmail.com'
+          && request.auth.token.email_verified == true
+          && docId == '9bdec800cbc33f09bfe2e362c324cf57';
+      }
     }
 
     // TL-Chart device unlock — cloud-first remember (phone allowlist)
@@ -107,14 +144,14 @@ service cloud.firestore {
     match /led_deeds/{id} { allow read, write: if isLedOwner(); }
     match /led_notes/{id} { allow read, write: if isLedOwner(); }
 
-    // Easy IPO (site easy-ipo-app) — public read, owner write (Google sign-in)
+    // Easy IPO (site easy-ipo-app) — owner only (yohaken@gmail.com, Google sign-in), read + write
     function isEasyIpoOwner() {
       return request.auth != null
         && request.auth.token.email == 'yohaken@gmail.com'
         && request.auth.token.email_verified == true
         && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
-    match /easyipo_ipos/{id} { allow read: if true; allow write: if isEasyIpoOwner(); }
+    match /easyipo_ipos/{id} { allow read, write: if isEasyIpoOwner(); }
     match /easyipo_tracking/{id} { allow read, write: if isEasyIpoOwner(); }
     match /easyipo_requests/{id} { allow read, write: if isEasyIpoOwner(); }
 
