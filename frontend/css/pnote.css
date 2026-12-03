@@ -10763,7 +10763,7 @@ body.chs-chart-overlay-open {
 }
 
 .cq-drum-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-muted);
   letter-spacing: 0.02em;
@@ -10788,6 +10788,7 @@ body.chs-chart-overlay-open {
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 88%, var(--bg));
   outline: none;
+  contain: layout;
 }
 
 .drum-list {
@@ -10811,7 +10812,7 @@ body.chs-chart-overlay-open {
 }
 
 .drum-item .drum-unit {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
   margin-left: 0.1rem;
@@ -10820,6 +10821,10 @@ body.chs-chart-overlay-open {
 .drum-item.is-selected {
   font-size: 1.35rem;
   font-weight: 800;
+}
+
+.drum-item.is-void {
+  visibility: hidden;
 }
 
 .drum-highlight {

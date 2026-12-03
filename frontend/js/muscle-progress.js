@@ -4,7 +4,7 @@ import {
   parseSetSpec,
   formatMuscleColDate,
   weekdayShortTh,
-} from './muscle-tree.js?v=382';
+} from './muscle-tree.js?v=383';
 
 export const PROGRESS_POINTS = 5;
 

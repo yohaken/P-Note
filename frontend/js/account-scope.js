@@ -2,7 +2,7 @@
  * Multi-account space scoping (Build 382+).
  * Pure helpers — no Firebase imports; Node-importable for unit tests.
  */
-import { CONFIG } from './config.js?v=382';
+import { CONFIG } from './config.js?v=383';
 
 export const SHARED_SPACE_ID = 'sp-pnote-shared';
 export const OWNER_UID = 'pnote-owner';

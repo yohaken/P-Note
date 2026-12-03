@@ -3,11 +3,11 @@
  * muscle row and day. Images live in Cloud Storage under the row/day path; the index is a
  * listing of that prefix cached in localStorage, so the synced Firestore payload is untouched.
  */
-import { CONFIG } from './config.js?v=382';
-import { auth } from './firebase.js?v=382';
-import { getSpaceId } from './remote.js?v=382';
-import { getDownloadUrl } from './files.js?v=382';
-import { store } from './account-scope.js?v=382';
+import { CONFIG } from './config.js?v=383';
+import { auth } from './firebase.js?v=383';
+import { getSpaceId } from './remote.js?v=383';
+import { getDownloadUrl } from './files.js?v=383';
+import { store } from './account-scope.js?v=383';
 
 const INDEX_KEY = 'pnote_mphoto_index';
 

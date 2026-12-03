@@ -1,9 +1,14 @@
 /**
  * Vertical drum / reel picker — tap-drag with momentum + snap.
  * Fast flicks get velocity boost so wide ranges stay usable.
+ *
+ * Only POOL rows exist in the DOM and are relabelled as the wheel turns: one row per value
+ * (501 for protein) restyled every frame, on a ~20,000px layer, stutters on iPhone.
  */
 
 const ITEM_H = 40;
+/** 5 visible rows + a partly visible row at each edge + one spare. */
+const POOL = 8;
 
 /**
  * @param {HTMLElement} root
@@ -55,7 +60,9 @@ export function mountDrumPicker(root, opts) {
   let lastT = 0;
   let velocity = 0; // px/ms
   let raf = 0;
+  let moveRaf = 0;
   let pointerId = null;
+  const unitHtml = unit ? `<span class="drum-unit">${escapeHtml(unit)}</span>` : '';
 
   root.classList.add('drum-picker');
   root.classList.toggle('drum-picker--text', textItems);
@@ -64,15 +71,19 @@ export function mountDrumPicker(root, opts) {
       <div class="drum-fade drum-fade-top" aria-hidden="true"></div>
       <div class="drum-highlight" aria-hidden="true"></div>
       <div class="drum-fade drum-fade-bot" aria-hidden="true"></div>
-      <ul class="drum-list">
-        ${values.map((v, i) =>
-          `<li class="drum-item" data-i="${i}" data-v="${escapeAttr(v)}" role="option" title="${escapeAttr(labels[i])}">${escapeHtml(labels[i])}${unit ? `<span class="drum-unit">${escapeHtml(unit)}</span>` : ''}</li>`).join('')}
-      </ul>
+      <ul class="drum-list">${'<li class="drum-item" role="option"></li>'.repeat(POOL)}</ul>
     </div>
   `;
 
   const win = root.querySelector('.drum-window');
   const list = root.querySelector('.drum-list');
+  /** Pool rows with the value index / opacity / selection they currently show. */
+  const rows = [...list.children].map((el) => {
+    const text = document.createTextNode('');
+    el.append(text);
+    if (unitHtml) el.insertAdjacentHTML('beforeend', unitHtml);
+    return { el, text, i: NaN, op: '', on: null };
+  });
 
   function nearestIndex(raw) {
     const exact = values.indexOf(raw);
@@ -102,15 +113,60 @@ export function mountDrumPicker(root, opts) {
     return Math.max(0, Math.min(values.length - 1, i));
   }
 
-  function paint(selectedOnly = false) {
-    list.style.transform = `translate3d(0, ${offset}px, 0)`;
-    if (selectedOnly) return;
-    const i = indexFromOffset(offset);
-    list.querySelectorAll('.drum-item').forEach((el, j) => {
-      el.classList.toggle('is-selected', j === i);
-      const dist = Math.abs(j - i);
-      el.style.opacity = dist === 0 ? '1' : dist === 1 ? '0.45' : dist === 2 ? '0.22' : '0.1';
-    });
+  function fillRow(row, j) {
+    const { el } = row;
+    row.i = j;
+    if (j < 0 || j >= values.length) {
+      row.text.data = '';
+      el.classList.add('is-void');
+      el.removeAttribute('data-i');
+      el.removeAttribute('data-v');
+      el.removeAttribute('title');
+      el.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    row.text.data = labels[j];
+    el.classList.remove('is-void');
+    el.dataset.i = String(j);
+    el.dataset.v = String(values[j]);
+    el.title = labels[j];
+    el.removeAttribute('aria-hidden');
+  }
+
+  /** Pool row k shows value index base + k; only rows whose label / fade / selection changed are touched. */
+  function paint() {
+    const base = Math.floor(-offset / ITEM_H) - 3;
+    list.style.transform = `translate3d(0, ${base * ITEM_H + offset}px, 0)`;
+    const sel = indexFromOffset(offset);
+    for (let k = 0; k < POOL; k += 1) {
+      const row = rows[k];
+      const j = base + k;
+      if (row.i !== j) fillRow(row, j);
+      const dist = Math.abs(j - sel);
+      const op = dist === 0 ? '1' : dist === 1 ? '0.45' : dist === 2 ? '0.22' : '0.1';
+      if (row.op !== op) {
+        row.op = op;
+        row.el.style.opacity = op;
+      }
+      const on = dist === 0;
+      if (row.on !== on) {
+        row.on = on;
+        row.el.classList.toggle('is-selected', on);
+        row.el.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    }
+  }
+
+  function paintMove() {
+    moveRaf = 0;
+    paint();
+  }
+
+  function cancelFrames() {
+    cancelAnimationFrame(raf);
+    cancelAnimationFrame(moveRaf);
+    raf = 0;
+    moveRaf = 0;
   }
 
   function emit() {
@@ -121,7 +177,7 @@ export function mountDrumPicker(root, opts) {
 
   function snapTo(i, animate = true) {
     const target = -i * ITEM_H;
-    cancelAnimationFrame(raf);
+    cancelFrames();
     if (!animate) {
       offset = target;
       index = i;
@@ -156,7 +212,7 @@ export function mountDrumPicker(root, opts) {
   }
 
   function coast() {
-    cancelAnimationFrame(raf);
+    cancelFrames();
     let v = velocity;
     // Fast flick → amplify so 1–1000 / 1–500 stay reachable quickly.
     if (Math.abs(v) > 0.55) v *= flickGain;
@@ -181,7 +237,7 @@ export function mountDrumPicker(root, opts) {
 
   function onDown(e) {
     if (e.button != null && e.button !== 0) return;
-    cancelAnimationFrame(raf);
+    cancelFrames();
     dragging = true;
     pointerId = e.pointerId;
     downY = e.clientY;
@@ -202,7 +258,7 @@ export function mountDrumPicker(root, opts) {
     velocity = dy / dt;
     lastY = y;
     lastT = now;
-    paint();
+    if (!moveRaf) moveRaf = requestAnimationFrame(paintMove);
     e.preventDefault();
   }
 
@@ -212,7 +268,7 @@ export function mountDrumPicker(root, opts) {
     pointerId = null;
     if (Math.abs(e.clientY - downY) < 6) {
       const item = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.drum-item');
-      if (item && list.contains(item)) {
+      if (item && list.contains(item) && item.dataset.i != null) {
         snapTo(Number(item.dataset.i), true);
         return;
       }
@@ -222,7 +278,7 @@ export function mountDrumPicker(root, opts) {
 
   function onWheel(e) {
     e.preventDefault();
-    cancelAnimationFrame(raf);
+    cancelFrames();
     const dir = e.deltaY > 0 ? 1 : -1;
     const boost = Math.abs(e.deltaY) > 40 ? 3 : 1;
     const next = Math.max(0, Math.min(values.length - 1, indexFromOffset(offset) + dir * boost));
@@ -235,7 +291,6 @@ export function mountDrumPicker(root, opts) {
   win.addEventListener('pointercancel', onUp);
   win.addEventListener('wheel', onWheel, { passive: false });
 
-  // Center padding via CSS; initial paint
   offset = -index * ITEM_H;
   paint();
   silent = true;
@@ -248,7 +303,7 @@ export function mountDrumPicker(root, opts) {
     },
     setValue(v, { animate = false, quiet = false } = {}) {
       if (quiet) {
-        cancelAnimationFrame(raf);
+        cancelFrames();
         silent = true;
         snapTo(nearestIndex(v), false);
         silent = false;
@@ -257,7 +312,7 @@ export function mountDrumPicker(root, opts) {
       snapTo(nearestIndex(v), animate);
     },
     destroy() {
-      cancelAnimationFrame(raf);
+      cancelFrames();
       win.removeEventListener('pointerdown', onDown);
       win.removeEventListener('pointermove', onMove);
       win.removeEventListener('pointerup', onUp);
