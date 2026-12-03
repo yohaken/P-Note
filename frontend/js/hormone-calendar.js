@@ -6,7 +6,7 @@ import {
   listLiveEntriesForType,
   listLiveMedTypes,
   listLiveTypesByTpl,
-} from './logbook.js?v=383';
+} from './logbook.js?v=384';
 import {
   addDays,
   bangkokDateKey,
@@ -16,10 +16,13 @@ import {
   isOralMed,
   latestDoseDate,
   listDoseEntries,
+  listPlanEntries,
   nextDoses,
   nextLabDue,
+  planOwnerType,
+  planStatus,
   weekday,
-} from './hormone-schedule.js?v=383';
+} from './hormone-schedule.js?v=384';
 
 export const WEEKDAY_TH_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 export const MONTH_TH_LONG = [
@@ -164,14 +167,19 @@ export function marksForRange(logbook, fromKey, untilKey, todayKey = bangkokDate
         cell.labels.push(`${t.name} ทำแล้ว`);
       }
     }
-    for (const due of dueDatesForMed(t, logbook, todayKey, untilKey)) {
-      if (due.date < fromKey || due.date > untilKey) continue;
-      if (doneDates.has(due.date)) continue;
-      const cell = ensure(due.date);
-      cell.due = true;
-      if (due.overdue || due.date < todayKey) cell.overdue = true;
-      cell.labels.push(`${t.name} ${cell.overdue ? 'เลยกำหนด' : 'ถึงกำหนด'}`);
-    }
+  }
+
+  for (const p of listPlanEntries(logbook)) {
+    if (p.d < fromKey || p.d > untilKey) continue;
+    const owner = planOwnerType(logbook, p);
+    if (p.t && !owner) continue;
+    const status = planStatus(logbook, p, todayKey);
+    if (status === 'done') continue;
+    const cell = ensure(p.d);
+    cell.due = true;
+    if (status === 'overdue') cell.overdue = true;
+    const name = owner?.name || 'แผนฉีด';
+    cell.labels.push(`${name} ${status === 'overdue' ? 'เลยกำหนด' : 'แผนฉีด'}`);
   }
 
   const labs = listLiveTypesByTpl(logbook, 'lab');
@@ -222,8 +230,9 @@ export function daySheetItems(logbook, dateKey, todayKey = bangkokDateKey()) {
   for (const t of meds) {
     const oral = isOralMed(t);
     const doses = listDoseEntries(logbook, t.id).filter((e) => e.d === dateKey);
-    const dues = dueDatesForMed(t, logbook, todayKey, addDays(dateKey, 40));
-    const dueHit = dues.find((d) => d.date === dateKey);
+    const dueHit = oral
+      ? dueDatesForMed(t, logbook, todayKey, addDays(dateKey, 40)).find((d) => d.date === dateKey)
+      : null;
     if (doses.length) {
       for (const e of doses) {
         items.push({
@@ -237,17 +246,7 @@ export function daySheetItems(logbook, dateKey, todayKey = bangkokDateKey()) {
           oral,
         });
       }
-    } else if (dueHit && !oral) {
-      items.push({
-        kind: dueHit.overdue || dateKey < todayKey ? 'dose-overdue' : 'dose-due',
-        typeId: t.id,
-        name: t.name,
-        date: dateKey,
-        doseMg: dueHit.doseMg,
-        overdue: Boolean(dueHit.overdue || dateKey < todayKey),
-        oral: false,
-      });
-    } else if (dueHit && oral && !isDailyOral(t)) {
+    } else if (dueHit && !isDailyOral(t)) {
       items.push({
         kind: 'oral-due',
         typeId: t.id,
@@ -257,6 +256,24 @@ export function daySheetItems(logbook, dateKey, todayKey = bangkokDateKey()) {
         oral: true,
       });
     }
+  }
+  for (const p of listPlanEntries(logbook)) {
+    if (p.d !== dateKey) continue;
+    const owner = planOwnerType(logbook, p);
+    const status = planStatus(logbook, p, todayKey);
+    const dose = Number(p.v?.dose);
+    items.push({
+      kind: 'plan',
+      planId: p.id,
+      typeId: owner?.id || '',
+      name: owner?.name || (p.t ? 'ยาที่ลบแล้ว' : 'ไม่ระบุยา'),
+      date: dateKey,
+      doseMg: Number.isFinite(dose) && dose > 0 ? dose : null,
+      note: p.v?.note || '',
+      status,
+      overdue: status === 'overdue',
+      oral: false,
+    });
   }
   const labs = listLiveTypesByTpl(logbook, 'lab');
   for (const lab of labs) {

@@ -398,6 +398,126 @@ export function nextDoses(typeOrMed, logbookOrEntries, opts = {}) {
   return out;
 }
 
+/**
+ * User-planned shots (build 384+): logbook entries with kind 'plan'.
+ * `t` may be '' (no med picked); `v.dose` / `v.note` are optional.
+ * Injectable meds never auto-project dates — only these rows are "due".
+ */
+export function isPlanEntry(e) {
+  return Boolean(e && !e.del && e.kind === 'plan' && /^\d{4}-\d{2}-\d{2}$/.test(String(e.d || '')));
+}
+
+export function listPlanEntries(logbook) {
+  return Object.values(logbook?.entries || {})
+    .filter(isPlanEntry)
+    .sort((a, b) => String(a.d).localeCompare(String(b.d))
+      || (Number(a.at) || 0) - (Number(b.at) || 0)
+      || String(a.id).localeCompare(String(b.id)));
+}
+
+export function liveInjectableMeds(logbook) {
+  return Object.values(logbook?.types || {})
+    .filter((t) => t && !t.del && t.tpl === 'med' && !isOralMed(t))
+    .sort((a, b) => ((Number(a.order) || 0) - (Number(b.order) || 0))
+      || String(a.name || '').localeCompare(String(b.name || ''), 'th'));
+}
+
+/**
+ * Med a plan belongs to: its own `t`, or the only injectable when `t` is blank.
+ * Null when the med was deleted or a blank row is ambiguous (2+ injectables).
+ */
+export function planOwnerType(logbook, plan) {
+  const tid = String(plan?.t || '');
+  if (tid) {
+    const t = logbook?.types?.[tid];
+    return t && !t.del && t.tpl === 'med' ? t : null;
+  }
+  const inj = liveInjectableMeds(logbook);
+  return inj.length === 1 ? inj[0] : null;
+}
+
+export function plansForMed(logbook, typeId) {
+  const tid = String(typeId || '');
+  if (!tid) return [];
+  return listPlanEntries(logbook).filter((p) => planOwnerType(logbook, p)?.id === tid);
+}
+
+/** Planned mg, falling back to the med's dose when the row left it blank. */
+export function planDoseMg(plan, med) {
+  const n = Number(plan?.v?.dose);
+  if (Number.isFinite(n) && n > 0) return n;
+  const m = med?.med ? med.med : med;
+  return activeDoseMg(m, plan?.d) || Number(m?.doseMg) || 0;
+}
+
+/**
+ * done: a matching dose on the plan day.
+ * overdue: past, and no matching dose on/after it.
+ * missed: past, but a later dose exists (moved/skipped — not nagged).
+ * due: today. planned: future.
+ */
+export function planStatus(logbook, plan, todayKey = bangkokDateKey()) {
+  const owner = planOwnerType(logbook, plan);
+  const ids = owner
+    ? [owner.id]
+    : (plan?.t ? [] : liveInjectableMeds(logbook).map((t) => t.id));
+  let done = false;
+  let later = false;
+  for (const tid of ids) {
+    for (const e of listDoseEntries(logbook, tid)) {
+      if (e.d === plan.d) done = true;
+      else if (String(e.d) > String(plan.d)) later = true;
+    }
+  }
+  if (done) return 'done';
+  if (plan.d === todayKey) return 'due';
+  if (plan.d > todayKey) return 'planned';
+  return later ? 'missed' : 'overdue';
+}
+
+function planDueRow(logbook, plan, med, todayKey) {
+  const status = planStatus(logbook, plan, todayKey);
+  if (status !== 'overdue' && status !== 'due' && status !== 'planned') return null;
+  const overdue = status === 'overdue';
+  const overdueDays = overdue ? daysBetween(plan.d, todayKey) : 0;
+  return {
+    date: plan.d,
+    planId: plan.id,
+    status,
+    overdue,
+    overdueDays,
+    label: overdue
+      ? `เลยกำหนด ${overdueDays} วัน`
+      : plan.d === todayKey
+        ? 'วันนี้'
+        : `อีก ${daysBetween(todayKey, plan.d)} วัน`,
+    shiftedFrom: null,
+    doseMg: planDoseMg(plan, med),
+    rule: null,
+    phase: null,
+  };
+}
+
+/** Open (overdue / today / future) planned shots for one med, same shape as nextDoses. */
+export function plannedDoses(type, logbook, opts = {}) {
+  const count = Math.max(1, Math.min(200, Number(opts.count) || 8));
+  const todayKey = opts.todayKey || bangkokDateKey();
+  const tid = type?.id || opts.typeId || '';
+  const out = [];
+  for (const p of plansForMed(logbook, tid)) {
+    const row = planDueRow(logbook, p, type, todayKey);
+    if (row) out.push(row);
+    if (out.length >= count) break;
+  }
+  return out;
+}
+
+/** Injectables: user plan only. Oral / vitamins keep their every/days rule. */
+export function upcomingDoses(type, logbook, opts = {}) {
+  if (type && !isOralMed(type)) return plannedDoses(type, logbook, opts);
+  return nextDoses(type, logbook, opts);
+}
+
 /** Opposite site for L/R pairs; otherwise next in list. */
 export function suggestSite(sites, lastSite) {
   const list = Array.isArray(sites) && sites.length ? sites : ['glute-L', 'glute-R'];
@@ -514,7 +634,7 @@ export function stockStatus(logbook, type, opts = {}) {
   const phaseDoseNow = activeDoseMg(med, todayKey) || Number(med.doseMg) || ampMg;
   let runOutDate = null;
   if (ampsLeft > 0 && qtyTracked) {
-    const upcoming = nextDoses(type, logbook, { todayKey, count: 60, typeId: tid });
+    const upcoming = upcomingDoses(type, logbook, { todayKey, count: 60, typeId: tid });
     let left = ampsLeft;
     for (const u of upcoming) {
       const doseMg = Number(u.doseMg) > 0 ? Number(u.doseMg) : phaseDoseNow;
@@ -763,7 +883,7 @@ export function troughDate(labType, logbook, opts = {}) {
   if (!linkId || !logbook?.types?.[linkId]) return null;
   const medType = logbook.types[linkId];
   if (medType.del) return null;
-  const upcoming = nextDoses(medType, logbook, { todayKey, count: 1, typeId: linkId });
+  const upcoming = upcomingDoses(medType, logbook, { todayKey, count: 1, typeId: linkId });
   const next = upcoming[0]?.date;
   if (!next) return null;
   const mode = labType?.lab?.trough === 'morningOf' ? 'morningOf' : 'dayBefore';
@@ -852,7 +972,7 @@ export function nextLabDue(labType, logbook, opts = {}) {
 
   // both: first trough on or after max(target, today)
   const floor = target > todayKey ? target : todayKey;
-  const upcoming = nextDoses(med, logbook, { todayKey, count: 60, typeId: linkId });
+  const upcoming = upcomingDoses(med, logbook, { todayKey, count: 60, typeId: linkId });
   for (const u of upcoming) {
     const trough = troughForDoseDate(labType, u.date);
     if (trough && trough >= floor) {
@@ -913,10 +1033,27 @@ export function dueItems(logbook, todayKey = bangkokDateKey()) {
   const lb = logbook || { types: {}, entries: {} };
   const today = todayKey || bangkokDateKey();
   const out = [];
+  for (const p of listPlanEntries(lb)) {
+    if (p.t || p.d > today || planOwnerType(lb, p)) continue;
+    const row = planDueRow(lb, p, null, today);
+    if (!row) continue;
+    out.push({
+      kind: 'dose',
+      typeId: '',
+      name: 'แผนฉีด',
+      date: row.date,
+      overdue: row.overdue,
+      overdueDays: row.overdueDays,
+      site: '',
+      oral: false,
+      label: row.overdue ? `แผนฉีด · เลยกำหนด ${row.overdueDays} วัน` : 'วันนี้มีแผนฉีด',
+    });
+    break;
+  }
   for (const t of Object.values(lb.types || {})) {
     if (!t || t.del) continue;
     if (t.tpl === 'med') {
-      const upcoming = nextDoses(t, lb, { todayKey: today, count: 1, typeId: t.id });
+      const upcoming = upcomingDoses(t, lb, { todayKey: today, count: 1, typeId: t.id });
       const first = upcoming[0];
       if (first && (first.date <= today)) {
         const last = latestDoseEntry(lb, t.id);

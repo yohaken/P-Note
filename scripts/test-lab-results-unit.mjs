@@ -197,6 +197,12 @@ function assert(cond, msg) {
   });
   lb = upsertLogbookType(lb, lab);
   const today = '2026-11-29';
+  // Build 384: injectables follow the user plan — next planned shot 3 Dec.
+  assert(nextLabDue(lab, lb, { todayKey: today }) === null, 'trough-only with no plan → null');
+  lb = normalizeLogbook({
+    ...lb,
+    entries: { ...lb.entries, pl1: { id: 'pl1', at: 11, t: 't_tv', d: '2026-12-03', kind: 'plan', v: {} } },
+  });
 
   const ctx = labColumnContext(lab, lb, '2026-11-27');
   assert(ctx.lastDose?.d === '2026-11-21', 'morningOf same-day uses previous dose (strictly before)');
@@ -225,6 +231,7 @@ function assert(cond, msg) {
     types: { t_tv: type, lab_tt: lab },
     entries: {
       d1: { id: 'd1', at: 10, t: 't_tv', d: '2026-11-27', kind: 'dose', v: { dose: 250 } },
+      pl1: { id: 'pl1', at: 11, t: 't_tv', d: '2026-12-03', kind: 'plan', v: {} },
     },
   });
   // Force trough into the past for badge: use morningOf today as trough by linking and having next dose tomorrow... 

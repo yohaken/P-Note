@@ -9,14 +9,14 @@ import {
   LAB_MARKERS_MAX,
   listLiveEntriesForType,
   markerCat,
-} from './logbook.js?v=383';
+} from './logbook.js?v=384';
 import {
   formatThaiDate,
   labColumnContext,
   nextLabDue,
-} from './hormone-schedule.js?v=383';
-import { bodyMeasureInfo } from './measure-time.js?v=383';
-import { formatCompactNumber, formatFullNumber } from './format-num.js?v=383';
+} from './hormone-schedule.js?v=384';
+import { bodyMeasureInfo } from './measure-time.js?v=384';
+import { formatCompactNumber, formatFullNumber } from './format-num.js?v=384';
 
 export const LAB_DISCLAIMER = 'ข้อมูลส่วนตัว ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์';
 

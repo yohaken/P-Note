@@ -328,7 +328,11 @@ function assert(cond, msg) {
   });
   let lb = normalizeLogbook({ types: { t_rem: type }, entries: {} });
   lb = upsertDoseEntry(lb, { typeId: 't_rem', dateKey: '2026-11-25', dose: 250, at: 10 });
-  // next = Nov 29 — due today
+  // Build 384: user plan for Nov 29 — due today
+  lb = normalizeLogbook({
+    ...lb,
+    entries: { ...lb.entries, pl_rem: { id: 'pl_rem', at: 11, t: 't_rem', d: '2026-11-29', kind: 'plan', v: {} } },
+  });
   lb = upsertStockEntry(lb, {
     typeId: 't_rem', dateKey: '2026-11-20', amps: 1, recount: true, at: 5,
   });

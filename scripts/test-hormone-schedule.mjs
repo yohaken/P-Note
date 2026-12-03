@@ -30,6 +30,9 @@ const {
   troughDate,
   weekday,
   weeklyMg,
+  plannedDoses,
+  planStatus,
+  upcomingDoses,
 } = await import('../frontend/js/hormone-schedule.js');
 const {
   createLabType,
@@ -39,6 +42,7 @@ const {
   upsertLabEntry,
   upsertStockEntry,
   upsertSymptomEntry,
+  upsertPlanEntry,
   tombstoneLogbookEntry,
 } = await import('../frontend/js/logbook.js');
 
@@ -215,12 +219,14 @@ assert(daysBetween('2026-11-27', '2026-12-01') === 4, 'daysBetween 4');
   assert(st.ampsLeft === 9, `delete dose restores stock to 9 (got ${st.ampsLeft})`);
 }
 
-// trough = day before next dose
+// trough = day before next planned dose (build 384: injectables follow the user plan)
 {
   const med = createMedType({ id: 't_tm', name: 'T', doseMg: 250, every: 4, at: 1 });
   const lab = createLabType({ id: 't_lab', name: 'Blood', linkType: 't_tm', trough: 'dayBefore', at: 1 });
   let lb = normalizeLogbook({ types: { t_tm: med, t_lab: lab }, entries: {} });
   lb = upsertDoseEntry(lb, { typeId: 't_tm', dateKey: '2026-11-27', dose: 250, at: 1 });
+  assert(troughDate(lab, lb, { todayKey: '2026-11-28' }) === null, 'no plan → no trough');
+  lb = upsertPlanEntry(lb, { typeId: 't_tm', dateKey: '2026-12-01', entryId: 'pl_tm1', at: 2 });
   const td = troughDate(lab, lb, { todayKey: '2026-11-28' });
   assert(td === '2026-11-30', `trough dayBefore Dec1 = Nov30 (got ${td})`);
 }
@@ -230,6 +236,8 @@ assert(daysBetween('2026-11-27', '2026-12-01') === 4, 'daysBetween 4');
   const type = createMedType({ id: 't_due', name: 'Due', doseMg: 250, every: 4, at: 1 });
   let lb = normalizeLogbook({ types: { t_due: type }, entries: {} });
   lb = upsertDoseEntry(lb, { typeId: 't_due', dateKey: '2026-11-27', dose: 250, at: 1 });
+  assert(!dueItems(lb, '2026-12-01').some((d) => d.kind === 'dose'), 'no plan → no auto due dose');
+  lb = upsertPlanEntry(lb, { typeId: 't_due', dateKey: '2026-12-01', entryId: 'pl_due1', at: 2 });
   const due = dueItems(lb, '2026-12-01');
   assert(due.some((d) => d.kind === 'dose' && d.typeId === 't_due'), 'due dose on Dec1');
 }
@@ -337,7 +345,8 @@ assert(daysBetween('2026-11-27', '2026-12-01') === 4, 'daysBetween 4');
   const lab = createLabType({ id: 't_lab2', name: 'Blood', linkType: 't_tl', trough: 'dayBefore', at: 1 });
   let lb = normalizeLogbook({ types: { t_tl: med, t_lab2: lab }, entries: {} });
   lb = upsertDoseEntry(lb, { typeId: 't_tl', dateKey: '2026-11-27', dose: 250, at: 1 });
-  // trough for Dec1 dose = Nov30; on Dec1 trough is due
+  lb = upsertPlanEntry(lb, { typeId: 't_tl', dateKey: '2026-12-01', entryId: 'pl_tl1', at: 1 });
+  // trough for Dec1 planned dose = Nov30; on Dec1 trough is due
   let due = dueItems(lb, '2026-11-30');
   assert(due.some((d) => d.kind === 'lab' && d.typeId === 't_lab2'), 'lab due before any result');
   lb = upsertLabEntry(lb, {
@@ -349,6 +358,78 @@ assert(daysBetween('2026-11-27', '2026-12-01') === 4, 'daysBetween 4');
   lb = upsertDoseEntry(lb, { typeId: 't_tl', dateKey: '2026-12-01', dose: 250, at: 3 });
   due = dueItems(lb, '2026-12-04');
   assert(!due.some((d) => d.kind === 'lab' && d.typeId === 't_lab2'), 'lab does not re-badge next cycle');
+}
+
+// Build 384 — user-managed injection plan (no forced auto table)
+{
+  const inj = createMedType({ id: 't_pl', name: 'Testoviron', doseMg: 250, ampMg: 250, every: 6, at: 1 });
+  const oral = createMedType({ id: 't_or', name: 'Vit D', doseMg: 1, every: 1, form: 'oral', at: 1 });
+  let lb = normalizeLogbook({ types: { t_pl: inj, t_or: oral }, entries: {} });
+  lb = upsertDoseEntry(lb, { typeId: 't_pl', dateKey: '2026-11-27', dose: 250, at: 1 });
+  const today = '2026-12-01';
+  // Empty plan is valid: injectable has no auto dates; oral still follows its rule.
+  assert(plannedDoses(inj, lb, { todayKey: today }).length === 0, 'empty plan → no planned doses');
+  assert(upcomingDoses(inj, lb, { todayKey: today }).length === 0, 'injectable never auto-projects');
+  assert(upcomingDoses(oral, lb, { todayKey: today, count: 3 }).length === 3, 'oral keeps every-N rule');
+  assert(!dueItems(lb, today).some((d) => d.kind === 'dose' && d.typeId === 't_pl'), 'no plan → no badge');
+
+  // Unlimited plans, 2/week Tue+Fri for 4 weeks = 8 rows (more than the old ~4-5/month).
+  const tf = [];
+  for (let i = 0; i < 28; i += 1) {
+    const k = addDays(today, i);
+    if (weekday(k) === 2 || weekday(k) === 5) tf.push(k);
+  }
+  tf.forEach((d, i) => { lb = upsertPlanEntry(lb, { typeId: 't_pl', dateKey: d, dose: 250, at: 10 + i }); });
+  const planned = plannedDoses(inj, lb, { todayKey: today, count: 50 });
+  assert(planned.length === 8, `8 planned shots in 4 weeks (got ${planned.length})`);
+  assert(planned.every((p, i) => p.date === tf[i] && p.doseMg === 250), 'planned dates/dose follow user rows');
+  assert(dueItems(lb, today).some((d) => d.kind === 'dose' && d.typeId === 't_pl'), 'Tue Dec1 plan → due today');
+
+  // Blank optional fields: no med, no dose — still valid and shown.
+  lb = upsertPlanEntry(lb, { dateKey: '2026-12-02', entryId: 'pl_blank', at: 50 });
+  const blank = lb.entries.pl_blank;
+  assert(blank && blank.kind === 'plan' && blank.t === '' && !('dose' in blank.v), 'blank plan row stored');
+  const withBlank = plannedDoses(inj, lb, { todayKey: today, count: 50 });
+  assert(withBlank.some((p) => p.date === '2026-12-02' && p.doseMg === 250), 'blank med → sole injectable, dose falls back');
+
+  // Logging a dose marks the plan done; history untouched.
+  const histBefore = listDoseEntries(lb, 't_pl').length;
+  lb = upsertDoseEntry(lb, { typeId: 't_pl', dateKey: today, dose: 250, at: 60 });
+  const tue = Object.values(lb.entries).find((e) => e.kind === 'plan' && e.d === today);
+  assert(planStatus(lb, tue, today) === 'done', 'dose on plan day → done');
+  assert(listDoseEntries(lb, 't_pl').length === histBefore + 1, 'dose history only grows');
+  assert(!listDoseEntries(lb, 't_pl').some((e) => e.kind === 'plan'), 'plan rows are not doses');
+
+  // Missed plan with no later dose → overdue; later dose → missed (not nagged).
+  let lb2 = normalizeLogbook({ types: { t_pl: inj }, entries: {} });
+  lb2 = upsertPlanEntry(lb2, { typeId: 't_pl', dateKey: '2026-11-28', entryId: 'pl_m', at: 1 });
+  assert(planStatus(lb2, lb2.entries.pl_m, today) === 'overdue', 'past plan, no dose → overdue');
+  const od = dueItems(lb2, today).find((d) => d.kind === 'dose');
+  assert(od && od.overdue && od.overdueDays === 3, 'overdue plan badges with days');
+  lb2 = upsertDoseEntry(lb2, { typeId: 't_pl', dateKey: '2026-11-29', dose: 250, at: 2 });
+  assert(planStatus(lb2, lb2.entries.pl_m, today) === 'missed', 'later dose → missed, not overdue');
+  assert(!dueItems(lb2, today).some((d) => d.kind === 'dose'), 'missed plan not badged');
+
+  // Delete = tombstone; zero plans is fine again.
+  lb2 = tombstoneLogbookEntry(lb2, 'pl_m', 3);
+  assert(plannedDoses(inj, lb2, { todayKey: today }).length === 0, 'deleted plan gone');
+  assert(listDoseEntries(lb2, 't_pl').length === 1, 'deleting plan keeps dose history');
+
+  // Stock run-out follows the plan (none → null).
+  let lb3 = normalizeLogbook({ types: { t_pl: inj }, entries: {} });
+  lb3 = upsertStockEntry(lb3, { typeId: 't_pl', dateKey: '2026-11-30', amps: 2, recount: true, at: 1 });
+  assert(stockStatus(lb3, inj, { todayKey: today }).runOutDate === null, 'no plan → no run-out date');
+  lb3 = upsertPlanEntry(lb3, { typeId: 't_pl', dateKey: '2026-12-04', at: 2 });
+  lb3 = upsertPlanEntry(lb3, { typeId: 't_pl', dateKey: '2026-12-08', at: 3 });
+  assert(stockStatus(lb3, inj, { todayKey: today }).runOutDate === '2026-12-08', 'run-out on 2nd planned shot');
+
+  // Blank-med plan with 2+ injectables → generic due item.
+  const inj2 = createMedType({ id: 't_pl2', name: 'Deca', doseMg: 100, at: 1 });
+  let lb4 = normalizeLogbook({ types: { t_pl: inj, t_pl2: inj2 }, entries: {} });
+  lb4 = upsertPlanEntry(lb4, { dateKey: today, at: 1 });
+  const gen = dueItems(lb4, today).filter((d) => d.kind === 'dose');
+  assert(gen.length === 1 && gen[0].typeId === '' && gen[0].name === 'แผนฉีด', 'ambiguous blank plan → one generic due');
+  assert(plannedDoses(inj, lb4, { todayKey: today }).length === 0, 'ambiguous blank plan not attached to a med');
 }
 
 if (failed) {

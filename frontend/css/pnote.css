@@ -13940,6 +13940,143 @@ body.light .bm-halo {
 }
 .hcal-sheet-add .btn {
   flex: 1;
+  min-width: 0;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.hcal-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+}
+.hcal-plan-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: #e0eef8;
+  color: #0b5a8c;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+.hcal-plan-badge.is-done {
+  background: #e3efe7;
+  color: #2f4a3c;
+}
+.hcal-plan-badge.is-missed {
+  background: #eef0ec;
+  color: #5b6a60;
+}
+.hormone-plan-card {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.6rem 0.6rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+.hormone-plan-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.hormone-plan-card-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.hormone-plan-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.hormone-plan-row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.hormone-plan-date {
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hormone-plan-meta {
+  min-width: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hormone-plan-status {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.hormone-plan-row.is-due .hormone-plan-status {
+  color: var(--text);
+}
+.hormone-plan-row.is-overdue .hormone-plan-status {
+  color: #D55E00;
+}
+.hormone-plan-row.is-done .hormone-plan-status {
+  color: #3d8a5c;
+}
+.hormone-plan-row.is-missed,
+.hormone-plan-row.is-done {
+  opacity: 0.8;
+}
+.hormone-plan-sec {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.hormone-plan-intro {
+  margin: 0 0 0.3rem;
+}
+.hormone-plan-helper {
+  margin: 0.55rem 0 0.2rem;
+  border: 1px dashed var(--border, rgba(0, 0, 0, 0.18));
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+.hormone-plan-helper > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hormone-plan-helper-body {
+  padding: 0 0.7rem 0.7rem;
+}
+.hormone-plan-clear {
+  margin-top: 0.2rem;
+  color: #b4441c;
 }
 .hcal-toast {
   position: fixed;

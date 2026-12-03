@@ -6,11 +6,11 @@
  * Deletes are tombstones (`del: 1`). Upserts only — never append-to-slot.
  */
 
-import { nowMs } from './clock.js?v=383';
+import { nowMs } from './clock.js?v=384';
 import {
   defaultMinGapFromDays,
   dueItems as dueItemsFromSchedule,
-} from './hormone-schedule.js?v=383';
+} from './hormone-schedule.js?v=384';
 
 export const LOGBOOK_V = 1;
 
@@ -1070,6 +1070,36 @@ export function upsertSymptomEntry(logbook, {
   };
   if (ref) rec.ref = String(ref).slice(0, 80);
   return upsertLogbookEntry(lb, rec);
+}
+
+/** User-planned shot (kind 'plan'). Only the date is required; med / dose / note may be blank. */
+export function upsertPlanEntry(logbook, {
+  typeId = '',
+  dateKey,
+  dose = null,
+  note = '',
+  at = nowMs(),
+  entryId = null,
+} = {}) {
+  const lb = normalizeLogbook(logbook);
+  const d = String(dateKey || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return lb;
+  const id = entryId || newLogbookId('pl');
+  const prev = lb.entries[id];
+  const stamp = prev && !prev.del ? Math.max(at, recordAt(prev) + 1) : at;
+  const v = {};
+  const n = dose === '' || dose == null ? NaN : Number(dose);
+  if (Number.isFinite(n) && n > 0) v.dose = n;
+  const nt = String(note || '').trim().slice(0, 200);
+  if (nt) v.note = nt;
+  return upsertLogbookEntry(lb, {
+    id,
+    at: stamp,
+    t: String(typeId || '').slice(0, 64),
+    d,
+    kind: 'plan',
+    v,
+  });
 }
 
 export function listLiveTypesByTpl(logbook, tpl) {
