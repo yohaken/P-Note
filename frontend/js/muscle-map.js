@@ -3,9 +3,9 @@
  * (primary/secondary muscles), per-region recovery defaults and readiness math.
  * Pure data + string rendering; no DOM and no imports from muscle-tree.js.
  */
-import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=384';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=384';
-import { bodyMeasureInfo } from './measure-time.js?v=384';
+import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=385';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=385';
+import { bodyMeasureInfo } from './measure-time.js?v=385';
 
 export const MUSCLE_GROUPS = [
   { id: 'chest', name: 'อก' },
@@ -22,8 +22,9 @@ export const MUSCLE_REGIONS = [
   { id: 'chest-lower', name: 'อกกลาง', sci: 'Pectoralis major (sternal)', group: 'chest', parts: ['chest-lower'], rest: [3, 2], aka: ['อกกลาง/ล่าง', 'อกล่าง'] },
   { id: 'serratus', name: 'ซี่โครง', sci: 'Serratus anterior', group: 'chest', parts: ['serratus-anterior'], rest: [2, 1.5], aka: ['ซี่โครงข้าง'] },
   { id: 'delt-front', name: 'ไหล่หน้า', sci: 'Anterior deltoid', group: 'shoulders', parts: ['shoulder-front'], rest: [2.5, 2] },
-  { id: 'delt-side', name: 'ไหล่ข้าง', sci: 'Lateral deltoid', group: 'shoulders', parts: ['shoulder-side'], rest: [2.5, 2] },
+  { id: 'delt-side', name: 'ไหล่ข้าง', sci: 'Lateral deltoid', group: 'shoulders', parts: ['shoulder-side'], rest: [2.5, 2], aka: ['ไหล่กลาง'] },
   { id: 'delt-rear', name: 'ไหล่หลัง', sci: 'Posterior deltoid, infraspinatus, teres minor', group: 'shoulders', parts: ['deltoid-rear'], rest: [2.5, 2] },
+  { id: 'delt-scap', name: 'ไหล่หลัง-สะบัก', sci: 'Posterior deltoid + scapular retractors & rotator cuff', group: 'shoulders', parts: ['deltoid-rear', 'traps-mid'], shared: true, rest: [2.5, 2], aka: ['ไหล่หลังสะบัก'] },
   { id: 'traps-upper', name: 'บ่า', sci: 'Upper trapezius', group: 'shoulders', parts: ['traps-upper'], rest: [2, 1.5] },
   { id: 'neck', name: 'คอ', sci: 'Neck (SCM, splenius)', group: 'shoulders', parts: ['neck', 'nape'], rest: [2, 1] },
   { id: 'lats', name: 'ปีก', sci: 'Latissimus dorsi, teres major', group: 'back', parts: ['lats-upper', 'lats-mid', 'lats-lower'], rest: [3, 2], aka: ['หลังกว้าง', 'ปีก (หลังกว้าง)'] },
@@ -46,10 +47,19 @@ export const MUSCLE_REGIONS = [
 
 const REGION_BY_ID = new Map(MUSCLE_REGIONS.map((r) => [r.id, r]));
 const REGION_BY_PART = new Map();
-MUSCLE_REGIONS.forEach((r) => r.parts.forEach((p) => REGION_BY_PART.set(p, r.id)));
+// A `shared` region is drawn with other regions' parts; those parts keep their own region.
+MUSCLE_REGIONS.forEach((r) => { if (!r.shared) r.parts.forEach((p) => REGION_BY_PART.set(p, r.id)); });
 
 export function regionById(id) {
   return REGION_BY_ID.get(id) || null;
+}
+
+/** Regions to light on the body map for `regionId` (a shared region lights the owners of its parts). */
+export function mapRegionsOf(regionId) {
+  const r = REGION_BY_ID.get(regionId);
+  if (!r) return [];
+  if (!r.shared) return [r.id];
+  return [...new Set(r.parts.map((p) => REGION_BY_PART.get(p)).filter(Boolean))];
 }
 
 export function groupName(groupId) {
@@ -261,7 +271,7 @@ export const EXERCISE_LIBRARY = [
 export const BEGINNER_GROUPS = [
   { id: 'bg-chest', name: 'อก', regions: ['chest-upper', 'chest-lower', 'serratus'], moves: ['วิดพื้น', 'เบนช์เพรส', 'เครื่องดันอก'] },
   { id: 'bg-back', name: 'หลัง', regions: ['lats', 'mid-back', 'lower-back', 'traps-upper', 'neck'], moves: ['ดึงบาร์ลงจับกลาง', 'นั่งดึงเคเบิล', 'ดึงข้อ'] },
-  { id: 'bg-shoulders', name: 'ไหล่', regions: ['delt-front', 'delt-side', 'delt-rear'], moves: ['ดันไหล่เหนือศีรษะ', 'ยกดัมเบลข้างลำตัว', 'ฟลายไหล่หลัง'] },
+  { id: 'bg-shoulders', name: 'ไหล่', regions: ['delt-front', 'delt-side', 'delt-rear', 'delt-scap'], moves: ['ดันไหล่เหนือศีรษะ', 'ยกดัมเบลข้างลำตัว', 'ฟลายไหล่หลัง'] },
   { id: 'bg-biceps', name: 'แขนหน้า', regions: ['biceps', 'forearms'], moves: ['ดัมเบลเคิร์ล', 'แฮมเมอร์เคิร์ล'] },
   { id: 'bg-triceps', name: 'แขนหลัง', regions: ['triceps'], moves: ['เคเบิลกดแขนหลัง', 'เหยียดแขนหลังเหนือศีรษะ'] },
   { id: 'bg-abs', name: 'หน้าท้อง', regions: ['abs', 'obliques', 'hip-flexor'], moves: ['แพลงก์', 'ครันช์'] },

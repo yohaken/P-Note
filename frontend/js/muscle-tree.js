@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=384';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=384';
+} from './muscle-map.js?v=385';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=385';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -1009,10 +1009,11 @@ export function recordMuscleLabelAliases(prevRaw, nextRaw, nowMs = clockNowMs())
 /**
  * Stamp what changed between two versions of the tree (nodes, cells, removed rows) so
  * mergeMuscleTreeField can keep edits from both devices. Call once per local save.
+ * New fixed rows nobody has used yet are left out (dropIdleLazyRows).
  */
 export function stampMuscleTreeChanges(prevRaw, nextRaw, nowMs = clockNowMs()) {
   const prev = normalizeMuscleTree(prevRaw);
-  const next = normalizeMuscleTree(recordMuscleLabelAliases(prevRaw, nextRaw, nowMs));
+  const next = dropIdleLazyRows(prevRaw, recordMuscleLabelAliases(prevRaw, nextRaw, nowMs));
   if (prev === next) return next;
   let changed = next !== normalizeMuscleTree(nextRaw);
   const prevById = new Map(prev.nodes.map((n) => [n.id, n]));
@@ -1115,6 +1116,31 @@ export function setNodeMuscles(tree, nodeId, muscles) {
 }
 
 const cellsOf = (cells, id) => Object.keys(cells).filter((k) => k.startsWith(`${id}|`));
+
+/** Fixed rows added after trees were already saved: shown right away, stored only once used. */
+const LAZY_ROW_IDS = new Set([regionLeafId('delt-scap')]);
+
+function lazyRowUsed(t, id) {
+  const pre = `${id}|`;
+  const keyed = (m) => Object.keys(m || {}).some((k) => k.startsWith(pre));
+  return keyed(t.cells) || keyed(t.cellAt) || keyed(t.cellNotes) || keyed(t.sets)
+    || Boolean(t.hidden?.[id] || t.parentMap?.[id])
+    || Object.values(t.orderMap || {}).some((e) => e.ids.includes(id));
+}
+
+/**
+ * `nextRaw` without lazy fixed rows that `prevRaw` never stored and nothing uses yet, so a new
+ * build's extra row is never written into a saved tree on its own.
+ */
+function dropIdleLazyRows(prevRaw, nextRaw) {
+  const next = normalizeMuscleTree(nextRaw);
+  const prevIds = new Set(normalizeMuscleTree(prevRaw).nodes.map((n) => n.id));
+  const idle = new Set(next.nodes
+    .filter((n) => LAZY_ROW_IDS.has(n.id) && !prevIds.has(n.id) && !lazyRowUsed(next, n.id))
+    .map((n) => n.id));
+  if (!idle.size) return next;
+  return normalizeMuscleTree({ ...next, nodes: next.nodes.filter((n) => !idle.has(n.id)) });
+}
 
 /**
  * Fold the tree into the fixed muscle rows: each strength move's marks become marks on its
@@ -1219,8 +1245,9 @@ export function toMuscleLayout(tree, nowMs = clockNowMs()) {
   });
   const next = normalizeMuscleTree({ ...t, nodes, cells, moveLog });
   const shape = (x) => JSON.stringify(x.nodes.map(({ at: _at, ...n }) => n));
-  const changed = folded > 0 || shape(next) !== shape(t) || JSON.stringify(next.cells) !== JSON.stringify(t.cells);
-  if (!changed) return { tree: t, touchDates: [], changed: false, folded: 0 };
+  const stored = dropIdleLazyRows(t, next);
+  const changed = folded > 0 || shape(stored) !== shape(t) || JSON.stringify(next.cells) !== JSON.stringify(t.cells);
+  if (!changed) return { tree: stored === next ? t : next, touchDates: [], changed: false, folded: 0 };
   Object.keys(t.cells).forEach((k) => {
     if (next.cells[k] == null) touch.add(k.split('|')[1]);
   });

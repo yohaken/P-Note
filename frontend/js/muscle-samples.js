@@ -13,7 +13,8 @@ import {
   guessMusclesFromName,
   libraryExerciseByName,
   curatedLibraryId,
-} from './muscle-map.js?v=384';
+  mapRegionsOf,
+} from './muscle-map.js?v=385';
 
 export const SAMPLE_SHOWN = 6;
 export const SAMPLE_MORE_MAX = 30;
@@ -77,15 +78,21 @@ export function sampleMeta(e) {
 
 const STARTER_IDS = new Set(BEGINNER_GROUPS.flatMap((g) => g.moves).map((n) => libraryExerciseByName(n)?.id).filter(Boolean));
 
-/** Curated moves that work a region as a main muscle: beginner starters, then moves led by it, then the rest. */
+/**
+ * Curated moves that work a region as a main muscle: beginner starters, then moves led by it, then the rest.
+ * A shared zone no library move targets (ไหล่หลัง-สะบัก) offers the moves of the regions it is drawn with.
+ */
 function regionSamples(rid) {
   const tier = (e) => (STARTER_IDS.has(e.id) ? 0 : e.p[0] === rid ? 1 : 2);
-  return exercisesForRegion(rid)
+  const out = exercisesForRegion(rid)
     .filter((e) => e.role === 'p')
     .map((e, i) => ({ e: EX_BY_ID.get(e.id), i }))
     .filter((x) => x.e)
     .sort((a, b) => tier(a.e) - tier(b.e) || a.i - b.i)
     .map((x) => x.e);
+  if (out.length) return out;
+  const via = mapRegionsOf(rid).filter((x) => x !== rid);
+  return via.length ? interleave(via.map(regionSamples)) : [];
 }
 
 /** a1, b1, a2, b2 … without repeats. */

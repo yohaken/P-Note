@@ -12128,7 +12128,7 @@ body.light .bm-halo {
 }
 .mr-sci {
   margin: 0 0 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 .mr-status {
@@ -12147,7 +12147,7 @@ body.light .bm-halo {
   background: var(--mt-rest-bg);
 }
 .mr-status-sub {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 .mr-rest {
@@ -12171,10 +12171,10 @@ body.light .bm-halo {
   font-size: 0.85rem;
 }
 .mr-rest-reset {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .mr-rest-def {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 .mr-ex-head {
@@ -12218,7 +12218,7 @@ body.light .bm-halo {
   font-weight: 700;
 }
 .mr-ex-meta {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 .mr-ex-log {
@@ -13090,6 +13090,77 @@ body.light .bm-halo {
   object-fit: cover;
   object-position: center 30%;
   pointer-events: none;
+}
+
+.mr-body .cq-ex-map-cap,
+.mr-body .me-key {
+  font-size: 0.75rem;
+}
+
+/* Zone card in the muscle sheet: picture of the zone's main guide move + job + guide-move chips. */
+.mr-zone {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+  margin: 0 0 0.6rem;
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2, rgba(0, 0, 0, 0.03));
+}
+.mr-zone-pic {
+  appearance: none;
+  width: 88px;
+  height: 66px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+}
+.mr-zone-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  pointer-events: none;
+}
+.mr-zone-text {
+  min-width: 0;
+}
+.mr-zone-job {
+  margin: 0 0 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+.mr-zone-k {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.mr-zone-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.mr-zone-move {
+  appearance: none;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface, var(--bg));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
 /* Gym photos: 📷 by the row name (≥44×44 tap), a day-dot, viewer sheet, ask bar after a tick. */
