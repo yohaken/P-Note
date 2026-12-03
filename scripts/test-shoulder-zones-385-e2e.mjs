@@ -136,8 +136,8 @@ async function scheme(browser, base, sch) {
       };
     }));
     const zoneRows = rows.filter((r) => r.id.startsWith('r-'));
-    assert(JSON.stringify(zoneRows.map((r) => r.name)) === JSON.stringify(['ไหล่หน้า', 'ไหล่ข้าง', 'ไหล่หลัง', 'ไหล่หลัง-สะบัก']),
-      `${L}: ไหล่ shows 4 zone rows (${zoneRows.map((r) => r.name).join(' / ')})`);
+    assert(JSON.stringify(zoneRows.map((r) => r.name)) === JSON.stringify(['ไหล่หน้า', 'ไหล่ข้าง', 'ไหล่หลัง', 'ไหล่หลัง-สะบัก', 'บ่า']),
+      `${L}: ไหล่ shows 5 zone rows incl. บ่า since 386 (${zoneRows.map((r) => r.name).join(' / ')})`);
     assert(!rows.some((r) => r.name === 'ไหล่กลาง'), `${L}: no duplicate ไหล่กลาง row`);
     assert(zoneRows.every((r) => r.h >= 44), `${L}: zone row targets ≥ 44px (${zoneRows.map((r) => Math.round(r.h)).join(',')})`);
     await page.evaluate(() => {

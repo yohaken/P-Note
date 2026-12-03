@@ -35,7 +35,7 @@ const SCAP = 'r-delt-scap';
 const shoulders = map.BEGINNER_GROUPS.find((g) => g.id === 'bg-shoulders');
 
 // Z1 zones: four, no second mid-delt row
-ok(JSON.stringify(shoulders.regions) === JSON.stringify(['delt-front', 'delt-side', 'delt-rear', 'delt-scap']), 'Z1 bg-shoulders = front/side/rear/scap');
+ok(JSON.stringify(shoulders.regions) === JSON.stringify(['delt-front', 'delt-side', 'delt-rear', 'delt-scap', 'traps-upper']), 'Z1 bg-shoulders = front/side/rear/scap + บ่า (386)');
 ok(map.regionById('delt-scap')?.name === 'ไหล่หลัง-สะบัก', 'Z1 delt-scap name ไหล่หลัง-สะบัก');
 ok(!map.MUSCLE_REGIONS.some((r) => r.name === 'ไหล่กลาง'), 'Z1 no region named ไหล่กลาง');
 ok(map.regionById('delt-side').aka.includes('ไหล่กลาง'), 'Z1 ไหล่กลาง is an alias of ไหล่ข้าง');
@@ -81,7 +81,7 @@ ok(!stored.nodes.some((n) => n.id === SCAP), 'Z5 fixture has no delt-scap row');
 const lay = tree.toMuscleLayout(stored);
 ok(lay.changed === false, 'Z5 toMuscleLayout: not changed → no automatic save');
 const kids = lay.tree.nodes.filter((n) => n.parentId === 'bg-shoulders').map((n) => n.id);
-ok(JSON.stringify(kids) === JSON.stringify(['r-delt-front', 'r-delt-side', 'r-delt-rear', SCAP, 'um-mine']), 'Z5 layout shows delt-scap after ไหล่หลัง, user row kept');
+ok(JSON.stringify(kids) === JSON.stringify(['r-delt-front', 'r-delt-side', 'r-delt-rear', SCAP, 'r-traps-upper', 'um-mine']), 'Z5 layout shows delt-scap after ไหล่หลัง, user row kept');
 ok(JSON.stringify(stored) === storedJson, 'Z5 stored tree object not mutated');
 
 // Z6 save path (stampMuscleTreeChanges, as persistCalorie) drops the untouched row; a used row is kept

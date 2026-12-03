@@ -6,7 +6,7 @@ import {
   EXERCISE_LIBRARY,
   libraryExerciseByName,
   restRemaining,
-} from './muscle-map.js?v=385';
+} from './muscle-map.js?v=386';
 import {
   toMuscleLayout,
   regionRestMaps,
@@ -16,7 +16,7 @@ import {
   restStep,
   formatMuscleColDate,
   REST_SCALE_DAYS,
-} from './muscle-tree.js?v=385';
+} from './muscle-tree.js?v=386';
 
 function fmtRest(n) {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);

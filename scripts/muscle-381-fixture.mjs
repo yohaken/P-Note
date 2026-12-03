@@ -137,7 +137,8 @@ export function exampleLocalData381({ variant = 'default', plan = false, planFil
       .filter((n) => n.parentId === 'bg-back')
       .sort((a, b) => a.order - b.order)
       .map((n) => n.name);
-    const want = 'ปีก, กลางหลัง, หลังล่าง, บ่า, คอ, ไหล่หลัง, คอบ่า';
+    // บ่า (traps-upper) is filed under ไหล่ since 386.
+    const want = 'ปีก, กลางหลัง, หลังล่าง, คอ, ไหล่หลัง, คอบ่า';
     if (names.join(', ') !== want) {
       throw new Error(`exampleLocalData381 custom under หลัง: got ${names.join(', ')} want ${want} (underBack=${underBack.join(',')})`);
     }

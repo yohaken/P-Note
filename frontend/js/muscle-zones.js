@@ -2,7 +2,7 @@
  * Short zone info for the muscle sheet: what the zone does and a few guide moves.
  * Moves are free-exercise-db ids already in the guide; the first one is the zone's picture.
  */
-import { ALL_EXERCISES, curatedLibraryId, exerciseImages } from './muscle-map.js?v=385';
+import { ALL_EXERCISES, curatedLibraryId, exerciseImages } from './muscle-map.js?v=386';
 
 export const MUSCLE_ZONES = {
   'delt-front': {
@@ -21,6 +21,11 @@ export const MUSCLE_ZONES = {
   'delt-scap': {
     job: 'ไหล่หลังกับบีบสะบัก หมุนแขนออก · ช่วยท่าทางและข้อไหล่',
     moves: ['Face_Pull', 'Cable_Rope_Rear-Delt_Rows', 'Band_Pull_Apart'],
+  },
+  'traps-upper': {
+    aka: 'ทราพีเซียสบน',
+    job: 'ยักไหล่ ยกสะบักขึ้น · ช่วยท่าไฮพูลและดันเหนือศีรษะ',
+    moves: ['Upright_Barbell_Row', 'Dumbbell_Shrug', 'Barbell_Shrug'],
   },
 };
 

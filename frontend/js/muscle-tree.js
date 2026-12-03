@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=385';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=385';
+} from './muscle-map.js?v=386';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=386';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -376,8 +376,11 @@ function normalizeParentMap(raw) {
  * Group a fixed muscle row sits in: the moved-to group (or `cur`) while it exists, else its
  * standard group; `cur` when neither is in `rootIds` (a tree not laid out yet).
  */
+/** Fixed rows whose standard group changed: their old group stored on a node (without a parentMap move) is not the user's choice. */
+const REFILED_FROM = { [regionLeafId('traps-upper')]: 'bg-back' };
+
 function fixedRowParent(parentMap, id, rootIds, cur = null) {
-  const want = parentMap?.[id]?.parent || cur;
+  const want = parentMap?.[id]?.parent || (cur && cur === REFILED_FROM[id] ? null : cur);
   if (want && isMuscleGroupId(want) && rootIds.has(want)) return want;
   const std = groupOfRegion(regionOfLeaf(id))?.id;
   return std && rootIds.has(std) ? std : cur;

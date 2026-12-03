@@ -3,9 +3,9 @@
  * (primary/secondary muscles), per-region recovery defaults and readiness math.
  * Pure data + string rendering; no DOM and no imports from muscle-tree.js.
  */
-import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=385';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=385';
-import { bodyMeasureInfo } from './measure-time.js?v=385';
+import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=386';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=386';
+import { bodyMeasureInfo } from './measure-time.js?v=386';
 
 export const MUSCLE_GROUPS = [
   { id: 'chest', name: 'อก' },
@@ -270,8 +270,8 @@ export const EXERCISE_LIBRARY = [
  */
 export const BEGINNER_GROUPS = [
   { id: 'bg-chest', name: 'อก', regions: ['chest-upper', 'chest-lower', 'serratus'], moves: ['วิดพื้น', 'เบนช์เพรส', 'เครื่องดันอก'] },
-  { id: 'bg-back', name: 'หลัง', regions: ['lats', 'mid-back', 'lower-back', 'traps-upper', 'neck'], moves: ['ดึงบาร์ลงจับกลาง', 'นั่งดึงเคเบิล', 'ดึงข้อ'] },
-  { id: 'bg-shoulders', name: 'ไหล่', regions: ['delt-front', 'delt-side', 'delt-rear', 'delt-scap'], moves: ['ดันไหล่เหนือศีรษะ', 'ยกดัมเบลข้างลำตัว', 'ฟลายไหล่หลัง'] },
+  { id: 'bg-back', name: 'หลัง', regions: ['lats', 'mid-back', 'lower-back', 'neck'], moves: ['ดึงบาร์ลงจับกลาง', 'นั่งดึงเคเบิล', 'ดึงข้อ'] },
+  { id: 'bg-shoulders', name: 'ไหล่', regions: ['delt-front', 'delt-side', 'delt-rear', 'delt-scap', 'traps-upper'], moves: ['ดันไหล่เหนือศีรษะ', 'ยกดัมเบลข้างลำตัว', 'ฟลายไหล่หลัง'] },
   { id: 'bg-biceps', name: 'แขนหน้า', regions: ['biceps', 'forearms'], moves: ['ดัมเบลเคิร์ล', 'แฮมเมอร์เคิร์ล'] },
   { id: 'bg-triceps', name: 'แขนหลัง', regions: ['triceps'], moves: ['เคเบิลกดแขนหลัง', 'เหยียดแขนหลังเหนือศีรษะ'] },
   { id: 'bg-abs', name: 'หน้าท้อง', regions: ['abs', 'obliques', 'hip-flexor'], moves: ['แพลงก์', 'ครันช์'] },

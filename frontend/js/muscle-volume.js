@@ -10,11 +10,11 @@ import {
   regionLeafId,
   MARK_MAIN,
   TARGET_MAX,
-} from './muscle-tree.js?v=385';
+} from './muscle-tree.js?v=386';
 import {
   libraryExerciseByName,
   resolveMoveMuscles,
-} from './muscle-map.js?v=385';
+} from './muscle-map.js?v=386';
 
 export const VOLUME_DAYS = 7;
 
