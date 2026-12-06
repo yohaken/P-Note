@@ -10987,38 +10987,53 @@ body.chs-chart-overlay-open {
 .drum-picker {
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  -webkit-touch-callout: none;
 }
 
+/* Wheel: rows are separate compositor layers moved by transform / opacity only (drum-picker.js). */
 .drum-window {
   position: relative;
   height: calc(40px * 5);
-  overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 88%, var(--bg));
   outline: none;
-  contain: layout;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
+.drum-window:focus-visible {
+  border-color: color-mix(in srgb, #16a34a 55%, var(--border));
+}
+
+/* Rectangular clip (a rounded clip over moving layers costs a mask pass on iOS). */
 .drum-list {
+  position: absolute;
+  inset: 0;
   list-style: none;
   margin: 0;
-  padding: calc(40px * 2) 0;
-  will-change: transform;
+  padding: 0;
+  overflow: hidden;
+  contain: strict;
 }
 
 .drum-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 20px);
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
   font-size: 1.15rem;
-  font-weight: 750;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--text);
   line-height: 1;
+  contain: strict;
+  will-change: transform, opacity;
 }
 
 .drum-item .drum-unit {
@@ -11026,11 +11041,6 @@ body.chs-chart-overlay-open {
   font-weight: 600;
   color: var(--text-muted);
   margin-left: 0.1rem;
-}
-
-.drum-item.is-selected {
-  font-size: 1.35rem;
-  font-weight: 800;
 }
 
 .drum-item.is-void {
@@ -11048,26 +11058,6 @@ body.chs-chart-overlay-open {
   border: 1.5px solid color-mix(in srgb, #16a34a 45%, var(--border));
   background: color-mix(in srgb, #16a34a 8%, transparent);
   pointer-events: none;
-  z-index: 2;
-}
-
-.drum-fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 44px;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.drum-fade-top {
-  top: 0;
-  background: linear-gradient(to bottom, var(--bg, #faf8f5) 10%, transparent);
-}
-
-.drum-fade-bot {
-  bottom: 0;
-  background: linear-gradient(to top, var(--bg, #faf8f5) 10%, transparent);
 }
 
 .cq-drum-readout {
@@ -11131,11 +11121,6 @@ body.chs-chart-overlay-open {
   display: block;
   line-height: 40px;
   text-align: center;
-}
-
-.drum-picker--text .drum-item.is-selected {
-  font-size: 0.95rem;
-  font-weight: 800;
 }
 
 /* Lifestyle burn (sex / oral) — mus quick sheet */
@@ -11499,6 +11484,7 @@ body:not(.light) .cq-freq-chip:active {
 
 .calorie-quick-actions .btn {
   min-width: 5.25rem;
+  min-height: 44px;
 }
 
 .calorie-quick-actions .btn-primary {

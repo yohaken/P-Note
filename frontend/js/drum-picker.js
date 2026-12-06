@@ -1,14 +1,31 @@
 /**
- * Vertical drum / reel picker — tap-drag with momentum + snap.
- * Fast flicks get velocity boost so wide ranges stay usable.
+ * Vertical drum / reel picker — drag with momentum, snap, tap-to-select.
  *
- * Only POOL rows exist in the DOM and are relabelled as the wheel turns: one row per value
- * (501 for protein) restyled every frame, on a ~20,000px layer, stutters on iPhone.
+ * iOS Safari notes (why it is built this way):
+ * - Touch input uses non-passive touchstart/touchmove with preventDefault on the wheel only, so
+ *   UIKit never claims the gesture for the sheet scroller. Pointer events are only used for
+ *   mouse / pen (or touch where touch events do not exist); a pointer stream on iOS can be
+ *   cancelled mid-drag.
+ * - Cancelled gestures settle on the nearest row; they never launch a fling.
+ * - Release velocity comes from a ~100ms window of event timestamps: events that arrive together
+ *   after a busy frame, or a still finger before lift, must not fling the wheel.
+ * - A fling is one eased move straight to the row it will land on (no coast-then-snap hitch).
+ * - POOL rows, each its own compositor layer moved by transform / opacity only; one row is
+ *   relabelled per row of travel and its layout is contained, so frames need no layout or paint
+ *   outside that row.
  */
 
 const ITEM_H = 40;
 /** 5 visible rows + a partly visible row at each edge + one spare. */
 const POOL = 8;
+/** Finger still this long before lift → no fling. */
+const STILL_MS = 80;
+const VELOCITY_WINDOW_MS = 100;
+/** Fastest believable finger speed (px/ms) before flick gain. */
+const MAX_PX_PER_MS = 5;
+/** Fling reach: distance ≈ velocity × FLING_TAU (same reach as the old 0.965/16ms friction). */
+const FLING_TAU = 450;
+const TAP_SLOP = 6;
 
 /**
  * @param {HTMLElement} root
@@ -32,6 +49,7 @@ export function mountDrumPicker(root, opts) {
   const flickGain = Number(opts.flickGain) > 0 ? Number(opts.flickGain) : 1.6;
   const onChange = typeof opts.onChange === 'function' ? opts.onChange : null;
   const textItems = Array.isArray(opts.items) && opts.items.some((it) => typeof it.value !== 'number');
+  const maxScale = textItems ? 1.06 : 1.17;
 
   const values = [];
   const labels = [];
@@ -50,39 +68,34 @@ export function mountDrumPicker(root, opts) {
     values.push(Number.isFinite(min) ? min : 0);
     labels.push(String(values[0]));
   }
-  let silent = false;
+  const last = values.length - 1;
+  const useTouch = typeof window !== 'undefined' && 'ontouchstart' in window;
 
-  let index = nearestIndex(opts.value ?? values[0]);
-  let offset = -index * ITEM_H; // list translateY
-  let dragging = false;
-  let downY = 0;
-  let lastY = 0;
-  let lastT = 0;
-  let velocity = 0; // px/ms
-  let raf = 0;
-  let moveRaf = 0;
-  let pointerId = null;
+  /** Fractional index at the centre line. */
+  let pos = nearestIndex(opts.value ?? values[0]);
+  let committed = Math.round(pos);
+  let sel = -1;
+  let frame = 0;
+  let anim = null; // { from, to, t0, dur }
+  /** Active drag: touch identifier or pointer id, start pos / y, samples [t, y]. */
+  let drag = null;
+
   const unitHtml = unit ? `<span class="drum-unit">${escapeHtml(unit)}</span>` : '';
-
   root.classList.add('drum-picker');
   root.classList.toggle('drum-picker--text', textItems);
   root.innerHTML = `
-    <div class="drum-window" tabindex="0" role="listbox" aria-label="${escapeAttr(opts.ariaLabel || 'ตัวเลือก')}">
-      <div class="drum-fade drum-fade-top" aria-hidden="true"></div>
+    <div class="drum-window" tabindex="0" role="listbox" aria-label="${escapeHtml(opts.ariaLabel || 'ตัวเลือก')}">
       <div class="drum-highlight" aria-hidden="true"></div>
-      <div class="drum-fade drum-fade-bot" aria-hidden="true"></div>
       <ul class="drum-list">${'<li class="drum-item" role="option"></li>'.repeat(POOL)}</ul>
     </div>
   `;
-
   const win = root.querySelector('.drum-window');
   const list = root.querySelector('.drum-list');
-  /** Pool rows with the value index / opacity / selection they currently show. */
   const rows = [...list.children].map((el) => {
     const text = document.createTextNode('');
     el.append(text);
     if (unitHtml) el.insertAdjacentHTML('beforeend', unitHtml);
-    return { el, text, i: NaN, op: '', on: null };
+    return { el, text, j: NaN, tf: '', op: '' };
   });
 
   function nearestIndex(raw) {
@@ -103,25 +116,16 @@ export function mountDrumPicker(root, opts) {
     return best;
   }
 
-  function clampOffset(y) {
-    const minO = -(values.length - 1) * ITEM_H;
-    return Math.max(minO, Math.min(0, y));
-  }
+  const clampIndex = (i) => Math.max(0, Math.min(last, i));
 
-  function indexFromOffset(y) {
-    const i = Math.round(-y / ITEM_H);
-    return Math.max(0, Math.min(values.length - 1, i));
-  }
-
-  function fillRow(row, j) {
+  function relabel(row, j) {
     const { el } = row;
-    row.i = j;
-    if (j < 0 || j >= values.length) {
+    row.j = j;
+    if (j < 0 || j > last) {
       row.text.data = '';
       el.classList.add('is-void');
       el.removeAttribute('data-i');
       el.removeAttribute('data-v');
-      el.removeAttribute('title');
       el.setAttribute('aria-hidden', 'true');
       return;
     }
@@ -129,199 +133,302 @@ export function mountDrumPicker(root, opts) {
     el.classList.remove('is-void');
     el.dataset.i = String(j);
     el.dataset.v = String(values[j]);
-    el.title = labels[j];
     el.removeAttribute('aria-hidden');
   }
 
-  /** Pool row k shows value index base + k; only rows whose label / fade / selection changed are touched. */
-  function paint() {
-    const base = Math.floor(-offset / ITEM_H) - 3;
-    list.style.transform = `translate3d(0, ${base * ITEM_H + offset}px, 0)`;
-    const sel = indexFromOffset(offset);
+  /** Row k shows the index j ≡ k (mod POOL) inside [base, base + POOL): one relabel per row of travel. */
+  function render() {
+    frame = 0;
+    const base = Math.floor(pos) - 3;
+    const nextSel = clampIndex(Math.round(pos));
     for (let k = 0; k < POOL; k += 1) {
       const row = rows[k];
-      const j = base + k;
-      if (row.i !== j) fillRow(row, j);
-      const dist = Math.abs(j - sel);
-      const op = dist === 0 ? '1' : dist === 1 ? '0.45' : dist === 2 ? '0.22' : '0.1';
-      if (row.op !== op) {
+      const j = base + (((k - base) % POOL) + POOL) % POOL;
+      if (row.j !== j) relabel(row, j);
+      const d = j - pos;
+      const ad = Math.abs(d);
+      const s = ad < 1 ? 1 + (maxScale - 1) * (1 - ad) : 1;
+      const tf = `translate3d(0,${(d * ITEM_H).toFixed(2)}px,0) scale(${s.toFixed(3)})`;
+      if (tf !== row.tf) {
+        row.tf = tf;
+        row.el.style.transform = tf;
+      }
+      const op = (ad <= 1 ? 1 - 0.55 * ad : Math.max(0.1, 0.45 - 0.23 * (ad - 1))).toFixed(2);
+      if (op !== row.op) {
         row.op = op;
         row.el.style.opacity = op;
       }
-      const on = dist === 0;
-      if (row.on !== on) {
-        row.on = on;
-        row.el.classList.toggle('is-selected', on);
-        row.el.setAttribute('aria-selected', on ? 'true' : 'false');
-      }
+    }
+    if (nextSel !== sel) {
+      sel = nextSel;
+      rows.forEach((row) => {
+        const on = row.j === sel;
+        if (row.el.classList.contains('is-selected') !== on) {
+          row.el.classList.toggle('is-selected', on);
+          row.el.setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+      });
     }
   }
 
-  function paintMove() {
-    moveRaf = 0;
-    paint();
+  function requestRender() {
+    if (!frame) frame = requestAnimationFrame(render);
   }
 
-  function cancelFrames() {
-    cancelAnimationFrame(raf);
-    cancelAnimationFrame(moveRaf);
-    raf = 0;
-    moveRaf = 0;
+  function stopMotion() {
+    if (anim) {
+      cancelAnimationFrame(anim.raf);
+      anim = null;
+    }
   }
 
-  function emit() {
-    const i = indexFromOffset(offset);
-    index = i;
-    if (onChange && !silent) onChange(values[i]);
+  function commit(quiet = false) {
+    const i = clampIndex(Math.round(pos));
+    if (i === committed) return;
+    committed = i;
+    if (onChange && !quiet) onChange(values[i]);
   }
 
-  function snapTo(i, animate = true) {
-    const target = -i * ITEM_H;
-    cancelFrames();
-    if (!animate) {
-      offset = target;
-      index = i;
-      paint();
-      emit();
+  /** Ease-out-cubic from pos to row `to`; `speed` (rows/ms) sets the start speed so a fling has no seam. */
+  function animateTo(to, speed = 0) {
+    stopMotion();
+    const target = clampIndex(to);
+    const from = pos;
+    const distPx = Math.abs(target - from) * ITEM_H;
+    if (distPx < 0.5) {
+      pos = target;
+      render();
+      commit();
       return;
     }
-    const start = offset;
-    const dist = target - start;
-    if (Math.abs(dist) < 0.5) {
-      offset = target;
-      paint();
-      emit();
-      return;
-    }
-    const t0 = performance.now();
-    const dur = Math.min(280, 120 + Math.abs(dist) * 0.35);
-    const stepAnim = (now) => {
-      const t = Math.min(1, (now - t0) / dur);
-      const ease = 1 - (1 - t) ** 3;
-      offset = start + dist * ease;
-      paint();
-      if (t < 1) raf = requestAnimationFrame(stepAnim);
-      else {
-        offset = target;
-        index = i;
-        paint();
-        emit();
-      }
-    };
-    raf = requestAnimationFrame(stepAnim);
-  }
-
-  function coast() {
-    cancelFrames();
-    let v = velocity;
-    // Fast flick → amplify so 1–1000 / 1–500 stay reachable quickly.
-    if (Math.abs(v) > 0.55) v *= flickGain;
-    if (Math.abs(v) > 1.1) v *= 1.25;
-    const t0 = performance.now();
-    let prev = t0;
+    const dur = speed > 0
+      ? Math.max(180, Math.min(1800, (3 * distPx) / (speed * ITEM_H)))
+      : Math.min(280, 120 + distPx * 0.35);
+    const a = { from, to: target, t0: performance.now(), dur, raf: 0 };
     const tick = (now) => {
-      const dt = Math.min(32, now - prev);
-      prev = now;
-      offset = clampOffset(offset + v * dt);
-      // friction
-      v *= Math.pow(0.965, dt / 16);
-      paint();
-      if (Math.abs(v) < 0.04 || now - t0 > 1400) {
-        snapTo(indexFromOffset(offset), true);
+      if (anim !== a) return;
+      const t = Math.min(1, (now - a.t0) / a.dur);
+      pos = a.from + (a.to - a.from) * (1 - (1 - t) ** 3);
+      if (t < 1) {
+        render();
+        a.raf = requestAnimationFrame(tick);
         return;
       }
-      raf = requestAnimationFrame(tick);
+      anim = null;
+      pos = a.to;
+      render();
+      commit();
     };
-    raf = requestAnimationFrame(tick);
+    anim = a;
+    a.raf = requestAnimationFrame(tick);
   }
 
-  function onDown(e) {
-    if (e.button != null && e.button !== 0) return;
-    cancelFrames();
-    dragging = true;
-    pointerId = e.pointerId;
-    downY = e.clientY;
-    lastY = e.clientY;
-    lastT = performance.now();
-    velocity = 0;
-    try { win.setPointerCapture(pointerId); } catch { /* ignore */ }
-    e.preventDefault();
-  }
-
-  function onMove(e) {
-    if (!dragging || (pointerId != null && e.pointerId !== pointerId)) return;
-    const y = e.clientY;
+  function eventTime(e) {
     const now = performance.now();
-    const dy = y - lastY;
-    const dt = Math.max(1, now - lastT);
-    offset = clampOffset(offset + dy);
-    velocity = dy / dt;
-    lastY = y;
-    lastT = now;
-    if (!moveRaf) moveRaf = requestAnimationFrame(paintMove);
+    const t = Number(e?.timeStamp);
+    return t > 0 && t <= now + 50 && t > now - 10000 ? t : now;
+  }
+
+  function beginDrag(id, y, t) {
+    const caught = Boolean(anim) && Math.abs(anim.to - pos) > 0.5;
+    stopMotion();
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    const r = win.getBoundingClientRect();
+    drag = { id, startY: y, startPos: pos, y, moved: false, caught, centreY: r.top + r.height / 2, samples: [[t, y]] };
+  }
+
+  function moveDrag(y, t) {
+    if (!drag || y === drag.y) return;
+    drag.y = y;
+    if (Math.abs(y - drag.startY) > TAP_SLOP) drag.moved = true;
+    // Samples only when the finger moved, so a still finger ages them out (see releaseVelocity).
+    const s = drag.samples;
+    s.push([t, y]);
+    while (s.length > 2 && t - s[0][0] > VELOCITY_WINDOW_MS) s.shift();
+    let p = drag.startPos - (y - drag.startY) / ITEM_H;
+    // Rubber band past either end (at most ~0.8 row).
+    if (p < 0) p = -Math.min(0.8, -p * 0.35);
+    else if (p > last) p = last + Math.min(0.8, (p - last) * 0.35);
+    pos = p;
+    requestRender();
+  }
+
+  /** Release velocity in rows/ms (positive = towards higher index). */
+  function releaseVelocity(tUp) {
+    const s = drag.samples;
+    const [tl, yl] = s[s.length - 1];
+    if (tUp - tl > STILL_MS || s.length < 2) return 0;
+    let k = 0;
+    while (k < s.length - 2 && tl - s[k][0] > VELOCITY_WINDOW_MS) k += 1;
+    const [t0, y0] = s[k];
+    // Events delivered together share a timestamp; a 16ms floor and a cap keep them from launching.
+    const v = (yl - y0) / Math.max(16, tl - t0);
+    return -Math.max(-MAX_PX_PER_MS, Math.min(MAX_PX_PER_MS, v)) / ITEM_H;
+  }
+
+  function endDrag(y, t, cancelled) {
+    if (!drag) return;
+    const d = drag;
+    if (y != null) moveDrag(y, t);
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    render();
+    if (cancelled) {
+      drag = null;
+      animateTo(Math.round(pos));
+      return;
+    }
+    if (!d.moved) {
+      drag = null;
+      // Tap: a row above / below the centre selects it; a tap that stopped a fling just settles.
+      const off = d.caught ? 0 : Math.round((d.startY - d.centreY) / ITEM_H);
+      animateTo(Math.round(pos) + off);
+      return;
+    }
+    let v = releaseVelocity(t) * ITEM_H; // px/ms
+    drag = null;
+    const fast = Math.abs(v);
+    if (fast < 0.05) {
+      animateTo(Math.round(pos));
+      return;
+    }
+    // Fast flicks reach further (wide ranges stay usable); ramped so a slightly faster swipe
+    // never suddenly doubles the distance.
+    v *= 1 + (flickGain - 1) * smoothstep(0.35, 0.9, fast);
+    v *= 1 + 0.25 * smoothstep(0.9, 1.5, fast);
+    const to = clampIndex(Math.round(pos + (v * FLING_TAU) / ITEM_H));
+    animateTo(to, Math.abs(v) / ITEM_H);
+  }
+
+  const findTouch = (list, id) => {
+    for (let i = 0; i < list.length; i += 1) if (list[i].identifier === id) return list[i];
+    return null;
+  };
+
+  function onTouchStart(e) {
+    if (e.cancelable) e.preventDefault();
+    if (drag && drag.touch && !findTouch(e.touches, drag.id)) drag = null; // lost touchend
+    if (drag) return; // extra finger: keep following the first one
+    const t = e.changedTouches[0];
+    if (!t) return;
+    beginDrag(t.identifier, t.clientY, eventTime(e));
+    drag.touch = true;
+  }
+
+  function onTouchMove(e) {
+    if (e.cancelable) e.preventDefault();
+    if (!drag || !drag.touch) return;
+    const t = findTouch(e.changedTouches, drag.id);
+    if (t) moveDrag(t.clientY, eventTime(e));
+  }
+
+  function onTouchEnd(e) {
+    if (!drag || !drag.touch) return;
+    const t = findTouch(e.changedTouches, drag.id);
+    if (!t) return;
+    if (e.cancelable && e.type === 'touchend') e.preventDefault();
+    endDrag(t.clientY, eventTime(e), e.type === 'touchcancel');
+  }
+
+  const pointerIsTouch = (e) => useTouch && e.pointerType === 'touch';
+
+  function onPointerDown(e) {
+    if (pointerIsTouch(e) || drag) return;
+    if (e.button != null && e.button !== 0) return;
+    beginDrag(e.pointerId, e.clientY, eventTime(e));
+    try { win.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     e.preventDefault();
   }
 
-  function onUp(e) {
-    if (!dragging || (pointerId != null && e.pointerId !== pointerId)) return;
-    dragging = false;
-    pointerId = null;
-    if (Math.abs(e.clientY - downY) < 6) {
-      const item = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.drum-item');
-      if (item && list.contains(item) && item.dataset.i != null) {
-        snapTo(Number(item.dataset.i), true);
-        return;
-      }
-    }
-    coast();
+  function onPointerMove(e) {
+    if (!drag || drag.touch || e.pointerId !== drag.id) return;
+    moveDrag(e.clientY, eventTime(e));
+    e.preventDefault();
+  }
+
+  function onPointerUp(e) {
+    if (!drag || drag.touch || e.pointerId !== drag.id) return;
+    endDrag(e.type === 'pointerup' ? e.clientY : null, eventTime(e), e.type !== 'pointerup');
   }
 
   function onWheel(e) {
     e.preventDefault();
-    cancelFrames();
+    if (drag) return;
     const dir = e.deltaY > 0 ? 1 : -1;
     const boost = Math.abs(e.deltaY) > 40 ? 3 : 1;
-    const next = Math.max(0, Math.min(values.length - 1, indexFromOffset(offset) + dir * boost));
-    snapTo(next, true);
+    const from = anim ? anim.to : Math.round(pos);
+    animateTo(from + dir * boost);
   }
 
-  win.addEventListener('pointerdown', onDown);
-  win.addEventListener('pointermove', onMove);
-  win.addEventListener('pointerup', onUp);
-  win.addEventListener('pointercancel', onUp);
-  win.addEventListener('wheel', onWheel, { passive: false });
+  function onKey(e) {
+    if (drag) return;
+    const jump = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key];
+    const from = anim ? anim.to : Math.round(pos);
+    if (jump) animateTo(from + jump);
+    else if (e.key === 'Home') animateTo(0);
+    else if (e.key === 'End') animateTo(last);
+    else return;
+    e.preventDefault();
+  }
 
-  offset = -index * ITEM_H;
-  paint();
-  silent = true;
-  emit();
-  silent = false;
+  const listeners = [
+    ['touchstart', onTouchStart, { passive: false }],
+    ['touchmove', onTouchMove, { passive: false }],
+    ['touchend', onTouchEnd, { passive: false }],
+    ['touchcancel', onTouchEnd, { passive: false }],
+    ['pointerdown', onPointerDown, false],
+    ['pointermove', onPointerMove, false],
+    ['pointerup', onPointerUp, false],
+    ['pointercancel', onPointerUp, false],
+    ['lostpointercapture', onPointerUp, false],
+    ['wheel', onWheel, { passive: false }],
+    ['keydown', onKey, false],
+  ];
+  listeners.forEach(([type, fn, o]) => win.addEventListener(type, fn, o));
+
+  render();
+
+  function settledIndex() {
+    if (anim) return anim.to;
+    return clampIndex(Math.round(pos));
+  }
 
   return {
     getValue() {
-      return values[indexFromOffset(offset)];
+      return values[settledIndex()];
     },
     setValue(v, { animate = false, quiet = false } = {}) {
-      if (quiet) {
-        cancelFrames();
-        silent = true;
-        snapTo(nearestIndex(v), false);
-        silent = false;
+      drag = null;
+      const i = nearestIndex(v);
+      if (animate && !quiet) {
+        animateTo(i);
         return;
       }
-      snapTo(nearestIndex(v), animate);
+      stopMotion();
+      pos = i;
+      render();
+      commit(quiet);
     },
     destroy() {
-      cancelFrames();
-      win.removeEventListener('pointerdown', onDown);
-      win.removeEventListener('pointermove', onMove);
-      win.removeEventListener('pointerup', onUp);
-      win.removeEventListener('pointercancel', onUp);
-      win.removeEventListener('wheel', onWheel);
+      stopMotion();
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      drag = null;
+      listeners.forEach(([type, fn, o]) => win.removeEventListener(type, fn, o));
       root.innerHTML = '';
-      root.classList.remove('drum-picker');
+      root.classList.remove('drum-picker', 'drum-picker--text');
     },
   };
+}
+
+function smoothstep(a, b, x) {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
 }
 
 function escapeHtml(s) {
@@ -331,8 +438,4 @@ function escapeHtml(s) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function escapeAttr(s) {
-  return escapeHtml(s);
 }

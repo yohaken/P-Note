@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=387';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=388';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,19 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=387';
+} from './muscle-tree.js?v=388';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=387';
+} from './logbook.js?v=388';
 import {
   MEASURE_FIELDS,
   validMt,
   bodyMeasureInfo,
   formatMeasureAt,
   carryStampForField,
-} from './measure-time.js?v=387';
+} from './measure-time.js?v=388';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -40,13 +40,13 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=387';
+} from './body-stats.js?v=388';
 import {
   formatCompactNumber,
   formatCompactSigned,
   formatFullNumber,
   formatTitleNumber,
-} from './format-num.js?v=387';
+} from './format-num.js?v=388';
 
 export { parseMealCell };
 export { formatCompactNumber, formatCompactSigned, formatFullNumber, formatTitleNumber };

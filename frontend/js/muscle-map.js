@@ -3,9 +3,9 @@
  * (primary/secondary muscles), per-region recovery defaults and readiness math.
  * Pure data + string rendering; no DOM and no imports from muscle-tree.js.
  */
-import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=387';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=387';
-import { bodyMeasureInfo } from './measure-time.js?v=387';
+import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=388';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=388';
+import { bodyMeasureInfo } from './measure-time.js?v=388';
 
 export const MUSCLE_GROUPS = [
   { id: 'chest', name: 'อก' },

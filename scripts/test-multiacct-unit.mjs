@@ -27,8 +27,8 @@ globalThis.localStorage = {
   clear() { for (const k of Object.keys(memStore)) delete memStore[k]; },
 };
 
-const { CONFIG } = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/config.js')).href}?v=387`);
-const scope = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/account-scope.js')).href}?v=387`);
+const { CONFIG } = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/config.js')).href}?v=388`);
+const scope = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/account-scope.js')).href}?v=388`);
 const {
   isGmailEmail,
   isGmailUser,

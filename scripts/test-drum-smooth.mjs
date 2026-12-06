@@ -2,6 +2,8 @@
  * Meal kcal / protein drum wheels — drag smoothness, values, save; photo add/view regression.
  * Fake remote + fake files API only (no Firestore / Storage / live PIN). Clock via
  * pin-page-clock (never page.clock). Touch drags go through CDP Input.dispatchTouchEvent.
+ * Build 388 wheel: touch events (not pointer) drive it; rows are transform-positioned layers.
+ * WebKit / iPhone flows: scripts/test-wheel-388.mjs · frame cost: scripts/wheel-perf-388.mjs.
  *
  *   node scripts/test-drum-smooth.mjs
  *   PNOTE_FRONTEND=/tmp/base/frontend PNOTE_PERF_ONLY=1 node scripts/test-drum-smooth.mjs
@@ -287,6 +289,18 @@ async function touchDrag(cdp, page, { x, y }, dy, { steps = 12, stepMs = 16, fli
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 }
 
+/** Quick drag, finger held still `holdMs`, then lift — must not fling (build 388 release velocity). */
+async function touchHoldDrag(cdp, page, { x, y }, dy, holdMs) {
+  const tp = (yy) => [{ x, y: yy, id: 1, radiusX: 4, radiusY: 4, force: 1 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp(y) });
+  for (let i = 1; i <= 4; i += 1) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp(y + (dy * i) / 4) });
+    await page.waitForTimeout(16);
+  }
+  await page.waitForTimeout(holdMs);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
 async function settle(page, ms = 700) {
   await page.waitForTimeout(ms);
 }
@@ -388,6 +402,14 @@ async function mealSuite(browser, { width, height, scheme }) {
     await settle(page);
     p = await readDrum(page, 'cq-drum-prot');
     assert(p.sel === '7', `${L}: protein drag back 2 rows → 7 (${p.sel})`);
+    await touchHoldDrag(cdp, page, await drumCenter(page, 'cq-drum-prot'), -120, 300);
+    await settle(page);
+    p = await readDrum(page, 'cq-drum-prot');
+    assert(p.sel === '10', `${L}: fast drag, hold 300ms, lift → no fling (7 + 3 → ${p.sel})`);
+    await touchDrag(cdp, page, await drumCenter(page, 'cq-drum-prot'), 120);
+    await settle(page);
+    p = await readDrum(page, 'cq-drum-prot');
+    assert(p.sel === '7', `${L}: back to 7 (${p.sel})`);
     const pc = await drumCenter(page, 'cq-drum-prot');
     await page.touchscreen.tap(pc.x, pc.y + 40);
     await settle(page, 600);
