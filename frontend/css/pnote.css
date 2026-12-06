@@ -10915,8 +10915,74 @@ body.chs-chart-overlay-open {
 
 .qa-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.4rem;
+}
+
+.qa-sign {
+  appearance: none;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 100%;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 0.15rem 0.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 60ms, transform 60ms;
+}
+
+.qa-sign:active {
+  transform: scale(0.98);
+  background: color-mix(in srgb, var(--text) 14%, var(--surface));
+}
+
+.qa-sign-p,
+.qa-sign-m {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 1rem;
+  font-weight: 800;
+  min-width: 1.35rem;
+  min-height: 1.1rem;
+  padding: 0.05rem 0.2rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.qa-sign .qa-sign-p {
+  color: var(--text);
+  opacity: 1;
+  background: color-mix(in srgb, var(--text) 12%, var(--surface));
+}
+
+.qa-pad--minus .qa-sign .qa-sign-p {
+  color: var(--text-muted);
+  opacity: 0.55;
+  background: transparent;
+}
+
+.qa-pad--minus .qa-sign .qa-sign-m {
+  color: #dc2626;
+  opacity: 1;
+  background: color-mix(in srgb, #dc2626 18%, var(--surface));
 }
 
 .qa-step {
@@ -10924,11 +10990,12 @@ body.chs-chart-overlay-open {
   box-sizing: border-box;
   border: 1px solid var(--border);
   border-radius: 10px;
-  min-width: 44px;
+  width: 100%;
+  min-width: 0;
   min-height: 52px;
-  padding: 0.25rem 0.2rem;
+  padding: 0.25rem 0.15rem;
   font: inherit;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--text);
   background: color-mix(in srgb, #16a34a 10%, var(--surface));
@@ -10937,6 +11004,7 @@ body.chs-chart-overlay-open {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
+  white-space: nowrap;
   transition: background 60ms, transform 60ms;
 }
 
@@ -10951,6 +11019,17 @@ body.chs-chart-overlay-open {
 
 #cq-pad-prot .qa-step:active {
   background: color-mix(in srgb, #2563eb 26%, var(--surface));
+}
+
+.qa-pad--minus .qa-step,
+#cq-pad-prot .qa-pad--minus .qa-step {
+  background: color-mix(in srgb, #dc2626 12%, var(--surface));
+  color: var(--text);
+}
+
+.qa-pad--minus .qa-step:active,
+#cq-pad-prot .qa-pad--minus .qa-step:active {
+  background: color-mix(in srgb, #dc2626 26%, var(--surface));
 }
 
 /* Dual drum pickers for meal kcal / protein */

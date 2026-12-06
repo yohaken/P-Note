@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=388';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=388';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=388';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=388';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=388';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=388';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=389';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=389';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=389';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=389';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=389';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=389';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -20,7 +20,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=388';
+} from './auth.js?v=389';
 import {
   addTag,
   addNotepad,
@@ -65,7 +65,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=388';
+} from './notes.js?v=389';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -153,14 +153,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=388';
+} from './calorie.js?v=389';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=388';
+} from './measure-time.js?v=389';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -239,7 +239,7 @@ import {
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=388';
+} from './muscle-tree.js?v=389';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -250,7 +250,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=388';
+} from './muscle-photos.js?v=389';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -272,15 +272,15 @@ import {
   renderBodyStatsHtml,
   exerciseImages,
   mapRegionsOf,
-} from './muscle-map.js?v=388';
-import { zoneInfo } from './muscle-zones.js?v=388';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=388';
-import { progressCue } from './muscle-progress.js?v=388';
-import { groupVolumes } from './muscle-volume.js?v=388';
-import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=388';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=388';
-import { mountDrumPicker } from './drum-picker.js?v=388';
-import { mountQuickAddPad } from './quick-add-pad.js?v=388';
+} from './muscle-map.js?v=389';
+import { zoneInfo } from './muscle-zones.js?v=389';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=389';
+import { progressCue } from './muscle-progress.js?v=389';
+import { groupVolumes } from './muscle-volume.js?v=389';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=389';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=389';
+import { mountDrumPicker } from './drum-picker.js?v=389';
+import { mountQuickAddPad } from './quick-add-pad.js?v=389';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -321,14 +321,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=388';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=388';
+} from './schedule.js?v=389';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=389';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=388';
+} from './app-icons.js?v=389';
 import {
   allIcons,
   bestIconForLabel,
@@ -337,33 +337,33 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=388';
+} from './icons.js?v=389';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=388';
+} from './files.js?v=389';
 import {
   listAccounts,
   spaceForUser,
   store,
-} from './account-scope.js?v=388';
+} from './account-scope.js?v=389';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=388');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=389');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=388');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=389');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=388');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=389');
   return userContextModPromise;
 }
 
@@ -387,7 +387,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=388';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=389';
 import {
   fetchRemoteNotes,
   fetchLegacySpaceForMigration,
@@ -400,11 +400,11 @@ import {
   SHARED_SPACE_ID,
   ACTIVE_SPACE,
   __probeAnchorClock,
-} from './remote.js?v=388';
-import { normalizeNotesData } from './notes.js?v=388';
-import { SaveManager } from './sync.js?v=388';
-import { emptyDeletions } from './deletions.js?v=388';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=388';
+} from './remote.js?v=389';
+import { normalizeNotesData } from './notes.js?v=389';
+import { SaveManager } from './sync.js?v=389';
+import { emptyDeletions } from './deletions.js?v=389';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=389';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -416,7 +416,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=388';
+} from './pending-writes.js?v=389';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -429,11 +429,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=388';
+} from './logbook.js?v=389';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=388';
+} from './hormone-schedule.js?v=389';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -442,12 +442,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=388';
+} from './hormone-view.js?v=389';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=388';
+} from './body-stats.js?v=389';
 
 const state = {
   notesData: {

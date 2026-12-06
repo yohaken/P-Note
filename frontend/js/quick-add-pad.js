@@ -1,5 +1,5 @@
 /**
- * Button quick-add pad for meal kcal / protein (Build 387+).
+ * Button quick-add pad for meal kcal / protein (Build 387+; Build 389+: sign toggle).
  * Same controller interface as mountDrumPicker: getValue / setValue / destroy.
  * DOM is built once; taps never re-render the tree.
  */
@@ -27,6 +27,8 @@ export function mountQuickAddPad(root, opts) {
   const onChange = typeof opts.onChange === 'function' ? opts.onChange : null;
 
   let value = clamp(opts.value);
+  /** @type {1 | -1} */
+  let sign = 1;
   /** @type {number[]} */
   const history = [];
   let silent = false;
@@ -51,10 +53,13 @@ export function mountQuickAddPad(root, opts) {
         <button type="button" class="qa-fn" data-qa="undo" aria-label="ย้อน ${escapeAttr(label)}">ย้อน</button>
         <button type="button" class="qa-fn" data-qa="clear" aria-label="ล้าง ${escapeAttr(label)}">ล้าง</button>
       </div>
-      <div class="qa-steps">${stepBtns}</div>
+      <div class="qa-steps"><button type="button" class="qa-sign" data-qa="sign" aria-pressed="false" aria-label="สลับบวก/ลบ ${escapeAttr(label)}"><span class="qa-sign-p">+</span><span class="qa-sign-m">−</span></button>${stepBtns}</div>
     </div>
   `;
 
+  const padEl = root.querySelector('.qa-pad');
+  const signBtn = root.querySelector('[data-qa="sign"]');
+  const stepEls = [...root.querySelectorAll('.qa-step')];
   const input = root.querySelector('.qa-total-input');
   const undoBtn = root.querySelector('[data-qa="undo"]');
   const clearBtn = root.querySelector('[data-qa="clear"]');
@@ -66,6 +71,16 @@ export function mountQuickAddPad(root, opts) {
     const clearOff = value === 0;
     if (undoBtn.disabled !== undoOff) undoBtn.disabled = undoOff;
     if (clearBtn.disabled !== clearOff) clearBtn.disabled = clearOff;
+  }
+
+  function syncSignUi() {
+    const minus = sign < 0;
+    padEl.classList.toggle('qa-pad--minus', minus);
+    signBtn.setAttribute('aria-pressed', minus ? 'true' : 'false');
+    const prefix = minus ? '−' : '+';
+    for (const el of stepEls) {
+      el.textContent = `${prefix}${el.dataset.step}`;
+    }
   }
 
   function writeInput() {
@@ -88,7 +103,8 @@ export function mountQuickAddPad(root, opts) {
       const n = Math.round(Number(stepEl.dataset.step));
       if (!(n > 0)) return;
       const prev = value;
-      const next = Math.min(max, value + n);
+      const next = sign < 0 ? Math.max(0, value - n) : Math.min(max, value + n);
+      if (sign < 0 && next === value) return;
       pushHistory(prev);
       value = next;
       writeInput();
@@ -99,6 +115,11 @@ export function mountQuickAddPad(root, opts) {
     const qa = e.target?.closest?.('[data-qa]');
     if (!qa || !root.contains(qa)) return;
     const action = qa.dataset.qa;
+    if (action === 'sign') {
+      sign = sign < 0 ? 1 : -1;
+      syncSignUi();
+      return;
+    }
     if (action === 'undo') {
       if (!history.length) return;
       value = clamp(history.pop());
