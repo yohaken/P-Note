@@ -10743,6 +10743,216 @@ body.chs-chart-overlay-open {
   color: var(--cal-tone-burn-ink, #1f6b3a);
 }
 
+/* Meal entry mode: buttons vs slider (Build 387+) */
+.cq-entry-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  height: 44px;
+  margin: 0.15rem 0 0.45rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 88%, var(--bg));
+}
+
+.cq-entry-mode[hidden],
+.cq-pads[hidden] {
+  display: none !important;
+}
+
+.cq-entry-mode-btn {
+  appearance: none;
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  min-height: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.5rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 60ms, transform 60ms;
+}
+
+.cq-entry-mode-btn.is-active {
+  color: #fff;
+  background: #16a34a;
+  font-weight: 800;
+}
+
+.cq-entry-mode-btn:active {
+  transform: scale(0.98);
+  background: color-mix(in srgb, #16a34a 22%, var(--surface));
+}
+
+.cq-entry-mode-btn.is-active:active {
+  background: color-mix(in srgb, #16a34a 82%, #000);
+}
+
+.cq-pads {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.05rem 0 0.2rem;
+  min-width: 0;
+}
+
+.qa-pad {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  background: color-mix(in srgb, var(--surface) 90%, var(--bg));
+  contain: layout paint;
+  min-width: 0;
+}
+
+.qa-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  min-width: 0;
+}
+
+.qa-label {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.qa-total {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.qa-total-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding: 0.15rem 0.2rem;
+  outline: none;
+  border-radius: 8px;
+}
+
+.qa-total-input:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, #16a34a 28%, transparent);
+}
+
+#cq-pad-prot .qa-total-input:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, #2563eb 28%, transparent);
+}
+
+.qa-unit {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.qa-fn {
+  appearance: none;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 60ms, transform 60ms;
+}
+
+.qa-fn[data-qa] {
+  width: 52px;
+  min-width: 52px;
+}
+
+.qa-fn:active {
+  transform: scale(0.98);
+  background: color-mix(in srgb, var(--text) 14%, var(--surface));
+}
+
+.qa-fn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.qa-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.qa-step {
+  appearance: none;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 0.25rem 0.2rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+  background: color-mix(in srgb, #16a34a 10%, var(--surface));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 60ms, transform 60ms;
+}
+
+#cq-pad-prot .qa-step {
+  background: color-mix(in srgb, #2563eb 10%, var(--surface));
+}
+
+.qa-step:active {
+  transform: scale(0.98);
+  background: color-mix(in srgb, #16a34a 26%, var(--surface));
+}
+
+#cq-pad-prot .qa-step:active {
+  background: color-mix(in srgb, #2563eb 26%, var(--surface));
+}
+
 /* Dual drum pickers for meal kcal / protein */
 .cq-drums {
   display: grid;
@@ -11244,9 +11454,17 @@ body.chs-chart-overlay-open {
   background: color-mix(in srgb, var(--accent) 16%, #fff);
 }
 
+body:not(.light) .cq-freq-chip {
+  background: var(--surface);
+}
+
+body:not(.light) .cq-freq-chip:active {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
 .calorie-quick-hint {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   line-height: 1.3;
 }

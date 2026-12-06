@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=386';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=387';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,19 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=386';
+} from './muscle-tree.js?v=387';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=386';
+} from './logbook.js?v=387';
 import {
   MEASURE_FIELDS,
   validMt,
   bodyMeasureInfo,
   formatMeasureAt,
   carryStampForField,
-} from './measure-time.js?v=386';
+} from './measure-time.js?v=387';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -40,13 +40,13 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=386';
+} from './body-stats.js?v=387';
 import {
   formatCompactNumber,
   formatCompactSigned,
   formatFullNumber,
   formatTitleNumber,
-} from './format-num.js?v=386';
+} from './format-num.js?v=387';
 
 export { parseMealCell };
 export { formatCompactNumber, formatCompactSigned, formatFullNumber, formatTitleNumber };
@@ -118,7 +118,7 @@ export function parseQuickMeal(text) {
   if (!m) return null;
   const cal = Number(m[2]);
   const prot = Number(m[3]);
-  if (!Number.isInteger(cal) || !Number.isInteger(prot) || cal <= 0 || prot < 0) return null;
+  if (!Number.isInteger(cal) || !Number.isInteger(prot) || cal < 0 || prot < 0 || !(cal > 0 || prot > 0)) return null;
   const label = String(m[1] || '').trim().slice(0, 80);
   return { cal, prot, label };
 }
@@ -983,7 +983,7 @@ export function listMealHistoryFrequent(calorie, limit = FREQ_TOP) {
     const meals = Array.isArray(day?.meals) ? day.meals : [];
     meals.forEach((cell) => {
       const m = parseMealCell(cell);
-      if (m.empty || !(m.cal > 0)) return;
+      if (m.empty || !(m.cal > 0 || m.prot > 0)) return;
       const text = formatMealCell(m.cal, m.prot);
       if (!text) return;
       const prev = counts.get(text);

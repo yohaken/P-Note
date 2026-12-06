@@ -153,6 +153,7 @@ async function installHook(context, localData) {
       localStorage.setItem('pnote_mode', 'calorie');
       localStorage.setItem('pnote_muscle_collapsed', JSON.stringify(defaults.collapsed));
       localStorage.setItem('pnote_mphoto_index', JSON.stringify(defaults.photos));
+      localStorage.setItem('pnote-entry-mode', 'slider');
     } catch { /* */ }
   }, {
     localData, build: BUILD, photos: PHOTO_INDEX, collapsed: FOLDABLE_GROUP_IDS, fakePng: FAKE_PNG_DATA_URL, user: FAKE_OWNER,

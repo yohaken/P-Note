@@ -1,4 +1,4 @@
-import { store } from './account-scope.js?v=386';
+import { store } from './account-scope.js?v=387';
 /** Selectable PWA / in-app brand icons (10 options). */
 
 export const DEFAULT_APP_ICON_ID = 'leaf';

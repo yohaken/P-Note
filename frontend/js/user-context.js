@@ -2,8 +2,8 @@
  * User context memory for AI note drafting.
  * Learns roughly from existing notes/tags and stores a compact .md profile.
  */
-import { NOTE_STATUS, notePriority, NOTE_PRIORITY } from './notes.js?v=386';
-import { store } from './account-scope.js?v=386';
+import { NOTE_STATUS, notePriority, NOTE_PRIORITY } from './notes.js?v=387';
+import { store } from './account-scope.js?v=387';
 
 /** Keep in sync with STORAGE_KEYS.USER_CONTEXT_MD in config.js */
 const CONTEXT_KEY = 'pnote_user_context_md';

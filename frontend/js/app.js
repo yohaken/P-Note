@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=386';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=386';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=386';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=386';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=386';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=386';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=387';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=387';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=387';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=387';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=387';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=387';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -20,7 +20,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=386';
+} from './auth.js?v=387';
 import {
   addTag,
   addNotepad,
@@ -65,7 +65,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=386';
+} from './notes.js?v=387';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -153,14 +153,14 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=386';
+} from './calorie.js?v=387';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=386';
+} from './measure-time.js?v=387';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -239,7 +239,7 @@ import {
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=386';
+} from './muscle-tree.js?v=387';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -250,7 +250,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=386';
+} from './muscle-photos.js?v=387';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -272,14 +272,15 @@ import {
   renderBodyStatsHtml,
   exerciseImages,
   mapRegionsOf,
-} from './muscle-map.js?v=386';
-import { zoneInfo } from './muscle-zones.js?v=386';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=386';
-import { progressCue } from './muscle-progress.js?v=386';
-import { groupVolumes } from './muscle-volume.js?v=386';
-import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=386';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=386';
-import { mountDrumPicker } from './drum-picker.js?v=386';
+} from './muscle-map.js?v=387';
+import { zoneInfo } from './muscle-zones.js?v=387';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=387';
+import { progressCue } from './muscle-progress.js?v=387';
+import { groupVolumes } from './muscle-volume.js?v=387';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=387';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=387';
+import { mountDrumPicker } from './drum-picker.js?v=387';
+import { mountQuickAddPad } from './quick-add-pad.js?v=387';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -320,14 +321,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=386';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=386';
+} from './schedule.js?v=387';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=387';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=386';
+} from './app-icons.js?v=387';
 import {
   allIcons,
   bestIconForLabel,
@@ -336,33 +337,33 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=386';
+} from './icons.js?v=387';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=386';
+} from './files.js?v=387';
 import {
   listAccounts,
   spaceForUser,
   store,
-} from './account-scope.js?v=386';
+} from './account-scope.js?v=387';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=386');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=387');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=386');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=387');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=386');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=387');
   return userContextModPromise;
 }
 
@@ -386,7 +387,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=386';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=387';
 import {
   fetchRemoteNotes,
   fetchLegacySpaceForMigration,
@@ -399,11 +400,11 @@ import {
   SHARED_SPACE_ID,
   ACTIVE_SPACE,
   __probeAnchorClock,
-} from './remote.js?v=386';
-import { normalizeNotesData } from './notes.js?v=386';
-import { SaveManager } from './sync.js?v=386';
-import { emptyDeletions } from './deletions.js?v=386';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=386';
+} from './remote.js?v=387';
+import { normalizeNotesData } from './notes.js?v=387';
+import { SaveManager } from './sync.js?v=387';
+import { emptyDeletions } from './deletions.js?v=387';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=387';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -415,7 +416,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=386';
+} from './pending-writes.js?v=387';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -428,11 +429,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=386';
+} from './logbook.js?v=387';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=386';
+} from './hormone-schedule.js?v=387';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -441,12 +442,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=386';
+} from './hormone-view.js?v=387';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=386';
+} from './body-stats.js?v=387';
 
 const state = {
   notesData: {
@@ -961,6 +962,10 @@ const els = {
   cqMealLabelRow: document.getElementById('cq-meal-label-row'),
   cqMealPinLabel: document.getElementById('cq-meal-pin-label'),
   calorieMealDrums: document.getElementById('calorie-meal-drums'),
+  cqEntryMode: document.getElementById('cq-entry-mode'),
+  calorieMealPads: document.getElementById('calorie-meal-pads'),
+  cqPadKcal: document.getElementById('cq-pad-kcal'),
+  cqPadProt: document.getElementById('cq-pad-prot'),
   cqDrumKcal: document.getElementById('cq-drum-kcal'),
   cqDrumProt: document.getElementById('cq-drum-prot'),
   cqDrumReadout: document.getElementById('cq-drum-readout'),
@@ -4738,7 +4743,7 @@ function unfoldMuscleGroup(id) {
 const muscleManageOpen = new Set();
 /** Live drag in the manage list (row, pointer, drop target) — null when idle. */
 let muscleDrag = null;
-/** Meal drum pickers (kcal / protein) — mounted while meal sheet is open. */
+/** Meal drum / pad controllers (kcal / protein) — mounted while meal sheet is open. */
 let mealDrumKcal = null;
 let mealDrumProt = null;
 /** After กดเคลียร์ in meal edit — next save deletes the meal slot. */
@@ -4748,6 +4753,43 @@ const unlockedPastDayIds = new Set();
 
 const MEAL_DRUM_KCAL_DEFAULT = 0;
 const MEAL_DRUM_PROT_DEFAULT = 0;
+const MEAL_ENTRY_MODE_KEY = 'pnote-entry-mode';
+
+function getMealEntryMode() {
+  try {
+    return store.getItem(MEAL_ENTRY_MODE_KEY) === 'slider' ? 'slider' : 'buttons';
+  } catch {
+    return 'buttons';
+  }
+}
+
+function setMealEntryMode(mode) {
+  try {
+    store.setItem(MEAL_ENTRY_MODE_KEY, mode === 'slider' ? 'slider' : 'buttons');
+  } catch { /* ignore */ }
+}
+
+function mealEntryCopy() {
+  const buttons = getMealEntryMode() === 'buttons';
+  return {
+    needValue: buttons ? 'ใส่แคลหรือโปรตีนก่อน' : 'เลื่อนลูกกลิ้งแคล/โปรตีนก่อน',
+    needCal: buttons ? 'ใส่แคลหรือโปรตีนก่อน' : 'เลื่อนลูกกลิ้งแคลก่อน',
+    addHint: buttons
+      ? 'แตะ + เพื่อบวก · แตะตัวเลขเพื่อพิมพ์ · หลายอย่างกด + ใส่รวม'
+      : 'เลื่อนลูกกลิ้งแคล (ทีละ 10) และโปรตีน (ทีละ 1) · กินหลายอย่างกด + ใส่รวมเป็น 1 มื้อ',
+    editHint: buttons
+      ? 'แตะปุ่ม + เพื่อแก้ · กดลบเพื่อลบมื้อนี้'
+      : 'เลื่อนลูกกลิ้งเพื่อแก้ · กดลบเพื่อลบมื้อนี้',
+    editEmptyHint: buttons
+      ? 'แตะปุ่ม + เพื่อบวกแคล/โปรตีน · ปักหมุดพักไว้รอรวมได้'
+      : 'เลื่อนลูกกลิ้งแคล/โปรตีน · ปักหมุดพักไว้รอรวมได้',
+    barDirty: buttons ? 'ค่าที่ใส่จะรวมด้วยตอนบันทึก' : 'ค่าบนลูกกลิ้งจะรวมด้วยตอนบันทึก',
+    barClean: buttons ? 'ใส่อย่างต่อไป หรือกดบันทึก' : 'หมุนเพิ่มอย่างต่อไป หรือกดบันทึก',
+    batchHintAdd: (n) => (buttons
+      ? `พักไว้ ${n} อย่าง · ใส่อย่างต่อไปแล้วกด + หรือกดบันทึกรวมเป็น 1 มื้อ`
+      : `พักไว้ ${n} อย่าง · หมุนอย่างต่อไปแล้วกด + หรือกดบันทึกรวมเป็น 1 มื้อ`),
+  };
+}
 
 function syncMealDrumReadout() {
   if (!els.cqDrumReadoutVal) return;
@@ -4779,50 +4821,78 @@ function destroyMealDrums() {
   mealDrumProt = null;
 }
 
+function mealPadOnChange() {
+  mealDrumCleared = false;
+  if (els.calorieMealDrums) delete els.calorieMealDrums.dataset.cleared;
+  markMealDrumDirty();
+  syncMealDrumReadout();
+}
+
 function ensureMealDrums(cal = MEAL_DRUM_KCAL_DEFAULT, prot = MEAL_DRUM_PROT_DEFAULT) {
-  if (!els.cqDrumKcal || !els.cqDrumProt) return;
   destroyMealDrums();
-  // Snap kcal to nearest step of 10 within 0–1000 (0 is a valid idle state).
   let rawCal = Math.round(Number(cal));
   if (!Number.isFinite(rawCal) || rawCal < 0) rawCal = 0;
-  const c = Math.max(0, Math.min(1000, Math.round(rawCal / 10) * 10));
   let rawProt = Math.round(Number(prot));
   if (!Number.isFinite(rawProt) || rawProt < 0) rawProt = 0;
-  const p = Math.max(0, Math.min(500, rawProt));
-  mealDrumExactCal = rawCal !== c ? rawCal : null;
-  mealDrumExactProt = rawProt !== p ? rawProt : null;
 
-  mealDrumKcal = mountDrumPicker(els.cqDrumKcal, {
-    min: 0,
-    max: 1000,
-    step: 10,
-    value: c,
-    ariaLabel: 'แคลอรี่',
-    flickGain: 2.2,
-    onChange: (v) => {
-      if (v !== c) mealDrumExactCal = null;
-      mealDrumCleared = false;
-      if (els.calorieMealDrums) delete els.calorieMealDrums.dataset.cleared;
-      markMealDrumDirty();
-      syncMealDrumReadout();
-    },
-  });
-  mealDrumProt = mountDrumPicker(els.cqDrumProt, {
-    min: 0,
-    max: 500,
-    step: 1,
-    value: p,
-    unit: 'ก',
-    ariaLabel: 'โปรตีนกรัม',
-    flickGain: 1.85,
-    onChange: (v) => {
-      if (v !== p) mealDrumExactProt = null;
-      mealDrumCleared = false;
-      if (els.calorieMealDrums) delete els.calorieMealDrums.dataset.cleared;
-      markMealDrumDirty();
-      syncMealDrumReadout();
-    },
-  });
+  if (getMealEntryMode() === 'buttons') {
+    if (!els.cqPadKcal || !els.cqPadProt) return;
+    const c = Math.max(0, Math.min(5000, rawCal));
+    const p = Math.max(0, Math.min(500, rawProt));
+    mealDrumExactCal = null;
+    mealDrumExactProt = null;
+    mealDrumKcal = mountQuickAddPad(els.cqPadKcal, {
+      value: c,
+      max: 5000,
+      steps: [1, 10, 50, 100],
+      unit: 'kcal',
+      label: 'แคลอรี่',
+      ariaLabel: 'แคลอรี่',
+      onChange: mealPadOnChange,
+    });
+    mealDrumProt = mountQuickAddPad(els.cqPadProt, {
+      value: p,
+      max: 500,
+      steps: [1, 5, 10, 20],
+      unit: 'ก',
+      label: 'โปรตีน',
+      ariaLabel: 'โปรตีนกรัม',
+      onChange: mealPadOnChange,
+    });
+  } else {
+    if (!els.cqDrumKcal || !els.cqDrumProt) return;
+    // Snap kcal to nearest step of 10 within 0–1000 (0 is a valid idle state).
+    const c = Math.max(0, Math.min(1000, Math.round(rawCal / 10) * 10));
+    const p = Math.max(0, Math.min(500, rawProt));
+    mealDrumExactCal = rawCal !== c ? rawCal : null;
+    mealDrumExactProt = rawProt !== p ? rawProt : null;
+
+    mealDrumKcal = mountDrumPicker(els.cqDrumKcal, {
+      min: 0,
+      max: 1000,
+      step: 10,
+      value: c,
+      ariaLabel: 'แคลอรี่',
+      flickGain: 2.2,
+      onChange: (v) => {
+        if (v !== c) mealDrumExactCal = null;
+        mealPadOnChange();
+      },
+    });
+    mealDrumProt = mountDrumPicker(els.cqDrumProt, {
+      min: 0,
+      max: 500,
+      step: 1,
+      value: p,
+      unit: 'ก',
+      ariaLabel: 'โปรตีนกรัม',
+      flickGain: 1.85,
+      onChange: (v) => {
+        if (v !== p) mealDrumExactProt = null;
+        mealPadOnChange();
+      },
+    });
+  }
   mealDrumCleared = false;
   if (els.calorieMealDrums) delete els.calorieMealDrums.dataset.cleared;
   resetMealDrumBaseline();
@@ -4854,7 +4924,7 @@ function loadMealBatch() {
         prot: Math.max(0, Math.round(Number(x?.prot) || 0)),
         label: String(x?.label || '').trim().slice(0, MEAL_LABEL_MAX),
       }))
-      .filter((x) => x.cal > 0)
+      .filter((x) => x.cal > 0 || x.prot > 0)
       .slice(0, MEAL_BATCH_MAX);
   } catch {
     return [];
@@ -4893,7 +4963,7 @@ function currentMealPick() {
   if (!mealDrumKcal) return null;
   const cal = Math.round(mealDrumCal());
   const prot = Math.max(0, Math.round(mealDrumProtG()));
-  if (!(cal > 0)) return null;
+  if (!(cal > 0 || prot > 0)) return null;
   return { cal, prot, label: String(els.calorieQuickLabel?.value || '').trim().slice(0, MEAL_LABEL_MAX) };
 }
 
@@ -4907,9 +4977,9 @@ function mealDrumIsDirty() {
   return mealPickKey(currentMealPick()) !== mealDrumBaseline;
 }
 
-/** Foods that the next save turns into one meal (parked ± dirty positive drum pick). */
+/** Foods that the next save turns into one meal (parked ± dirty positive pad/drum pick). */
 function mealBatchItemsToSave() {
-  const pick = currentMealPick(); // null unless cal > 0
+  const pick = currentMealPick(); // null unless cal > 0 || prot > 0
   const includePick = mealDrumIsDirty() && pick;
   if (!mealBatch.length) return includePick ? [pick] : [];
   return includePick ? [...mealBatch, pick] : [...mealBatch];
@@ -4933,7 +5003,7 @@ function addMealToBatch() {
   if (!mealBatchActive()) return;
   const pick = currentMealPick();
   if (!pick) {
-    setStatus('เลื่อนลูกกลิ้งแคลก่อน', { forceToast: true, ms: 1600 });
+    setStatus(mealEntryCopy().needCal, { forceToast: true, ms: 1600 });
     return;
   }
   if (mealBatch.length >= MEAL_BATCH_MAX) {
@@ -5014,18 +5084,19 @@ function syncMealBatchChrome() {
   const editing = Boolean(calorieQuickEdit);
   const items = mealBatchItemsToSave();
   const dirty = mealDrumIsDirty();
+  const copy = mealEntryCopy();
   if (els.cqMealBarText) {
     els.cqMealBarText.textContent = mealBatch.length
-      ? (dirty ? 'ค่าบนลูกกลิ้งจะรวมด้วยตอนบันทึก' : 'หมุนเพิ่มอย่างต่อไป หรือกดบันทึก')
+      ? (dirty ? copy.barDirty : copy.barClean)
       : 'กินหลายอย่างใน 1 มื้อ? กด + พักไว้ก่อน';
   }
   if (els.calorieQuickHint) {
     if (mealBatch.length) {
       els.calorieQuickHint.textContent = editing
         ? `พักไว้ ${mealBatch.length} อย่าง · บันทึกจะแทนที่มื้อนี้ด้วยผลรวม`
-        : `พักไว้ ${mealBatch.length} อย่าง · หมุนอย่างต่อไปแล้วกด + หรือกดบันทึกรวมเป็น 1 มื้อ`;
+        : copy.batchHintAdd(mealBatch.length);
     } else if (!editing) {
-      els.calorieQuickHint.textContent = 'เลื่อนลูกกลิ้งแคล (ทีละ 10) และโปรตีน (ทีละ 1) · กินหลายอย่างกด + ใส่รวมเป็น 1 มื้อ';
+      els.calorieQuickHint.textContent = copy.addHint;
     }
     // editing + empty pending: keep the hint set by openCalorieCellEditor
   }
@@ -5033,7 +5104,7 @@ function syncMealBatchChrome() {
     els.calorieQuickOk.textContent = mealBatch.length
       ? `บันทึกรวม ${items.length} อย่าง`
       : (editing ? 'บันทึก' : 'เพิ่ม');
-    // Add mode: nothing to save until parked foods or a positive dirty drum pick.
+    // Add mode: nothing to save until parked foods or a positive dirty pad/drum pick.
     els.calorieQuickOk.disabled = !editing && items.length === 0;
   }
   const headStrong = els.cqMealList?.querySelector?.('.cq-ex-head strong');
@@ -5046,7 +5117,18 @@ function syncMealBatchChrome() {
 function setMealQuickChrome(visible) {
   const sheet = els.calorieQuickOverlay?.querySelector?.('.calorie-quick-sheet');
   sheet?.classList.toggle('is-meal-drums', Boolean(visible));
-  if (els.calorieMealDrums) els.calorieMealDrums.hidden = !visible;
+  const mode = getMealEntryMode();
+  const slider = mode === 'slider';
+  if (els.cqEntryMode) {
+    els.cqEntryMode.hidden = !visible;
+    els.cqEntryMode.querySelectorAll('[data-entry-mode]').forEach((btn) => {
+      const on = btn.dataset.entryMode === mode;
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.classList.toggle('is-active', on);
+    });
+  }
+  if (els.calorieMealDrums) els.calorieMealDrums.hidden = !(visible && slider);
+  if (els.calorieMealPads) els.calorieMealPads.hidden = !(visible && !slider);
   if (els.cqDrumReadout) els.cqDrumReadout.hidden = !visible;
   if (els.cqMealLabelRow) els.cqMealLabelRow.hidden = !visible;
   else if (els.calorieQuickLabel) els.calorieQuickLabel.hidden = !visible;
@@ -5056,6 +5138,31 @@ function setMealQuickChrome(visible) {
     els.calorieQuickPins.innerHTML = '';
   }
   if (visible) syncMealPinButton();
+}
+
+function switchMealEntryMode(nextMode) {
+  const next = nextMode === 'slider' ? 'slider' : 'buttons';
+  if (next === getMealEntryMode()) return;
+  setMealEntryMode(next);
+  const baseline = mealDrumBaseline;
+  const cleared = mealDrumCleared;
+  const cal = mealDrumCal();
+  const prot = mealDrumProtG();
+  ensureMealDrums(cal, prot);
+  mealDrumBaseline = baseline;
+  mealDrumCleared = cleared;
+  if (cleared && els.calorieMealDrums) els.calorieMealDrums.dataset.cleared = '1';
+  setMealQuickChrome(true);
+  syncMealDrumReadout();
+  syncMealBatchChrome();
+  if (els.calorieQuickHint && calorieQuickEdit && !mealBatch.length) {
+    const copy = mealEntryCopy();
+    const had = mealSlotHasValue(
+      findCalorieDay(ensureCaloriePayload(), calorieQuickEdit.dayId, calorieQuickEdit.date),
+      calorieQuickEdit.mealIndex,
+    );
+    els.calorieQuickHint.textContent = had ? copy.editHint : copy.editEmptyHint;
+  }
 }
 
 function applyMealTextToDrums(text) {
@@ -5121,7 +5228,7 @@ function toggleCurrentMealPin() {
   }
   const pick = currentMealPick();
   if (!pick) {
-    setStatus('เลื่อนลูกกลิ้งแคลก่อน', { forceToast: true, ms: 1600 });
+    setStatus(mealEntryCopy().needCal, { forceToast: true, ms: 1600 });
     return;
   }
   const { list, action } = upsertCalorieMealPin(getCalorieMealPins(), {
@@ -5780,7 +5887,7 @@ function mealDrumPayloadText() {
   if (!mealDrumKcal) return '';
   const cal = mealDrumCal();
   const prot = mealDrumProtG();
-  if (!(cal > 0)) return '';
+  if (!(cal > 0 || prot > 0)) return '';
   const label = String(els.calorieQuickLabel?.value || '').trim();
   const pair = `${cal},${prot > 0 ? prot : 0}`;
   return label ? `${label} ${pair}` : pair;
@@ -9757,9 +9864,8 @@ async function openCalorieCellEditor(opts) {
       els.calorieQuickTitle.textContent = value ? `แก้มื้อ ${mealIndex + 1}` : `มื้อ ${mealIndex + 1}`;
     }
     if (els.calorieQuickHint) {
-      els.calorieQuickHint.textContent = value
-        ? 'เลื่อนลูกกลิ้งเพื่อแก้ · กดลบเพื่อลบมื้อนี้'
-        : 'เลื่อนลูกกลิ้งแคล/โปรตีน · ปักหมุดพักไว้รอรวมได้';
+      const copy = mealEntryCopy();
+      els.calorieQuickHint.textContent = value ? copy.editHint : copy.editEmptyHint;
     }
     setMealQuickChrome(true);
     const cell = parseMealCell(value);
@@ -9969,7 +10075,7 @@ function submitCalorieQuick() {
         if (mealBatch.length) {
           const items = mealBatchItemsToSave();
           if (!items.length) {
-            setStatus('เลื่อนลูกกลิ้งแคล/โปรตีนก่อน', { forceToast: true });
+            setStatus(mealEntryCopy().needValue, { forceToast: true });
             return;
           }
           meals[idx] = mealBatchPair(items);
@@ -10015,7 +10121,7 @@ function submitCalorieQuick() {
   try {
     const items = mealBatchItemsToSave();
     if (!items.length) {
-      setStatus('เลื่อนลูกกลิ้งแคล/โปรตีนก่อน', { forceToast: true });
+      setStatus(mealEntryCopy().needValue, { forceToast: true });
       return;
     }
     const { sheet, slot } = appendQuickMeal(
@@ -16548,6 +16654,11 @@ async function init({ fromBoot = false } = {}) {
   els.calorieQuickBackdrop?.addEventListener('click', closeCalorieQuick);
   els.calorieQuickClear?.addEventListener('click', clearCalorieQuickInput);
   els.cqMealAdd?.addEventListener('click', addMealToBatch);
+  els.cqEntryMode?.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('[data-entry-mode]');
+    if (!btn || !els.cqEntryMode.contains(btn)) return;
+    switchMealEntryMode(btn.dataset.entryMode);
+  });
   els.cqMealPinLabel?.addEventListener('click', () => toggleCurrentMealPin());
   els.calorieQuickLabel?.addEventListener('input', () => {
     if (mealBatchActive()) markMealDrumDirty();
