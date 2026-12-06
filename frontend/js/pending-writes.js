@@ -2,7 +2,7 @@
  * Incremental pending-write queue for pre-hydrate / offline calorie edits.
  * Survives reload in localStorage; flushed by replaying ops on cloud base.
  */
-import { STORAGE_KEYS } from './config.js?v=389';
+import { STORAGE_KEYS } from './config.js?v=390';
 import {
   appendQuickMeal,
   appendQuickExercise,
@@ -23,7 +23,7 @@ import {
   normalizeExOrder,
   parseExAtEntry,
   expandStamp,
-} from './calorie.js?v=389';
+} from './calorie.js?v=390';
 import {
   normalizeMuscleTree,
   mergeMuscleTrees,
@@ -34,16 +34,16 @@ import {
   parseSetSpec,
   setMuscleTarget,
   isMuscleGroupId,
-} from './muscle-tree.js?v=389';
+} from './muscle-tree.js?v=390';
 import {
   normalizeExerciseFavs,
   normalizeExerciseMedia,
-} from './settings.js?v=389';
-import { nowIso, compareStamp } from './clock.js?v=389';
-import { isQuotaError } from './local.js?v=389';
-import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=389';
-import { MEASURE_FIELDS, bodyMeasureInfo } from './measure-time.js?v=389';
-import { store } from './account-scope.js?v=389';
+} from './settings.js?v=390';
+import { nowIso, compareStamp } from './clock.js?v=390';
+import { isQuotaError } from './local.js?v=390';
+import { applyLogbookPut, diffLogbookToPendingOps } from './logbook.js?v=390';
+import { MEASURE_FIELDS, bodyMeasureInfo } from './measure-time.js?v=390';
+import { store } from './account-scope.js?v=390';
 
 /** Note is handled via appendMeal labels unless it is the only change. */
 const SCALAR_KEYS = ['weight', 'waist', 'bodyFat', 'neck', 'base', 'addCal', 'water'];

@@ -1,13 +1,13 @@
-import { STORAGE_KEYS } from './config.js?v=389';
-import { compareStamp, nowIso } from './clock.js?v=389';
-import { DEFAULT_BAR_LAYOUT, normalizeLayout } from './bars.js?v=389';
+import { STORAGE_KEYS } from './config.js?v=390';
+import { compareStamp, nowIso } from './clock.js?v=390';
+import { DEFAULT_BAR_LAYOUT, normalizeLayout } from './bars.js?v=390';
 import {
   normalizeMonthPresets,
   normalizeRecurrenceFilter,
-} from './schedule-normalize.js?v=389';
-import { DEFAULT_PRIORITY_ICONS, normalizePriorityIcons } from './icons.js?v=389';
-import { DEFAULT_APP_ICON_ID, normalizeAppIconId } from './app-icons.js?v=389';
-import { store } from './account-scope.js?v=389';
+} from './schedule-normalize.js?v=390';
+import { DEFAULT_PRIORITY_ICONS, normalizePriorityIcons } from './icons.js?v=390';
+import { DEFAULT_APP_ICON_ID, normalizeAppIconId } from './app-icons.js?v=390';
+import { store } from './account-scope.js?v=390';
 
 export const DEFAULT_NOTIFY_PREFS = {
   enabled: false,

@@ -1,4 +1,4 @@
-import { STORAGE_KEYS } from './config.js?v=389';
+import { STORAGE_KEYS } from './config.js?v=390';
 
 const BUILD_META_RE = /meta\s+name=["']pnote-build["']\s+content=["'](\d+)["']/i;
 
@@ -97,6 +97,7 @@ export function startUpdateWatcher({ getLocalBuild, intervalMs = 20000 }) {
 
   const runCheck = async () => {
     if (document.hidden || checking || applying) return;
+    if (window.__pnoteInteraction && (window.__pnoteInteraction.busy() || window.__pnoteInteraction.wheelOpen())) return;
     checking = true;
     try {
       await checkForAppUpdate(getLocalBuild());

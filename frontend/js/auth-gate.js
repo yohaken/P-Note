@@ -1,10 +1,10 @@
-import { CONFIG } from './config.js?v=389';
+import { CONFIG } from './config.js?v=390';
 import {
   OWNER_UID,
   isGmailUser,
   spaceForUser,
   store,
-} from './account-scope.js?v=389';
+} from './account-scope.js?v=390';
 
 export { OWNER_UID };
 export const AUTH_PROVIDER_KEY = 'pnote_auth_provider';

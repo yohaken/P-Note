@@ -100,6 +100,7 @@
 
     var runCheck = async function () {
       if (document.hidden || checking || applying) return;
+      if (window.__pnoteInteraction && (window.__pnoteInteraction.busy() || window.__pnoteInteraction.wheelOpen())) return;
       checking = true;
       try {
         await checkForAppUpdate();

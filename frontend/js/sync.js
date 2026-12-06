@@ -1,5 +1,6 @@
-import { CONFIG } from './config.js?v=389';
-import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=389';
+import { CONFIG } from './config.js?v=390';
+import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=390';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=390';
 
 export class SaveManager {
   constructor() {
@@ -42,6 +43,10 @@ export class SaveManager {
     this.showTypingStatus();
     clearTimeout(this._debounceTimer);
     this._debounceTimer = setTimeout(() => {
+      if (isInteractionBusy()) {
+        runWhenIdle('autosave', () => this.saveNow(getNotesData));
+        return;
+      }
       this.saveNow(getNotesData);
     }, CONFIG.AUTOSAVE_DELAY_MS);
   }

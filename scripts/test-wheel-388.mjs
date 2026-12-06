@@ -121,12 +121,15 @@ function driverInit() {
   }
   async function settled(id, maxMs = 3500) {
     const win = winOf(id);
+    const list = win.querySelector('.drum-list');
     let last = '';
     let still = 0;
     const t0 = performance.now();
     while (performance.now() - t0 < maxMs) {
       await raf();
-      const cur = [...win.querySelectorAll('.drum-item')].map((c) => c.style.transform).join();
+      // Flat wheel: only `.drum-list` moves; rows are relabelled (no per-row transform).
+      const texts = [...win.querySelectorAll('.drum-item')].map((c) => c.textContent).join('\0');
+      const cur = `${list?.style.transform || ''}|${texts}`;
       still = cur === last ? still + 1 : 0;
       last = cur;
       if (still >= 10) return performance.now() - t0;
@@ -269,11 +272,66 @@ async function suite(browser, cfg) {
     assert(k.touchAction === 'none' && p.touchAction === 'none', `${L}: touch-action none on wheel windows (${k.touchAction})`);
     assert((await page.evaluate(() => localStorage.getItem('pnote-entry-mode'))) === 'slider', `${L}: mode saved as slider`);
 
+    // Flat design while ลูกกลิ้ง is open (drum-open + no sheet shadow / paint effects).
+    const flatOpen = await page.evaluate(() => {
+      const sheet = document.querySelector('.calorie-quick-sheet');
+      const items = [...document.querySelectorAll('#calorie-meal-drums .drum-item')];
+      const itemCs = items.map((el) => {
+        const cs = getComputedStyle(el);
+        return { willChange: cs.willChange, opacity: cs.opacity, transform: cs.transform };
+      });
+      const willChangeTransform = [...document.querySelectorAll('#calorie-meal-drums *')]
+        .filter((el) => getComputedStyle(el).willChange.includes('transform'))
+        .map((el) => el.className);
+      const parts = ['drum-window', 'drum-highlight', 'drum-clip', 'drum-list'].map((cls) => {
+        const el = document.querySelector(`#calorie-meal-drums .${cls}`);
+        const cs = getComputedStyle(el);
+        return {
+          cls,
+          boxShadow: cs.boxShadow,
+          filter: cs.filter,
+          webkitFilter: cs.webkitFilter || '',
+          backdropFilter: cs.backdropFilter,
+          webkitBackdropFilter: cs.webkitBackdropFilter || '',
+          maskImage: cs.maskImage || cs.webkitMaskImage || '',
+          webkitMaskImage: cs.webkitMaskImage || '',
+          backgroundImage: cs.backgroundImage,
+        };
+      });
+      return {
+        drumOpen: document.documentElement.classList.contains('drum-open'),
+        sheetShadow: getComputedStyle(sheet).boxShadow,
+        itemCs,
+        willChangeTransform,
+        parts,
+      };
+    });
+    assert(flatOpen.drumOpen, `${L}: html.drum-open while ลูกกลิ้ง open`);
+    assert(flatOpen.sheetShadow === 'none', `${L}: sheet box-shadow none while drums open (${flatOpen.sheetShadow})`);
+    assert(flatOpen.itemCs.length > 0 && flatOpen.itemCs.every((c) => c.willChange === 'auto' && c.opacity === '1' && c.transform === 'none'),
+      `${L}: drum-item computed willChange/opacity/transform (${JSON.stringify(flatOpen.itemCs.slice(0, 2))})`);
+    assert(flatOpen.willChangeTransform.length > 0 && flatOpen.willChangeTransform.every((c) => String(c).includes('drum-list')),
+      `${L}: only .drum-list has will-change transform (${JSON.stringify(flatOpen.willChangeTransform)})`);
+    const fxBad = flatOpen.parts.filter((p) => {
+      const hasGrad = /gradient/i.test(p.backgroundImage || '');
+      const noneish = (v) => !v || v === 'none';
+      return !noneish(p.boxShadow) || !noneish(p.filter) || !noneish(p.webkitFilter)
+        || !noneish(p.backdropFilter) || !noneish(p.webkitBackdropFilter)
+        || !noneish(p.maskImage) || !noneish(p.webkitMaskImage) || hasGrad;
+    });
+    assert(fxBad.length === 0, `${L}: drum parts have no shadow/filter/mask/gradient (${JSON.stringify(fxBad)})`);
+
     // Slow drags land exactly; the gesture is claimed (sheet cannot scroll / iOS cannot cancel).
     let g = await drag(page, 'cq-drum-kcal', -240, 15);
     assert(g.prevented.start && g.prevented.move, `${L}: touchstart/touchmove preventDefault on wheel (${JSON.stringify(g.prevented)})`);
     k = await read(page, 'cq-drum-kcal');
     assert(k.sel === '60' && k.selCount === 1 && k.centredPx < 2, `${L}: kcal 6 rows → 60 centred (${k.sel}, off ${k.centredPx.toFixed(1)}px)`);
+    const afterDragInline = await page.evaluate(() => [...document.querySelectorAll('#calorie-meal-drums .drum-item')].map((el) => ({
+      transform: el.style.transform,
+      opacity: el.style.opacity,
+    })));
+    assert(afterDragInline.every((r) => !r.transform && !r.opacity),
+      `${L}: no drum-item inline transform/opacity after drag (${JSON.stringify(afterDragInline.slice(0, 2))})`);
     await drag(page, 'cq-drum-prot', -360, 20);
     p = await read(page, 'cq-drum-prot');
     assert(p.sel === '9', `${L}: protein 9 rows → 9 (${p.sel})`);
@@ -379,6 +437,8 @@ async function suite(browser, cfg) {
     // Save.
     await page.locator('#calorie-quick-ok').tap();
     await page.waitForFunction(() => document.getElementById('calorie-quick-overlay')?.hidden === true, null, { timeout: 5000 });
+    assert(!(await page.evaluate(() => document.documentElement.classList.contains('drum-open'))),
+      `${L}: html.drum-open cleared after closing sheet`);
     const saved = await page.waitForFunction((dk) => {
       const day = window.__PNOTE_SYNC_TEST__.app.getDay(dk);
       const remote = (window.__PNOTE_SYNC_TEST__.getRemote()?.calorie?.days || []).find((d) => d.date === dk);

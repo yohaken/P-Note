@@ -1,7 +1,12 @@
 /**
- * Vertical drum / reel picker — drag with momentum, snap, tap-to-select.
+ * Vertical drum / reel picker — flat band, drag with momentum, snap, tap-to-select.
  *
- * iOS Safari notes (why it is built this way):
+ * Rendering: one moving `.drum-list` container (translate3d only) with 7 static
+ * rows. When the centred index changes, all 7 rows are relabelled; fractional
+ * scroll is applied as a single list transform. No per-row transform, opacity,
+ * or scale (avoids iOS text-layer re-rasterize while spinning).
+ *
+ * iOS Safari notes (why input is built this way):
  * - Touch input uses non-passive touchstart/touchmove with preventDefault on the wheel only, so
  *   UIKit never claims the gesture for the sheet scroller. Pointer events are only used for
  *   mouse / pen (or touch where touch events do not exist); a pointer stream on iOS can be
@@ -10,14 +15,19 @@
  * - Release velocity comes from a ~100ms window of event timestamps: events that arrive together
  *   after a busy frame, or a still finger before lift, must not fling the wheel.
  * - A fling is one eased move straight to the row it will land on (no coast-then-snap hitch).
- * - POOL rows, each its own compositor layer moved by transform / opacity only; one row is
- *   relabelled per row of travel and its layout is contained, so frames need no layout or paint
- *   outside that row.
+ * - Interaction gate holds while dragging / animating so Firestore apply + calorie re-renders
+ *   wait until the wheel settles.
  */
 
+import {
+  holdInteraction,
+  releaseInteraction,
+  wheelMounted,
+} from './interaction-gate.js?v=390';
+
 const ITEM_H = 40;
-/** 5 visible rows + a partly visible row at each edge + one spare. */
-const POOL = 8;
+const ROWS = 7;
+const HALF = 3;
 /** Finger still this long before lift → no fling. */
 const STILL_MS = 80;
 const VELOCITY_WINDOW_MS = 100;
@@ -26,6 +36,8 @@ const MAX_PX_PER_MS = 5;
 /** Fling reach: distance ≈ velocity × FLING_TAU (same reach as the old 0.965/16ms friction). */
 const FLING_TAU = 450;
 const TAP_SLOP = 6;
+/** Refresh the interaction hold at most this often during a long drag (watchdog is 5s). */
+const HOLD_REFRESH_MS = 1000;
 
 /**
  * @param {HTMLElement} root
@@ -49,7 +61,6 @@ export function mountDrumPicker(root, opts) {
   const flickGain = Number(opts.flickGain) > 0 ? Number(opts.flickGain) : 1.6;
   const onChange = typeof opts.onChange === 'function' ? opts.onChange : null;
   const textItems = Array.isArray(opts.items) && opts.items.some((it) => typeof it.value !== 'number');
-  const maxScale = textItems ? 1.06 : 1.17;
 
   const values = [];
   const labels = [];
@@ -74,11 +85,15 @@ export function mountDrumPicker(root, opts) {
   /** Fractional index at the centre line. */
   let pos = nearestIndex(opts.value ?? values[0]);
   let committed = Math.round(pos);
-  let sel = -1;
   let frame = 0;
   let anim = null; // { from, to, t0, dur }
   /** Active drag: touch identifier or pointer id, start pos / y, samples [t, y]. */
   let drag = null;
+  let lastBase = NaN;
+  let lastListTf = '';
+  let holdRefreshAt = 0;
+  let destroyed = false;
+  const token = {};
 
   const unitHtml = unit ? `<span class="drum-unit">${escapeHtml(unit)}</span>` : '';
   root.classList.add('drum-picker');
@@ -86,17 +101,26 @@ export function mountDrumPicker(root, opts) {
   root.innerHTML = `
     <div class="drum-window" tabindex="0" role="listbox" aria-label="${escapeHtml(opts.ariaLabel || 'ตัวเลือก')}">
       <div class="drum-highlight" aria-hidden="true"></div>
-      <ul class="drum-list">${'<li class="drum-item" role="option"></li>'.repeat(POOL)}</ul>
+      <div class="drum-clip"><ul class="drum-list">${'<li class="drum-item" role="option"></li>'.repeat(ROWS)}</ul></div>
     </div>
   `;
   const win = root.querySelector('.drum-window');
   const list = root.querySelector('.drum-list');
-  const rows = [...list.children].map((el) => {
+  const rows = [...list.children].map((el, k) => {
     const text = document.createTextNode('');
     el.append(text);
     if (unitHtml) el.insertAdjacentHTML('beforeend', unitHtml);
-    return { el, text, j: NaN, tf: '', op: '' };
+    // Middle row permanently selected; set once at mount, never toggled.
+    if (k === HALF) {
+      el.classList.add('is-selected');
+      el.setAttribute('aria-selected', 'true');
+    } else {
+      el.setAttribute('aria-selected', 'false');
+    }
+    return { el, text };
   });
+
+  wheelMounted(+1);
 
   function nearestIndex(raw) {
     const exact = values.indexOf(raw);
@@ -118,56 +142,37 @@ export function mountDrumPicker(root, opts) {
 
   const clampIndex = (i) => Math.max(0, Math.min(last, i));
 
-  function relabel(row, j) {
-    const { el } = row;
-    row.j = j;
-    if (j < 0 || j > last) {
-      row.text.data = '';
-      el.classList.add('is-void');
-      el.removeAttribute('data-i');
-      el.removeAttribute('data-v');
-      el.setAttribute('aria-hidden', 'true');
-      return;
+  function relabelAll(base) {
+    for (let k = 0; k < ROWS; k += 1) {
+      const row = rows[k];
+      const j = base + k;
+      const { el } = row;
+      if (j < 0 || j > last) {
+        row.text.data = '';
+        el.classList.add('is-void');
+        el.removeAttribute('data-i');
+        el.removeAttribute('data-v');
+        el.setAttribute('aria-hidden', 'true');
+      } else {
+        row.text.data = labels[j];
+        el.classList.remove('is-void');
+        el.dataset.i = String(j);
+        el.dataset.v = String(values[j]);
+        el.removeAttribute('aria-hidden');
+      }
     }
-    row.text.data = labels[j];
-    el.classList.remove('is-void');
-    el.dataset.i = String(j);
-    el.dataset.v = String(values[j]);
-    el.removeAttribute('aria-hidden');
+    lastBase = base;
   }
 
-  /** Row k shows the index j ≡ k (mod POOL) inside [base, base + POOL): one relabel per row of travel. */
   function render() {
     frame = 0;
-    const base = Math.floor(pos) - 3;
-    const nextSel = clampIndex(Math.round(pos));
-    for (let k = 0; k < POOL; k += 1) {
-      const row = rows[k];
-      const j = base + (((k - base) % POOL) + POOL) % POOL;
-      if (row.j !== j) relabel(row, j);
-      const d = j - pos;
-      const ad = Math.abs(d);
-      const s = ad < 1 ? 1 + (maxScale - 1) * (1 - ad) : 1;
-      const tf = `translate3d(0,${(d * ITEM_H).toFixed(2)}px,0) scale(${s.toFixed(3)})`;
-      if (tf !== row.tf) {
-        row.tf = tf;
-        row.el.style.transform = tf;
-      }
-      const op = (ad <= 1 ? 1 - 0.55 * ad : Math.max(0.1, 0.45 - 0.23 * (ad - 1))).toFixed(2);
-      if (op !== row.op) {
-        row.op = op;
-        row.el.style.opacity = op;
-      }
-    }
-    if (nextSel !== sel) {
-      sel = nextSel;
-      rows.forEach((row) => {
-        const on = row.j === sel;
-        if (row.el.classList.contains('is-selected') !== on) {
-          row.el.classList.toggle('is-selected', on);
-          row.el.setAttribute('aria-selected', on ? 'true' : 'false');
-        }
-      });
+    const ci = Math.round(pos);
+    const base = ci - HALF;
+    if (base !== lastBase) relabelAll(base);
+    const tf = `translate3d(0, ${(-(pos - ci) * ITEM_H).toFixed(2)}px, 0)`;
+    if (tf !== lastListTf) {
+      lastListTf = tf;
+      list.style.transform = tf;
     }
   }
 
@@ -192,6 +197,8 @@ export function mountDrumPicker(root, opts) {
   /** Ease-out-cubic from pos to row `to`; `speed` (rows/ms) sets the start speed so a fling has no seam. */
   function animateTo(to, speed = 0) {
     stopMotion();
+    holdInteraction(token);
+    holdRefreshAt = performance.now();
     const target = clampIndex(to);
     const from = pos;
     const distPx = Math.abs(target - from) * ITEM_H;
@@ -199,6 +206,7 @@ export function mountDrumPicker(root, opts) {
       pos = target;
       render();
       commit();
+      releaseInteraction(token);
       return;
     }
     const dur = speed > 0
@@ -218,6 +226,7 @@ export function mountDrumPicker(root, opts) {
       pos = a.to;
       render();
       commit();
+      releaseInteraction(token);
     };
     anim = a;
     a.raf = requestAnimationFrame(tick);
@@ -236,6 +245,8 @@ export function mountDrumPicker(root, opts) {
       cancelAnimationFrame(frame);
       frame = 0;
     }
+    holdInteraction(token);
+    holdRefreshAt = performance.now();
     const r = win.getBoundingClientRect();
     drag = { id, startY: y, startPos: pos, y, moved: false, caught, centreY: r.top + r.height / 2, samples: [[t, y]] };
   }
@@ -253,6 +264,10 @@ export function mountDrumPicker(root, opts) {
     if (p < 0) p = -Math.min(0.8, -p * 0.35);
     else if (p > last) p = last + Math.min(0.8, (p - last) * 0.35);
     pos = p;
+    if (t - holdRefreshAt >= HOLD_REFRESH_MS) {
+      holdInteraction(token);
+      holdRefreshAt = t;
+    }
     requestRender();
   }
 
@@ -413,15 +428,21 @@ export function mountDrumPicker(root, opts) {
       pos = i;
       render();
       commit(quiet);
+      releaseInteraction(token);
     },
     destroy() {
       stopMotion();
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       drag = null;
+      releaseInteraction(token);
       listeners.forEach(([type, fn, o]) => win.removeEventListener(type, fn, o));
       root.innerHTML = '';
       root.classList.remove('drum-picker', 'drum-picker--text');
+      if (!destroyed) {
+        destroyed = true;
+        wheelMounted(-1);
+      }
     },
   };
 }

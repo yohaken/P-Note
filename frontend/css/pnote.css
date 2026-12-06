@@ -11069,13 +11069,13 @@ body.chs-chart-overlay-open {
   -webkit-touch-callout: none;
 }
 
-/* Wheel: rows are separate compositor layers moved by transform / opacity only (drum-picker.js). */
+/* Flat wheel: one moving list; static highlight band; 7 rows relabelled on centre change. */
 .drum-window {
   position: relative;
   height: calc(40px * 5);
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  background: var(--surface);
   outline: none;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
@@ -11085,34 +11085,54 @@ body.chs-chart-overlay-open {
   border-color: color-mix(in srgb, #16a34a 55%, var(--border));
 }
 
-/* Rectangular clip (a rounded clip over moving layers costs a mask pass on iOS). */
-.drum-list {
+.drum-highlight {
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  top: 50%;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, #16a34a 45%, var(--border));
+  background: color-mix(in srgb, #16a34a 10%, transparent);
+  pointer-events: none;
+}
+
+.drum-clip {
   position: absolute;
   inset: 0;
-  list-style: none;
-  margin: 0;
-  padding: 0;
   overflow: hidden;
   contain: strict;
 }
 
-.drum-item {
+.drum-list {
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% - 20px);
+  top: calc(50% - 20px - 120px);
+  height: 280px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.drum-item {
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
   line-height: 1;
-  contain: strict;
-  will-change: transform, opacity;
+  color: var(--text-muted);
+}
+
+.drum-item.is-selected {
+  color: var(--text);
+  font-weight: 800;
 }
 
 .drum-item .drum-unit {
@@ -11126,18 +11146,15 @@ body.chs-chart-overlay-open {
   visibility: hidden;
 }
 
-.drum-highlight {
-  position: absolute;
-  left: 0.35rem;
-  right: 0.35rem;
-  top: 50%;
-  height: 40px;
-  margin-top: -20px;
-  border-radius: 10px;
-  border: 1.5px solid color-mix(in srgb, #16a34a 45%, var(--border));
-  background: color-mix(in srgb, #16a34a 8%, transparent);
-  pointer-events: none;
-}
+/* Drop costly paint while any wheel is mounted. */
+html.drum-open .calorie-quick-sheet,
+html.drum-open .calorie-quick-sheet > .calorie-quick-actions { box-shadow: none; }
+html.drum-open .calorie-quick-sheet { border-top: 1px solid var(--border); }
+html.drum-open .float-tag-icon,
+html.drum-open .ai-note-paste-draft-btn,
+html.drum-open .in-app-camera-btn,
+html.drum-open .chs-chart-overlay-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.drum-open .sync-status-glyph { animation: none; }
 
 .cq-drum-readout {
   text-align: center;

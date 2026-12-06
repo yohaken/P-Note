@@ -2,7 +2,7 @@
  * Meal kcal / protein drum wheels — drag smoothness, values, save; photo add/view regression.
  * Fake remote + fake files API only (no Firestore / Storage / live PIN). Clock via
  * pin-page-clock (never page.clock). Touch drags go through CDP Input.dispatchTouchEvent.
- * Build 388 wheel: touch events (not pointer) drive it; rows are transform-positioned layers.
+ * Build 388/390 wheel: touch events (not pointer) drive it; flat list translate3d + 7 static rows.
  * WebKit / iPhone flows: scripts/test-wheel-388.mjs · frame cost: scripts/wheel-perf-388.mjs.
  *
  *   node scripts/test-drum-smooth.mjs
