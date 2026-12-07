@@ -1,4 +1,4 @@
-import { auth, initFirebase, getDb, isAuthStateSettled } from './firebase.js?v=390';
+import { auth, initFirebase, getDb, isAuthStateSettled } from './firebase.js?v=391';
 import {
   GoogleAuthProvider,
   getRedirectResult,
@@ -9,7 +9,7 @@ import {
   signOut as firebaseSignOut,
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
 import { waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
-import { CONFIG } from './config.js?v=390';
+import { CONFIG } from './config.js?v=391';
 import {
   AUTH_PROVIDER_KEY,
   OWNER_UID,
@@ -23,7 +23,7 @@ import {
   rejectMessageForUser,
   setAuthProvider,
   shouldOfferCloudRelink,
-} from './auth-gate.js?v=390';
+} from './auth-gate.js?v=391';
 import {
   ACTIVE_SPACE,
   listAccounts,
@@ -31,7 +31,7 @@ import {
   spaceForUser,
   store,
   writeActiveSpace,
-} from './account-scope.js?v=390';
+} from './account-scope.js?v=391';
 
 export {
   AUTH_PROVIDER_KEY,

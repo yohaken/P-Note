@@ -15973,7 +15973,7 @@ body.calorie-muscle-pane #calorie-view {
   width: 0%;
   border-radius: inherit;
   background: var(--hero-fill, #FFFFFF);
-  transition: width 0.18s ease;
+  transition: width 0.18s ease, background-color 0.18s ease;
 }
 #calorie-today-bal.is-over-kcal .ctc-goal-bar-fill {
   background: var(--goal-over-fill);
@@ -15993,6 +15993,53 @@ body.calorie-muscle-pane #calorie-view {
 }
 .ctc-goal-status.is-over-kcal {
   color: var(--goal-over-ink);
+}
+/* Build 391: goal tone — progress colour on hero bars + status (dark green hero in both schemes). */
+.ctc-goal-hero {
+  --kcal-ok-fill: var(--hero-text);
+  --kcal-ok-ink: var(--hero-text);
+  --kcal-near-fill: #FCD34D;
+  --kcal-near-ink: #FDE68A;
+  --kcal-over-fill: #FCA5A5;
+  --kcal-over-ink: #FFDAD3;
+  --prot-low-fill: #86EFAC;
+  --prot-near-fill: #6EE79A;
+  --prot-goal-fill: #4ADE80;
+  --prot-goal-ink: #9EF5B8;
+}
+#calorie-today-bal.kcal-tone-ok .ctc-goal-bar-fill {
+  background: var(--kcal-ok-fill);
+}
+#calorie-today-bal.kcal-tone-ok .ctc-goal-status {
+  color: var(--kcal-ok-ink);
+}
+#calorie-today-bal.kcal-tone-near .ctc-goal-bar-fill {
+  background: var(--kcal-near-fill);
+}
+#calorie-today-bal.kcal-tone-near .ctc-goal-status {
+  color: var(--kcal-near-ink);
+}
+#calorie-today-bal.kcal-tone-over .ctc-goal-bar-fill {
+  background: var(--kcal-over-fill);
+}
+#calorie-today-bal.kcal-tone-over .ctc-goal-status {
+  color: var(--kcal-over-ink);
+}
+#calorie-today-prot.prot-tone-low .ctc-goal-bar-fill {
+  background: var(--prot-low-fill);
+}
+#calorie-today-prot.prot-tone-near .ctc-goal-bar-fill {
+  background: var(--prot-near-fill);
+}
+#calorie-today-prot.prot-tone-goal .ctc-goal-bar-fill {
+  background: var(--prot-goal-fill);
+}
+#calorie-today-prot.prot-tone-goal .ctc-goal-status {
+  color: var(--prot-goal-ink);
+}
+#calorie-today-prot.prot-tone-goal .ctc-goal-status::before {
+  content: '✓ ';
+  font-weight: 700;
 }
 /* Protein surplus is never red / never is-over danger */
 #calorie-today-remain-prot.is-over,

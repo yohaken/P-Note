@@ -1,4 +1,4 @@
-import { store } from './account-scope.js?v=390';
+import { store } from './account-scope.js?v=391';
 /** Selectable PWA / in-app brand icons (10 options). */
 
 export const DEFAULT_APP_ICON_ID = 'leaf';
@@ -19,7 +19,7 @@ export const APP_ICON_OPTIONS = [
 const APP_ICON_IDS = new Set(APP_ICON_OPTIONS.map((o) => o.id));
 
 /** Cache-bust for icon assets — bump with pnote-build when icons change. */
-const ICON_ASSET_V = '390';
+const ICON_ASSET_V = '391';
 
 export function normalizeAppIconId(value) {
   const id = String(value || '').trim();
