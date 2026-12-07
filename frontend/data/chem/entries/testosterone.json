@@ -1,0 +1,179 @@
+{
+  "id": "testosterone",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "androgen",
+  "secondary": false,
+  "names": {
+    "th": "เทสโทสเตอโรน",
+    "en": "Testosterone",
+    "latin": "Testosteronum",
+    "iupac": null,
+    "inn": "testosterone",
+    "aliases": [
+      "T",
+      "total T",
+      "free T"
+    ],
+    "aliasesTh": [
+      "ฮอร์โมนเพศชาย"
+    ],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "อัณฑะ (เซลล์ Leydig)",
+      "ต่อมหมวกไต (ส่วนน้อย)"
+    ],
+    "organsEn": [
+      "Testis (Leydig cells)",
+      "Adrenal cortex (minor)"
+    ],
+    "anatomyIds": [],
+    "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"testis\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Androgen receptor",
+        "internalRef": "androgen-receptor",
+        "note": "nuclear receptor"
+      }
+    ],
+    "enzymes": [
+      {
+        "nameEn": "Aromatase",
+        "gene": "CYP19A1",
+        "note": "แปลงเป็น estradiol"
+      },
+      {
+        "nameEn": "5-alpha reductase",
+        "gene": "SRD5A1/SRD5A2",
+        "note": "แปลงเป็น DHT"
+      }
+    ],
+    "pathways": [
+      "HPG axis",
+      "AR transcriptional signaling"
+    ],
+    "summaryTh": "ออกฤทธิ์ผ่านตัวรับแอนโดรเจน (AR); แปลงเป็น estradiol ผ่าน aromatase และเป็น DHT ผ่าน 5α-reductase"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "LH (luteinizing hormone)",
+        "type": "physiological",
+        "internalRef": "lh"
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "negative feedback จาก testosterone/estradiol ที่ hypothalamus–pituitary",
+        "type": "physiological",
+        "internalRef": "hpg-axis"
+      },
+      {
+        "what": "exogenous androgens กด GnRH/LH (HPG suppression)",
+        "type": "pharmacological",
+        "note": "เชิงกลไกเท่านั้น — ไม่มีขนาดยา"
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "Total testosterone",
+      "analyteTh": "เทสโทสเตอโรนรวม",
+      "unitHint": "ng/dL หรือ nmol/L",
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "Free testosterone",
+      "analyteTh": "เทสโทสเตอโรนอิสระ",
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "SHBG",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "Estradiol (E2)",
+      "analyteTh": "เอสตราไดออล",
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "Hematocrit (HCT)",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "PSA",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "ส่งเสริมการสังเคราะห์โปรตีนกล้ามเนื้อและมวลกล้ามเนื้อผ่าน AR; มีผลต่อการกระจายไขมัน",
+  "healthRisks": {
+    "risksTh": [
+      "ภาวะเม็ดเลือดแดงข้น (erythrocytosis / HCT สูง)",
+      "ไขมันในเลือดผิดปกติ",
+      "กด HPG → ผลต่อภาวะเจริญพันธุ์",
+      "ประเด็นต่อมลูกหมากและหัวใจ-หลอดเลือด (ตามตำรา)"
+    ],
+    "contraindicationsTh": [
+      "ต้องตรวจสอบตามตำรา/แนวทาง Endocrine Society"
+    ],
+    "monitoringConceptsTh": [
+      "แนวคิดการเฝ้าติดตาม: HCT, estradiol, lipids, PSA — เป็นแนวคิด ไม่ใช่วิธีทำ"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": "กลไก textbook; ประเด็น clinical บางส่วนอิง guideline/observational"
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": null,
+      "role": "origin",
+      "labelTh": "อัณฑะ (ต้นกำเนิด)",
+      "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"testis\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "HPG / androgen"
+    },
+    {
+      "type": "guideline",
+      "titleOrOrg": "Endocrine Society",
+      "note": "แนวคิดความเสี่ยง/การเฝ้าติดตาม"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

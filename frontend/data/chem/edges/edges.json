@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "note": "แหล่งความจริงของความสัมพันธ์ (source of truth). verified:false จนกว่าจะตรวจตำรา/ฐานข้อมูลจริง",
+  "edges": [
+    {
+      "from": "testosterone",
+      "to": "estradiol",
+      "type": "converts-to",
+      "via": "CYP19A1 (aromatase)",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "testosterone",
+      "to": "dihydrotestosterone",
+      "type": "converts-to",
+      "via": "SRD5A1/SRD5A2 (5α-reductase)",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "testosterone",
+      "to": "androgen-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "dihydrotestosterone",
+      "to": "androgen-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "estradiol",
+      "to": "estrogen-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "shbg",
+      "to": "testosterone",
+      "type": "binds",
+      "note": "carrier — ลด free fraction",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "gnrh",
+      "to": "lh",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "gnrh",
+      "to": "fsh",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "lh",
+      "to": "testosterone",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "testosterone",
+      "to": "hpg-axis",
+      "type": "feedback",
+      "sign": "-",
+      "note": "กด GnRH/LH",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "estradiol",
+      "to": "hpg-axis",
+      "type": "feedback",
+      "sign": "-",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "crh",
+      "to": "acth",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "acth",
+      "to": "cortisol",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "cortisol",
+      "to": "hpa-axis",
+      "type": "feedback",
+      "sign": "-",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "cortisol",
+      "to": "glucocorticoid-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "trh",
+      "to": "tsh",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "tsh",
+      "to": "thyroxine-t4",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "tsh",
+      "to": "triiodothyronine-t3",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "thyroxine-t4",
+      "to": "triiodothyronine-t3",
+      "type": "converts-to",
+      "via": "deiodinases",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "thyroxine-t4",
+      "to": "hpt-axis",
+      "type": "feedback",
+      "sign": "-",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "triiodothyronine-t3",
+      "to": "hpt-axis",
+      "type": "feedback",
+      "sign": "-",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "ghrh",
+      "to": "growth-hormone",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "somatostatin",
+      "to": "growth-hormone",
+      "type": "inhibits",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "growth-hormone",
+      "to": "igf-1",
+      "type": "stimulates",
+      "note": "ผ่านตับเป็นหลัก",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "igf-1",
+      "to": "akt",
+      "type": "stimulates",
+      "evidence": "mechanistic",
+      "verified": false
+    },
+    {
+      "from": "insulin",
+      "to": "glucagon",
+      "type": "inhibits",
+      "note": "counter-regulatory",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "insulin",
+      "to": "insulin-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "insulin",
+      "to": "mtor",
+      "type": "stimulates",
+      "note": "เชิงกลไก (via PI3K/Akt)",
+      "evidence": "mechanistic",
+      "verified": false
+    },
+    {
+      "from": "pi3k",
+      "to": "akt",
+      "type": "stimulates",
+      "evidence": "mechanistic",
+      "verified": false
+    },
+    {
+      "from": "akt",
+      "to": "mtor",
+      "type": "stimulates",
+      "evidence": "mechanistic",
+      "verified": false
+    },
+    {
+      "from": "akt",
+      "to": "foxo",
+      "type": "inhibits",
+      "evidence": "mechanistic",
+      "verified": false
+    },
+    {
+      "from": "ampk",
+      "to": "mtor",
+      "type": "inhibits",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "ampk",
+      "to": "pgc1a",
+      "type": "stimulates",
+      "evidence": "mechanistic",
+      "verified": false
+    },
+    {
+      "from": "leucine",
+      "to": "mtor",
+      "type": "stimulates",
+      "evidence": "rct",
+      "verified": false
+    },
+    {
+      "from": "protein-dietary",
+      "to": "leucine",
+      "type": "cofactor",
+      "note": "แหล่งลิวซีนหลัก",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "eaa",
+      "to": "mtor",
+      "type": "stimulates",
+      "evidence": "rct",
+      "verified": false
+    },
+    {
+      "from": "myostatin",
+      "to": "satellite-cells",
+      "type": "inhibits",
+      "note": "ยับยั้งการโตของกล้ามเนื้อ",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "caffeine",
+      "to": "adenosine",
+      "type": "inhibits",
+      "note": "receptor antagonist",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "whey-protein",
+      "to": "protein-dietary",
+      "type": "cofactor",
+      "note": "รูปเสริมของโปรตีนอาหาร",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "iodine",
+      "to": "thyroxine-t4",
+      "type": "cofactor",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "aas-class",
+      "to": "androgen-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "aas-class",
+      "to": "hpg-axis",
+      "type": "inhibits",
+      "note": "HPG suppression (เชิงกลไก)",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "aromatase-inhibitors",
+      "to": "estradiol",
+      "type": "inhibits",
+      "via": "CYP19A1",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "serms",
+      "to": "estrogen-receptor",
+      "type": "regulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "5ari",
+      "to": "dihydrotestosterone",
+      "type": "inhibits",
+      "via": "SRD5A",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "gh-related-rx",
+      "to": "growth-hormone",
+      "type": "stimulates",
+      "note": "หรือทดแทน — เชิงกลไก",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "insulin-rx",
+      "to": "insulin-receptor",
+      "type": "binds",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "thyroid-rx",
+      "to": "hpt-axis",
+      "type": "feedback",
+      "sign": "-",
+      "note": "exogenous T4/T3 กด TSH",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "carbohydrate",
+      "to": "insulin",
+      "type": "stimulates",
+      "evidence": "textbook-consensus",
+      "verified": false
+    },
+    {
+      "from": "creatine",
+      "to": "mtor",
+      "type": "regulates",
+      "note": "สนับสนุนงานฝึก — ไม่ใช่ตัวกระตุ้น mTOR โดยตรงหลัก",
+      "evidence": "mechanistic",
+      "verified": false
+    }
+  ]
+}

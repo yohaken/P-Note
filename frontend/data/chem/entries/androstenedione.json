@@ -1,0 +1,86 @@
+{
+  "id": "androstenedione",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "androgen",
+  "secondary": true,
+  "names": {
+    "th": "แอนโดรสตีนไดโอน",
+    "en": "Androstenedione",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "A4"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "อัณฑะ",
+      "ต่อมหมวกไต"
+    ],
+    "organsEn": [
+      "Testis",
+      "Adrenal"
+    ],
+    "anatomyIds": [],
+    "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"testis\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "steroidogenic intermediate"
+    ],
+    "summaryTh": "สารตัวกลางในเส้นทางสเตียรอยด์ แปลงต่อไปเป็น testosterone หรือ estrone ได้"
+  },
+  "regulation": null,
+  "labAnalytes": [
+    {
+      "analyteEn": "Androstenedione",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

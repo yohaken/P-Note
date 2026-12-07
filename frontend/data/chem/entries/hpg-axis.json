@@ -1,0 +1,84 @@
+{
+  "id": "hpg-axis",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "axis",
+  "secondary": false,
+  "names": {
+    "th": "แกนไฮโปทาลามัส–ต่อมใต้สมอง–ต่อมเพศ",
+    "en": "HPG axis",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "Hypothalamic–Pituitary–Gonadal axis"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "ไฮโปทาลามัส",
+      "ต่อมใต้สมอง",
+      "ต่อมเพศ"
+    ],
+    "organsEn": [
+      "Hypothalamus",
+      "Pituitary",
+      "Gonads"
+    ],
+    "anatomyIds": [],
+    "note": "axis node — อวัยวะต้นทางหลายจุดยังไม่มี anatomy entry"
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "GnRH → LH/FSH → sex steroids + feedback"
+    ],
+    "summaryTh": "แกนควบคุมฮอร์โมนเพศ: GnRH กระตุ้น LH/FSH แล้วกระตุ้น testosterone/estradiol พร้อม feedback ลบ"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "เป็นแกนหลักของแอนโดรเจนในผู้ชาย; การกดแกนจากแอนโดรเจนภายนอกกระทบ fertility",
+  "healthRisks": {
+    "risksTh": [
+      "HPG suppression จาก exogenous androgens"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: LH/FSH, testosterone, อาการ hypogonadism — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "carbohydrate",
+  "schemaVersion": 1,
+  "category": "nutrient",
+  "subcategory": "macronutrient",
+  "secondary": false,
+  "names": {
+    "th": "คาร์โบไฮเดรต",
+    "en": "Carbohydrate",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "carbs",
+      "glycogen"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "glycogen / insulin response"
+    ],
+    "summaryTh": "แหล่งพลังงานหลักสำหรับฝึกความเข้มสูง; เติมไกลโคเจนกล้ามเนื้อ"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "รองรับปริมาณและความเข้มของการฝึก; เกี่ยวการหลั่งอินซูลินหลังมื้อ",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

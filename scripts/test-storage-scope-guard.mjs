@@ -16,6 +16,8 @@ const ALLOWED_LOCALSTORAGE_FILES = new Set([
   'js/cache-bootstrap.js',
   // read-only theme bootstrap for anatomy.html (pnote_active_space + pnote_settings, no writes)
   'js/anatomy-theme.js',
+  // read-only theme bootstrap for chem.html (pnote_active_space + pnote_settings, no writes)
+  'js/chem-theme.js',
   'note.html',
 ]);
 

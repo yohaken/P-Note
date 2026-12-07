@@ -1,0 +1,113 @@
+{
+  "id": "aas-class",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "aas",
+  "secondary": false,
+  "names": {
+    "th": "สเตียรอยด์อนาโบลิก-แอนโดรเจนิก (คลาส)",
+    "en": "Anabolic-androgenic steroids",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "AAS",
+      "anabolic steroids",
+      "testosterone esters",
+      "Testoviron (trade name example)"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": "เภสัชวิทยาเชิงการศึกษา — อธิบายเป็นคลาส"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Androgen receptor",
+        "internalRef": "androgen-receptor",
+        "note": null
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "AR signaling",
+      "HPG suppression",
+      "aromatization / 5α-reduction of some compounds"
+    ],
+    "summaryTh": "คลาสสารที่ออกฤทธิ์แอนโดรเจน/อนาโบลิกผ่าน AR; เอสเทอร์ของ testosterone (เช่น testosterone enanthate) เป็นตัวอย่างในคลาส — ไม่ใช่คำสั่งใช้"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "เม็ดเลือดแดงข้น",
+      "ไขมันผิดปกติ",
+      "กด HPG/ภาวะเจริญพันธุ์",
+      "ความเสี่ยงตับ (บางรูปแบบ)",
+      "ประเด็นหัวใจ-หลอดเลือด"
+    ],
+    "contraindicationsTh": [
+      "ตามตำรา/แนวทาง — ให้แพทย์ประเมิน"
+    ],
+    "monitoringConceptsTh": [
+      "แนวคิดเฝ้าติดตาม: HCT, E2, lipids, PSA, fertility — ไม่ใช่วิธีทำด้วยตนเอง"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": "กลไก textbook; ความเสี่ยงอิง guideline/observational"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "Androgens / anabolic-androgenic steroids (AAS)",
+  "pharmacology": {
+    "class": "AAS",
+    "mechanism": "จับ AR → ผล anabolic/androgenic; กดแกน HPG; บางตัวแปลงเป็น estradiol หรือ DHT",
+    "risks": [
+      "erythrocytosis",
+      "dyslipidemia",
+      "HPG suppression / infertility",
+      "hepatotoxicity (บางรูปแบบรับประทาน)",
+      "cardiovascular concerns"
+    ],
+    "monitoringConcepts": [
+      "HCT",
+      "estradiol",
+      "lipids",
+      "PSA",
+      "LH/FSH / fertility discussion"
+    ]
+  }
+}

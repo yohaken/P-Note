@@ -1,0 +1,102 @@
+{
+  "id": "gh-related-rx",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "gh",
+  "secondary": false,
+  "names": {
+    "th": "เภสัชวิทยาเกี่ยวข้องโกรทฮอร์โมน (คลาส)",
+    "en": "GH-related pharmacology",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "somatropin",
+      "recombinant hGH",
+      "GH secretagogues"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "GHR",
+        "internalRef": "growth-hormone",
+        "note": null
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "GH–IGF-1 axis"
+    ],
+    "summaryTh": "รวม recombinant GH และสารกระตุ้นการหลั่ง GH — อธิบายกลไก/ความเสี่ยงเท่านั้น ไม่มีวิธีใช้"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "บวม",
+      "ดื้ออินซูลิน/น้ำตาลสูง",
+      "อาการเส้นประสาทกดทับ"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: IGF-1, กลูโคส — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "GH-related pharmacology",
+  "pharmacology": {
+    "class": "GH-related",
+    "mechanism": "activate GH pathway → raise IGF-1",
+    "risks": [
+      "edema",
+      "insulin resistance / hyperglycemia",
+      "carpal tunnel-like symptoms"
+    ],
+    "monitoringConcepts": [
+      "IGF-1",
+      "glucose / HbA1c",
+      "edema / soft-tissue symptoms"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "growth-hormone",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "gh-igf",
+  "secondary": false,
+  "names": {
+    "th": "โกรทฮอร์โมน",
+    "en": "Growth hormone",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "GH",
+      "hGH",
+      "somatotropin",
+      "STH"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "ต่อมใต้สมองส่วนหน้า"
+    ],
+    "organsEn": [
+      "Anterior pituitary"
+    ],
+    "anatomyIds": [],
+    "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"hypophysis\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "GHR (growth hormone receptor)",
+        "note": "JAK-STAT → IGF-1 production"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "GH–IGF-1 axis"
+    ],
+    "summaryTh": "กระตุ้นตับและเนื้อเยื่อให้ผลิต IGF-1; มีผลต่อเมแทบอลิซึมไขมัน/กลูโคส"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "GHRH",
+        "type": "physiological",
+        "internalRef": "ghrh"
+      },
+      {
+        "what": "sleep / exercise (บริบทสรีรวิทยา)",
+        "type": "physiological",
+        "note": null
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "somatostatin",
+        "type": "physiological",
+        "internalRef": "somatostatin"
+      },
+      {
+        "what": "IGF-1 feedback",
+        "type": "physiological",
+        "internalRef": "igf-1"
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "GH (random/stimulated — ตามโปรโตคอลแล็บ)",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "IGF-1",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "ส่งเสริม lipolysis และทำงานร่วมแกน IGF-1 ต่อการเจริญเติบโตของเนื้อเยื่อ",
+  "healthRisks": {
+    "risksTh": [
+      "GH ภายนอกสัมพันธ์กับความเสี่ยงเมแทบอลิกและเนื้อเยื่ออ่อนบวม (บริบท therapeutic/misuse)"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: IGF-1, กลูโคส/HbA1c, อาการบวม — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": null,
+      "role": "origin",
+      "labelTh": "ต่อมใต้สมอง",
+      "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"hypophysis\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+    },
+    {
+      "anatomyId": "hepar",
+      "role": "metabolism",
+      "labelTh": "ตับ (เมแทบอลิซึม/สังเคราะห์บางโปรตีน)"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

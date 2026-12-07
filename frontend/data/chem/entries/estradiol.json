@@ -1,0 +1,128 @@
+{
+  "id": "estradiol",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "estrogen",
+  "secondary": false,
+  "names": {
+    "th": "เอสตราไดออล",
+    "en": "Estradiol",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "E2",
+      "17β-estradiol"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "อัณฑะ (aromatization)",
+      "เนื้อเยื่อไขมัน",
+      "รังไข่ (ในเพศหญิง)"
+    ],
+    "organsEn": [
+      "Testis (aromatization)",
+      "Adipose tissue",
+      "Ovary"
+    ],
+    "anatomyIds": [],
+    "note": "ในผู้ชายเกิดหลักจากการแปลง androgen ผ่าน aromatase"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Estrogen receptor (ERα/ERβ)",
+        "internalRef": "estrogen-receptor",
+        "note": null
+      }
+    ],
+    "enzymes": [
+      {
+        "nameEn": "Aromatase",
+        "gene": "CYP19A1",
+        "note": "สร้าง E2 จาก androgen"
+      }
+    ],
+    "pathways": [
+      "HPG feedback",
+      "bone / metabolic estrogen signaling"
+    ],
+    "summaryTh": "เอสโตรเจนหลักในผู้ใหญ่; ในผู้ชายมาจากการ aromatase ของ androgen"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "substrate androgen + aromatase",
+        "type": "physiological",
+        "internalRef": "testosterone"
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "aromatase inhibitors (เชิงกลไกคลาส)",
+        "type": "pharmacological",
+        "internalRef": "aromatase-inhibitors",
+        "note": "ไม่มีขนาดยา"
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "Estradiol (E2)",
+      "analyteTh": "เอสตราไดออล",
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "เกี่ยวสมดุลกระดูก ไขมัน และ feedback ของแกน HPG; ไม่ใช่ \"ยาสร้างกล้าม\"",
+  "healthRisks": {
+    "risksTh": [
+      "ระดับผิดปกติอาจสัมพันธ์กับอาการ gynecomastia หรือปัญหาเมแทบอลิก (บริบททางคลินิก)"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: ติดตาม estradiol เมื่อเกี่ยวข้องกับการใช้แอนโดรเจนภายนอก — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": "visceral-adipose-tissue",
+      "role": "metabolism",
+      "labelTh": "เนื้อเยื่อไขมัน (แหล่ง aromatase บางส่วน)"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

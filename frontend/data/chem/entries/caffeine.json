@@ -1,0 +1,80 @@
+{
+  "id": "caffeine",
+  "schemaVersion": 1,
+  "category": "supplement",
+  "subcategory": "ergogenic",
+  "secondary": false,
+  "names": {
+    "th": "คาเฟอีน",
+    "en": "Caffeine",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Adenosine receptors",
+        "internalRef": "adenosine",
+        "note": "antagonist"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "alertness / ergogenic"
+    ],
+    "summaryTh": "เป็น adenosine receptor antagonist เพิ่มความตื่นตัวและสมรรถภาพในหลายชนิดกีฬา"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "ergogenic ชัดเจน; ผลต่อการนอนหากใช้ช่วงเย็น",
+  "healthRisks": {
+    "risksTh": [
+      "นอนหลับยาก ใจสั่น วิตก เมื่อไวต่อคาเฟอีน"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: คุณภาพการนอน, อาการหัวใจ"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "rct",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

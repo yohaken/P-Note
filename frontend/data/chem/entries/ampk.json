@@ -1,0 +1,97 @@
+{
+  "id": "ampk",
+  "schemaVersion": 1,
+  "category": "signaling",
+  "subcategory": "energy",
+  "secondary": false,
+  "names": {
+    "th": null,
+    "en": "AMPK",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "AMP-activated protein kinase"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เซลล์"
+    ],
+    "organsEn": [
+      "Cells"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [
+      {
+        "nameEn": "AMPK",
+        "note": "energy sensor kinase"
+      }
+    ],
+    "pathways": [
+      "catabolic energy programs",
+      "PGC-1α / mitochondria (downstream)"
+    ],
+    "summaryTh": "เซ็นเซอร์พลังงานเซลล์ที่ทำงานเมื่อ AMP/ATP สูง; ส่งเสริมแคตาบอลิซึมและยับยั้ง mTOR เชิงพลังงาน"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "energy stress / endurance exercise",
+        "type": "physiological",
+        "note": null
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "high energy charge",
+        "type": "physiological",
+        "note": null
+      }
+    ]
+  },
+  "labAnalytes": [],
+  "muscleFatRelevance": "สำคัญต่อการปรับตัวด้านไมโทคอนเดรียและความทนทาน; ดึงพลังงานตรงข้าม mTOR ในบางบริบท",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

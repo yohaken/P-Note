@@ -1,0 +1,60 @@
+{
+  "id": "",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": null,
+  "secondary": false,
+  "names": {
+    "th": null,
+    "en": "",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": null,
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [],
+    "summaryTh": null
+  },
+  "regulation": {
+    "stimulatedBy": [],
+    "inhibitedBy": []
+  },
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "uncertain",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [],
+  "notes": "ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": null
+}

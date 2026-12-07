@@ -1,0 +1,73 @@
+{
+  "id": "protein-dietary",
+  "schemaVersion": 1,
+  "category": "nutrient",
+  "subcategory": "macronutrient",
+  "secondary": false,
+  "names": {
+    "th": "โปรตีนในอาหาร",
+    "en": "Dietary protein",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "protein",
+      "amino acids"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": "จากอาหาร/อาหารเสริมโปรตีน"
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "MPS via EAA/leucine → mTOR"
+    ],
+    "summaryTh": "ให้กรดอะมิโนจำเป็นสำหรับซ่อมและสร้างโปรตีนกล้ามเนื้อ"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "ฐานของ hypertrophy และการฟื้นตัว; ปริมาณ/การกระจายมื้อสำคัญกว่าแบรนด์",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "rct",
+    "note": "ISSN/NSCA สนับสนุนบทบาทโปรตีนต่อการสร้างกล้ามเนื้อร่วมฝึกแรงต้าน"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "organization",
+      "titleOrOrg": "International Society of Sports Nutrition (ISSN)",
+      "note": "protein position stand"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "NSCA Essentials of Strength Training and Conditioning",
+      "note": null
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

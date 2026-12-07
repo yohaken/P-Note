@@ -1,0 +1,122 @@
+{
+  "id": "insulin",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "insulin-axis",
+  "secondary": false,
+  "names": {
+    "th": "อินซูลิน",
+    "en": "Insulin",
+    "latin": null,
+    "iupac": null,
+    "inn": "insulin human",
+    "aliases": [],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "ตับอ่อน (เซลล์ β)"
+    ],
+    "organsEn": [
+      "Pancreatic β-cells"
+    ],
+    "anatomyIds": [],
+    "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"pancreas\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Insulin receptor",
+        "internalRef": "insulin-receptor",
+        "note": "tyrosine kinase"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "PI3K–Akt–mTOR",
+      "glucose uptake (GLUT4)"
+    ],
+    "summaryTh": "ฮอร์โมน anabolic หลักด้านกลูโคส/ไขมัน; กระตุ้นการเก็บไกลโคเจนและยับยั้งการสลายไขมัน"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "blood glucose / incretins",
+        "type": "physiological",
+        "note": null
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "low glucose / sympathetic tone",
+        "type": "physiological",
+        "note": null
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "Fasting insulin",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "Fasting glucose",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "HbA1c",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "ส่งเสริมการดูดกลูโคสเข้ากล้ามเนื้อและสนับสนุนสภาพ anabolic ร่วมกรดอะมิโน",
+  "healthRisks": {
+    "risksTh": [
+      "ภาวะน้ำตาลต่ำหากอินซูลินภายนอกไม่สมดุลกับอาหาร/กิจกรรม"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: กลูโคส, อาการ hypoglycemia — ภายใต้แพทย์เท่านั้น"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "vitamin-d",
+  "schemaVersion": 1,
+  "category": "nutrient",
+  "subcategory": "micronutrient",
+  "secondary": false,
+  "names": {
+    "th": "วิตามินดี",
+    "en": "Vitamin D",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "cholecalciferol",
+      "D3",
+      "25-OH vitamin D"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [
+      "ผิวหนัง (สังเคราะห์จากแสง)",
+      "อาหาร/เสริม"
+    ],
+    "organsEn": [
+      "Skin synthesis",
+      "Diet/supplement"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Vitamin D receptor (VDR)",
+        "note": null
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "calcium–bone",
+      "muscle function associations"
+    ],
+    "summaryTh": "ฮอร์โมน/วิตามินที่เกี่ยวกับกระดูก แคลเซียม และมีหลักฐานเกี่ยวการทำงานของกล้ามเนื้อ"
+  },
+  "regulation": null,
+  "labAnalytes": [
+    {
+      "analyteEn": "25-hydroxyvitamin D",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "observational",
+    "note": "deficiency ชัด; ประโยชน์เสริมในผู้มีระดับเพียงพอขึ้นกับบริบท"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

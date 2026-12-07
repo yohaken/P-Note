@@ -1,0 +1,75 @@
+{
+  "id": "sodium-bicarbonate",
+  "schemaVersion": 1,
+  "category": "supplement",
+  "subcategory": "ergogenic",
+  "secondary": true,
+  "names": {
+    "th": null,
+    "en": "Sodium bicarbonate",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "baking soda",
+      "NaHCO3"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "extracellular buffering"
+    ],
+    "summaryTh": "สาร buffering นอกเซลล์; หลักฐานปานกลางในงานความเข้มสูงช่วงสั้น บริบทจำกัด"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "อาการทางเดินอาหาร"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "rct",
+    "note": "GI side effects พบบ่อย — ไม่มีคำแนะนำการใช้ในที่นี้"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

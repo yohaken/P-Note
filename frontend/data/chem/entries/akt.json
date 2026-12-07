@@ -1,0 +1,82 @@
+{
+  "id": "akt",
+  "schemaVersion": 1,
+  "category": "signaling",
+  "subcategory": "growth",
+  "secondary": true,
+  "names": {
+    "th": null,
+    "en": "Akt",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "PKB",
+      "protein kinase B"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เซลล์"
+    ],
+    "organsEn": [
+      "Cells"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [
+      {
+        "nameEn": "Akt",
+        "note": null
+      }
+    ],
+    "pathways": [
+      "PI3K–Akt–mTOR"
+    ],
+    "summaryTh": "ไคเนสกลางระหว่างตัวรับอินซูลิน/IGF-1 กับ mTOR; ยับยั้ง FoxO ด้วย"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "mechanistic",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

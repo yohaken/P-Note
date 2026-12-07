@@ -1,0 +1,137 @@
+{
+  "id": "thyroxine-t4",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "thyroid",
+  "secondary": false,
+  "names": {
+    "th": "ไทรอกซิน",
+    "en": "Thyroxine",
+    "latin": null,
+    "iupac": null,
+    "inn": "levothyroxine",
+    "aliases": [
+      "T4"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "ต่อมไทรอยด์"
+    ],
+    "organsEn": [
+      "Thyroid gland"
+    ],
+    "anatomyIds": [
+      "glandula-thyroidea"
+    ],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Thyroid hormone receptors (after conversion to T3)",
+        "note": null
+      }
+    ],
+    "enzymes": [
+      {
+        "nameEn": "Deiodinases",
+        "gene": "DIO1/DIO2",
+        "note": "แปลง T4 → T3"
+      }
+    ],
+    "pathways": [
+      "HPT axis",
+      "basal metabolic rate"
+    ],
+    "summaryTh": "ฮอร์โมนไทรอยด์หลักที่หลั่งจากต่อม; เป็นพรีเคอร์เซอร์ของ T3 ที่ออกฤทธิ์แรงกว่า"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "TSH",
+        "type": "physiological",
+        "internalRef": "tsh"
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "T3/T4 negative feedback บน HPT",
+        "type": "physiological",
+        "internalRef": "hpt-axis"
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "Free T4",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "Total T4",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "TSH",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "ควบคุมอัตราเมแทบอลิซึมพื้นฐาน; ภาวะพร่อง/เกินมีผลต่อพลังงาน มวลกล้ามเนื้อ และไขมัน",
+  "healthRisks": {
+    "risksTh": [
+      "thyrotoxicosis หรือ hypothyroidism จากความไม่สมดุล"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: TSH, free T4/T3 — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": "glandula-thyroidea",
+      "role": "origin",
+      "labelTh": "ต่อมไทรอยด์"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

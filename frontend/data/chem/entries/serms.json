@@ -1,0 +1,103 @@
+{
+  "id": "serms",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "serm",
+  "secondary": false,
+  "names": {
+    "th": "SERM (คลาส)",
+    "en": "Selective estrogen receptor modulators",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "SERM",
+      "tamoxifen",
+      "clomifene",
+      "clomiphene",
+      "raloxifene"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Estrogen receptor",
+        "internalRef": "estrogen-receptor",
+        "note": "agonist/antagonist ตามเนื้อเยื่อ"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "tissue-selective ER modulation"
+    ],
+    "summaryTh": "ปรับการส่งสัญญาณ ER แบบเลือกเนื้อเยื่อ; ใช้ในข้อบ่งชี้ทางการแพทย์หลายแบบ — ไม่ใช่โปรโตคอลฟื้นฟูฮอร์โมนในที่นี้"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "ความเสี่ยงลิ่มเลือด (บางตัว)",
+      "อาการร้อนวูบ",
+      "อาการทางตา (บางตัว)"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิดปัจจัยเสี่ยงลิ่มเลือด — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "Selective estrogen receptor modulators (SERMs)",
+  "pharmacology": {
+    "class": "SERM",
+    "mechanism": "modulate ER activity tissue-selectively",
+    "risks": [
+      "thromboembolism risk (บางตัว)",
+      "visual symptoms (บางตัว)",
+      "hot flashes"
+    ],
+    "monitoringConcepts": [
+      "symptom review",
+      "clot risk factors"
+    ]
+  }
+}

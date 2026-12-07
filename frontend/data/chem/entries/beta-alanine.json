@@ -1,0 +1,72 @@
+{
+  "id": "beta-alanine",
+  "schemaVersion": 1,
+  "category": "supplement",
+  "subcategory": "ergogenic",
+  "secondary": false,
+  "names": {
+    "th": "เบตา-อะลานีน",
+    "en": "Beta-alanine",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "carnosine buffering"
+    ],
+    "summaryTh": "เพิ่มคาร์โนซีนในกล้ามเนื้อ ช่วย buffering ความล้าในช่วงสั้นถึงกลาง"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "paresthesia (ชาตามผิว) ได้ชั่วคราว"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "rct",
+    "note": "ผลชัดในกิจกรรม ~1–4 นาที; ไม่ใช่สารสร้างกล้ามโดยตรง"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

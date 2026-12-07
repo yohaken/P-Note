@@ -1,0 +1,74 @@
+{
+  "id": "acetylcholine",
+  "schemaVersion": 1,
+  "category": "neurotransmitter",
+  "subcategory": "training-sleep",
+  "secondary": false,
+  "names": {
+    "th": "อะเซทิลโคลีน",
+    "en": "Acetylcholine",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "ACh"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เซลล์ประสาท / เนื้อเยื่อที่เกี่ยวข้อง"
+    ],
+    "organsEn": [
+      "Neurons / related tissues"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [],
+    "summaryTh": "สารสื่อที่ neuromuscular junction ทำให้กล้ามเนื้อหดตัว"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "สารสื่อที่ neuromuscular junction ทำให้กล้ามเนื้อหดตัว",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

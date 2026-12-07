@@ -1,0 +1,71 @@
+{
+  "id": "satellite-cells",
+  "schemaVersion": 1,
+  "category": "signaling",
+  "subcategory": "growth",
+  "secondary": false,
+  "names": {
+    "th": "เซลล์ดาวเทียม",
+    "en": "Satellite cells",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "muscle stem cells"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "tissue",
+    "organsTh": [
+      "กล้ามเนื้อโครงร่าง"
+    ],
+    "organsEn": [
+      "Skeletal muscle"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "repair / myonuclear addition"
+    ],
+    "summaryTh": "สเต็มเซลล์ของกล้ามเนื้อ ช่วยซ่อมและสนับสนุน hypertrophy ระยะยาวหลัง microtrauma จากฝึกแรงต้าน"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "จำเป็นต่อการซ่อมและอาจต่อการเพิ่ม myonuclei เมื่อฝึกหนัก",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "NSCA Essentials of Strength Training and Conditioning",
+      "note": "adaptation overview"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

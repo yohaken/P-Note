@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="pnote-build" content="394">
+  <meta name="theme-color" content="#ECF3EE">
+  <meta name="description" content="ดัชนีเคมีและสรีรวิทยาเชิงวิชาการ: ฮอร์โมน วิถีสัญญาณ สารสื่อประสาท สารอาหาร อาหารเสริม และเภสัชวิทยาเชิงกลไก">
+  <title>ดัชนีเคมี/สรีรวิทยา · แคลโน้ต</title>
+  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=394">
+  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=394">
+  <link rel="stylesheet" href="css/chem.css?v=394">
+</head>
+<body class="light ch-body">
+  <script src="js/chem-theme.js?v=394"></script>
+  <a class="ch-skip" href="#ch-main">ข้ามไปเนื้อหา</a>
+
+  <header class="ch-top">
+    <a class="ch-back" href="note.html" id="ch-back" aria-label="กลับไปหน้าแคลโน้ต">
+      <span aria-hidden="true">‹</span><span>กลับ</span>
+    </a>
+    <div class="ch-top-text">
+      <h1 class="ch-title" id="ch-title">ดัชนีเคมี/สรีรวิทยา</h1>
+      <p class="ch-subtitle" id="ch-subtitle">คลังเรียนรู้เชิงวิชาการ · อ่านอย่างเดียว</p>
+    </div>
+  </header>
+
+  <nav class="ch-tabs" role="tablist" aria-label="ส่วนของหน้า">
+    <button type="button" class="ch-tab" role="tab" id="ch-tab-index" aria-controls="ch-panel-index" aria-selected="true" data-tab="index">ดัชนี</button>
+    <button type="button" class="ch-tab" role="tab" id="ch-tab-graph" aria-controls="ch-panel-graph" aria-selected="false" tabindex="-1" data-tab="graph">กราฟ</button>
+    <button type="button" class="ch-tab" role="tab" id="ch-tab-about" aria-controls="ch-panel-about" aria-selected="false" tabindex="-1" data-tab="about">เกี่ยวกับ</button>
+  </nav>
+
+  <main class="ch-main" id="ch-main" tabindex="-1">
+    <div class="ch-status" id="ch-status" role="status" aria-live="polite">กำลังโหลดข้อมูล…</div>
+    <div class="ch-error" id="ch-error" role="alert" hidden>
+      <p class="ch-error-title">โหลดข้อมูลเคมี/สรีรวิทยาไม่สำเร็จ</p>
+      <p class="ch-error-text">ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง ข้อมูลอื่นในแอปไม่ได้รับผลกระทบ</p>
+      <p class="ch-error-detail" id="ch-error-detail"></p>
+      <button type="button" class="ch-btn ch-btn-primary" id="ch-retry">ลองอีกครั้ง</button>
+    </div>
+    <section class="ch-panel" id="ch-panel-index" role="tabpanel" aria-labelledby="ch-tab-index" hidden></section>
+    <section class="ch-panel" id="ch-panel-graph" role="tabpanel" aria-labelledby="ch-tab-graph" hidden></section>
+    <section class="ch-panel" id="ch-panel-about" role="tabpanel" aria-labelledby="ch-tab-about" hidden></section>
+    <noscript><p class="ch-error-title">หน้านี้ต้องเปิด JavaScript เพื่อแสดงข้อมูล</p></noscript>
+  </main>
+
+  <footer class="ch-foot">
+    <p class="ch-disclaimer" id="ch-disclaimer">เพื่อการเรียนรู้เชิงวิชาการเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ · ไม่มีขนาดยา/โปรโตคอล · ฮอร์โมนภายนอกต้องอยู่ภายใต้แพทย์</p>
+    <p class="ch-foot-note">ตัวระบุมาตรฐาน (PubChem/UniProt/HGNC) แสดงเฉพาะเมื่อ verified · ค่าแล็บให้อ้างอิงห้องแล็บ</p>
+  </footer>
+
+  <script type="module" src="js/chem.js?v=394"></script>
+</body>
+</html>

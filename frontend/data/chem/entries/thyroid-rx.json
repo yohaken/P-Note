@@ -1,0 +1,110 @@
+{
+  "id": "thyroid-rx",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "thyroid",
+  "secondary": false,
+  "names": {
+    "th": "ฮอร์โมนไทรอยด์เพื่อการรักษา (คลาส)",
+    "en": "Therapeutic thyroid hormone",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "levothyroxine",
+      "liothyronine",
+      "T4 therapy",
+      "T3 therapy"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [
+      "glandula-thyroidea"
+    ],
+    "note": "ลิงก์ anatomy ไปต่อมไทรอยด์เพื่อบริบทอวัยวะ ไม่ใช่แหล่งยา"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Thyroid hormone receptors",
+        "note": null
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "HPT axis suppression when exogenous"
+    ],
+    "summaryTh": "เลโวไทรอกซิน (T4) / ไลโอไธโรนีน (T3) ใช้ทดแทนตามข้อบ่งชี้ — การใช้โดยไม่มีแพทย์เสี่ยง thyrotoxicosis"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "ภาวะไทรอยด์เป็นพิษจากการใช้เกิน",
+      "หัวใจเต้นผิดจังหวะ",
+      "กระดูกบางเมื่อเกิน"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: TSH, free T4/T3 — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": "glandula-thyroidea",
+      "role": "origin",
+      "labelTh": "ต่อมไทรอยด์"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "Thyroid hormone (therapeutic)",
+  "pharmacology": {
+    "class": "Thyroid hormone",
+    "mechanism": "replace/suppress via T4/T3 receptor signaling",
+    "risks": [
+      "iatrogenic thyrotoxicosis",
+      "arrhythmia risk",
+      "bone loss with excess"
+    ],
+    "monitoringConcepts": [
+      "TSH",
+      "free T4/T3",
+      "heart symptoms"
+    ]
+  }
+}

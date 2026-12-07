@@ -1,0 +1,124 @@
+{
+  "id": "cortisol",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "glucocorticoid",
+  "secondary": false,
+  "names": {
+    "th": "คอร์ติซอล",
+    "en": "Cortisol",
+    "latin": null,
+    "iupac": null,
+    "inn": "hydrocortisone",
+    "aliases": [
+      "glucocorticoid"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "ต่อมหมวกไตส่วนนอก"
+    ],
+    "organsEn": [
+      "Adrenal cortex"
+    ],
+    "anatomyIds": [],
+    "note": "หน้า anatomy ยังไม่มี entry สำหรับ Latin id \"glandula-suprarenalis\" — ละลิงก์ไว้จนกว่าจะมีข้อมูล"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Glucocorticoid receptor",
+        "internalRef": "glucocorticoid-receptor",
+        "note": "NR3C1"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "HPA axis",
+      "gluconeogenesis",
+      "anti-inflammatory gene programs"
+    ],
+    "summaryTh": "กลูโคคอร์ติคอยด์หลัก; เพิ่มกลูโคส ยับยั้งภูมิคุ้มกันบางส่วน และเป็น catabolic ต่อกล้ามเนื้อเมื่อสูงเรื้อรัง"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "ACTH",
+        "type": "physiological",
+        "internalRef": "acth"
+      },
+      {
+        "what": "stress / circadian peak",
+        "type": "physiological",
+        "note": null
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "negative feedback บน HPA",
+        "type": "physiological",
+        "internalRef": "hpa-axis"
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "Morning cortisol",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "ACTH",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "คอร์ติซอลสูงเรื้อรังส่งเสริมการสลายโปรตีนกล้ามเนื้อและสะสมไขมันกลางลำตัว",
+  "healthRisks": {
+    "risksTh": [
+      "ภาวะ Cushing-like จากกลูโคคอร์ติคอยด์ภายนอก",
+      "กด HPA"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: อาการ Cushing, กลูโคส, ความดัน — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

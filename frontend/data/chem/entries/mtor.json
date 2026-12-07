@@ -1,0 +1,110 @@
+{
+  "id": "mtor",
+  "schemaVersion": 1,
+  "category": "signaling",
+  "subcategory": "growth",
+  "secondary": false,
+  "names": {
+    "th": null,
+    "en": "mTOR",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "mechanistic target of rapamycin",
+      "mTORC1",
+      "mTORC2"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เซลล์เกือบทุกชนิด"
+    ],
+    "organsEn": [
+      "Nearly all cells"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [
+      {
+        "nameEn": "mTOR kinase",
+        "note": "serine/threonine kinase in mTORC1/2"
+      }
+    ],
+    "pathways": [
+      "protein synthesis (MPS)",
+      "Akt–mTOR",
+      "amino acid sensing"
+    ],
+    "summaryTh": "เซ็นเซอร์สารอาหาร/พลังงานที่กระตุ้นการสังเคราะห์โปรตีน; สำคัญต่อกล้ามเนื้อหลังฝึกและหลังโปรตีน"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "leucine / EAA",
+        "type": "physiological",
+        "internalRef": "leucine"
+      },
+      {
+        "what": "insulin / IGF-1 (via Akt)",
+        "type": "physiological",
+        "internalRef": "insulin"
+      },
+      {
+        "what": "resistance exercise (บริบท)",
+        "type": "physiological",
+        "note": null
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "AMPK (energy stress)",
+        "type": "physiological",
+        "internalRef": "ampk"
+      }
+    ]
+  },
+  "labAnalytes": [],
+  "muscleFatRelevance": "จุดศูนย์กลางของ muscle protein synthesis; เป็นเป้าหมายเชิงกลไกของโภชนาการโปรตีนหลังยกน้ำหนัก",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": "กลไก textbook; ผลลัพธ์การฝึก/โภชนาการมี RCT รองรับบางส่วนผ่าน leucine/protein"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Molecular Biology of the Cell (Alberts et al.)",
+      "note": "signaling"
+    },
+    {
+      "type": "organization",
+      "titleOrOrg": "ISSN position stands",
+      "note": "protein / training nutrition context"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

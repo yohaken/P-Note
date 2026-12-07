@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "hormone",
+      "order": 1,
+      "labelTh": "ฮอร์โมน",
+      "labelEn": "Hormones",
+      "letter": "A"
+    },
+    {
+      "id": "signaling",
+      "order": 2,
+      "labelTh": "วิถีสัญญาณ",
+      "labelEn": "Signaling",
+      "letter": "B"
+    },
+    {
+      "id": "neurotransmitter",
+      "order": 3,
+      "labelTh": "สารสื่อประสาท",
+      "labelEn": "Neurotransmitters",
+      "letter": "C"
+    },
+    {
+      "id": "nutrient",
+      "order": 4,
+      "labelTh": "สารอาหาร",
+      "labelEn": "Nutrients",
+      "letter": "D"
+    },
+    {
+      "id": "supplement",
+      "order": 5,
+      "labelTh": "อาหารเสริม",
+      "labelEn": "Supplements",
+      "letter": "E"
+    },
+    {
+      "id": "pharmacology",
+      "order": 6,
+      "labelTh": "เภสัชวิทยา",
+      "labelEn": "Pharmacology",
+      "letter": "F"
+    }
+  ]
+}

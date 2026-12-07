@@ -1,0 +1,74 @@
+{
+  "id": "omega-3",
+  "schemaVersion": 1,
+  "category": "nutrient",
+  "subcategory": "macronutrient",
+  "secondary": false,
+  "names": {
+    "th": null,
+    "en": "Omega-3",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "EPA",
+      "DHA",
+      "n-3 PUFA"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": "ทั้งสารอาหารและรูปอาหารเสริม — เก็บไฟล์เดียวในหมวด nutrient"
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "membrane / inflammatory tone"
+    ],
+    "summaryTh": "กรดไขมันไม่อิ่มตัวเชิงซ้อน EPA/DHA เกี่ยวเยื่อหุ้มเซลล์และโทนการอักเสบ"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "observational",
+    "note": "ผลลัพธ์สุขภาพมีทั้ง observational และ RCT บางประเด็น — ไม่สรุปเกินหลักฐาน"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "5ari",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "5ari",
+  "secondary": false,
+  "names": {
+    "th": "ยาต้าน 5α-reductase (คลาส)",
+    "en": "5α-reductase inhibitors",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "5-ARI",
+      "finasteride",
+      "dutasteride"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [
+      {
+        "nameEn": "5α-reductase",
+        "gene": "SRD5A1/SRD5A2",
+        "note": "ลดการแปลง testosterone → DHT"
+      }
+    ],
+    "pathways": [
+      "DHT suppression"
+    ],
+    "summaryTh": "ยับยั้งการสร้าง DHT; ใช้ในข้อบ่งชี้ต่อมลูกหมาก/ผมร่วงตามแพทย์"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "ผลข้างเคียงทางเพศในบางราย",
+      "การตีความ PSA เปลี่ยน"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: PSA และการทำงานทางเพศ — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "5α-reductase inhibitors (5-ARI)",
+  "pharmacology": {
+    "class": "5-ARI",
+    "mechanism": "block SRD5A → lower DHT",
+    "risks": [
+      "sexual side effects in some users",
+      "PSA interpretation changes"
+    ],
+    "monitoringConcepts": [
+      "PSA interpretation",
+      "sexual function symptoms"
+    ]
+  }
+}

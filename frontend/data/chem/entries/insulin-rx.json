@@ -1,0 +1,98 @@
+{
+  "id": "insulin-rx",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "insulin",
+  "secondary": false,
+  "names": {
+    "th": "อินซูลินเพื่อการรักษา (คลาส)",
+    "en": "Therapeutic insulin",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "insulin therapy"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Insulin receptor",
+        "internalRef": "insulin-receptor",
+        "note": null
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "glucose disposal"
+    ],
+    "summaryTh": "อินซูลินภายนอกลดกลูโคสในเลือด — ความเสี่ยงหลักคือ hypoglycemia; ไม่มีขนาดยาในหน้านี้"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "น้ำตาลต่ำรุนแรงได้",
+      "น้ำหนักขึ้น"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: กลูโคสและอาการ hypoglycemia — ภายใต้แพทย์เท่านั้น"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "Insulin (therapeutic)",
+  "pharmacology": {
+    "class": "Insulin",
+    "mechanism": "activate insulin receptor → lower blood glucose",
+    "risks": [
+      "hypoglycemia (สามารถรุนแรงได้)",
+      "weight gain"
+    ],
+    "monitoringConcepts": [
+      "glucose",
+      "hypoglycemia symptoms",
+      "HbA1c in diabetes care"
+    ]
+  }
+}

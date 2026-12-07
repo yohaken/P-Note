@@ -1,0 +1,76 @@
+{
+  "id": "pgc1a",
+  "schemaVersion": 1,
+  "category": "signaling",
+  "subcategory": "energy",
+  "secondary": true,
+  "names": {
+    "th": null,
+    "en": "PGC-1α",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "PPARGC1A"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "กล้ามเนื้อ"
+    ],
+    "organsEn": [
+      "Muscle"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "mitochondrial biogenesis"
+    ],
+    "summaryTh": "ตัวร่วมกระตุ้นการถอดรหัสที่เกี่ยวกับชีวสังเคราะห์ไมโทคอนเดรีย ปลายทางของ AMPK/exercise"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "mechanistic",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

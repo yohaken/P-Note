@@ -1,0 +1,83 @@
+{
+  "id": "glucocorticoid-receptor",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "glucocorticoid",
+  "secondary": false,
+  "names": {
+    "th": "ตัวรับกลูโคคอร์ติคอยด์",
+    "en": "Glucocorticoid receptor",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "GR",
+      "NR3C1"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เกือบทุกเนื้อเยื่อ"
+    ],
+    "organsEn": [
+      "Nearly ubiquitous"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "GR",
+        "internalRef": "glucocorticoid-receptor",
+        "note": null
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "transcriptional regulation"
+    ],
+    "summaryTh": "ตัวรับนิวเคลียร์ของคอร์ติซอล/กลูโคคอร์ติคอยด์"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

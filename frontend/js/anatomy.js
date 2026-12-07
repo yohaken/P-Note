@@ -4,8 +4,8 @@
  */
 import {
   loadAnatomyData, buildSearchIndex, searchIndex, layerMembers, displayName, shortCite,
-} from './anatomy-data.js?v=393';
-import { layerStackSvg, silhouetteSvg, structureSvg } from './anatomy-svg.js?v=393';
+} from './anatomy-data.js?v=394';
+import { layerStackSvg, silhouetteSvg, structureSvg } from './anatomy-svg.js?v=394';
 
 const UI = {
   loading: 'กำลังโหลดข้อมูล…',

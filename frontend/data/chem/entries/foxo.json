@@ -1,0 +1,76 @@
+{
+  "id": "foxo",
+  "schemaVersion": 1,
+  "category": "signaling",
+  "subcategory": "growth",
+  "secondary": true,
+  "names": {
+    "th": null,
+    "en": "FoxO",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "FoxO transcription factors"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เซลล์กล้ามเนื้อ"
+    ],
+    "organsEn": [
+      "Muscle cells"
+    ],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "ubiquitin–proteasome atrophy programs"
+    ],
+    "summaryTh": "ปัจจัยถอดรหัสที่ส่งเสริมยีนสลายโปรตีนเมื่อไม่ถูกยับยั้งโดย Akt"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "mechanistic",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

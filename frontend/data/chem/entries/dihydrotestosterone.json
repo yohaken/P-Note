@@ -1,0 +1,119 @@
+{
+  "id": "dihydrotestosterone",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "androgen",
+  "secondary": false,
+  "names": {
+    "th": "ไดไฮโดรเทสโทสเตอโรน",
+    "en": "Dihydrotestosterone",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "DHT",
+      "5α-dihydrotestosterone"
+    ],
+    "aliasesTh": [
+      "ดีเอชที"
+    ],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เนื้อเยื่อเป้าหมายที่มี 5α-reductase"
+    ],
+    "organsEn": [
+      "Peripheral tissues with 5α-reductase"
+    ],
+    "anatomyIds": [],
+    "note": "เกิดจากการแปลง testosterone โดย 5α-reductase"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Androgen receptor",
+        "internalRef": "androgen-receptor",
+        "note": "จับ AR ได้แรงกว่า testosterone ในหลายบริบท"
+      }
+    ],
+    "enzymes": [
+      {
+        "nameEn": "5-alpha reductase",
+        "gene": "SRD5A1/SRD5A2",
+        "note": "สร้าง DHT จาก testosterone"
+      }
+    ],
+    "pathways": [
+      "androgen signaling in skin/prostate/hair follicle"
+    ],
+    "summaryTh": "แอนโดรเจนแรงที่เกิดจาก testosterone; สำคัญในต่อมลูกหมาก ผิวหนัง และรูขุมขน"
+  },
+  "regulation": {
+    "stimulatedBy": [
+      {
+        "what": "substrate testosterone + 5α-reductase activity",
+        "type": "physiological",
+        "internalRef": "testosterone"
+      }
+    ],
+    "inhibitedBy": [
+      {
+        "what": "5α-reductase inhibitors (เชิงกลไกคลาส)",
+        "type": "pharmacological",
+        "internalRef": "5ari",
+        "note": "ไม่มีขนาดยา"
+      }
+    ]
+  },
+  "labAnalytes": [
+    {
+      "analyteEn": "Dihydrotestosterone (DHT)",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "มีบทบาทแอนโดรเจนในเนื้อเยื่อเฉพาะ; ผลต่อกล้ามเนื้อโครงร่างโดยตรงน้อยกว่า testosterone ในภาพรวมตำรา",
+  "healthRisks": {
+    "risksTh": [
+      "เกี่ยวข้องกับ androgenetic alopecia และ hyperplasia ของต่อมลูกหมากในบริบททางคลินิก"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: ประเมินอาการผมร่วง/ต่อมลูกหมากร่วมกับแพทย์เมื่อเกี่ยวข้อง"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

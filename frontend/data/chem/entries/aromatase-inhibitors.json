@@ -1,0 +1,100 @@
+{
+  "id": "aromatase-inhibitors",
+  "schemaVersion": 1,
+  "category": "pharmacology",
+  "subcategory": "ai",
+  "secondary": false,
+  "names": {
+    "th": "ยาต้านอะโรมาเทส (คลาส)",
+    "en": "Aromatase inhibitors",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "AI",
+      "anastrozole",
+      "letrozole",
+      "exemestane"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "exogenous",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [
+      {
+        "nameEn": "Aromatase (CYP19A1)",
+        "note": "ยับยั้งการแปลง androgen → estrogen"
+      }
+    ],
+    "pathways": [
+      "estrogen synthesis blockade"
+    ],
+    "summaryTh": "คลาสที่ยับยั้งเอนไซม์ aromatase ลดการสร้าง estradiol — ใช้ในบริบทมะเร็งเต้านมตามข้อบ่งชี้ทางการแพทย์"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [
+      "อาการจากเอสโตรเจนต่ำ",
+      "ประเด็นกระดูกและเมแทบอลิก"
+    ],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [
+      "แนวคิด: estradiol และสุขภาพกระดูก — ภายใต้แพทย์"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07",
+  "legalMedicalCaveat": "ไม่ใช่คำแนะนำทางการแพทย์ — ฮอร์โมนและยาฮอร์โมนจากภายนอกต้องอยู่ภายใต้การดูแลของแพทย์ ไม่มีขนาดยา/ตารางฉีด/cycling/แหล่งซื้อในหน้านี้",
+  "className": "Aromatase inhibitors (AI)",
+  "pharmacology": {
+    "class": "AI",
+    "mechanism": "ยับยั้ง CYP19A1 → ลด estradiol",
+    "risks": [
+      "อาการขาดเอสโตรเจน",
+      "ผลต่อกระดูก/ไขมัน (บริบท therapeutic)"
+    ],
+    "monitoringConcepts": [
+      "estradiol",
+      "bone health discussion",
+      "lipids"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
  * Build 393: standalone anatomy reference (anatomy.html + frontend/data/anatomy/*.json).
  *
  * Node: data validator (+ negative case), search/layer unit checks, build/version wiring, static safety scan.
- * Chromium 390×844 + 430×932, light + dark: entry from note.html muscle sheet, tabs, layered view, structure zoom,
+ * Chromium 390×844 + 430×932, light + dark: entry from note.html knowledge nav, tabs, layered view, structure zoom,
  *   expand/collapse, search hit/miss (Thai/English/Latin/alias/diacritics), deep links, internal links,
  *   fetch failure + retry, min font 12px (incl. SVG text), tap targets ≥44, no horizontal overflow,
  *   same-origin requests only, no storage writes, read-only theme.
@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  ROOT, FRONTEND, BUILD, PINNED_ISO, startServer, boot, openMuscle, exampleLocalData, chromium, webkit, devices,
+  ROOT, FRONTEND, BUILD, PINNED_ISO, startServer, boot, exampleLocalData, chromium, webkit, devices,
 } from './muscle-376-fixture.mjs';
 import { repinPageDate } from './pin-page-clock.mjs';
 import { validate } from './validate-anatomy-data.mjs';
@@ -89,11 +89,11 @@ function nodeChecks() {
   ok(shortCite(model.get('rodriguez-ridao-2020-bench-inclination')) === 'Rodríguez-Ridao et al., 2020', 'shortCite: et al. form');
   ok(shortCite(model.get('lehman-mcgill-2001-rectus-abdominis')) === 'Lehman & McGill, 2001', 'shortCite: two authors');
 
-  ok(BUILD === '393', `note.html pnote-build is 393 (got ${BUILD})`);
+  ok(BUILD === '394', `note.html pnote-build is 394 (got ${BUILD})`);
   const anat = fs.readFileSync(path.join(FRONTEND, 'anatomy.html'), 'utf8');
-  ok(/pnote-build" content="393"/.test(anat), 'anatomy.html pnote-build 393');
+  ok(/pnote-build" content="394"/.test(anat), 'anatomy.html pnote-build 394');
   const vs = [...anat.matchAll(/\?v=(\d+)/g)].map((m) => m[1]);
-  ok(vs.length >= 4 && vs.every((x) => x === '393'), `anatomy.html every ?v=393 (${vs.length})`);
+  ok(vs.length >= 4 && vs.every((x) => x === '394'), `anatomy.html every ?v=394 (${vs.length})`);
   const stale = [];
   const walk = (dir) => {
     for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -107,8 +107,10 @@ function nodeChecks() {
   walk(FRONTEND);
   ok(stale.length === 0, 'every ?v= in frontend matches build', stale.slice(0, 5));
   const note = fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8');
-  ok(/<a class="muscle-anatomy-link" id="muscle-anatomy-link" href="anatomy.html">/.test(note), 'note.html: anatomy link tile present');
-  ok(note.indexOf('id="muscle-anatomy-link"') > note.indexOf('class="muscle-range-row"'), 'note.html: link sits after .muscle-range-row');
+  ok(!/id="muscle-anatomy-link"|id="muscle-chem-link"/.test(note), 'note.html: old muscle-sheet knowledge tiles removed');
+  ok(/id="dock-knowledge"/.test(note) && /id="knowledge-anatomy-link" href="anatomy.html"/.test(note), 'note.html: anatomy link in dock knowledge group');
+  ok(/id="knowledge-chem-link" href="chem.html"/.test(note), 'note.html: chem link in dock knowledge group (build 394)');
+  ok(note.indexOf('id="dock-knowledge"') > note.indexOf('id="calorie-topnav"'), 'note.html: knowledge group lives in #calorie-topnav');
   const fb = JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.json'), 'utf8'));
   const hdr = (src) => fb.hosting.headers.find((h) => h.source === src);
   ok(hdr('/anatomy.html')?.headers.some((h) => h.key === 'Content-Security-Policy' && /connect-src 'self'/.test(h.value) && !/googleapis|gstatic/.test(h.value)), 'firebase.json: strict CSP for /anatomy.html');
@@ -258,26 +260,34 @@ async function chromiumCase(browser, base, { width, height, theme }) {
     await page.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await waitReady(page);
     if (theme === 'dark') await page.evaluate(() => document.body.classList.remove('light'));
-    await openMuscle(page);
-    const link = page.locator('#muscle-anatomy-link');
-    await link.scrollIntoViewIfNeeded();
+    await page.locator('#dock-knowledge > summary').click();
+    const link = page.locator('#knowledge-anatomy-link');
+    await link.waitFor({ state: 'visible' });
     const info = await page.evaluate(() => {
-      const a = document.getElementById('muscle-anatomy-link');
+      const menu = document.querySelector('#dock-knowledge .ctn-know-menu');
+      const a = document.getElementById('knowledge-anatomy-link');
+      const chem = document.getElementById('knowledge-chem-link');
       const r = a.getBoundingClientRect();
-      const t = a.querySelector('.mmt-title'); const s = a.querySelector('.mmt-sub');
+      const mr = menu.getBoundingClientRect();
+      const t = a.querySelector('.ctn-know-title'); const s = a.querySelector('.ctn-know-sub');
       return {
-        h: r.height, l: r.left, r: r.right, vw: innerWidth,
+        h: r.height, w: r.width, l: r.left, r: r.right, vw: innerWidth,
         tf: parseFloat(getComputedStyle(t).fontSize), sf: parseFloat(getComputedStyle(s).fontSize),
-        prev: a.previousElementSibling?.className, doc: document.documentElement.scrollWidth - innerWidth,
+        inNav: !!a.closest('#calorie-topnav'),
+        chemHref: chem?.getAttribute('href'),
+        nextChem: a.nextElementSibling?.id === 'knowledge-chem-link',
+        menuL: mr.left, menuR: mr.right,
+        doc: document.documentElement.scrollWidth - innerWidth,
       };
     });
-    ok(info.h >= 44 && info.l >= 0 && info.r <= info.vw && info.doc <= 0, `${tag} note: anatomy tile ≥44px tall, inside viewport, no page overflow`, info);
-    ok(info.tf >= 12 && info.sf >= 12 && info.prev === 'muscle-range-row', `${tag} note: tile fonts ≥12 and follows range row`, info);
+    ok(info.h >= 44 && info.w >= 44 && info.l >= 0 && info.r <= info.vw && info.doc <= 0, `${tag} note: anatomy nav link ≥44px, inside viewport, no page overflow`, info);
+    ok(info.tf >= 12 && info.sf >= 12 && info.inNav && info.nextChem && info.chemHref === 'chem.html', `${tag} note: knowledge menu fonts ≥12 with chem sibling`, info);
+    ok(info.menuL >= -1 && info.menuR <= info.vw + 1, `${tag} note: knowledge menu inside viewport`, info);
     await shot(page, `${tag}-entry-note.png`);
     await link.click();
     await page.waitForURL(/anatomy\.html/, { timeout: 15000 });
     await ready(page);
-    ok(true, `${tag}: opened anatomy.html from note.html muscle sheet`);
+    ok(true, `${tag}: opened anatomy.html from note.html knowledge nav`);
     if (theme === 'dark') { await page.goto(`${base}/anatomy.html?theme=dark`); await ready(page); }
     const light = await page.evaluate(() => document.body.classList.contains('light'));
     ok(light === (theme === 'light'), `${tag}: theme ${theme} applied (body.light=${light})`);
@@ -472,12 +482,12 @@ async function webkitCase(base) {
     try {
       await page.goto(`${base}/note.html`, { waitUntil: 'domcontentloaded', timeout: 30000 });
       await waitReady(page);
-      await openMuscle(page);
-      await page.locator('#muscle-anatomy-link').scrollIntoViewIfNeeded();
-      await page.tap('#muscle-anatomy-link');
+      await page.locator('#dock-knowledge > summary').tap();
+      await page.locator('#knowledge-anatomy-link').waitFor({ state: 'visible' });
+      await page.tap('#knowledge-anatomy-link');
       await page.waitForURL(/anatomy\.html/, { timeout: 15000 });
       await ready(page);
-      ok(true, 'webkit: tap entry tile → anatomy.html');
+      ok(true, 'webkit: tap knowledge nav → anatomy.html');
       await page.tap('.an-chip[data-region="legs-and-glutes"]');
       ok(await page.evaluate(() => document.querySelector('.an-chip[aria-pressed="true"]')?.dataset.region === 'legs-and-glutes'), 'webkit: tap region chip');
       await runAudit(page, 'webkit layers');

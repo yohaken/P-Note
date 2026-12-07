@@ -2,9 +2,9 @@
  * Full-size note file uploads to Google Cloud Storage via signed URLs.
  * Falls back silently so offline / old notes keep working with base64.
  */
-import { CONFIG } from './config.js?v=393';
-import { auth } from './firebase.js?v=393';
-import { getSpaceId } from './remote.js?v=393';
+import { CONFIG } from './config.js?v=394';
+import { auth } from './firebase.js?v=394';
+import { getSpaceId } from './remote.js?v=394';
 
 const REQUEST_TIMEOUT_MS = 20000;
 const downloadCache = new Map(); // storagePath -> { url, expiresAt }

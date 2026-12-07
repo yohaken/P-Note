@@ -1,0 +1,109 @@
+{
+  "id": "igf-1",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "gh-igf",
+  "secondary": false,
+  "names": {
+    "th": null,
+    "en": "Insulin-like growth factor 1",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "IGF-1",
+      "IGF-I",
+      "somatomedin C"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "tissue",
+    "organsTh": [
+      "ตับ (หลัก)",
+      "เนื้อเยื่อเฉพาะที่"
+    ],
+    "organsEn": [
+      "Liver (major)",
+      "Local tissues"
+    ],
+    "anatomyIds": [
+      "hepar"
+    ],
+    "note": "ผลิตหลักที่ตับภายใต้ GH"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "IGF-1 receptor (IGF1R)",
+        "note": "tyrosine kinase → PI3K/Akt/mTOR"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "PI3K–Akt–mTOR",
+      "GH–IGF-1 axis"
+    ],
+    "summaryTh": "ตัวกลางหลักของผล anabolic/เจริญเติบโตจาก GH; กระตุ้นวิถีคล้ายอินซูลิน"
+  },
+  "regulation": null,
+  "labAnalytes": [
+    {
+      "analyteEn": "IGF-1",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    },
+    {
+      "analyteEn": "IGFBP-3",
+      "analyteTh": null,
+      "unitHint": null,
+      "referenceRange": null,
+      "rangeNote": "ค่าช่วงอ้างอิงขึ้นกับวิธีตรวจและห้องแล็บ — ต้องอ้างอิงห้องแล็บ/ตำรา ห้ามใส่ตัวเลขปลอม"
+    }
+  ],
+  "muscleFatRelevance": "กระตุ้นการสังเคราะห์โปรตีนและเกี่ยวกับ hypertrophy ผ่าน Akt/mTOR",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": "hepar",
+      "role": "metabolism",
+      "labelTh": "ตับ (เมแทบอลิซึม/สังเคราะห์บางโปรตีน)"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

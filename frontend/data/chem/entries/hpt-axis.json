@@ -1,0 +1,88 @@
+{
+  "id": "hpt-axis",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "axis",
+  "secondary": false,
+  "names": {
+    "th": "แกนไฮโปทาลามัส–ต่อมใต้สมอง–ไทรอยด์",
+    "en": "HPT axis",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "Hypothalamic–Pituitary–Thyroid axis"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "endocrine",
+    "organsTh": [
+      "ไฮโปทาลามัส",
+      "ต่อมใต้สมอง",
+      "ต่อมไทรอยด์"
+    ],
+    "organsEn": [
+      "Hypothalamus",
+      "Pituitary",
+      "Thyroid"
+    ],
+    "anatomyIds": [
+      "glandula-thyroidea"
+    ],
+    "note": null
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "TRH → TSH → T4/T3 + feedback"
+    ],
+    "summaryTh": "แกนควบคุมฮอร์โมนไทรอยด์: TRH → TSH → T4/T3 พร้อม feedback ลบ"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": null,
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [
+    {
+      "anatomyId": "glandula-thyroidea",
+      "role": "origin",
+      "labelTh": "ต่อมไทรอยด์"
+    }
+  ],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

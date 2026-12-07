@@ -1,0 +1,84 @@
+{
+  "id": "androgen-receptor",
+  "schemaVersion": 1,
+  "category": "hormone",
+  "subcategory": "androgen",
+  "secondary": false,
+  "names": {
+    "th": "ตัวรับแอนโดรเจน",
+    "en": "Androgen receptor",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "AR",
+      "NR3C4"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "synthesized-in-cell",
+    "organsTh": [
+      "เนื้อเยื่อเป้าหมายหลายชนิด"
+    ],
+    "organsEn": [
+      "Multiple target tissues"
+    ],
+    "anatomyIds": [],
+    "note": "โปรตีนตัวรับนิวเคลียร์"
+  },
+  "mechanism": {
+    "receptors": [
+      {
+        "nameEn": "Androgen receptor",
+        "internalRef": "androgen-receptor",
+        "note": "ligand-activated transcription factor"
+      }
+    ],
+    "enzymes": [],
+    "pathways": [
+      "genomic androgen signaling",
+      "บาง non-genomic"
+    ],
+    "summaryTh": "ตัวรับนิวเคลียร์ที่ testosterone/DHT จับแล้วควบคุมการถอดรหัสยีน"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "เป็นจุดออกฤทธิ์หลักของแอนโดรเจนต่อกล้ามเนื้อโครงร่าง",
+  "healthRisks": {
+    "risksTh": [],
+    "contraindicationsTh": [],
+    "monitoringConceptsTh": [],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "textbook-consensus",
+    "note": null
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "textbook",
+      "titleOrOrg": "Williams Textbook of Endocrinology",
+      "note": "กลไก/ชื่อสารทั่วไป"
+    },
+    {
+      "type": "textbook",
+      "titleOrOrg": "Guyton & Hall Textbook of Medical Physiology",
+      "note": "สรีรวิทยาพื้นฐาน"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}

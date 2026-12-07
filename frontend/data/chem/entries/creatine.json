@@ -1,0 +1,73 @@
+{
+  "id": "creatine",
+  "schemaVersion": 1,
+  "category": "supplement",
+  "subcategory": "ergogenic",
+  "secondary": false,
+  "names": {
+    "th": "ครีเอทีน",
+    "en": "Creatine",
+    "latin": null,
+    "iupac": null,
+    "inn": null,
+    "aliases": [
+      "creatine monohydrate"
+    ],
+    "aliasesTh": [],
+    "aliasesLatin": []
+  },
+  "identifiers": {
+    "pubchemCid": null,
+    "uniprot": null,
+    "hgnc": null,
+    "chebi": null,
+    "casRn": null,
+    "verified": false
+  },
+  "source": {
+    "kind": "dietary",
+    "organsTh": [],
+    "organsEn": [],
+    "anatomyIds": [],
+    "note": "อาหารเสริมที่มีหลักฐานแข็งแรง — ไม่ระบุแบรนด์/ขนาดในที่นี้"
+  },
+  "mechanism": {
+    "receptors": [],
+    "enzymes": [],
+    "pathways": [
+      "phosphocreatine / ATP regeneration"
+    ],
+    "summaryTh": "เพิ่มคลังฟอสโฟครีเอทีนในกล้ามเนื้อ ช่วยงานสั้นแรงสูงและสนับสนุนมวลกล้ามเนื้อร่วมฝึก"
+  },
+  "regulation": null,
+  "labAnalytes": [],
+  "muscleFatRelevance": "หลักฐานแข็งแรงเรื่องกำลังและมวลไร้ไขมันร่วม resistance training",
+  "healthRisks": {
+    "risksTh": [
+      "น้ำหนักขึ้นจากน้ำในเซลล์ได้; ประเด็นไตในผู้มีโรคไตต้องประเมินโดยแพทย์"
+    ],
+    "contraindicationsTh": [
+      "โรคไตที่มีอยู่เดิม — ให้แพทย์ประเมิน"
+    ],
+    "monitoringConceptsTh": [
+      "แนวคิด: อาการทางเดินอาหาร, น้ำหนัก, บริบทไต"
+    ],
+    "notMedicalAdvice": true
+  },
+  "evidence": {
+    "level": "rct",
+    "note": "ISSN: creatine monohydrate เป็น ergogenic ที่ศึกษาดี"
+  },
+  "relationships": [],
+  "anatomyLinks": [],
+  "sources": [
+    {
+      "type": "organization",
+      "titleOrOrg": "ISSN",
+      "note": "creatine position stand"
+    }
+  ],
+  "notes": "identifiers ทั้งหมด null + verified:false — ไม่ยืนยัน / ต้องตรวจสอบกับฐานข้อมูลจริง และห้ามใส่ตัวเลขปลอม",
+  "verified": false,
+  "lastReviewed": "2026-12-07"
+}
