@@ -120,6 +120,7 @@ async function boot() {
   viewer.preset('front');
   $('an-load').classList.add('is-done');
   bindUi();
+  await state.dataPromise;
   if (location.hash.length > 1) await applyHash();
   state.ready = true;
   setTimeout(() => $('an-hint').classList.add('is-gone'), 6000);
