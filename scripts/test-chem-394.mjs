@@ -112,11 +112,11 @@ function nodeChecks() {
   }
   ok(ranged === 0, 'data: no numeric lab reference ranges');
 
-  ok(BUILD === '394', `note.html pnote-build is 394 (got ${BUILD})`);
+  ok(Number(BUILD) >= 394, `note.html pnote-build ≥ 394 (got ${BUILD})`);
   const chemHtml = fs.readFileSync(path.join(FRONTEND, 'chem.html'), 'utf8');
-  ok(/pnote-build" content="394"/.test(chemHtml), 'chem.html pnote-build 394');
+  ok((/pnote-build" content="(\d+)"/.exec(chemHtml) || [])[1] === BUILD, `chem.html pnote-build = note.html (${BUILD})`);
   const vs = [...chemHtml.matchAll(/\?v=(\d+)/g)].map((m) => m[1]);
-  ok(vs.length >= 4 && vs.every((x) => x === '394'), `chem.html every ?v=394 (${vs.length})`);
+  ok(vs.length >= 4 && vs.every((x) => x === BUILD), `chem.html every ?v=${BUILD} (${vs.length})`);
 
   const note = fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8');
   ok(!/id="muscle-chem-link"|id="muscle-anatomy-link"/.test(note), 'note.html: old muscle-sheet knowledge tiles removed');

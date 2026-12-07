@@ -1,697 +1,578 @@
 /**
- * anatomy.html: read-only anatomy reference. All content comes from frontend/data/anatomy/*.json;
- * this file holds only UI strings and rendering. No Firebase, no storage writes, no external requests.
+ * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
+ * Read-only: same-origin fetches only, no storage, no Firebase.
  */
-import {
-  loadAnatomyData, buildSearchIndex, searchIndex, layerMembers, displayName, shortCite,
-} from './anatomy-data.js?v=394';
-import { layerStackSvg, silhouetteSvg, structureSvg } from './anatomy-svg.js?v=394';
+import { createViewer } from './anatomy-viewer.js?v=395';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=395';
+import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor } from './anatomy-links.js?v=395';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS } from './exercise-db.js?v=395';
 
-const UI = {
-  loading: 'กำลังโหลดข้อมูล…',
-  regionsLabel: 'ส่วนของร่างกาย',
-  layersLabel: 'เลือกชั้น (จากผิวลงไปชั้นลึก)',
-  modeLabel: 'โหมดการแสดงชั้น',
-  modeCumulative: 'สะสม: ผิว → ชั้นที่เลือก',
-  modeSingle: 'เฉพาะชั้นที่เลือก',
-  front: 'ด้านหน้า',
-  back: 'ด้านหลัง',
-  superficial: 'ผิวนอก (superficial)',
-  deep: 'ชั้นลึก (deep)',
-  selected: 'ที่เลือก',
-  silhouetteTitle: 'ภาพร่างกายด้านหน้าและด้านหลัง แตะเพื่อเลือกส่วน',
-  stackTitle: (region) => `ภาพตัดขวางชั้นเนื้อเยื่อของ${region}`,
-  stackDesc: (names) => `เรียงจากผิวลงไปชั้นลึก: ${names}`,
-  flaggedLegend: '? = มีบางโครงสร้างในชั้นนี้ที่อยู่ชั้นนี้เพียงบางส่วนหรือตำแหน่งไม่แน่ใจ',
-  emptyLayer: 'ไม่มีโครงสร้างในชั้นนี้สำหรับส่วนนี้',
-  partOnly: (parts) => `เฉพาะ ${parts}`,
-  statusPartial: 'บางส่วน',
-  statusUncertain: 'ไม่แน่ใจ',
-  latinUncertain: 'Latin uncertain',
-  latinOmitted: 'ไม่ระบุ',
-  thaiOmitted: '(ไม่มีศัพท์ไทยที่แน่ใจ ใช้ชื่ออังกฤษ)',
-  stepsLabel: 'ระดับโครงสร้าง จากใหญ่ไปเล็ก',
-  prevLevel: '‹ ใหญ่ขึ้น',
-  nextLevel: 'เล็กลง ›',
-  whatItIs: 'คืออะไร',
-  whatItDoes: 'ทำหน้าที่อะไร',
-  growth: 'เกี่ยวกับการโตของกล้าม',
-  parts: 'ส่วนประกอบในภาพ',
-  searchLabel: 'ค้นหาในตำรา',
-  searchPlaceholder: 'ค้นหา: ไทย / English / Latin / ชื่อเล่น',
-  clearSearch: 'ล้างคำค้น',
-  found: (n) => `พบ ${n} รายการ`,
-  foundMany: (n) => `พบ ${n} รายการ · พิมพ์ให้เจาะจงขึ้นเพื่อเปิดอัตโนมัติ`,
-  notFound: (q) => `ไม่พบ “${q}” ลองค้นด้วยชื่ออังกฤษ ละติน หรือชื่อเล่น`,
-  legendTitle: 'ระดับหลักฐาน',
-  principles: 'หลักการพื้นฐาน',
-  exerciseMap: 'แผนที่ท่าฝึก → กล้ามเนื้อ',
-  exerciseMapIntro: 'กล้ามหลัก (primary) และกล้ามช่วย (secondary) ของแต่ละท่า จัดตามหน้าที่ ไม่ใช่ตามงานวัดการโตทุกท่า',
-  claims: 'ข้อกล่าวอ้างที่ยังถกเถียง',
-  glossary: 'อภิธานศัพท์โครงสร้าง',
-  glossaryGroups: {
-    layer: 'ชั้นเนื้อเยื่อ', fascia: 'พังผืดและปลอกหุ้ม', bone: 'กระดูก', joint: 'ข้อต่อ',
-    organ: 'อวัยวะและเนื้อเยื่อ', structure: 'โครงสร้างภายในกล้าม',
-  },
-  openInStructure: 'เปิดในแท็บโครงสร้างกล้าม',
-  uncertainties: 'สิ่งที่ยังไม่แน่ใจ',
-  references: 'เอกสารอ้างอิง',
-  refTypes: { book: 'ตำรา', website: 'เว็บไซต์', paper: 'งานวิจัย', standard: 'มาตรฐานศัพท์' },
-  f: {
-    latin: 'Latin', english: 'English', thai: 'ไทย', aliases: 'ชื่ออื่น', abbr: 'ตัวย่อ',
-    layer: 'ชั้น', origin: 'จุดเกาะต้น (origin)', insertion: 'จุดเกาะปลาย (insertion)',
-    innervation: 'เส้นประสาท (innervation)', heads: 'หัว / ส่วนของกล้าม (heads)', members: 'กล้ามในกลุ่ม (members)',
-    jointActions: 'การทำงานที่ข้อต่อ (joint actions)', exercises: 'ท่าฝึก มุม การจับ และเหตุผล',
-    why: 'ทำไม', mistakes: 'ข้อผิดพลาดที่พบบ่อย', notes: 'หมายเหตุ', usedIn: 'อยู่ในแผนที่ท่า',
-    sources: 'อ้างอิง', regions: 'อยู่ในส่วน', chem: 'รหัสสารเคมี (สงวนไว้)', primary: 'กล้ามหลัก (primary)',
-    secondary: 'กล้ามช่วย (secondary)', bias: 'การเน้น', claim: 'คำกล่าวอ้าง', evidenceSays: 'หลักฐานว่าอย่างไร',
-    confidence: 'ความมั่นใจ', related: 'เกี่ยวข้อง', claimLinks: 'ข้อถกเถียงที่เกี่ยวข้อง', mapLink: 'ดูในแผนที่ท่า',
-  },
-  confidence: { high: 'สูง', moderate: 'ปานกลาง', low: 'ต่ำ' },
-  roles: { primary: 'หลัก', secondary: 'ช่วย' },
-  evidenceTitle: (k, text) => `หลักฐานระดับ ${k}: ${text}`,
-  contested: 'ถกเถียง',
+const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
+const base = new URL('../', import.meta.url);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const modelUrl = (f) => {
+  const u = new URL(f.url, base);
+  if (f.hash) u.searchParams.set('h', f.hash);
+  return u.href;
+};
+const dataUrl = (p) => {
+  const u = new URL(p, base);
+  if (BUILD) u.searchParams.set('v', BUILD);
+  return u.href;
 };
 
-const AUTO_EXPAND_MAX = 15;
-const GLOSSARY_KINDS = ['layer', 'fascia', 'bone', 'joint', 'organ'];
-
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const THAI_RE = /[\u0E00-\u0E7F]/;
+const TOP_INSET = 64;
+const BOTTOM_INSET = 96;
+const TAP_SLOP_TOUCH = 10;
+const TAP_SLOP_MOUSE = 5;
+const TAP_MAX_MS = 450;
+const DOUBLE_MS = 320;
+const DOUBLE_PX = 32;
+const EVIDENCE = { A: 'หลักฐานดี', B: 'หลักฐานพอใช้', C: 'หลักฐานจำกัด / ความเห็นผู้เชี่ยวชาญ' };
 
 const state = {
-  model: null,
-  index: null,
-  tab: 'layers',
-  region: null,
-  layer: 'superficial-muscles',
-  mode: 'cumulative',
-  level: null,
-  query: '',
-  userExpanded: new Set(),
-  autoExpanded: new Set(),
-  loadSeq: 0,
+  ready: false,
+  map: null,
+  appMap: null,
+  chemIds: [],
+  data: null,
+  boneByName: new Map(),
+  normBone: null,
+  sel: null, // { keys, unit, part, recId }
+  side: 'front',
+  loading: new Map(),
 };
 
-/* ---------- small renderers ---------- */
+let viewer = null;
 
-function evBadge(k) {
-  if (!k) return '';
-  const legend = state.model?.meta?.evidenceLegend?.[k] || '';
-  return `<span class="an-ev an-ev-${esc(k)}" title="${esc(UI.evidenceTitle(k, legend))}" aria-label="${esc(UI.evidenceTitle(k, legend))}">${esc(k)}</span>`;
-}
-const flag = (text, cls = '') => `<span class="an-flag ${cls}">${esc(text)}</span>`;
-const contestedFlag = (on) => (on ? flag(UI.contested, 'is-contested') : '');
-
-function link(id, text, cls = 'an-link') {
-  return `<a class="${cls}" href="#${esc(id)}">${esc(text)}</a>`;
-}
-function linkRec(id) {
-  const rec = state.model.get(id);
-  return rec ? link(id, displayName(rec)) : esc(id);
+// ---------- boot ----------
+function showError(text) {
+  $('an-load').classList.add('is-done');
+  $('an-error-text').textContent = text;
+  $('an-error').hidden = false;
 }
 
-function subTitle(rec) {
-  const n = rec.names || {};
-  const bits = [];
-  if (n.thai) bits.push(n.english);
-  else {
-    const th = (n.aliases || []).find((a) => THAI_RE.test(a));
-    if (th) bits.push(th);
+function setProgress(frac, label) {
+  $('an-load-fill').style.transform = `scaleX(${Math.max(0.02, Math.min(1, frac)).toFixed(3)})`;
+  if (label) $('an-load-text').textContent = label;
+}
+
+async function fetchJson(path) {
+  const res = await fetch(dataUrl(path), { credentials: 'same-origin', cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  return res.json();
+}
+
+function bonesIndex(model) {
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  for (const b of model.list('bone')) {
+    for (const n of [b.names?.latin, b.names?.english]) if (n) state.boneByName.set(norm(n), b);
   }
-  if (n.latin) bits.push(n.latin);
-  return bits.filter(Boolean).join(' · ');
+  state.normBone = norm;
 }
 
-function namesBlock(rec) {
-  const n = rec.names || {};
-  const src = n.latinSource === 'TH' ? 'Latin (TH)' : 'Latin (TA2)';
-  const latin = n.latin
-    ? `<i lang="la">${esc(n.latin)}</i>${n.latinStatus === 'uncertain' ? ` ${flag(UI.latinUncertain, 'is-muted')}` : ''}`
-    : `<span class="an-muted">${esc(UI.latinOmitted)}</span>`;
-  const thai = n.thai ? esc(n.thai) : `<span lang="en">${esc(n.english)}</span> <span class="an-muted">${esc(UI.thaiOmitted)}</span>`;
-  const chips = (arr) => arr.map((a) => `<span class="an-chip-s">${esc(a)}</span>`).join('');
-  return `<dl class="an-names">`
-    + `<div><dt>${src}</dt><dd>${latin}</dd></div>`
-    + `<div><dt>${UI.f.english}</dt><dd lang="en">${esc(n.english)}</dd></div>`
-    + `<div><dt>${UI.f.thai}</dt><dd>${thai}</dd></div>`
-    + ((n.aliases || []).length ? `<div><dt>${UI.f.aliases}</dt><dd>${chips(n.aliases)}</dd></div>` : '')
-    + ((n.abbreviations || []).length ? `<div><dt>${UI.f.abbr}</dt><dd>${chips(n.abbreviations)}</dd></div>` : '')
-    + '</dl>';
-}
-
-function sourcesLine(ids) {
-  if (!ids || !ids.length) return '';
-  const items = ids.map((id) => {
-    const ref = state.model.get(id);
-    return ref ? link(id, shortCite(ref), 'an-cite') : '';
-  }).filter(Boolean);
-  return items.length ? `<p class="an-src"><span>${UI.f.sources}:</span> ${items.join(', ')}</p>` : '';
-}
-
-function chemLine(ids) {
-  if (!Array.isArray(ids) || !ids.length) return '';
-  return `<p class="an-chem"><span>${UI.f.chem}:</span> ${ids.map((c) => `<span class="an-chip-s is-inert">${esc(c)}</span>`).join('')}</p>`;
-}
-
-function layerLine(rec) {
-  const layer = state.model.get(rec.layer);
-  if (!layer) return '';
-  const st = rec.layerStatus === 'partial' ? flag(UI.statusPartial, 'is-partial')
-    : rec.layerStatus === 'uncertain' ? flag(UI.statusUncertain, 'is-uncertain') : '';
-  return `<div><dt>${UI.f.layer}</dt><dd>${link(rec.layer, displayName(layer))} ${st}${rec.layerNote ? `<span class="an-note">${esc(rec.layerNote)}</span>` : ''}</dd></div>`;
-}
-
-function listBlock(title, items) {
-  if (!items || !items.length) return '';
-  return `<h4>${esc(title)}</h4><ul class="an-list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
-}
-
-function contestedBox(rec) {
-  if (!rec.contested && !(rec.claimIds || []).length) return '';
-  const label = state.model.meta.contestedLabel || UI.contested;
-  return `<div class="an-contested">${rec.contested ? `<p><b>${esc(label)}:</b> ${esc(rec.contestedNote || '')}</p>` : ''}`
-    + ((rec.claimIds || []).length ? `<p>${UI.f.claimLinks}: ${rec.claimIds.map(linkRec).join(', ')}</p>` : '')
-    + '</div>';
-}
-
-/* ---------- bodies (rendered lazily on first expand) ---------- */
-
-function partItem(p, parentLayer) {
-  const meta = [];
-  if (p.origin) meta.push(`<span><b>${UI.f.origin}:</b> ${esc(p.origin)}</span>`);
-  if (p.insertion) meta.push(`<span><b>${UI.f.insertion}:</b> ${esc(p.insertion)}</span>`);
-  if (p.layer && p.layer !== parentLayer) {
-    const l = state.model.get(p.layer);
-    if (l) meta.push(`<span><b>${UI.f.layer}:</b> ${link(p.layer, displayName(l))}</span>`);
-  }
-  if (p.note) meta.push(`<span>${esc(p.note)}</span>`);
-  const latin = p.latin
-    ? `<i lang="la">${esc(p.latin)}</i>${p.latinStatus === 'uncertain' ? ` ${flag(UI.latinUncertain, 'is-muted')}` : ''}`
-    : '';
-  return `<li><p class="an-part-h"><b lang="en">${esc(p.english)}</b>${p.thai ? ` · ${esc(p.thai)}` : ''}${latin ? ` · ${latin}` : ''}</p>${meta.length ? `<p class="an-part-m">${meta.join('')}</p>` : ''}</li>`;
-}
-
-function muscleBody(m) {
-  let h = namesBlock(m);
-  h += `<p class="an-lead-p">${esc(m.function)}</p>`;
-  h += '<dl class="an-facts">' + layerLine(m)
-    + `<div><dt>${UI.f.origin}</dt><dd>${esc(m.origin)}</dd></div>`
-    + `<div><dt>${UI.f.insertion}</dt><dd>${esc(m.insertion)}</dd></div>`
-    + (m.innervation ? `<div><dt>${UI.f.innervation}</dt><dd>${esc(m.innervation)}</dd></div>` : '')
-    + '</dl>';
-  if ((m.heads || []).length) h += `<h4>${UI.f.heads}</h4><ul class="an-parts">${m.heads.map((p) => partItem(p, m.layer)).join('')}</ul>`;
-  if ((m.members || []).length) h += `<h4>${UI.f.members}</h4><ul class="an-parts">${m.members.map((p) => partItem(p, m.layer)).join('')}</ul>`;
-  if ((m.jointActions || []).length) {
-    h += `<h4>${UI.f.jointActions}</h4><ul class="an-list">${m.jointActions.map((j) => {
-      const where = j.joint ? linkRec(j.joint) : esc(j.label);
-      return `<li><b>${where}</b>: ${esc(j.action)}</li>`;
-    }).join('')}</ul>`;
-  }
-  if ((m.exercises || []).length) {
-    h += `<h4>${UI.f.exercises}</h4><ul class="an-ex">${m.exercises.map((x) => `<li class="an-ex-item">`
-      + `<p class="an-ex-h"><b lang="en">${esc(x.name)}</b> ${evBadge(x.evidence)} ${contestedFlag(x.contested)}</p>`
-      + (x.angleGrip ? `<p class="an-ex-grip">${esc(x.angleGrip)}</p>` : '')
-      + `<p class="an-ex-why"><b>${UI.f.why}:</b> ${esc(x.why)}</p>`
-      + sourcesLine(x.sources)
-      + (x.exerciseId ? `<p class="an-ex-map">${link(x.exerciseId, UI.f.mapLink, 'an-link an-link-sm')}</p>` : '')
-      + '</li>').join('')}</ul>`;
-  }
-  h += contestedBox(m);
-  h += listBlock(UI.f.mistakes, m.mistakes);
-  h += listBlock(UI.f.notes, m.notes);
-  const uses = state.model.exerciseUse.get(m.id) || [];
-  if (uses.length) {
-    h += `<h4>${UI.f.usedIn}</h4><p class="an-chips-inline">${uses.map((u) => `<a class="an-chip-link${u.role === 'primary' ? ' is-primary' : ''}" href="#${esc(u.exercise.id)}">${esc(u.exercise.name)} <span>(${UI.roles[u.role]})</span></a>`).join('')}</p>`;
-  }
-  h += chemLine(m.chemIds) + sourcesLine(m.sources);
-  return h;
-}
-
-function structureBody(rec) {
-  let h = namesBlock(rec);
-  if (rec.summary) h += `<p class="an-lead-p">${esc(rec.summary)}</p>`;
-  if (rec.kind !== 'layer') {
-    h += '<dl class="an-facts">' + layerLine(rec)
-      + ((rec.regions || []).length ? `<div><dt>${UI.f.regions}</dt><dd>${rec.regions.map((r) => link(r, displayName(state.model.get(r)))).join(', ')}</dd></div>` : '')
-      + '</dl>';
-  }
-  h += listBlock(UI.f.notes, rec.notes);
-  h += chemLine(rec.chemIds) + sourcesLine(rec.sources);
-  return h;
-}
-
-function exerciseBody(x) {
-  const item = (it) => {
-    const id = typeof it === 'string' ? it : it.id;
-    const part = typeof it === 'object' && it.part ? ` <span class="an-muted">(${esc(it.part)})</span>` : '';
-    return `<li>${linkRec(id)}${part}</li>`;
-  };
-  let h = '';
-  if (x.nameTh) h += `<p class="an-muted">${esc(x.nameTh)}</p>`;
-  h += `<dl class="an-facts"><div><dt>${UI.f.primary}</dt><dd><ul class="an-list">${(x.primary || []).map(item).join('')}</ul></dd></div>`;
-  if ((x.secondary || []).length) h += `<div><dt>${UI.f.secondary}</dt><dd><ul class="an-list">${x.secondary.map(item).join('')}</ul></dd></div>`;
-  if (x.bias) h += `<div><dt>${UI.f.bias}</dt><dd>${esc(x.bias)} ${evBadge(x.evidence)}</dd></div>`;
-  h += '</dl>';
-  h += listBlock(UI.f.notes, x.notes) + sourcesLine(x.sources);
-  return h;
-}
-
-function claimBody(c) {
-  return `<dl class="an-facts">`
-    + `<div><dt>${UI.f.claim}</dt><dd>${esc(c.claim)}</dd></div>`
-    + `<div><dt>${UI.f.evidenceSays}</dt><dd>${esc(c.evidenceSays)}</dd></div>`
-    + `<div><dt>${UI.f.confidence}</dt><dd>${esc(UI.confidence[c.confidence] || c.confidence)} ${evBadge(c.evidence)}</dd></div>`
-    + ((c.relatedIds || []).length ? `<div><dt>${UI.f.related}</dt><dd>${c.relatedIds.map(linkRec).join(', ')}</dd></div>` : '')
-    + '</dl>' + listBlock(UI.f.notes, c.notes) + sourcesLine(c.sources);
-}
-
-function bodyFor(rec) {
-  if (rec.kind === 'muscle') return muscleBody(rec);
-  if (rec.kind === 'exercise') return exerciseBody(rec);
-  if (rec.kind === 'claim') return claimBody(rec);
-  return structureBody(rec);
-}
-
-/* ---------- collapsible sections ---------- */
-
-function sectionHtml(rec, { title, sub, badges = '' } = {}) {
-  const id = rec.id;
-  return `<section class="an-sec" id="${esc(id)}" data-id="${esc(id)}" data-kind="${esc(rec.kind)}">`
-    + `<h3 class="an-sec-h"><button type="button" class="an-sec-btn" id="${esc(id)}--btn" aria-expanded="false" aria-controls="${esc(id)}--body">`
-    + `<span class="an-sec-titles"><span class="an-sec-title">${esc(title ?? displayName(rec))}</span>`
-    + `${(sub ?? subTitle(rec)) ? `<span class="an-sec-sub">${esc(sub ?? subTitle(rec))}</span>` : ''}</span>`
-    + `<span class="an-sec-badges">${badges}</span><span class="an-chev" aria-hidden="true"></span></button></h3>`
-    + `<div class="an-sec-body" id="${esc(id)}--body" role="region" aria-labelledby="${esc(id)}--btn" hidden></div></section>`;
-}
-
-function setExpanded(sec, open) {
-  const btn = $('.an-sec-btn', sec);
-  const body = $('.an-sec-body', sec);
-  if (!btn || !body) return;
-  if (open && !body.dataset.rendered) {
-    const rec = state.model.get(sec.dataset.id);
-    if (rec) body.innerHTML = bodyFor(rec);
-    body.dataset.rendered = '1';
-  }
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  body.hidden = !open;
-  sec.classList.toggle('is-open', open);
-}
-
-/* ---------- Layers tab ---------- */
-
-function regionName(r) { return displayName(r); }
-
-function renderLayers() {
-  const { model } = state;
-  const panel = $('#an-panel-layers');
-  const region = model.get(state.region);
-  const stack = (region.stack || []).map((id) => model.get(id)).filter(Boolean);
-  if (!region.stack.includes(state.layer)) state.layer = region.stack.includes('superficial-muscles') ? 'superficial-muscles' : region.stack[region.stack.length - 1];
-  const sel = region.stack.indexOf(state.layer);
-  const visible = state.mode === 'single' ? [stack[sel]] : stack.slice(0, sel + 1);
-  const membersByLayer = new Map(stack.map((l) => [l.id, layerMembers(model, region.id, l.id)]));
-  const flagged = new Set(stack.filter((l) => (membersByLayer.get(l.id) || []).some((m) => m.status !== 'certain')
-    || l.names?.latinStatus === 'uncertain').map((l) => l.id));
-  const schematic = model.meta.schematicLabel || '';
-
-  const regionBtns = model.regions.map((r) => `<button type="button" class="an-chip" data-region="${esc(r.id)}" aria-pressed="${r.id === region.id}">${esc(regionName(r))}</button>`).join('');
-  const layerBtns = stack.map((l, i) => `<button type="button" class="an-layer-btn" data-layer="${esc(l.id)}" aria-pressed="${l.id === state.layer}">`
-    + `<span class="an-layer-num">${i + 1}</span><span class="an-layer-txt"><span>${esc(displayName(l))}${flagged.has(l.id) ? ' ?' : ''}</span><span class="an-layer-en" lang="en">${esc(l.names.english)}</span></span></button>`).join('');
-
-  const silhouette = silhouetteSvg({
-    regions: model.regions.map((r) => ({ id: r.id, name: regionName(r), hotspots: r.hotspots })),
-    activeId: region.id, frontLabel: UI.front, backLabel: UI.back,
-    title: UI.silhouetteTitle, desc: `${schematic} · ${regionName(region)}`,
+function loadData() {
+  return loadAnatomyData({ base: new URL('data/anatomy/', base).href, build: BUILD }).then((model) => {
+    state.data = model;
+    bonesIndex(model);
+    return model;
   });
-  const stackSvg = layerStackSvg({
-    layers: stack.map((l) => ({ id: l.id, swatch: l.swatch, name: displayName(l) })),
-    selectedId: state.layer, mode: state.mode, flagged,
-    title: UI.stackTitle(regionName(region)),
-    desc: UI.stackDesc(stack.map(displayName).join(' → ')),
-    topLabel: UI.superficial, bottomLabel: UI.deep, selectedLabel: UI.selected,
-  });
-
-  const lists = visible.map((l) => {
-    const members = membersByLayer.get(l.id) || [];
-    const items = members.map(({ rec, status, parts }) => {
-      const badge = status === 'partial' ? flag(UI.statusPartial, 'is-partial') : status === 'uncertain' ? flag(UI.statusUncertain, 'is-uncertain') : '';
-      const sub = [parts.length ? UI.partOnly(parts.join(', ')) : '', subTitle(rec)].filter(Boolean).join(' · ');
-      return `<li><a class="an-item" href="#${esc(rec.id)}"><span class="an-item-t">${esc(displayName(rec))} ${badge}</span>${sub ? `<span class="an-item-s">${esc(sub)}</span>` : ''}</a></li>`;
-    }).join('');
-    const idx = stack.indexOf(l) + 1;
-    const latinFlag = l.names.latinStatus === 'uncertain' ? ` ${flag(UI.latinUncertain, 'is-muted')}` : '';
-    return `<section class="an-layer-sec${l.id === state.layer ? ' is-sel' : ''}"><h3>${idx}. ${esc(displayName(l))} <span class="an-muted" lang="en">${esc(l.names.english)}</span>${latinFlag}</h3>`
-      + `<p class="an-muted">${esc(l.summary)}</p>`
-      + (items ? `<ul class="an-items">${items}</ul>` : `<p class="an-empty-s">${UI.emptyLayer}</p>`) + '</section>';
-  }).join('');
-
-  panel.innerHTML = `<p class="an-intro">${esc(model.meta.layersIntro || '')}</p>`
-    + `<div class="an-chips" role="group" aria-label="${UI.regionsLabel}">${regionBtns}</div>`
-    + `<figure class="an-fig an-fig-body">${silhouette}<figcaption>${esc(schematic)}</figcaption></figure>`
-    + `<div class="an-seg" role="group" aria-label="${UI.modeLabel}">`
-    + `<button type="button" class="an-seg-btn" data-mode="cumulative" aria-pressed="${state.mode === 'cumulative'}">${UI.modeCumulative}</button>`
-    + `<button type="button" class="an-seg-btn" data-mode="single" aria-pressed="${state.mode === 'single'}">${UI.modeSingle}</button></div>`
-    + `<figure class="an-fig an-fig-stack">${stackSvg}<figcaption>${esc(region.stackNote || '')}<br>${esc(schematic)}${flagged.size ? `<br>${UI.flaggedLegend}` : ''}</figcaption></figure>`
-    + `<div class="an-layer-btns" role="group" aria-label="${UI.layersLabel}">${layerBtns}</div>`
-    + `<div class="an-layer-lists">${lists}</div>`;
 }
 
-/* ---------- Structure tab ---------- */
-
-function partLabel(id) {
-  const rec = state.model.get(id);
-  return rec ? (rec.label || displayName(rec)) : id;
-}
-
-function renderStructure() {
-  const { model } = state;
-  const panel = $('#an-panel-structure');
-  const levels = model.levels;
-  if (!state.level) state.level = levels[0]?.id;
-  const i = Math.max(0, levels.findIndex((l) => l.id === state.level));
-  const lv = levels[i];
-  const steps = levels.map((l, k) => `<button type="button" class="an-step" data-level="${esc(l.id)}" aria-pressed="${l.id === lv.id}"><span class="an-step-n">${k + 1}</span><span>${esc(l.label)}</span></button>`).join('');
-  const schematic = model.meta.schematicLabel || '';
-  const svg = structureSvg(lv.diagram, partLabel, `${lv.label} · ${lv.names.english}`, `${schematic}. ${lv.whatItIs}`);
-  const parts = (lv.parts || []).map((pid) => model.get(pid)).filter(Boolean);
-  panel.innerHTML = `<p class="an-intro">${esc(model.meta.structureIntro || '')}</p>`
-    + `<div class="an-steps" role="group" aria-label="${UI.stepsLabel}">${steps}</div>`
-    + `<article class="an-level" id="${esc(lv.id)}" aria-live="polite">`
-    + `<h2 class="an-level-h">${i + 1}. ${esc(displayName(lv))} <span class="an-muted" lang="en">${esc(lv.names.english)}</span> ${evBadge(lv.evidence)} ${contestedFlag(lv.contested)}</h2>`
-    + `<figure class="an-fig an-fig-structure">${svg}<figcaption>${esc(schematic)}</figcaption></figure>`
-    + namesBlock(lv)
-    + `<dl class="an-facts an-facts-wide"><div><dt>${UI.whatItIs}</dt><dd>${esc(lv.whatItIs)}</dd></div>`
-    + `<div><dt>${UI.whatItDoes}</dt><dd>${esc(lv.whatItDoes)}</dd></div>`
-    + `<div><dt>${UI.growth} ${evBadge(lv.evidence)}</dt><dd>${esc(lv.growth)}</dd></div></dl>`
-    + contestedBox(lv)
-    + (parts.length ? `<h4>${UI.parts}</h4><ul class="an-parts">${parts.map((p) => `<li id="${esc(p.id)}" class="an-part"><p class="an-part-h"><b>${esc(p.label)}</b> <span class="an-muted" lang="en">${esc(p.names.english)}</span>${p.names.latin ? ` · <i lang="la">${esc(p.names.latin)}</i>${p.names.latinStatus === 'uncertain' ? ` ${flag(UI.latinUncertain, 'is-muted')}` : ''}` : ''}</p><p class="an-part-m">${esc(p.summary)}</p></li>`).join('')}</ul>` : '')
-    + sourcesLine(lv.sources)
-    + `<div class="an-step-nav"><button type="button" class="an-btn" data-step="-1" ${i === 0 ? 'disabled' : ''}>${UI.prevLevel}</button>`
-    + `<button type="button" class="an-btn" data-step="1" ${i === levels.length - 1 ? 'disabled' : ''}>${UI.nextLevel}</button></div>`
-    + '</article>';
-}
-
-/* ---------- Reference tab ---------- */
-
-function sectionFor(rec) {
-  if (rec.kind === 'muscle') return sectionHtml(rec, { badges: `${evBadge(rec.evidence)}${contestedFlag(rec.contested)}` });
-  if (rec.kind === 'exercise') {
-    const prim = (rec.primary || []).map((it) => displayName(state.model.get(typeof it === 'string' ? it : it.id))).join(', ');
-    return sectionHtml(rec, { title: rec.name, sub: prim, badges: evBadge(rec.evidence) });
-  }
-  if (rec.kind === 'claim') return sectionHtml(rec, { title: rec.title, sub: '', badges: `${evBadge(rec.evidence)}${flag(UI.contested, 'is-contested')}` });
-  const latinFlag = rec.names?.latinStatus === 'uncertain' ? flag('Latin ?', 'is-muted') : '';
-  return sectionHtml(rec, { badges: latinFlag });
-}
-
-function renderReference() {
-  const { model } = state;
-  const panel = $('#an-panel-reference');
-  const meta = model.meta;
-  const legend = ['A', 'B', 'C'].map((k) => `<li>${evBadge(k)} <span>${esc(meta.evidenceLegend?.[k] || '')}</span></li>`).join('')
-    + `<li>${flag(UI.contested, 'is-contested')} <span>${esc(meta.contestedLabel || '')}</span></li>`;
-  const principles = (meta.principles || []).map((p) => `<li><b>${esc(p.term)}</b><span>${esc(p.text)}</span></li>`).join('');
-
-  let h = `<div class="an-intro-block">${(meta.intro || []).map((p) => `<p class="an-intro">${esc(p)}</p>`).join('')}</div>`;
-  h += `<div class="an-search" role="search"><label class="an-sr" for="an-q">${UI.searchLabel}</label>`
-    + `<input id="an-q" class="an-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${UI.searchPlaceholder}">`
-    + `<button type="button" class="an-q-clear" id="an-q-clear" aria-label="${UI.clearSearch}" hidden>×</button></div>`
-    + '<p class="an-search-status" id="an-search-status" role="status" aria-live="polite"></p>'
-    + '<p class="an-empty" id="an-empty" hidden></p>';
-  h += `<div class="an-card an-static" data-static="1"><h2 class="an-h2">${UI.legendTitle}</h2><ul class="an-legend">${legend}</ul>`
-    + `<p class="an-muted">${esc(meta.namingNote || '')}</p></div>`;
-  h += `<div class="an-card an-static" data-static="1"><h2 class="an-h2">${UI.principles}</h2><ul class="an-principles">${principles}</ul></div>`;
-
-  for (const r of model.regions) {
-    const muscles = model.musclesByRegion.get(r.id) || [];
-    h += `<section class="an-group" data-group="region"><h2 class="an-h2 an-region-h" id="${esc(r.id)}" data-region-id="${esc(r.id)}">${esc(displayName(r))} <span class="an-muted" lang="en">${esc(r.names.english)}</span></h2>`
-      + muscles.map(sectionFor).join('') + '</section>';
-  }
-  h += `<section class="an-group" data-group="exercises"><h2 class="an-h2" id="an-exercise-map">${UI.exerciseMap}</h2><p class="an-muted an-group-intro">${UI.exerciseMapIntro}</p>`
-    + model.list('exercise').map(sectionFor).join('') + '</section>';
-  h += `<section class="an-group" data-group="claims"><h2 class="an-h2" id="an-claims">${UI.claims}</h2>`
-    + model.list('claim').map(sectionFor).join('') + '</section>';
-  h += `<h2 class="an-h2 an-static" data-static="1" id="an-glossary">${UI.glossary}</h2>`;
-  for (const kind of GLOSSARY_KINDS) {
-    const recs = kind === 'organ' ? [...model.list('organ'), ...model.list('tissue')] : model.list(kind);
-    if (!recs.length) continue;
-    h += `<section class="an-group" data-group="${kind}"><h3 class="an-h3">${UI.glossaryGroups[kind]}</h3>${recs.map(sectionFor).join('')}</section>`;
-  }
-  const structRecs = [];
-  for (const lv of model.levels) {
-    structRecs.push(lv);
-    for (const pid of lv.parts || []) { const p = model.get(pid); if (p) structRecs.push(p); }
-  }
-  h += `<section class="an-group" data-group="structure"><h3 class="an-h3">${UI.glossaryGroups.structure}</h3><ul class="an-items">`
-    + structRecs.map((s) => `<li class="an-struct-row" data-id="${esc(s.id)}"><a class="an-item" href="#${esc(s.id)}"><span class="an-item-t">${esc(s.label || displayName(s))}</span><span class="an-item-s">${esc(s.names.english)} · ${UI.openInStructure}</span></a></li>`).join('')
-    + '</ul></section>';
-  h += `<div class="an-card an-static" data-static="1"><h2 class="an-h2">${UI.uncertainties}</h2><ul class="an-list">${(meta.uncertainties || []).map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div>`;
-  h += `<div class="an-card an-static" data-static="1"><h2 class="an-h2" id="an-references">${UI.references}</h2><ol class="an-refs">`
-    + model.list('reference').map((r) => `<li class="an-ref" id="${esc(r.id)}"><span class="an-ref-type">${esc(UI.refTypes[r.type] || r.type)}</span> ${esc(r.citation)}`
-      + `${r.url ? ` <span class="an-url">${esc(r.url)}</span>` : ''}${r.note ? ` <span class="an-muted">— ${esc(r.note)}</span>` : ''}</li>`).join('')
-    + '</ol></div>';
-  panel.innerHTML = h;
-}
-
-/* ---------- search ---------- */
-
-function applySearch(q) {
-  state.query = q;
-  const panel = $('#an-panel-reference');
-  const hits = searchIndex(state.index, q);
-  const status = $('#an-search-status');
-  const empty = $('#an-empty');
-  $('#an-q-clear').hidden = !q;
-  for (const id of state.autoExpanded) {
-    const sec = document.getElementById(id);
-    if (sec && !state.userExpanded.has(id)) setExpanded(sec, false);
-  }
-  state.autoExpanded.clear();
-
-  if (!hits) {
-    $$('.an-sec, .an-struct-row, .an-group, .an-static', panel).forEach((el) => { el.hidden = false; });
-    status.textContent = '';
-    empty.hidden = true;
+async function boot() {
+  try {
+    viewer = createViewer($('an-canvas'));
+  } catch {
+    showError('อุปกรณ์นี้เปิด WebGL ไม่ได้ จึงแสดงโมเดล 3 มิติไม่ได้');
     return;
   }
-  const matchedRegions = new Set([...hits].filter((id) => state.model.get(id)?.kind === 'region'));
-  let shown = 0;
-  const toOpen = [];
-  $$('.an-sec', panel).forEach((sec) => {
-    const rec = state.model.get(sec.dataset.id);
-    const direct = hits.has(sec.dataset.id);
-    const viaRegion = rec?.kind === 'muscle' && matchedRegions.has(rec.region);
-    sec.hidden = !(direct || viaRegion);
-    if (!sec.hidden) shown += 1;
-    if (direct) toOpen.push(sec);
-  });
-  $$('.an-struct-row', panel).forEach((row) => {
-    row.hidden = !hits.has(row.dataset.id);
-    if (!row.hidden) shown += 1;
-  });
-  $$('.an-group', panel).forEach((g) => {
-    g.hidden = !g.querySelector('.an-sec:not([hidden]), .an-struct-row:not([hidden])');
-  });
-  $$('.an-static', panel).forEach((el) => { el.hidden = true; });
-  if (toOpen.length <= AUTO_EXPAND_MAX) {
-    toOpen.forEach((sec) => {
-      if (!sec.classList.contains('is-open')) { setExpanded(sec, true); state.autoExpanded.add(sec.dataset.id); }
+  viewer.setInsets(TOP_INSET, BOTTOM_INSET, { instant: true });
+  try {
+    const [map, appMap, chem] = await Promise.all([
+      fetchJson('data/anatomy/model-map.json'),
+      fetchJson('data/anatomy/app-map.json'),
+      fetchJson('data/chem/manifest.json').catch(() => null),
+    ]);
+    state.map = map;
+    state.appMap = appMap;
+    state.chemIds = (chem?.entries || []).map((e) => (typeof e === 'string' ? e : e.id)).filter(Boolean);
+    state.dataPromise = loadData().then(() => { if (state.sel) renderCard(); }).catch(() => {});
+
+    const files = map.files;
+    const total = (files.shell?.bytes || 1) + (files.skeleton?.bytes || 1);
+    const got = { shell: 0, skeleton: 0 };
+    const prog = (key) => (loaded) => {
+      got[key] = loaded;
+      const f = (got.shell + got.skeleton) / total;
+      setProgress(f, `กำลังโหลดโมเดล ${Math.round(f * 100)}%`);
+    };
+    setProgress(0.02);
+    await Promise.all([
+      viewer.loadLayer('shell', modelUrl(files.shell), { bytes: files.shell.bytes, nodeMap: map.nodes, onProgress: prog('shell') }),
+      viewer.loadLayer('skeleton', modelUrl(files.skeleton), { bytes: files.skeleton.bytes, kind: 'bone', onProgress: prog('skeleton') }),
+    ]);
+  } catch {
+    showError('โหลดโมเดลไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่');
+    return;
+  }
+  setProgress(1, 'พร้อม');
+  viewer.preset('front');
+  $('an-load').classList.add('is-done');
+  bindUi();
+  if (location.hash.length > 1) await applyHash();
+  state.ready = true;
+  setTimeout(() => $('an-hint').classList.add('is-gone'), 6000);
+}
+
+// ---------- layers ----------
+function layerBtn(key) {
+  return document.querySelector(`.an3-layer[data-layer="${key}"]`);
+}
+
+async function ensureLayer(key) {
+  if (viewer.layers.has(key)) return true;
+  if (state.loading.has(key)) return state.loading.get(key);
+  const f = state.map.files[key];
+  const btn = layerBtn(key);
+  btn?.classList.add('is-loading');
+  btn?.setAttribute('aria-busy', 'true');
+  const p = viewer.loadLayer(key, modelUrl(f), { bytes: f.bytes, nodeMap: state.map.nodes, kind: key === 'skeleton' ? 'bone' : 'muscle' })
+    .then(() => true)
+    .catch(() => false)
+    .finally(() => {
+      btn?.classList.remove('is-loading');
+      btn?.removeAttribute('aria-busy');
+      state.loading.delete(key);
     });
-  }
-  empty.hidden = shown > 0;
-  empty.textContent = shown ? '' : UI.notFound(q.trim());
-  status.textContent = shown ? (toOpen.length > AUTO_EXPAND_MAX ? UI.foundMany(shown) : UI.found(shown)) : '';
+  state.loading.set(key, p);
+  return p;
 }
 
-/* ---------- tabs, deep links ---------- */
-
-function setTab(tab, { focus = false } = {}) {
-  state.tab = tab;
-  for (const btn of $$('.an-tab')) {
-    const on = btn.dataset.tab === tab;
-    btn.setAttribute('aria-selected', on ? 'true' : 'false');
-    btn.tabIndex = on ? 0 : -1;
-    if (on && focus) btn.focus();
-  }
-  for (const p of $$('.an-panel')) p.hidden = p.id !== `an-panel-${tab}`;
+function layerOn(key) {
+  return layerBtn(key)?.getAttribute('aria-pressed') === 'true';
 }
 
-function flash(el) {
-  el.classList.remove('is-flash');
-  void el.offsetWidth;
-  el.classList.add('is-flash');
+async function setLayer(key, on) {
+  layerBtn(key)?.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (on && !(await ensureLayer(key))) {
+    layerBtn(key)?.setAttribute('aria-pressed', 'false');
+    return;
+  }
+  if (viewer.layers.has(key)) viewer.setLayerVisible(key, layerOn(key));
+  if (state.sel?.unit && state.sel.keys.every((k) => viewer.units.get(k)?.meshes.every((r) => r.hidden))) closeCard();
 }
 
-function openTarget(id, { smooth = true } = {}) {
-  const { model } = state;
-  if (!model || !id) return false;
-  const rec = model.get(id);
-  if (!rec || rec.kind === 'meta') return false;
-  const behavior = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
-  if (rec.kind === 'structure-level' || rec.kind === 'structure-part') {
-    setTab('structure');
-    state.level = rec.kind === 'structure-level' ? rec.id : rec.parent;
-    renderStructure();
-    const el = document.getElementById(id);
-    if (el) { el.scrollIntoView({ behavior, block: 'start' }); flash(el); }
-    return true;
-  }
-  setTab('reference');
-  let el = document.getElementById(id);
-  if (el && el.closest('[hidden]') && state.query) {
-    const input = $('#an-q');
-    if (input) input.value = '';
-    applySearch('');
-    el = document.getElementById(id);
-  }
-  if (!el) return false;
-  if (el.classList.contains('an-sec')) {
-    setExpanded(el, true);
-    state.userExpanded.add(id);
-  }
-  el.scrollIntoView({ behavior, block: 'start' });
-  flash(el);
-  const btn = $('.an-sec-btn', el);
-  if (btn) btn.focus({ preventScroll: true });
-  return true;
+async function toggleLayer(key) {
+  const on = !layerOn(key);
+  if (key === 'deep' && on && layerOn('shell')) await setLayer('shell', false);
+  if (key === 'shell' && !on && !layerOn('deep')) await setLayer('deep', true);
+  await setLayer(key, on);
 }
 
-function hashId() {
-  try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+// ---------- selection ----------
+function unitKeysFor(unit) {
+  if (!unit.id) return [unit.key];
+  return [...viewer.units.values()].filter((u) => u.id === unit.id).map((u) => u.key);
 }
 
-/* ---------- events ---------- */
+function selectUnit(unit, partNode) {
+  const part = partNode ? partNode.replace(/\.(l|r)$/, '') : null;
+  const keys = unitKeysFor(unit);
+  state.sel = { keys, unit, part, recId: unit.id || null };
+  viewer.select(keys, part);
+  if (unit.id) history.replaceState(null, '', `#${unit.id}`);
+  else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  renderCard();
+}
 
-function bindEvents() {
-  $('.an-tabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.an-tab');
-    if (btn) setTab(btn.dataset.tab);
-  });
-  $('.an-tabs').addEventListener('keydown', (e) => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-    const tabs = $$('.an-tab');
-    const cur = tabs.findIndex((t) => t.dataset.tab === state.tab);
-    let next = cur;
-    if (e.key === 'ArrowRight') next = (cur + 1) % tabs.length;
-    if (e.key === 'ArrowLeft') next = (cur - 1 + tabs.length) % tabs.length;
-    if (e.key === 'Home') next = 0;
-    if (e.key === 'End') next = tabs.length - 1;
-    e.preventDefault();
-    setTab(tabs[next].dataset.tab, { focus: true });
-  });
+function closeCard() {
+  if (!state.sel && $('an-card').hidden) return;
+  state.sel = null;
+  viewer.select([]);
+  $('an-card').hidden = true;
+  document.body.classList.remove('has-card');
+  viewer.setInsets(TOP_INSET, BOTTOM_INSET);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
 
-  $('#an-panel-layers').addEventListener('click', (e) => {
-    const r = e.target.closest('[data-region]');
-    if (r) { state.region = r.dataset.region; renderLayers(); return; }
-    const l = e.target.closest('[data-layer]');
-    if (l) { state.layer = l.dataset.layer; renderLayers(); return; }
-    const m = e.target.closest('[data-mode]');
-    if (m) { state.mode = m.dataset.mode; renderLayers(); }
-  });
+function tappedMesh(sel) {
+  if (!sel?.part || !sel.unit) return null;
+  return sel.unit.meshes.find((r) => r.name.replace(/\.(l|r)$/, '') === sel.part) || null;
+}
 
-  $('#an-panel-structure').addEventListener('click', (e) => {
-    const s = e.target.closest('[data-level]');
-    const step = e.target.closest('[data-step]');
-    if (!s && !step) return;
-    const levels = state.model.levels;
-    if (s) state.level = s.dataset.level;
-    else {
-      const i = levels.findIndex((l) => l.id === state.level) + Number(step.dataset.step);
-      state.level = levels[Math.min(levels.length - 1, Math.max(0, i))].id;
+/** English model part name when the tapped mesh is a mapped head/part of a multi-part muscle. */
+function partEnglish(sel) {
+  const mesh = tappedMesh(sel);
+  if (!mesh || sel.unit.meshes.length < 2) return null;
+  return state.map.nodes[mesh.name]?.part ? mesh.en : null;
+}
+
+function partLabel(sel) {
+  const en = partEnglish(sel);
+  return en ? en.replace(/\s+of\s+.*$/i, '').replace(/\s+muscle$/i, '') : '';
+}
+
+function firstSentence(s) {
+  const t = String(s || '').trim();
+  const cut = t.search(/\s(?:ส่วนไหปลาร้า|ส่วน sternocostal|โดย|และยัง)/);
+  if (cut > 40 && cut < 150) return t.slice(0, cut);
+  return t.length > 150 ? `${t.slice(0, 148)}…` : t;
+}
+
+function list(items) {
+  return `<ul class="an3-list">${items.join('')}</ul>`;
+}
+
+function textOf(v) {
+  if (Array.isArray(v)) return v.map(textOf).filter(Boolean).join(' · ');
+  if (v && typeof v === 'object') return v.text || v.note || v.summary || v.level || '';
+  return v == null ? '' : String(v);
+}
+
+function exerciseSection(regions) {
+  const { primary, secondary } = exercisesFor(regions, EXERCISE_DB, LIBRARY_IMAGE_IDS);
+  if (!primary.length && !secondary.length) return { head: '', all: '' };
+  const chip = (e, cls) => `<span class="an3-tag${cls}" data-ex="${esc(e.id)}">${esc(exerciseLabel(e))}</span>`;
+  let head = '<section class="an3-sec" data-sec="exercises"><h3 class="an3-sec-title">ท่าฝึกในแอป</h3><div class="an3-tags">';
+  head += primary.slice(0, 4).map((e) => chip(e, '')).join('');
+  head += secondary.slice(0, primary.length ? 2 : 4).map((e) => chip(e, ' an3-tag-2')).join('');
+  head += '</div></section>';
+  const allList = (rows) => list(rows.map((e) => `<li data-ex="${esc(e.id)}">${esc(exerciseLabel(e))}${e.th && e.en ? ` <span class="an3-muted">${esc(e.en)}</span>` : ''}</li>`));
+  let all = `<details class="an3-all"><summary>ดูท่าทั้งหมด (${primary.length + secondary.length})</summary>`;
+  if (primary.length) all += `<p class="an3-note">เน้นมัดนี้ (${primary.length})</p>${allList(primary)}`;
+  if (secondary.length) all += `<p class="an3-note">มัดนี้ช่วย (${secondary.length})</p>${allList(secondary)}`;
+  all += '</details>';
+  return { head, all };
+}
+
+function chemSection(rec) {
+  const links = chemLinksFor(rec, state.appMap, state.chemIds);
+  if (!links.length) return '';
+  return '<section class="an3-sec" data-sec="chem"><h3 class="an3-sec-title">สารในร่างกายที่เกี่ยวข้อง</h3><div class="an3-tags">'
+    + links.map((c) => `<a class="an3-tag" href="${esc(c.href)}" data-chem="${esc(c.id)}" title="${esc(c.why)}">${esc(c.label)}</a>`).join('')
+    + `</div>${links.some((c) => c.scope === 'skeletal') ? '<p class="an3-note">เกี่ยวกับกล้ามเนื้อโครงร่างทุกมัด ไม่ได้เจาะจงมัดนี้</p>' : ''}</section>`;
+}
+
+function detailsFor(rec, regions, allExercises) {
+  const d = state.data;
+  const dl = (k, v) => (v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : '');
+  let h = '<details class="an3-more"><summary>เพิ่มเติม</summary>';
+  if (rec) {
+    const layer = rec.layer && d?.get(rec.layer) ? displayName(d.get(rec.layer)) : '';
+    h += `<dl class="an3-dl">${dl('ละติน', rec.names?.latin)}${dl('จุดเกาะต้น', rec.origin)}${dl('จุดเกาะปลาย', rec.insertion)}${dl('เส้นประสาท', rec.innervation)}${dl('หน้าที่', rec.function || rec.summary)}${dl('ชั้น', [layer, rec.layerNote].filter(Boolean).join(' — '))}</dl>`;
+    const parts = [...(rec.heads || []), ...(rec.members || [])];
+    if (parts.length) {
+      h += '<h3 class="an3-sec-title">หัว / ส่วน</h3>' + list(parts.map((p) => `<li><b>${esc(p.thai || p.english || p.latin)}</b>${p.latin ? ` <span class="an3-muted">${esc(p.latin)}</span>` : ''}${p.origin ? `<br>${esc(p.origin)}` : ''}${p.note ? `<br><span class="an3-muted">${esc(p.note)}</span>` : ''}</li>`));
     }
-    const focusSel = s ? `[data-level="${state.level}"]` : `[data-step="${step.dataset.step}"]`;
-    renderStructure();
-    const f = $(focusSel, $('#an-panel-structure'));
-    if (f && !f.disabled) f.focus({ preventScroll: true });
-  });
+    if (rec.jointActions?.length) {
+      h += '<h3 class="an3-sec-title">การทำงานที่ข้อต่อ</h3>' + list(rec.jointActions.map((j) => `<li>${esc(j.action)}${j.joint && d?.get(j.joint) ? ` <span class="an3-muted">${esc(displayName(d.get(j.joint)))}</span>` : ''}</li>`));
+    }
+    if (rec.exercises?.length) {
+      h += '<h3 class="an3-sec-title">ท่าที่โหลดมัดนี้ (ตำรา)</h3>' + list(rec.exercises.map((x) => `<li><b>${esc(x.name)}</b>${x.evidence ? ` <span class="an3-ev" title="${esc(EVIDENCE[x.evidence] || '')}">${esc(x.evidence)}</span>` : ''}${x.angleGrip ? `<br>${esc(x.angleGrip)}` : ''}${x.why ? `<br><span class="an3-muted">${esc(x.why)}</span>` : ''}</li>`));
+    }
+    if (rec.mistakes) h += `<h3 class="an3-sec-title">ที่มักเข้าใจผิด</h3><p class="an3-note">${esc(textOf(rec.mistakes))}</p>`;
+    if (rec.notes) h += `<p class="an3-note">${esc(textOf(rec.notes))}</p>`;
+    if (rec.contested && rec.contestedNote) h += `<p class="an3-note"><b>ยังถกเถียง:</b> ${esc(rec.contestedNote)}</p>`;
+    const ev = textOf(rec.evidence);
+    if (ev) h += `<p class="an3-note">ระดับหลักฐาน: <span class="an3-ev">${esc(ev)}</span> ${esc(EVIDENCE[ev] || '')}</p>`;
+    if (rec.sources?.length && d) {
+      const cites = rec.sources.map((s) => d.get(s)).filter(Boolean).map((r) => shortCite(r));
+      if (cites.length) h += `<p class="an3-note an3-muted">อ้างอิง: ${esc(cites.join(' · '))}</p>`;
+    }
+  } else {
+    h += d ? '<p class="an3-note">ยังไม่มีข้อมูลรายมัดสำหรับโครงสร้างนี้ในตำราของแอป</p>' : '<p class="an3-note">กำลังโหลดข้อมูล…</p>';
+  }
+  if (regions.length) h += `<p class="an3-note">โซนกล้ามในแอป: ${esc(regions.map((r) => state.appMap.appRegions[r] || r).join(' · '))}</p>`;
+  h += allExercises;
+  h += '</details>';
+  return h;
+}
 
-  const ref = $('#an-panel-reference');
-  ref.addEventListener('click', (e) => {
-    const btn = e.target.closest('.an-sec-btn');
-    if (btn) {
-      const sec = btn.closest('.an-sec');
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      setExpanded(sec, open);
-      if (open) state.userExpanded.add(sec.dataset.id); else state.userExpanded.delete(sec.dataset.id);
-      state.autoExpanded.delete(sec.dataset.id);
+function boneRec(unit) {
+  if (!state.normBone) return null;
+  const m = unit.meshes[0];
+  for (const t of [m?.la, m?.en, String(m?.en || '').replace(/^(left|right)\s+/i, '')]) {
+    const r = state.boneByName.get(state.normBone(t));
+    if (r) return r;
+  }
+  return null;
+}
+
+function renderCard({ rec: forced = null } = {}) {
+  const sel = state.sel;
+  if (!sel) return;
+  const card = $('an-card');
+  const d = state.data;
+  const unit = sel.unit;
+  let rec = forced || (sel.recId && d ? d.get(sel.recId) : null);
+  if (!rec && unit?.kind === 'bone') rec = boneRec(unit);
+  const mesh = unit?.meshes[0];
+  const english = rec?.names?.english || (mesh ? mesh.en.replace(/^(left|right)\s+/i, '') : '');
+  const thai = rec?.names?.thai || null;
+  $('an-card-name').textContent = thai || english || sel.recId || '';
+  const side = unit?.side === 'l' ? 'ซ้าย' : unit?.side === 'r' ? 'ขวา' : '';
+  const where = sel.keys.length > 1 ? 'ทั้งสองข้าง' : side;
+  const latin = rec ? '' : (mesh ? mesh.la : '');
+  $('an-card-sub').textContent = [thai ? english : '', latin && latin !== english ? latin : '', where].filter(Boolean).join(' · ');
+  const pl = partLabel(sel);
+  $('an-card-part').hidden = !pl;
+  $('an-card-part').textContent = pl ? `ส่วนที่แตะ: ${pl}` : '';
+  const fn = rec ? firstSentence(rec.function || rec.summary) : unit?.kind === 'bone' ? 'กระดูก' : d ? 'ยังไม่มีข้อมูลรายมัดในแอป' : '';
+  $('an-card-fn').textContent = fn;
+  const actions = card.querySelector('.an3-actions');
+  actions.hidden = !unit;
+  if (unit) {
+    actions.querySelector('[data-act="ghost"]').setAttribute('aria-pressed', String(sel.keys.every((k) => viewer.ui.ghost.has(k))));
+    actions.querySelector('[data-act="isolate"]').setAttribute('aria-pressed', String(sel.keys.every((k) => viewer.ui.isolate.has(k))));
+  }
+  const isMuscle = rec ? rec.kind === 'muscle' : unit?.kind === 'muscle';
+  const regions = rec?.kind === 'muscle' ? appRegionsFor(state.appMap, rec.id, partEnglish(sel)) : [];
+  const ex = exerciseSection(regions);
+  let body = ex.head;
+  if (isMuscle) body += chemSection(rec);
+  body += detailsFor(rec, regions, ex.all);
+  $('an-card-body').innerHTML = body;
+  card.hidden = false;
+  document.body.classList.add('has-card');
+  keepSelectionVisible();
+}
+
+function cardInset() {
+  const card = $('an-card');
+  return card.hidden ? BOTTOM_INSET : Math.min(card.offsetHeight + 16, innerHeight * 0.6);
+}
+
+/** Shift the model above the card only when the card would cover the selected muscle. */
+function keepSelectionVisible() {
+  if (!state.sel?.keys.length || !viewer) return;
+  const pts = state.sel.keys.map((k) => viewer.unitCenter(k)).filter(Boolean);
+  if (!pts.length) return;
+  const c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length);
+  const p = viewer.projectPoint(c);
+  if (p.behind || p.y > innerHeight - cardInset() - 12) viewer.setInsets(TOP_INSET, cardInset());
+}
+
+/** Frame `keys` in the space left above the card. */
+function focusSel(keys, normal = null) {
+  viewer.setInsets(TOP_INSET, cardInset());
+  viewer.focusKeys(keys, normal);
+}
+
+// ---------- actions ----------
+function syncShowAll() {
+  const ui = viewer.ui;
+  $('an-showall').hidden = !(ui.hidden.size || ui.ghost.size || ui.isolate.size);
+}
+
+function act(kind) {
+  const sel = state.sel;
+  if (!sel?.unit) return;
+  const ui = viewer.ui;
+  if (kind === 'hide') {
+    for (const k of sel.keys) { ui.hidden.add(k); ui.ghost.delete(k); ui.isolate.delete(k); }
+    closeCard();
+    viewer.applyState();
+  } else if (kind === 'ghost') {
+    const on = !sel.keys.every((k) => ui.ghost.has(k));
+    for (const k of sel.keys) {
+      if (on) { ui.ghost.add(k); ui.isolate.delete(k); } else ui.ghost.delete(k);
+    }
+    viewer.applyState();
+    renderCard();
+  } else if (kind === 'isolate') {
+    const on = !sel.keys.every((k) => ui.isolate.has(k));
+    ui.isolate.clear();
+    if (on) for (const k of sel.keys) { ui.isolate.add(k); ui.ghost.delete(k); ui.hidden.delete(k); }
+    viewer.applyState();
+    renderCard();
+    if (on) focusSel(sel.keys);
+  } else if (kind === 'focus') {
+    focusSel(sel.keys);
+  }
+  syncShowAll();
+}
+
+function showAll() {
+  const ui = viewer.ui;
+  ui.hidden.clear();
+  ui.ghost.clear();
+  ui.isolate.clear();
+  viewer.applyState();
+  syncShowAll();
+  if (state.sel) renderCard();
+}
+
+function markChip(region) {
+  for (const b of document.querySelectorAll('.an3-chip')) b.setAttribute('aria-pressed', String(b.dataset.region === region));
+}
+
+function setRegionChip(region) {
+  markChip(region);
+  if (region) viewer.setRegion(region);
+  else { viewer.setRegion(null); viewer.preset(state.side); }
+}
+
+function setSide(side) {
+  state.side = side;
+  $('an-flip-label').textContent = side === 'front' ? 'หลัง' : 'หน้า';
+  $('an-flip').setAttribute('aria-label', side === 'front' ? 'หมุนไปด้านหลัง' : 'หมุนไปด้านหน้า');
+}
+
+function resetAll() {
+  closeCard();
+  showAll();
+  markChip('');
+  viewer.ui.region = null;
+  viewer.applyState();
+  setSide('front');
+  viewer.preset('front');
+}
+
+// ---------- hash deep link ----------
+async function revealLayer(layer) {
+  if (layer === 'deep') {
+    if (layerOn('shell')) await setLayer('shell', false);
+    if (!layerOn('deep')) await setLayer('deep', true);
+  } else if (!layerOn(layer)) {
+    await setLayer(layer, true);
+  }
+}
+
+async function applyHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || state.sel?.recId === id) return;
+  let units = [...viewer.units.values()].filter((u) => u.id === id);
+  const inMap = Object.entries(state.map.nodes).filter(([, n]) => n.id === id);
+  const shellNode = inMap.some(([, n]) => n.layer === 'shell');
+  if (inMap.length && !shellNode) {
+    await revealLayer('deep');
+    units = [...viewer.units.values()].filter((u) => u.id === id);
+  } else if (units.length && !units.some((u) => u.meshes.some((r) => !r.hidden))) {
+    await revealLayer(units[0].meshes[0].layer);
+  }
+  if (units.length) {
+    viewer.ui.region = null;
+    markChip('');
+    selectUnit(units.find((u) => u.side === 'l') || units[0], null);
+    focusSel(state.sel.keys);
+    return;
+  }
+  if (!state.data) {
+    try { await (state.dataPromise || loadData()); } catch { return; }
+  }
+  const rec = state.data?.get(id);
+  if (!rec || !rec.names) return;
+  state.sel = { keys: [], unit: null, part: null, recId: id };
+  viewer.select([]);
+  renderCard({ rec });
+}
+
+// ---------- gestures ----------
+function bindGestures(canvas) {
+  const active = new Set();
+  let g = null;
+  let lastTap = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    active.add(e.pointerId);
+    if (active.size === 1) g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, multi: false, touch: e.pointerType !== 'mouse' };
+    else if (g) g.multi = true;
+    $('an-hint').classList.add('is-gone');
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (g && e.pointerId === g.id) g.moved = Math.max(g.moved, Math.hypot(e.clientX - g.x, e.clientY - g.y));
+  });
+  const end = (e, cancelled) => {
+    active.delete(e.pointerId);
+    if (!g) return;
+    if (active.size > 0) { g.multi = true; return; }
+    const t = g;
+    g = null;
+    if (e.pointerId !== t.id || cancelled || t.multi || t.moved > (t.touch ? TAP_SLOP_TOUCH : TAP_SLOP_MOUSE) || performance.now() - t.t > TAP_MAX_MS) {
+      lastTap = null;
       return;
     }
-    if (e.target.closest('#an-q-clear')) {
-      const input = $('#an-q');
-      input.value = '';
-      applySearch('');
-      input.focus();
+    onTap(e.clientX, e.clientY);
+  };
+  canvas.addEventListener('pointerup', (e) => end(e, false));
+  canvas.addEventListener('pointercancel', (e) => end(e, true));
+
+  function onTap(x, y) {
+    const now = performance.now();
+    const isDouble = !!lastTap && now - lastTap.t < DOUBLE_MS && Math.hypot(x - lastTap.x, y - lastTap.y) < DOUBLE_PX;
+    // the first tap may have shifted the model (card inset), so a double tap acts on what the first tap hit
+    const hit = isDouble ? lastTap.hit : viewer.pickAt(x, y);
+    lastTap = isDouble ? null : { t: now, x, y, hit };
+    if (hit) {
+      const u = hit.rec.unit;
+      const part = hit.rec.name.replace(/\.(l|r)$/, '');
+      if (!(state.sel?.keys.includes(u.key) && state.sel.part === part)) selectUnit(u, hit.rec.name);
+      if (isDouble) focusSel([u.key], hit.normal);
+    } else {
+      closeCard();
+      if (isDouble) {
+        markChip('');
+        viewer.setRegion(null);
+        viewer.preset(state.side);
+      }
     }
-  });
-  let t = 0;
-  ref.addEventListener('input', (e) => {
-    if (e.target.id !== 'an-q') return;
-    clearTimeout(t);
-    const v = e.target.value;
-    t = setTimeout(() => applySearch(v), 120);
-  });
-  ref.addEventListener('keydown', (e) => {
-    if (e.target.id === 'an-q' && e.key === 'Enter') { clearTimeout(t); applySearch(e.target.value); e.target.blur(); }
-  });
-
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || a.classList.contains('an-skip') || !state.model) return;
-    const id = decodeURIComponent(a.getAttribute('href').slice(1));
-    if (!state.model.get(id)) return;
-    e.preventDefault();
-    if (hashId() === id) openTarget(id);
-    else location.hash = id;
-  });
-  window.addEventListener('hashchange', () => openTarget(hashId()));
-  $('#an-retry').addEventListener('click', () => load());
-}
-
-/* ---------- boot ---------- */
-
-function showError(err) {
-  $('#an-status').hidden = true;
-  $$('.an-panel').forEach((p) => { p.hidden = true; });
-  $('#an-error-detail').textContent = err && err.detail ? err.detail : String(err && err.message || err || '');
-  $('#an-error').hidden = false;
-  document.documentElement.dataset.anatomyReady = 'error';
-}
-
-async function load() {
-  const seq = ++state.loadSeq;
-  $('#an-error').hidden = true;
-  const status = $('#an-status');
-  status.hidden = false;
-  status.textContent = UI.loading;
-  document.documentElement.dataset.anatomyReady = 'loading';
-  try {
-    const model = await loadAnatomyData();
-    if (seq !== state.loadSeq) return;
-    state.model = model;
-    state.index = buildSearchIndex(model);
-    state.region = state.region && model.get(state.region) ? state.region : model.regions[0]?.id;
-    const meta = model.meta;
-    if (meta.title) { $('#an-title').textContent = meta.title; document.title = `${meta.title} · แคลโน้ต`; }
-    if (meta.subtitle) $('#an-subtitle').textContent = meta.subtitle;
-    if (meta.disclaimer) $('#an-disclaimer').textContent = meta.disclaimer;
-    if (meta.namingNote) $('#an-naming-note').textContent = meta.namingNote;
-    renderLayers();
-    renderStructure();
-    renderReference();
-    status.hidden = true;
-    setTab(state.tab);
-    document.documentElement.dataset.anatomyReady = '1';
-    const id = hashId();
-    if (id) requestAnimationFrame(() => openTarget(id, { smooth: false }));
-  } catch (err) {
-    if (seq !== state.loadSeq) return;
-    showError(err);
   }
 }
 
-bindEvents();
-load();
+// ---------- wiring ----------
+function bindUi() {
+  bindGestures($('an-canvas'));
+  $('an-card-close').addEventListener('click', closeCard);
+  $('an-card').addEventListener('click', (e) => {
+    const b = e.target.closest('.an3-act');
+    if (b) act(b.dataset.act);
+  });
+  $('an-showall').addEventListener('click', showAll);
+  for (const b of document.querySelectorAll('.an3-layer')) b.addEventListener('click', () => toggleLayer(b.dataset.layer));
+  for (const b of document.querySelectorAll('.an3-chip')) b.addEventListener('click', () => setRegionChip(b.dataset.region));
+  $('an-flip').addEventListener('click', () => {
+    const next = viewer.currentSide() === 'front' ? 'back' : 'front';
+    setSide(next);
+    if (viewer.ui.region) { markChip(''); viewer.ui.region = null; viewer.applyState(); }
+    viewer.preset(next);
+  });
+  $('an-reset').addEventListener('click', resetAll);
+  const dlg = $('an-credits');
+  $('an-info').addEventListener('click', () => (dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '')));
+  $('an-credits-close').addEventListener('click', () => (dlg.close ? dlg.close() : dlg.removeAttribute('open')));
+  addEventListener('hashchange', applyHash);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !dlg.open) closeCard();
+  });
+  viewer.controls.addEventListener('end', () => setSide(viewer.currentSide()));
+}
+
+$('an-retry').addEventListener('click', () => location.reload());
+addEventListener('pagehide', (e) => {
+  if (!e.persisted && viewer) { viewer.dispose(); viewer = null; }
+});
+addEventListener('pageshow', (e) => {
+  if (e.persisted && !viewer) location.reload();
+});
+
+const debug = Object.freeze({
+  ready: () => state.ready,
+  build: BUILD,
+  camera: () => (viewer ? viewer.cameraState() : null),
+  selected: () => (state.sel ? { id: state.sel.recId, keys: [...state.sel.keys], part: state.sel.part, name: $('an-card-name').textContent } : null),
+  screenPoint: (id, side = 'l') => (viewer ? viewer.screenPointOf(id.includes(':') ? id : `${id}:${side}`) : null),
+  pick: (x, y) => {
+    const h = viewer?.pickAt(x, y);
+    return h ? { key: h.rec.unit.key, id: h.rec.unit.id, node: h.rec.name, dist: h.dist } : null;
+  },
+  center: (id, side = 'l') => (viewer ? viewer.unitCenter(id.includes(':') ? id : `${id}:${side}`) : null),
+  pixels: () => (viewer ? viewer.samplePixels() : null),
+  layers: () => (viewer ? [...viewer.layers.values()].map((L) => ({ key: L.key, visible: L.visible, tris: L.tris })) : []),
+  ui: () => (viewer ? { hidden: [...viewer.ui.hidden], ghost: [...viewer.ui.ghost], isolate: [...viewer.ui.isolate], region: viewer.ui.region } : null),
+  stats: () => (viewer ? viewer.stats() : null),
+  resetPerf: () => viewer?.resetPerf(),
+  busy: () => !!viewer && (viewer.isTweening() || state.loading.size > 0),
+});
+Object.defineProperty(window, '__anatomyDebug', { value: debug, writable: false, configurable: false });
+
+boot();

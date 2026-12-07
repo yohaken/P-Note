@@ -1,0 +1,2581 @@
+{
+ "schema": 1,
+ "generatedBy": "scripts/anatomy-model-build.mjs",
+ "source": {
+  "name": "Z-Anatomy (models derived from BodyParts3D)",
+  "url": "https://github.com/LluisV/Z-Anatomy/tree/PC-Version/Resources/Models/FBX",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "\"Z-Anatomy\" – CC BY-SA 4.0; \"BodyParts3D\" – The Database Center for Life Science (DBCLS) – CC BY 4.0. Decimated, recoloured and compressed for P-Note.",
+  "files": [
+   "MuscularSystem100.fbx",
+   "SkeletalSystem100.fbx",
+   "Translations0.txt"
+  ]
+ },
+ "files": {
+  "shell": {
+   "url": "models/anatomy/muscles-shell.glb",
+   "bytes": 3363452,
+   "rawBytes": 10080828,
+   "hash": "b8f007991b0f",
+   "label": "superficial muscles",
+   "tris": 425616
+  },
+  "skeleton": {
+   "url": "models/anatomy/skeleton.glb",
+   "bytes": 1314768,
+   "rawBytes": 3069528,
+   "hash": "635d76bd17c7",
+   "label": "skeleton",
+   "tris": 135066
+  },
+  "deep": {
+   "url": "models/anatomy/muscles-deep.glb",
+   "bytes": 1601716,
+   "rawBytes": 4477292,
+   "hash": "bd8f6cd6f437",
+   "label": "deep muscles",
+   "tris": 199765
+  }
+ },
+ "coverage": {
+  "jsonMuscles": 51,
+  "matched": 51,
+  "missing": []
+ },
+ "nodes": {
+  "Abdominal part of pectoralis major muscle.l": {
+   "id": "musculus-pectoralis-major",
+   "part": "Abdominal part of pectoralis major muscle",
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Abdominal part of pectoralis major muscle.r": {
+   "id": "musculus-pectoralis-major",
+   "part": "Abdominal part of pectoralis major muscle",
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Abductor brevis pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Abductor brevis pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Abductor digiti minimi manus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Abductor digiti minimi manus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Abductor digiti minimi pedis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Abductor digiti minimi pedis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Abductor hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Abductor hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Abductor longus pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Abductor longus pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Adductor brevis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Adductor brevis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Adductor longus.l": {
+   "id": "musculus-adductor-longus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Adductor longus.r": {
+   "id": "musculus-adductor-longus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Adductor magnus.l": {
+   "id": "musculus-adductor-magnus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Adductor magnus.r": {
+   "id": "musculus-adductor-magnus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Adductor minimus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Adductor minimus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Aponeurosis palmaris.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Aponeurosis palmaris.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Bucinator.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Bucinator.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Caput breve musculi bicipitis brachii.l": {
+   "id": "musculus-biceps-brachii",
+   "part": "Short head of biceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput breve musculi bicipitis brachii.r": {
+   "id": "musculus-biceps-brachii",
+   "part": "Short head of biceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput breve musculi bicipitis femoris.l": {
+   "id": "musculus-biceps-femoris",
+   "part": "Short head of biceps femoris",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput breve musculi bicipitis femoris.r": {
+   "id": "musculus-biceps-femoris",
+   "part": "Short head of biceps femoris",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput humerale extensoris ulnaris carpi.l": {
+   "id": "forearm-extensor-group",
+   "part": "Humeral head of extensor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput humerale extensoris ulnaris carpi.r": {
+   "id": "forearm-extensor-group",
+   "part": "Humeral head of extensor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput humerale flexoris ulnaris carpi.l": {
+   "id": "forearm-flexor-group",
+   "part": "Humeral head of flexor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput humerale flexoris ulnaris carpi.r": {
+   "id": "forearm-flexor-group",
+   "part": "Humeral head of flexor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput humeroulnare flexoris superficialis digitorum.l": {
+   "id": "forearm-flexor-group",
+   "part": "Humero-ulnar head of flexor digitorum superficialis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput humeroulnare flexoris superficialis digitorum.r": {
+   "id": "forearm-flexor-group",
+   "part": "Humero-ulnar head of flexor digitorum superficialis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput inferius musculi pterygoidei lateralis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Caput inferius musculi pterygoidei lateralis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Caput laterale flexoris brevis hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput laterale flexoris brevis hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput laterale musculi gastrocnemii.l": {
+   "id": "musculus-gastrocnemius",
+   "part": "Lateral head of gastrocnemius",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput laterale musculi gastrocnemii.r": {
+   "id": "musculus-gastrocnemius",
+   "part": "Lateral head of gastrocnemius",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput laterale musculi tricipitis brachii.l": {
+   "id": "musculus-triceps-brachii",
+   "part": "Lateral head of triceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput laterale musculi tricipitis brachii.r": {
+   "id": "musculus-triceps-brachii",
+   "part": "Lateral head of triceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput longum musculi bicipitis brachii.l": {
+   "id": "musculus-biceps-brachii",
+   "part": "Long head of biceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput longum musculi bicipitis brachii.r": {
+   "id": "musculus-biceps-brachii",
+   "part": "Long head of biceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput longum musculi tricipitis brachii.l": {
+   "id": "musculus-triceps-brachii",
+   "part": "Long head of triceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput longum musculi tricipitis brachii.r": {
+   "id": "musculus-triceps-brachii",
+   "part": "Long head of triceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput mediale flexoris brevis hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput mediale flexoris brevis hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput mediale musculi gastrocnemii.l": {
+   "id": "musculus-gastrocnemius",
+   "part": "Medial head of gastrocnemius",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput mediale musculi gastrocnemii.r": {
+   "id": "musculus-gastrocnemius",
+   "part": "Medial head of gastrocnemius",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput mediale musculi tricipitis caput brachii.l": {
+   "id": "musculus-triceps-brachii",
+   "part": "Medial head of triceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput mediale musculi tricipitis caput brachii.r": {
+   "id": "musculus-triceps-brachii",
+   "part": "Medial head of triceps brachii",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput obliquum adductoris hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput obliquum adductoris hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput obliquum adductoris pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput obliquum adductoris pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput profundum flexoris brevis pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput profundum flexoris brevis pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput profundum pronatoris teretis.l": {
+   "id": "forearm-flexor-group",
+   "part": "Deep head of pronator teres",
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput profundum pronatoris teretis.r": {
+   "id": "forearm-flexor-group",
+   "part": "Deep head of pronator teres",
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput radiale flexoris superficialis digitorum.l": {
+   "id": "forearm-flexor-group",
+   "part": "Radial head of flexor digitorum superficialis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput radiale flexoris superficialis digitorum.r": {
+   "id": "forearm-flexor-group",
+   "part": "Radial head of flexor digitorum superficialis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput superficiale flexoris brevis pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput superficiale flexoris brevis pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Caput superficiale pronatoris teretis.l": {
+   "id": "forearm-flexor-group",
+   "part": "Superficial head of pronator teres",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput superficiale pronatoris teretis.r": {
+   "id": "forearm-flexor-group",
+   "part": "Superficial head of pronator teres",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput superius musculi pterygoidei lateralis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Caput superius musculi pterygoidei lateralis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Caput transversum adductoris hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput transversum adductoris hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Caput transversum adductoris pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput transversum adductoris pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput ulnare extensoris ulnaris carpi.l": {
+   "id": "forearm-extensor-group",
+   "part": "Ulnar head of extensor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput ulnare extensoris ulnaris carpi.r": {
+   "id": "forearm-extensor-group",
+   "part": "Ulnar head of extensor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput ulnare flexoris ulnaris carpi.l": {
+   "id": "forearm-flexor-group",
+   "part": "Ulnar head of flexor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Caput ulnare flexoris ulnaris carpi.r": {
+   "id": "forearm-flexor-group",
+   "part": "Ulnar head of flexor carpi ulnaris",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Depressor anguli oris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Depressor anguli oris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Depressor labii inferioris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Depressor labii inferioris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Depressor septi nasi.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Depressor septi nasi.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Diaphragma": {
+   "id": "diaphragma",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Extensor brevis digitorum.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor brevis digitorum.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor brevis hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor brevis hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor brevis pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor brevis pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor digiti minimi.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor digiti minimi.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor digitorum.l": {
+   "id": "forearm-extensor-group",
+   "part": "Extensor digitorum",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor digitorum.r": {
+   "id": "forearm-extensor-group",
+   "part": "Extensor digitorum",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor indicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor indicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor longus digitorum.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor longus digitorum.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor longus hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor longus hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Extensor longus pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor longus pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor radialis brevis carpi.l": {
+   "id": "forearm-extensor-group",
+   "part": "Extensor carpi radialis brevis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor radialis brevis carpi.r": {
+   "id": "forearm-extensor-group",
+   "part": "Extensor carpi radialis brevis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor radialis longus carpi.l": {
+   "id": "forearm-extensor-group",
+   "part": "Extensor carpi radialis longus",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Extensor radialis longus carpi.r": {
+   "id": "forearm-extensor-group",
+   "part": "Extensor carpi radialis longus",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Flexor brevis digitorum.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Flexor brevis digitorum.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Flexor digiti minimi manus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Flexor digiti minimi manus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Flexor digiti minimi pedis pedis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Flexor digiti minimi pedis pedis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Flexor longus hallucis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Flexor longus hallucis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Flexor longus pollicis.l": {
+   "id": "forearm-flexor-group",
+   "part": "Flexor pollicis longus",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Flexor longus pollicis.r": {
+   "id": "forearm-flexor-group",
+   "part": "Flexor pollicis longus",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Flexor profundus digitorum.l": {
+   "id": "forearm-flexor-group",
+   "part": "Flexor digitorum profundus",
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Flexor profundus digitorum.r": {
+   "id": "forearm-flexor-group",
+   "part": "Flexor digitorum profundus",
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Flexor radialis carpi.l": {
+   "id": "forearm-flexor-group",
+   "part": "Flexor carpi radialis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Flexor radialis carpi.r": {
+   "id": "forearm-flexor-group",
+   "part": "Flexor carpi radialis",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Galea aponeurotica.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Galea aponeurotica.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Lamina posterior fasciae thoracolumbaris.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "shell"
+  },
+  "Lamina posterior fasciae thoracolumbaris.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "shell"
+  },
+  "Levator anguli oris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Levator anguli oris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Levator labii superioris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Levator labii superioris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Levator nasolabialis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Levator nasolabialis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Levator scapulae.l": {
+   "id": "musculus-levator-scapulae",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Levator scapulae.r": {
+   "id": "musculus-levator-scapulae",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Levatores breves costarum.l": {
+   "id": null,
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Levatores breves costarum.r": {
+   "id": null,
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Levatores longi costarum.l": {
+   "id": null,
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Levatores longi costarum.r": {
+   "id": null,
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Ligamentum inguinale.l": {
+   "id": null,
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Ligamentum inguinale.r": {
+   "id": null,
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Linea alba": {
+   "id": null,
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Long head of biceps femoris.l": {
+   "id": "musculus-biceps-femoris",
+   "part": "Long head of biceps femoris",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Long head of biceps femoris.r": {
+   "id": "musculus-biceps-femoris",
+   "part": "Long head of biceps femoris",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculi intercostales externi.l": {
+   "id": "musculi-intercostales-externi",
+   "part": null,
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Musculi intercostales externi.r": {
+   "id": "musculi-intercostales-externi",
+   "part": null,
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Musculi intercostales interni.l": {
+   "id": "musculi-intercostales-interni",
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Musculi intercostales interni.r": {
+   "id": "musculi-intercostales-interni",
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Musculi interossei dorsales manus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculi interossei dorsales manus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculi interossei dorsales pedis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculi interossei dorsales pedis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculi interossei palmares.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Musculi interossei palmares.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Musculi interossei plantares.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculi interossei plantares.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculi interspinales colli.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculi interspinales colli.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculi interspinales lumborum.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculi interspinales lumborum.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculi interspinales thoracis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculi interspinales thoracis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculi lumbricales manus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculi lumbricales manus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculi lumbricales pedis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculi lumbricales pedis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus anconeus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus anconeus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus brachialis.l": {
+   "id": "musculus-brachialis",
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus brachialis.r": {
+   "id": "musculus-brachialis",
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus brachioradialis.l": {
+   "id": "musculus-brachioradialis",
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus brachioradialis.r": {
+   "id": "musculus-brachioradialis",
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus coracobrachialis.l": {
+   "id": "musculus-coracobrachialis",
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus coracobrachialis.r": {
+   "id": "musculus-coracobrachialis",
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus corrugator supercilii.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus corrugator supercilii.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus fibularis brevis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus fibularis brevis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus fibularis longus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus fibularis longus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus fibularis tertius.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus fibularis tertius.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus flexor digitorum longus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus flexor digitorum longus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus frontalis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus frontalis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus gemellus inferior.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus gemellus inferior.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus gemellus superior.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus gemellus superior.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus geniohyoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus geniohyoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus gluteus maximus.l": {
+   "id": "musculus-gluteus-maximus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus gluteus maximus.r": {
+   "id": "musculus-gluteus-maximus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus gluteus medius.l": {
+   "id": "musculus-gluteus-medius",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus gluteus medius.r": {
+   "id": "musculus-gluteus-medius",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus gluteus minimus.l": {
+   "id": "musculus-gluteus-minimus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus gluteus minimus.r": {
+   "id": "musculus-gluteus-minimus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus gracilis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus gracilis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus iliacus.l": {
+   "id": "musculus-iliopsoas",
+   "part": "Iliacus muscle",
+   "region": "core",
+   "layer": "shell"
+  },
+  "Musculus iliacus.r": {
+   "id": "musculus-iliopsoas",
+   "part": "Iliacus muscle",
+   "region": "core",
+   "layer": "shell"
+  },
+  "Musculus iliocostalis colli": {
+   "id": "musculus-erector-spinae",
+   "part": "Iliocostalis colli muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus iliocostalis colli.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Iliocostalis colli muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus iliocostalis lumborum.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Iliocostalis lumborum muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Musculus iliocostalis lumborum.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Iliocostalis lumborum muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Musculus iliocostalis thoracis.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Iliocostalis thoracis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus iliocostalis thoracis.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Iliocostalis thoracis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus infraspinatus.l": {
+   "id": "musculus-infraspinatus",
+   "part": null,
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Musculus infraspinatus.r": {
+   "id": "musculus-infraspinatus",
+   "part": null,
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Musculus latissimus dorsi.l": {
+   "id": "musculus-latissimus-dorsi",
+   "part": null,
+   "region": "back",
+   "layer": "shell"
+  },
+  "Musculus latissimus dorsi.r": {
+   "id": "musculus-latissimus-dorsi",
+   "part": null,
+   "region": "back",
+   "layer": "shell"
+  },
+  "Musculus longissimus capitis.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Longissimus capitis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus longissimus capitis.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Longissimus capitis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus longissimus colli.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Longissimus colli muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus longissimus colli.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Longissimus colli muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus longissimus thoracis.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Longissimus thoracis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus longissimus thoracis.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Longissimus thoracis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus longus capitis.l": {
+   "id": "musculus-longus-capitis",
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus longus capitis.r": {
+   "id": "musculus-longus-capitis",
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus longus colli.l": {
+   "id": "musculus-longus-colli",
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus longus colli.r": {
+   "id": "musculus-longus-colli",
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus mentalis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus mentalis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus multifidus colli.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus multifidus colli.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus multifidus lumborum.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus multifidus lumborum.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus multifidus thoracis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus multifidus thoracis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus mylohyoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus mylohyoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus nasalis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus nasalis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus obliquus externus abdominis.l": {
+   "id": "musculus-obliquus-externus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Musculus obliquus externus abdominis.r": {
+   "id": "musculus-obliquus-externus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Musculus obliquus inferior capitis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus obliquus inferior capitis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus obliquus internus abdominis.l": {
+   "id": "musculus-obliquus-internus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Musculus obliquus internus abdominis.r": {
+   "id": "musculus-obliquus-internus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "shell"
+  },
+  "Musculus obliquus superior capitis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus obliquus superior capitis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus occipitalis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus occipitalis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus omohyoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus omohyoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus opponens digiti minimi manus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Musculus opponens digiti minimi manus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Musculus opponens pollicis.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Musculus opponens pollicis.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Musculus orbicularis oris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus orbicularis oris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus palmaris longus.l": {
+   "id": "forearm-flexor-group",
+   "part": "Palmaris longus muscle",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus palmaris longus.r": {
+   "id": "forearm-flexor-group",
+   "part": "Palmaris longus muscle",
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Musculus pectineus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus pectineus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus pectoralis minor.l": {
+   "id": "musculus-pectoralis-minor",
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Musculus pectoralis minor.r": {
+   "id": "musculus-pectoralis-minor",
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Musculus piriformis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus piriformis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus plantaris.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus plantaris.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus popliteus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus popliteus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus procerus.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus procerus.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus pterygoideus medialis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus pterygoideus medialis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "deep"
+  },
+  "Musculus pyramidalis.l": {
+   "id": null,
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus pyramidalis.r": {
+   "id": null,
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus quadratus femoris.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus quadratus femoris.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus quadratus lumborum.l": {
+   "id": "musculus-quadratus-lumborum",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus quadratus lumborum.r": {
+   "id": "musculus-quadratus-lumborum",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus quadratus plantae.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus quadratus plantae.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus rectus abdominis.l": {
+   "id": "musculus-rectus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus rectus abdominis.r": {
+   "id": "musculus-rectus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus rectus anterior capitis.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus rectus anterior capitis.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus rectus femoris.l": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Rectus femoris muscle",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus rectus femoris.r": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Rectus femoris muscle",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus rectus lateralis capitis.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus rectus lateralis capitis.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus rectus posterior major capitis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rectus posterior major capitis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rectus posterior minor capitis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rectus posterior minor capitis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rhomboideus major.l": {
+   "id": "musculus-rhomboideus-major",
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rhomboideus major.r": {
+   "id": "musculus-rhomboideus-major",
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rhomboideus minor.l": {
+   "id": "musculus-rhomboideus-minor",
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus rhomboideus minor.r": {
+   "id": "musculus-rhomboideus-minor",
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus risorius.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus risorius.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus sartorius.l": {
+   "id": "musculus-sartorius",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus sartorius.r": {
+   "id": "musculus-sartorius",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus scalenus anterior.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus scalenus anterior.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus scalenus medius.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Musculus scalenus medius.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Musculus scalenus posterior.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus scalenus posterior.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus semimembranosus.l": {
+   "id": "musculus-semimembranosus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus semimembranosus.r": {
+   "id": "musculus-semimembranosus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus semispinalis colli.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus semispinalis colli.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus semispinalis thoracis.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus semispinalis thoracis.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus semitendinosus.l": {
+   "id": "musculus-semitendinosus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus semitendinosus.r": {
+   "id": "musculus-semitendinosus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus serratus anterior.l": {
+   "id": "musculus-serratus-anterior",
+   "part": null,
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Musculus serratus anterior.r": {
+   "id": "musculus-serratus-anterior",
+   "part": null,
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Musculus serratus posterior inferior.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus serratus posterior inferior.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus serratus posterior superior.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus serratus posterior superior.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus soleus.l": {
+   "id": "musculus-soleus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus soleus.r": {
+   "id": "musculus-soleus",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus spinalis capitis.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Spinalis capitis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus spinalis capitis.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Spinalis capitis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus spinalis colli.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Spinalis colli muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus spinalis colli.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Spinalis colli muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus spinalis thoracis.l": {
+   "id": "musculus-erector-spinae",
+   "part": "Spinalis thoracis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus spinalis thoracis.r": {
+   "id": "musculus-erector-spinae",
+   "part": "Spinalis thoracis muscle",
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus splenius capitis.l": {
+   "id": "musculus-splenius-capitis",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Musculus splenius capitis.r": {
+   "id": "musculus-splenius-capitis",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Musculus splenius colli.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus splenius colli.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Musculus sternocleidomastoideus.l": {
+   "id": "musculus-sternocleidomastoideus",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Musculus sternocleidomastoideus.r": {
+   "id": "musculus-sternocleidomastoideus",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Musculus sternohyoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus sternohyoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus sternothyreoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus sternothyreoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus stylohyoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus stylohyoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus subclavius.l": {
+   "id": "musculus-subclavius",
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Musculus subclavius.r": {
+   "id": "musculus-subclavius",
+   "part": null,
+   "region": "chest",
+   "layer": "deep"
+  },
+  "Musculus subscapularis.l": {
+   "id": "musculus-subscapularis",
+   "part": null,
+   "region": "shoulders",
+   "layer": "deep"
+  },
+  "Musculus subscapularis.r": {
+   "id": "musculus-subscapularis",
+   "part": null,
+   "region": "shoulders",
+   "layer": "deep"
+  },
+  "Musculus supraspinatus.l": {
+   "id": "musculus-supraspinatus",
+   "part": null,
+   "region": "shoulders",
+   "layer": "deep"
+  },
+  "Musculus supraspinatus.r": {
+   "id": "musculus-supraspinatus",
+   "part": null,
+   "region": "shoulders",
+   "layer": "deep"
+  },
+  "Musculus temporalis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus temporalis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus temporoparietalis.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus temporoparietalis.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus teres major.l": {
+   "id": "musculus-teres-major",
+   "part": null,
+   "region": "back",
+   "layer": "shell"
+  },
+  "Musculus teres major.r": {
+   "id": "musculus-teres-major",
+   "part": null,
+   "region": "back",
+   "layer": "shell"
+  },
+  "Musculus teres minor.l": {
+   "id": "musculus-teres-minor",
+   "part": null,
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Musculus teres minor.r": {
+   "id": "musculus-teres-minor",
+   "part": null,
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Musculus thyreohyoideus.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus thyreohyoideus.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Musculus tibialis anterior.l": {
+   "id": "musculus-tibialis-anterior",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus tibialis anterior.r": {
+   "id": "musculus-tibialis-anterior",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus tibialis posterior.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus tibialis posterior.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus transversus abdominis.l": {
+   "id": "musculus-transversus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus transversus abdominis.r": {
+   "id": "musculus-transversus-abdominis",
+   "part": null,
+   "region": "core",
+   "layer": "deep"
+  },
+  "Musculus vastus intermedius.l": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Vastus intermedius muscle",
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus vastus intermedius.r": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Vastus intermedius muscle",
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Musculus vastus lateralis.l": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Vastus lateralis muscle",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus vastus lateralis.r": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Vastus lateralis muscle",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus vastus medialis.l": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Vastus medialis muscle",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus vastus medialis.r": {
+   "id": "musculus-quadriceps-femoris",
+   "part": "Vastus medialis muscle",
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Musculus zygomaticus major.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus zygomaticus major.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus zygomaticus minor.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Musculus zygomaticus minor.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Obturator externus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Obturator externus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Obturator internus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Obturator internus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Opponens digiti minimi muscle of foot.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Opponens digiti minimi muscle of foot.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "deep"
+  },
+  "Pars acromialis musculi deltoidei.l": {
+   "id": "musculus-deltoideus",
+   "part": "Acromial part of deltoid muscle",
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Pars acromialis musculi deltoidei.r": {
+   "id": "musculus-deltoideus",
+   "part": "Acromial part of deltoid muscle",
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Pars ascendens musculi trapezii.l": {
+   "id": "musculus-trapezius",
+   "part": "Ascending part of trapezius muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Pars ascendens musculi trapezii.r": {
+   "id": "musculus-trapezius",
+   "part": "Ascending part of trapezius muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Pars clavicularis musculi deltoidei.l": {
+   "id": "musculus-deltoideus",
+   "part": "Clavicular part of deltoid muscle",
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Pars clavicularis musculi deltoidei.r": {
+   "id": "musculus-deltoideus",
+   "part": "Clavicular part of deltoid muscle",
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Pars clavicularis musculi pectoralis majoris.l": {
+   "id": "musculus-pectoralis-major",
+   "part": "Clavicular head of pectoralis major muscle",
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Pars clavicularis musculi pectoralis majoris.r": {
+   "id": "musculus-pectoralis-major",
+   "part": "Clavicular head of pectoralis major muscle",
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Pars descendens musculi trapezii.l": {
+   "id": "musculus-trapezius",
+   "part": "Descending part of trapezius muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Pars descendens musculi trapezii.r": {
+   "id": "musculus-trapezius",
+   "part": "Descending part of trapezius muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Pars orbitalis musculi orbicularis oculi.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars orbitalis musculi orbicularis oculi.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars palpebralis musculi orbicularis oculi.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars palpebralis musculi orbicularis oculi.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars profunda masseteris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars profunda masseteris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars spinalis scapularis musculi deltoidei.l": {
+   "id": "musculus-deltoideus",
+   "part": "Scapular spinal part of deltoid muscle",
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Pars spinalis scapularis musculi deltoidei.r": {
+   "id": "musculus-deltoideus",
+   "part": "Scapular spinal part of deltoid muscle",
+   "region": "shoulders",
+   "layer": "shell"
+  },
+  "Pars sternocostalis musculi pectoralis majoris.l": {
+   "id": "musculus-pectoralis-major",
+   "part": "Sternocostal head of pectoralis major muscle",
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Pars sternocostalis musculi pectoralis majoris.r": {
+   "id": "musculus-pectoralis-major",
+   "part": "Sternocostal head of pectoralis major muscle",
+   "region": "chest",
+   "layer": "shell"
+  },
+  "Pars superficialis masseteris.l": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars superficialis masseteris.r": {
+   "id": null,
+   "part": null,
+   "region": null,
+   "layer": "shell"
+  },
+  "Pars transversa musculi trapezii.l": {
+   "id": "musculus-trapezius",
+   "part": "Transverse part of trapezius muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Pars transversa musculi trapezii.r": {
+   "id": "musculus-trapezius",
+   "part": "Transverse part of trapezius muscle",
+   "region": "back",
+   "layer": "shell"
+  },
+  "Partes dors. musculorum intertransversariorum lat. lumborum.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Partes dors. musculorum intertransversariorum lat. lumborum.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Partes vent. musculorum intertransversariorum lat. lumborum.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Partes vent. musculorum intertransversariorum lat. lumborum.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Platysma.l": {
+   "id": "platysma",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Platysma.r": {
+   "id": "platysma",
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Pronator quadratus.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Pronator quadratus.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "shell"
+  },
+  "Psoas major.l": {
+   "id": "musculus-iliopsoas",
+   "part": "Psoas major",
+   "region": "core",
+   "layer": "deep"
+  },
+  "Psoas major.r": {
+   "id": "musculus-iliopsoas",
+   "part": "Psoas major",
+   "region": "core",
+   "layer": "deep"
+  },
+  "Rotatores.l": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Rotatores.r": {
+   "id": null,
+   "part": null,
+   "region": "back",
+   "layer": "deep"
+  },
+  "Supinator.l": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Supinator.r": {
+   "id": null,
+   "part": null,
+   "region": "arms",
+   "layer": "deep"
+  },
+  "Tendo calcaneus.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tendo calcaneus.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tendo intermedius musculi digastrici.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Tendo intermedius musculi digastrici.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Tendon extensoris digitorum longi.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tendon extensoris digitorum longi.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tensor fasciae latae.l": {
+   "id": "musculus-tensor-fasciae-latae",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tensor fasciae latae.r": {
+   "id": "musculus-tensor-fasciae-latae",
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tractus iliotibialis.l": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Tractus iliotibialis.r": {
+   "id": null,
+   "part": null,
+   "region": "legs-and-glutes",
+   "layer": "shell"
+  },
+  "Venter anterior musculi digastrici.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Venter anterior musculi digastrici.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "deep"
+  },
+  "Venter posterior musculi digastrici.l": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  },
+  "Venter posterior musculi digastrici.r": {
+   "id": null,
+   "part": null,
+   "region": "neck",
+   "layer": "shell"
+  }
+ }
+}

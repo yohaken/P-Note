@@ -3,53 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="394">
-  <meta name="theme-color" content="#ECF3EE">
-  <meta name="description" content="ตำราอ้างอิงกายวิภาคกล้ามเนื้อรายมัดสำหรับเวทเทรนนิ่ง: เลเยอร์ โครงสร้างกล้าม และท่าฝึก">
-  <title>กายวิภาคกล้ามเนื้อ · แคลโน้ต</title>
-  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=394">
-  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=394">
-  <link rel="stylesheet" href="css/anatomy.css?v=394">
+  <meta name="pnote-build" content="395">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="กายวิภาคกล้ามเนื้อ 3 มิติ: หมุน ซูม แตะกล้ามเพื่อดูข้อมูลและท่าฝึก">
+  <title>กายวิภาค 3D · แคลโน้ต</title>
+  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=395">
+  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=395">
+  <link rel="stylesheet" href="css/anatomy.css?v=395">
 </head>
-<body class="light an-body">
-  <script src="js/anatomy-theme.js?v=394"></script>
-  <a class="an-skip" href="#an-main">ข้ามไปเนื้อหา</a>
+<body class="an3">
+  <canvas id="an-canvas" class="an3-canvas" aria-label="โมเดลกล้ามเนื้อ 3 มิติ: ลากเพื่อหมุน บีบเพื่อซูม แตะกล้ามเนื้อเพื่อดูข้อมูล"></canvas>
 
-  <header class="an-top">
-    <a class="an-back" href="note.html" id="an-back" aria-label="กลับไปหน้าแคลโน้ต">
-      <span aria-hidden="true">‹</span><span>กลับ</span>
+  <div class="an3-load" id="an-load" role="status" aria-live="polite">
+    <div class="an3-load-bar"><div class="an3-load-fill" id="an-load-fill"></div></div>
+    <p class="an3-load-text" id="an-load-text">กำลังโหลดโมเดล…</p>
+  </div>
+
+  <header class="an3-top">
+    <a class="an3-btn an3-back" href="note.html" id="an-back" aria-label="กลับไปหน้าแคลโน้ต">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </a>
-    <div class="an-top-text">
-      <h1 class="an-title" id="an-title">กายวิภาคกล้ามเนื้อ</h1>
-      <p class="an-subtitle" id="an-subtitle">ตำราอ้างอิงรายมัด</p>
-    </div>
+    <h1 class="an3-title">กายวิภาค</h1>
+    <button type="button" class="an3-btn" id="an-flip" aria-label="หมุนไปด้านหลัง">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+      <span id="an-flip-label">หลัง</span>
+    </button>
+    <button type="button" class="an3-btn" id="an-reset" aria-label="รีเซ็ตมุมมองและแสดงทั้งหมด">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </button>
+    <button type="button" class="an3-btn" id="an-info" aria-label="ที่มาของโมเดลและสัญญาอนุญาต" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    </button>
   </header>
 
-  <nav class="an-tabs" role="tablist" aria-label="ส่วนของหน้า">
-    <button type="button" class="an-tab" role="tab" id="an-tab-layers" aria-controls="an-panel-layers" aria-selected="true" data-tab="layers">เลเยอร์</button>
-    <button type="button" class="an-tab" role="tab" id="an-tab-structure" aria-controls="an-panel-structure" aria-selected="false" tabindex="-1" data-tab="structure">โครงสร้างกล้าม</button>
-    <button type="button" class="an-tab" role="tab" id="an-tab-reference" aria-controls="an-panel-reference" aria-selected="false" tabindex="-1" data-tab="reference">ตำรารายมัด</button>
+  <nav class="an3-layers" aria-label="ชั้นของร่างกาย">
+    <button type="button" class="an3-layer" data-layer="shell" aria-pressed="true"><i class="an3-dot an3-dot-shell"></i><span>ตื้น</span></button>
+    <button type="button" class="an3-layer" data-layer="deep" aria-pressed="false"><i class="an3-dot an3-dot-deep"></i><span>ลึก</span></button>
+    <button type="button" class="an3-layer" data-layer="skeleton" aria-pressed="true"><i class="an3-dot an3-dot-bone"></i><span>กระดูก</span></button>
   </nav>
 
-  <main class="an-main" id="an-main" tabindex="-1">
-    <div class="an-status" id="an-status" role="status" aria-live="polite">กำลังโหลดข้อมูล…</div>
-    <div class="an-error" id="an-error" role="alert" hidden>
-      <p class="an-error-title">โหลดข้อมูลกายวิภาคไม่สำเร็จ</p>
-      <p class="an-error-text">ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง ข้อมูลอื่นในแอปไม่ได้รับผลกระทบ</p>
-      <p class="an-error-detail" id="an-error-detail"></p>
-      <button type="button" class="an-btn an-btn-primary" id="an-retry">ลองอีกครั้ง</button>
+  <p class="an3-hint" id="an-hint">ลากหมุน · บีบซูม · แตะกล้ามเนื้อ</p>
+
+  <nav class="an3-regions" id="an-regions" aria-label="บริเวณร่างกาย">
+    <button type="button" class="an3-chip" data-region="" aria-pressed="true">ทั้งหมด</button>
+    <button type="button" class="an3-chip" data-region="chest" aria-pressed="false">อก</button>
+    <button type="button" class="an3-chip" data-region="back" aria-pressed="false">หลัง</button>
+    <button type="button" class="an3-chip" data-region="shoulders" aria-pressed="false">ไหล่</button>
+    <button type="button" class="an3-chip" data-region="arms" aria-pressed="false">แขน</button>
+    <button type="button" class="an3-chip" data-region="core" aria-pressed="false">แกนกลาง</button>
+    <button type="button" class="an3-chip" data-region="legs-and-glutes" aria-pressed="false">ขา</button>
+  </nav>
+
+  <section class="an3-card" id="an-card" aria-labelledby="an-card-name" hidden>
+    <div class="an3-card-head">
+      <div class="an3-card-titles">
+        <h2 class="an3-card-name" id="an-card-name"></h2>
+        <p class="an3-card-sub" id="an-card-sub"></p>
+      </div>
+      <button type="button" class="an3-btn an3-card-close" id="an-card-close" aria-label="ปิด">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-    <section class="an-panel" id="an-panel-layers" role="tabpanel" aria-labelledby="an-tab-layers" hidden></section>
-    <section class="an-panel" id="an-panel-structure" role="tabpanel" aria-labelledby="an-tab-structure" hidden></section>
-    <section class="an-panel" id="an-panel-reference" role="tabpanel" aria-labelledby="an-tab-reference" hidden></section>
-    <noscript><p class="an-error-title">หน้านี้ต้องเปิด JavaScript เพื่อแสดงข้อมูล</p></noscript>
-  </main>
+    <p class="an3-card-part" id="an-card-part" hidden></p>
+    <p class="an3-card-fn" id="an-card-fn"></p>
+    <div class="an3-actions" role="group" aria-label="การแสดงกล้ามเนื้อนี้">
+      <button type="button" class="an3-act" data-act="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20L20 4"/></svg><span>ซ่อน</span></button>
+      <button type="button" class="an3-act" data-act="ghost" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>จาง</span></button>
+      <button type="button" class="an3-act" data-act="isolate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>เดี่ยว</span></button>
+      <button type="button" class="an3-act" data-act="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>โฟกัส</span></button>
+    </div>
+    <div class="an3-card-body" id="an-card-body"></div>
+  </section>
 
-  <footer class="an-foot">
-    <p class="an-disclaimer" id="an-disclaimer">เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์</p>
-    <p class="an-foot-note" id="an-naming-note">TA2 = Terminologia Anatomica ฉบับที่ 2 (FIPAT, 2019) · ชื่อเล่นและตัวย่อเป็นคำไม่เป็นทางการ</p>
-  </footer>
+  <button type="button" class="an3-showall" id="an-showall" hidden>แสดงทั้งหมด</button>
 
-  <script type="module" src="js/anatomy.js?v=394"></script>
+  <dialog class="an3-dialog" id="an-credits" aria-labelledby="an-credits-title">
+    <h2 id="an-credits-title">ที่มาของโมเดล</h2>
+    <p>โมเดลกล้ามเนื้อและกระดูก: <b>Z-Anatomy</b> (CC BY-SA 4.0) ซึ่งพัฒนาจาก <b>BodyParts3D</b> © The Database Center for Life Science (DBCLS, CC BY 4.0) ปรับลดรายละเอียด ลงสี และบีบอัดสำหรับแคลโน้ต เผยแพร่ต่อภายใต้ CC BY-SA 4.0</p>
+    <p>three.js © three.js authors (MIT) · ตัวถอดรหัส meshoptimizer © Arseny Kapoulkine (MIT)</p>
+    <p class="an3-muted">ข้อมูลรายมัดอ้างอิง TA2 (FIPAT 2019) เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์</p>
+    <button type="button" class="an3-act an3-wide" id="an-credits-close">ปิด</button>
+  </dialog>
+
+  <p class="an3-credit" id="an-credit">Z-Anatomy · BodyParts3D/DBCLS · CC BY-SA 4.0 · three.js MIT</p>
+
+  <div class="an3-error" id="an-error" role="alert" hidden>
+    <p class="an3-error-title">แสดงโมเดล 3 มิติไม่ได้</p>
+    <p class="an3-error-text" id="an-error-text">เครื่องนี้อาจไม่รองรับ WebGL หรือโหลดไฟล์ไม่สำเร็จ</p>
+    <button type="button" class="an3-act an3-wide" id="an-retry">ลองอีกครั้ง</button>
+  </div>
+  <noscript><p class="an3-error-title">หน้านี้ต้องเปิด JavaScript</p></noscript>
+
+  <script type="module" src="js/anatomy.js?v=395"></script>
 </body>
 </html>

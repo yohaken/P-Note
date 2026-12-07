@@ -1,16 +1,16 @@
-import { STORAGE_KEYS } from './config.js?v=394';
-import { initFirebase, getDb, auth } from './firebase.js?v=394';
-import { nowIso, setClockOffset } from './clock.js?v=394';
-import { emptyDeletions, normalizeDeletions } from './deletions.js?v=394';
-import { notesDataForCloudPush } from './import-data.js?v=394';
-import { compactCalorieForStorage } from './calorie.js?v=394';
+import { STORAGE_KEYS } from './config.js?v=395';
+import { initFirebase, getDb, auth } from './firebase.js?v=395';
+import { nowIso, setClockOffset } from './clock.js?v=395';
+import { emptyDeletions, normalizeDeletions } from './deletions.js?v=395';
+import { notesDataForCloudPush } from './import-data.js?v=395';
+import { compactCalorieForStorage } from './calorie.js?v=395';
 import {
   ACTIVE_SPACE,
   SHARED_SPACE_ID,
   SPACE_RE,
   spaceForUser,
   store,
-} from './account-scope.js?v=394';
+} from './account-scope.js?v=395';
 import {
   doc,
   getDoc,

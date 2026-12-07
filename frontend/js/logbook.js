@@ -6,11 +6,11 @@
  * Deletes are tombstones (`del: 1`). Upserts only — never append-to-slot.
  */
 
-import { nowMs } from './clock.js?v=394';
+import { nowMs } from './clock.js?v=395';
 import {
   defaultMinGapFromDays,
   dueItems as dueItemsFromSchedule,
-} from './hormone-schedule.js?v=394';
+} from './hormone-schedule.js?v=395';
 
 export const LOGBOOK_V = 1;
 

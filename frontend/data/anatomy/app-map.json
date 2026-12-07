@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "note": "Hand-maintained links from anatomy JSON muscles to the app's muscle regions (frontend/js/muscle-map.js MUSCLE_REGIONS) and to chem.html entries. `app` lists region ids whose exercises (exercise-db.js p/s) train the muscle; `parts` narrows by model part (English node name). Only regions whose `sci` names this muscle are listed; empty = the app has no matching region. Validated by scripts/validate-anatomy-data.mjs.",
+  "appRegions": {
+    "chest-upper": "อกบน",
+    "chest-lower": "อกกลาง",
+    "serratus": "ซี่โครง",
+    "delt-front": "ไหล่หน้า",
+    "delt-side": "ไหล่ข้าง",
+    "delt-rear": "ไหล่หลัง",
+    "traps-upper": "บ่า",
+    "neck": "คอ",
+    "lats": "ปีก",
+    "mid-back": "กลางหลัง",
+    "lower-back": "หลังล่าง",
+    "biceps": "แขนหน้า",
+    "triceps": "แขนหลัง",
+    "forearms": "ปลายแขน",
+    "abs": "หน้าท้อง",
+    "obliques": "ท้องข้าง",
+    "hip-flexor": "สะโพกหน้า",
+    "glutes": "ก้น",
+    "glute-med": "ก้นข้าง",
+    "quads": "ต้นขาหน้า",
+    "hamstrings": "ต้นขาหลัง",
+    "adductors": "ต้นขาใน",
+    "calves": "น่อง",
+    "tibialis": "หน้าแข้ง"
+  },
+  "muscles": {
+    "musculus-pectoralis-major": {
+      "app": ["chest-upper", "chest-lower"],
+      "parts": {
+        "Clavicular head of pectoralis major muscle": ["chest-upper"],
+        "Sternocostal head of pectoralis major muscle": ["chest-lower"],
+        "Abdominal part of pectoralis major muscle": ["chest-lower"]
+      }
+    },
+    "musculus-pectoralis-minor": { "app": [] },
+    "musculus-serratus-anterior": { "app": ["serratus"] },
+    "musculus-subclavius": { "app": [] },
+    "musculi-intercostales-externi": { "app": [] },
+    "musculi-intercostales-interni": { "app": [] },
+    "musculus-latissimus-dorsi": { "app": ["lats"] },
+    "musculus-teres-major": { "app": ["lats"] },
+    "musculus-trapezius": {
+      "app": ["traps-upper", "mid-back"],
+      "parts": {
+        "Descending part of trapezius muscle": ["traps-upper"],
+        "Transverse part of trapezius muscle": ["mid-back"],
+        "Ascending part of trapezius muscle": ["mid-back"]
+      }
+    },
+    "musculus-rhomboideus-major": { "app": ["mid-back"] },
+    "musculus-rhomboideus-minor": { "app": ["mid-back"] },
+    "musculus-erector-spinae": { "app": ["lower-back"] },
+    "musculus-deltoideus": {
+      "app": ["delt-front", "delt-side", "delt-rear"],
+      "parts": {
+        "Clavicular part of deltoid muscle": ["delt-front"],
+        "Acromial part of deltoid muscle": ["delt-side"],
+        "Scapular spinal part of deltoid muscle": ["delt-rear"]
+      }
+    },
+    "musculus-supraspinatus": { "app": [] },
+    "musculus-infraspinatus": { "app": ["delt-rear"] },
+    "musculus-teres-minor": { "app": ["delt-rear"] },
+    "musculus-subscapularis": { "app": [] },
+    "musculus-biceps-brachii": { "app": ["biceps"] },
+    "musculus-brachialis": { "app": ["biceps"] },
+    "musculus-brachioradialis": { "app": ["forearms"] },
+    "musculus-coracobrachialis": { "app": [] },
+    "musculus-triceps-brachii": { "app": ["triceps"] },
+    "forearm-flexor-group": { "app": ["forearms"] },
+    "forearm-extensor-group": { "app": ["forearms"] },
+    "musculus-rectus-abdominis": { "app": ["abs"] },
+    "musculus-obliquus-externus-abdominis": { "app": ["obliques"] },
+    "musculus-obliquus-internus-abdominis": { "app": ["obliques"] },
+    "musculus-transversus-abdominis": { "app": [] },
+    "musculus-quadratus-lumborum": { "app": ["lower-back"] },
+    "musculus-iliopsoas": { "app": ["hip-flexor"] },
+    "diaphragma": { "app": [] },
+    "musculus-gluteus-maximus": { "app": ["glutes"] },
+    "musculus-gluteus-medius": { "app": ["glute-med"] },
+    "musculus-gluteus-minimus": { "app": ["glute-med"] },
+    "musculus-tensor-fasciae-latae": { "app": ["glute-med"] },
+    "musculus-sartorius": { "app": [] },
+    "musculus-quadriceps-femoris": { "app": ["quads"] },
+    "musculus-biceps-femoris": { "app": ["hamstrings"] },
+    "musculus-semitendinosus": { "app": ["hamstrings"] },
+    "musculus-semimembranosus": { "app": ["hamstrings"] },
+    "musculus-adductor-magnus": { "app": ["adductors"] },
+    "musculus-adductor-longus": { "app": ["adductors"] },
+    "musculus-gastrocnemius": { "app": ["calves"] },
+    "musculus-soleus": { "app": ["calves"] },
+    "musculus-tibialis-anterior": { "app": ["tibialis"] },
+    "platysma": { "app": [] },
+    "musculus-sternocleidomastoideus": { "app": ["neck"] },
+    "musculus-splenius-capitis": { "app": ["neck"] },
+    "musculus-levator-scapulae": { "app": [] },
+    "musculus-longus-colli": { "app": [] },
+    "musculus-longus-capitis": { "app": [] }
+  },
+  "chem": {
+    "skeletalMuscle": [
+      { "id": "mtor", "label": "mTOR", "why": "ศูนย์กลางการสังเคราะห์โปรตีนกล้ามเนื้อ" },
+      { "id": "satellite-cells", "label": "เซลล์ดาวเทียม", "why": "สเต็มเซลล์ของกล้ามเนื้อโครงร่าง ช่วยซ่อมและเพิ่ม myonuclei" },
+      { "id": "androgen-receptor", "label": "ตัวรับแอนโดรเจน", "why": "จุดออกฤทธิ์หลักของแอนโดรเจนต่อกล้ามเนื้อโครงร่าง" },
+      { "id": "testosterone", "label": "เทสโทสเตอโรน", "why": "ส่งเสริมการสังเคราะห์โปรตีนกล้ามเนื้อผ่าน AR" },
+      { "id": "myostatin", "label": "ไมโอสแตติน", "why": "ตัวยับยั้งธรรมชาติของการเพิ่มมวลกล้ามเนื้อ" },
+      { "id": "acetylcholine", "label": "อะเซทิลโคลีน", "why": "สารสื่อที่รอยต่อประสาท-กล้ามเนื้อ ทำให้กล้ามเนื้อหดตัว" }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
  * Short zone info for the muscle sheet: what the zone does and a few guide moves.
  * Moves are free-exercise-db ids already in the guide; the first one is the zone's picture.
  */
-import { ALL_EXERCISES, curatedLibraryId, exerciseImages } from './muscle-map.js?v=394';
+import { ALL_EXERCISES, curatedLibraryId, exerciseImages } from './muscle-map.js?v=395';
 
 export const MUSCLE_ZONES = {
   'delt-front': {

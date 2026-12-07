@@ -1,6 +1,6 @@
 # Anatomy reference data (`frontend/data/anatomy/`)
 
-All content of `anatomy.html` lives in these JSON files. The page's JS (`js/anatomy*.js`) contains only UI strings and rendering: layered lists, the search index, the exercise map and anchors are all generated from this data.
+All text content of `anatomy.html` lives in these JSON files. Since build 395 the page is a 3D viewer (`js/anatomy-viewer.js`, models in `frontend/models/anatomy/`); the info card for a tapped muscle and every `#<id>` deep link are generated from this data. The JS holds only UI strings.
 
 **How to add or fix a structure: edit JSON only.** Then run:
 
@@ -27,6 +27,8 @@ No JS change and no build-number bump are needed for data-only edits (`/data/**`
 | `exercises.json` | `exercise` | Exercise → muscle map (primary / secondary). |
 | `claims.json` | `claim` | Contested or myth claims and what the evidence says. |
 | `references.json` | `reference` | Citations. Shown as plain text; no outbound links. |
+| `model-map.json` | — (sidecar, not in manifest) | **Generated** by `scripts/anatomy-model-build.mjs`: model files (url, bytes, hash), source + licence, and `nodes{ "<Latin node>.l|.r": { id, part, region, layer } }` linking each 3D mesh to a muscle id. Do not edit by hand. |
+| `app-map.json` | — (sidecar, not in manifest) | Hand-maintained: muscle id → app muscle regions (`js/muscle-map.js` `MUSCLE_REGIONS`; optional per-part narrowing) for the card's exercise list, plus chem entries related to skeletal muscle in general (`label` must equal the chem entry's Thai or English name). |
 
 ### File shape
 
@@ -81,7 +83,7 @@ No JS change and no build-number bump are needed for data-only edits (`/data/**`
 | `summary` | string | Short description (required for fascia/bone/joint/organ/tissue/layer/structure-part). |
 | `notes` | string[] | Extra paragraphs. |
 | `sources` | reference id[] | Must exist in `references.json`. |
-| `chemIds` | slug string[] | **Reserved** for a future chemistry/biochemistry dataset. Empty or absent → nothing rendered. Present → shown as inert tags (no links, no fetches). |
+| `chemIds` | chem entry id[] | Must exist in `frontend/data/chem/manifest.json`. Set only for a relation specific to this structure; rendered first as `chem.html#<id>` links, before the skeletal-muscle-wide list in `app-map.json`. |
 
 ## Kind-specific fields
 
