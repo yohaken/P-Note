@@ -15959,6 +15959,7 @@ body.calorie-muscle-pane #calorie-view {
   border-radius: 999px;
   background: var(--hero-track, rgba(255, 255, 255, .24));
   overflow: hidden;
+  container-type: inline-size;
 }
 /* Hero is always dark green: status/bar inks must be light (≥4.5:1 on #225640). */
 .ctc-goal-hero {
@@ -15973,13 +15974,7 @@ body.calorie-muscle-pane #calorie-view {
   width: 0%;
   border-radius: inherit;
   background: var(--hero-fill, #FFFFFF);
-  transition: width 0.18s ease, background-color 0.18s ease;
-}
-#calorie-today-bal.is-over-kcal .ctc-goal-bar-fill {
-  background: var(--goal-over-fill);
-}
-#calorie-today-prot .ctc-goal-bar-fill {
-  background: var(--goal-ok-fill);
+  transition: width 0.18s ease, background-size 0.18s ease, background-color 0.18s ease;
 }
 .ctc-goal-status {
   font-size: var(--fs-meta);
@@ -15994,50 +15989,43 @@ body.calorie-muscle-pane #calorie-view {
 .ctc-goal-status.is-over-kcal {
   color: var(--goal-over-ink);
 }
-/* Build 391: goal tone — progress colour on hero bars + status (dark green hero in both schemes). */
-.ctc-goal-hero {
-  --kcal-ok-fill: var(--hero-text);
-  --kcal-ok-ink: var(--hero-text);
-  --kcal-near-fill: #FCD34D;
-  --kcal-near-ink: #FDE68A;
-  --kcal-over-fill: #FCA5A5;
-  --kcal-over-ink: #FFDAD3;
-  --prot-low-fill: #86EFAC;
-  --prot-near-fill: #6EE79A;
-  --prot-goal-fill: #4ADE80;
-  --prot-goal-ink: #9EF5B8;
+/* Build 392: continuous goal gradient — track-sized via cqw; kcal white→yellow→amber→orange→red
+   over 0..125% of goal (compresses when over); protein pale→vivid green over 0..100%.
+   --goal-p / --goal-ink set by paintCalorieGoalHero; ✓ via #calorie-today-prot-status.is-at. */
+#calorie-today-bal .ctc-goal-bar-fill {
+  background-color: var(--hero-text, #FFFFFF);
+  background-image: linear-gradient(
+    90deg,
+    var(--hero-text, #FFFFFF) 0%,
+    #FEF3C7 40%,
+    #FDE68A 60%,
+    #FCD34D 72%,
+    #FDBA74 80%,
+    #FCA5A5 100%
+  );
+  background-size: calc(125cqw / clamp(1, var(--goal-p, 0), 1.25)) 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
 }
-#calorie-today-bal.kcal-tone-ok .ctc-goal-bar-fill {
-  background: var(--kcal-ok-fill);
+#calorie-today-prot .ctc-goal-bar-fill {
+  background-color: #DCFCE7;
+  background-image: linear-gradient(
+    90deg,
+    #DCFCE7 0%,
+    #BBF7D0 50%,
+    #86EFAC 80%,
+    #4ADE80 100%
+  );
+  background-size: 100cqw 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
 }
-#calorie-today-bal.kcal-tone-ok .ctc-goal-status {
-  color: var(--kcal-ok-ink);
+#calorie-today-bal .ctc-goal-status,
+#calorie-today-prot .ctc-goal-status {
+  color: var(--goal-ink, var(--goal-ok-ink));
+  transition: color 0.18s ease;
 }
-#calorie-today-bal.kcal-tone-near .ctc-goal-bar-fill {
-  background: var(--kcal-near-fill);
-}
-#calorie-today-bal.kcal-tone-near .ctc-goal-status {
-  color: var(--kcal-near-ink);
-}
-#calorie-today-bal.kcal-tone-over .ctc-goal-bar-fill {
-  background: var(--kcal-over-fill);
-}
-#calorie-today-bal.kcal-tone-over .ctc-goal-status {
-  color: var(--kcal-over-ink);
-}
-#calorie-today-prot.prot-tone-low .ctc-goal-bar-fill {
-  background: var(--prot-low-fill);
-}
-#calorie-today-prot.prot-tone-near .ctc-goal-bar-fill {
-  background: var(--prot-near-fill);
-}
-#calorie-today-prot.prot-tone-goal .ctc-goal-bar-fill {
-  background: var(--prot-goal-fill);
-}
-#calorie-today-prot.prot-tone-goal .ctc-goal-status {
-  color: var(--prot-goal-ink);
-}
-#calorie-today-prot.prot-tone-goal .ctc-goal-status::before {
+#calorie-today-prot-status.is-at::before {
   content: '✓ ';
   font-weight: 700;
 }
