@@ -16,27 +16,27 @@
  "files": {
   "shell": {
    "url": "models/anatomy/muscles-shell.glb",
-   "bytes": 3363452,
-   "rawBytes": 10080828,
-   "hash": "b8f007991b0f",
+   "bytes": 3754988,
+   "rawBytes": 11026684,
+   "hash": "03e48be430ca",
    "label": "superficial muscles",
-   "tris": 425616
+   "tris": 499030
   },
   "skeleton": {
    "url": "models/anatomy/skeleton.glb",
-   "bytes": 1314768,
-   "rawBytes": 3069528,
-   "hash": "635d76bd17c7",
+   "bytes": 1376656,
+   "rawBytes": 3223924,
+   "hash": "962509e13f70",
    "label": "skeleton",
-   "tris": 135066
+   "tris": 135051
   },
   "deep": {
    "url": "models/anatomy/muscles-deep.glb",
-   "bytes": 1601716,
-   "rawBytes": 4477292,
-   "hash": "bd8f6cd6f437",
+   "bytes": 2225044,
+   "rawBytes": 6272836,
+   "hash": "d968da605ee0",
    "label": "deep muscles",
-   "tris": 199765
+   "tris": 270572
   }
  },
  "coverage": {
@@ -361,13 +361,13 @@
    "id": null,
    "part": null,
    "region": "legs-and-glutes",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Caput obliquum adductoris hallucis.r": {
    "id": null,
    "part": null,
    "region": "legs-and-glutes",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Caput obliquum adductoris pollicis.l": {
    "id": null,
@@ -469,13 +469,13 @@
    "id": null,
    "part": null,
    "region": "arms",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Caput transversum adductoris pollicis.r": {
    "id": null,
    "part": null,
    "region": "arms",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Caput ulnare extensoris ulnaris carpi.l": {
    "id": "forearm-extensor-group",
@@ -517,13 +517,13 @@
    "id": null,
    "part": null,
    "region": null,
-   "layer": "shell"
+   "layer": "deep"
   },
   "Depressor labii inferioris.r": {
    "id": null,
    "part": null,
    "region": null,
-   "layer": "shell"
+   "layer": "deep"
   },
   "Depressor septi nasi.l": {
    "id": null,
@@ -1597,13 +1597,13 @@
    "id": null,
    "part": null,
    "region": "legs-and-glutes",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Musculus popliteus.r": {
    "id": null,
    "part": null,
    "region": "legs-and-glutes",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Musculus procerus.l": {
    "id": null,
@@ -2221,13 +2221,13 @@
    "id": null,
    "part": null,
    "region": null,
-   "layer": "shell"
+   "layer": "deep"
   },
   "Musculus zygomaticus minor.r": {
    "id": null,
    "part": null,
    "region": null,
-   "layer": "shell"
+   "layer": "deep"
   },
   "Obturator externus.l": {
    "id": null,
@@ -2569,13 +2569,13 @@
    "id": null,
    "part": null,
    "region": "neck",
-   "layer": "shell"
+   "layer": "deep"
   },
   "Venter posterior musculi digastrici.r": {
    "id": null,
    "part": null,
    "region": "neck",
-   "layer": "shell"
+   "layer": "deep"
   }
  }
 }

@@ -2,10 +2,11 @@
  * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
  * Read-only: same-origin fetches only, no storage, no Firebase.
  */
-import { createViewer } from './anatomy-viewer.js?v=395';
-import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=395';
-import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor } from './anatomy-links.js?v=395';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS } from './exercise-db.js?v=395';
+import { createViewer } from './anatomy-viewer.js?v=396';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=396';
+import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor } from './anatomy-links.js?v=396';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS } from './exercise-db.js?v=396';
+import { exerciseLinkHref } from './exercise-link.js?v=396';
 
 const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
 const base = new URL('../', import.meta.url);
@@ -234,12 +235,12 @@ function textOf(v) {
 function exerciseSection(regions) {
   const { primary, secondary } = exercisesFor(regions, EXERCISE_DB, LIBRARY_IMAGE_IDS);
   if (!primary.length && !secondary.length) return { head: '', all: '' };
-  const chip = (e, cls) => `<span class="an3-tag${cls}" data-ex="${esc(e.id)}">${esc(exerciseLabel(e))}</span>`;
+  const chip = (e, cls) => `<a class="an3-tag an3-ex${cls}" href="${esc(exerciseLinkHref(e.id))}" data-ex="${esc(e.id)}">${esc(exerciseLabel(e))}</a>`;
   let head = '<section class="an3-sec" data-sec="exercises"><h3 class="an3-sec-title">ท่าฝึกในแอป</h3><div class="an3-tags">';
   head += primary.slice(0, 4).map((e) => chip(e, '')).join('');
   head += secondary.slice(0, primary.length ? 2 : 4).map((e) => chip(e, ' an3-tag-2')).join('');
   head += '</div></section>';
-  const allList = (rows) => list(rows.map((e) => `<li data-ex="${esc(e.id)}">${esc(exerciseLabel(e))}${e.th && e.en ? ` <span class="an3-muted">${esc(e.en)}</span>` : ''}</li>`));
+  const allList = (rows) => list(rows.map((e) => `<li data-ex="${esc(e.id)}"><a class="an3-exlink" href="${esc(exerciseLinkHref(e.id))}">${esc(exerciseLabel(e))}${e.th && e.en ? ` <span class="an3-muted">${esc(e.en)}</span>` : ''}</a></li>`));
   let all = `<details class="an3-all"><summary>ดูท่าทั้งหมด (${primary.length + secondary.length})</summary>`;
   if (primary.length) all += `<p class="an3-note">เน้นมัดนี้ (${primary.length})</p>${allList(primary)}`;
   if (secondary.length) all += `<p class="an3-note">มัดนี้ช่วย (${secondary.length})</p>${allList(secondary)}`;
@@ -470,13 +471,16 @@ async function applyHash() {
 }
 
 // ---------- gestures ----------
+/** When the input happened, not when the handler ran: a long frame must not turn a tap into a press. */
+const evTime = (e) => (e.timeStamp > 0 ? e.timeStamp : performance.now());
+
 function bindGestures(canvas) {
   const active = new Set();
   let g = null;
   let lastTap = null;
   canvas.addEventListener('pointerdown', (e) => {
     active.add(e.pointerId);
-    if (active.size === 1) g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, multi: false, touch: e.pointerType !== 'mouse' };
+    if (active.size === 1) g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: evTime(e), moved: 0, multi: false, touch: e.pointerType !== 'mouse' };
     else if (g) g.multi = true;
     $('an-hint').classList.add('is-gone');
   });
@@ -489,17 +493,17 @@ function bindGestures(canvas) {
     if (active.size > 0) { g.multi = true; return; }
     const t = g;
     g = null;
-    if (e.pointerId !== t.id || cancelled || t.multi || t.moved > (t.touch ? TAP_SLOP_TOUCH : TAP_SLOP_MOUSE) || performance.now() - t.t > TAP_MAX_MS) {
+    const now = evTime(e);
+    if (e.pointerId !== t.id || cancelled || t.multi || t.moved > (t.touch ? TAP_SLOP_TOUCH : TAP_SLOP_MOUSE) || now - t.t > TAP_MAX_MS) {
       lastTap = null;
       return;
     }
-    onTap(e.clientX, e.clientY);
+    onTap(e.clientX, e.clientY, now);
   };
   canvas.addEventListener('pointerup', (e) => end(e, false));
   canvas.addEventListener('pointercancel', (e) => end(e, true));
 
-  function onTap(x, y) {
-    const now = performance.now();
+  function onTap(x, y, now) {
     const isDouble = !!lastTap && now - lastTap.t < DOUBLE_MS && Math.hypot(x - lastTap.x, y - lastTap.y) < DOUBLE_PX;
     // the first tap may have shifted the model (card inset), so a double tap acts on what the first tap hit
     const hit = isDouble ? lastTap.hit : viewer.pickAt(x, y);

@@ -6,6 +6,11 @@
  *
  *   node scripts/test-anatomy-395.mjs                  # chromium + webkit
  *   ENGINES=webkit SHOTS=1 node scripts/test-anatomy-395.mjs
+ *   PARTS=deeplink node scripts/test-anatomy-395.mjs   # only the note.html#exercise=<id> cases (Build 396)
+ *
+ * Build 396: exercise chips / ดูท่าทั้งหมด rows are note.html#exercise=<id> links; note.html opens that move's detail
+ * (unlocked, after sign-in when gated, soft fallback for unknown ids), writes nothing, and browser back returns to the
+ * muscle. Those cases run note.html on a fake remote with Firestore / Storage / auth hosts blocked. MSAA is asserted on.
  *
  * Serves frontend/ itself with the production CSP for /anatomy.html from firebase.json (so the wasm decoder is
  * exercised under the real policy). Chromium touches use CDP Input.dispatchTouchEvent; WebKit taps use
@@ -24,10 +29,15 @@ const FRONTEND = path.join(ROOT, 'frontend');
 const OUT = path.join(ROOT, '.tmp-artifacts/anatomy3d');
 const ENGINES = (process.env.ENGINES || 'chromium,webkit').split(',').map((s) => s.trim()).filter(Boolean);
 const SHOTS = process.env.SHOTS !== '0';
+const PARTS = new Set((process.env.PARTS || 'viewer,deeplink').split(',').map((s) => s.trim()));
 fs.mkdirSync(OUT, { recursive: true });
 
 const { EXERCISE_DB } = await import(path.join(FRONTEND, 'js/exercise-db.js'));
+const { exerciseByLinkId } = await import(path.join(FRONTEND, 'js/muscle-map.js'));
+const { parseExerciseHash } = await import(path.join(FRONTEND, 'js/exercise-link.js'));
+const { exampleLocalData } = await import('./muscle-376-fixture.mjs');
 const EX_IDS = new Set(EXERCISE_DB.map((e) => e.id));
+const EX_HREF = /^note\.html#exercise=[\w.()%-]+$/;
 const CHEM_IDS = new Set(JSON.parse(fs.readFileSync(path.join(FRONTEND, 'data/chem/manifest.json'), 'utf8')).entries.map((e) => (typeof e === 'string' ? e : e.id)));
 const PEC = 'musculus-pectoralis-major';
 const PEC_TH = JSON.parse(fs.readFileSync(path.join(FRONTEND, 'data/anatomy/muscles-chest.json'), 'utf8')).entries[PEC].names.thai;
@@ -89,7 +99,8 @@ function makeTouch(engine, page, cdp) {
         for (const f of frames.slice(1)) { await sleep(stepMs); await send('touchMove', f); }
         await send('touchEnd', []);
       },
-      async tap(x, y) { await send('touchStart', [[x, y]]); await sleep(40); await send('touchEnd', []); },
+      // touchEnd follows 40 ms after touchStart is sent, not after a slow frame acks it (that would be a long press)
+      async tap(x, y) { const down = send('touchStart', [[x, y]]); await sleep(40); await Promise.all([down, send('touchEnd', [])]); },
       // queued back-to-back: a slow software renderer must not stretch the gap between the two taps
       async dtap(x, y) { await Promise.all([send('touchStart', [[x, y]]), send('touchEnd', []), send('touchStart', [[x, y]]), send('touchEnd', [])]); },
     };
@@ -214,12 +225,168 @@ async function layoutChecks(engine, page, label) {
   check(engine, r.tiny.length === 0, `${label}: all targets ≥44px`, r.tiny.slice(0, 6));
 }
 
+// ---------- note.html#exercise=<id> (Build 396): fake remote only, Firestore / Storage blocked ----------
+const NOTE_BUILD = (fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8').match(/pnote-build" content="(\d+)"/) || [])[1];
+const FAKE_OWNER = { uid: 'google-owner', email: 'yohaken@gmail.com', emailVerified: true, isAnonymous: false, providerId: 'google.com', providerData: [{ providerId: 'google.com', email: 'yohaken@gmail.com' }] };
+function noteHook(d) {
+  const store = { payload: JSON.parse(JSON.stringify(d.localData)), commits: 0 };
+  window.__PNOTE_SYNC_TEST__ = {
+    skipAuth: true,
+    online: true,
+    getUser: () => d.user,
+    getRemote: () => store.payload,
+    commitRemote: (_id, p) => { store.commits++; store.payload = JSON.parse(JSON.stringify(p)); },
+    setRemote: (p) => { store.payload = JSON.parse(JSON.stringify(p)); },
+    watchRemoteNotes: (_s, onData) => { const t = setTimeout(() => onData(JSON.parse(JSON.stringify(store.payload))), 60); return () => clearTimeout(t); },
+    pushRemoteNotesMerged: async (spaceId, resolveMerged) => {
+      const remote = store.payload;
+      const dec = resolveMerged(remote);
+      if (!dec || dec.write === false) return { written: false, data: dec?.data != null ? dec.data : remote, remote, flushedIds: null };
+      window.__PNOTE_SYNC_TEST__.commitRemote(spaceId, dec.data);
+      return { written: true, data: JSON.parse(JSON.stringify(dec.data)), remote, flushedIds: null };
+    },
+    filesFetchJson: async (url) => { if (String(url).includes('muscle-photos')) return { photos: [] }; throw new Error('files_blocked_in_test'); },
+    commits: () => store.commits,
+  };
+  try { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true }); } catch { /* */ }
+  if (!/note\.html$/.test(location.pathname) || sessionStorage.getItem('__seeded396')) return;
+  sessionStorage.setItem('__seeded396', '1');
+  localStorage.setItem('pnote_active_space', 'sp-pnote-shared');
+  localStorage.setItem('pnote_active_build', d.build);
+  localStorage.setItem('pnote_local_data', JSON.stringify(d.localData));
+  localStorage.setItem('pnote_mode', 'calorie');
+  localStorage.removeItem('pnote_pending_writes');
+  sessionStorage.removeItem('pnote_just_locked');
+  if (d.gated) {
+    localStorage.removeItem('pnote_gate');
+    localStorage.removeItem('pnote_auth_provider');
+  } else {
+    localStorage.setItem('pnote_gate', 'v2:ok');
+    localStorage.setItem('pnote_auth_provider', 'google');
+  }
+}
+
+async function noteContext(browser, { gated = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'th-TH', timezoneId: 'Asia/Bangkok' });
+  await ctx.addInitScript(noteHook, { localData: exampleLocalData(), build: NOTE_BUILD, user: FAKE_OWNER, gated });
+  await ctx.route(/firestore\.googleapis|firebasestorage|storage\.googleapis|identitytoolkit|securetoken|run\.app/, (r) => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  return { ctx, page, errors };
+}
+
+const noteHydrated = (page) => page.waitForFunction(() => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app, null, { timeout: 30000 });
+const pickerState = (page) => page.evaluate(() => {
+  const ov = document.getElementById('muscle-picker-overlay');
+  const body = document.getElementById('muscle-picker-body');
+  return {
+    open: Boolean(ov && !ov.hidden),
+    detailId: body?.dataset.detailId || '',
+    title: document.getElementById('muscle-picker-title')?.textContent || '',
+    name: body?.querySelector('.xp-detail-th')?.textContent || '',
+    musclePane: document.body.classList.contains('calorie-muscle-pane'),
+    hash: location.hash,
+    auth: !document.getElementById('auth-overlay')?.hidden,
+    toast: document.getElementById('action-toast-msg')?.textContent || '',
+    pending: JSON.parse(localStorage.getItem('pnote_pending_writes') || '[]').length,
+    commits: window.__PNOTE_SYNC_TEST__?.commits?.() ?? -1,
+  };
+});
+const waitPicker = (page) => page.waitForFunction(() => !document.getElementById('muscle-picker-overlay')?.hidden, null, { timeout: 15000 }).then(() => true).catch(() => false);
+
+async function noteDeepLinkChecks(browser, engine) {
+  const DB_ID = 'Low_Cable_Crossover';
+  const move = exerciseByLinkId(DB_ID);
+  check(engine, move?.id === 'cable-fly-low-high', `resolver maps ${DB_ID} → ${move?.id} (${move?.name})`);
+
+  // baseline: same seed, no hash → how many fake-remote commits boot makes on its own
+  const b = await noteContext(browser);
+  await b.page.goto(`${ORIGIN}/note.html`, { waitUntil: 'domcontentloaded' });
+  await noteHydrated(b.page);
+  await sleep(2500);
+  const base = await pickerState(b.page);
+  await b.ctx.close();
+
+  // unlocked: detail of the move over the muscle pane, hash consumed, nothing written
+  const u = await noteContext(browser);
+  await u.page.goto(`${ORIGIN}/note.html#exercise=${DB_ID}`, { waitUntil: 'domcontentloaded' });
+  await noteHydrated(u.page);
+  await waitPicker(u.page);
+  await sleep(2500);
+  let s = await pickerState(u.page);
+  check(engine, s.open && s.detailId === move.id && s.name === move.name && s.title === 'ท่า', `note.html#exercise=${DB_ID} opens the detail of "${s.name}" (${s.detailId})`);
+  check(engine, s.musclePane, 'deep link switches to the muscle pane underneath');
+  check(engine, s.hash === '', `deep-link hash consumed (now "${s.hash}")`);
+  check(engine, s.pending === 0 && s.commits === base.commits, `deep link writes nothing (pending ${s.pending}, remote commits ${s.commits} vs ${base.commits} without the link)`);
+  if (engine === 'webkit' && SHOTS) await u.page.screenshot({ path: path.join(OUT, 'note-deeplink.png') });
+  await u.page.click('#muscle-picker-back');
+  s = await pickerState(u.page);
+  const sheetVisible = await u.page.isVisible('#calorie-muscle-sheet');
+  check(engine, !s.open && sheetVisible, '‹ กลับ closes the detail onto the muscle sheet');
+  await u.page.reload({ waitUntil: 'domcontentloaded' });
+  await noteHydrated(u.page);
+  await sleep(1200);
+  check(engine, !(await pickerState(u.page)).open, 'reload after a deep link does not reopen it');
+  check(engine, u.errors.length === 0, 'deep link: no page errors', u.errors.slice(0, 3));
+  await u.ctx.close();
+
+  // unknown id and a cardio row the picker does not carry: soft fallback to the picker
+  for (const [id, wantToast] of [['Not_A_Real_Move', 'ไม่พบท่านี้ในแอป'], ['Rope_Jumping', 'ไม่มีท่า']]) {
+    const x = await noteContext(browser);
+    await x.page.goto(`${ORIGIN}/note.html#exercise=${id}`, { waitUntil: 'domcontentloaded' });
+    await noteHydrated(x.page);
+    await waitPicker(x.page);
+    const xs = await pickerState(x.page);
+    check(engine, xs.open && !xs.detailId && xs.title === 'ท่าไกด์' && xs.toast.includes(wantToast) && x.errors.length === 0, `#exercise=${id} falls back to the picker ("${xs.toast}")`, x.errors);
+    await x.ctx.close();
+  }
+
+  // login gate: held until the user is in, then applied
+  const g = await noteContext(browser, { gated: true });
+  await g.page.goto(`${ORIGIN}/note.html#exercise=${DB_ID}`, { waitUntil: 'domcontentloaded' });
+  await noteHydrated(g.page);
+  await sleep(2000);
+  let gs = await pickerState(g.page);
+  check(engine, gs.auth && !gs.open && gs.hash === `#exercise=${DB_ID}`, `on the login gate the link waits (auth ${gs.auth}, picker ${gs.open}, hash ${gs.hash})`);
+  await g.page.click('#google-login-btn');
+  await waitPicker(g.page);
+  gs = await pickerState(g.page);
+  check(engine, !gs.auth && gs.open && gs.detailId === move.id && gs.hash === '', `after sign-in the link opens "${gs.name}"`);
+  check(engine, g.errors.length === 0, 'gated deep link: no page errors', g.errors.slice(0, 3));
+  await g.ctx.close();
+
+  // the real chip on anatomy.html navigates there, and browser back returns to the muscle
+  const a = await noteContext(browser);
+  await a.page.goto(`${ORIGIN}/anatomy.html#${PEC}`, { waitUntil: 'domcontentloaded' });
+  await waitReady(a.page);
+  await a.page.waitForSelector('#an-card a.an3-ex', { state: 'visible', timeout: 10000 });
+  const chip = await a.page.evaluate(() => { const el = document.querySelector('#an-card .an3-sec a.an3-ex'); return { id: el.dataset.ex, href: el.href, text: el.textContent }; });
+  await Promise.all([a.page.waitForURL(/note\.html/, { timeout: 15000 }), a.page.click('#an-card .an3-sec a.an3-ex >> nth=0')]);
+  check(engine, chip.href === `${ORIGIN}/note.html#exercise=${chip.id}`, `chip "${chip.text}" href resolves to ${chip.href.replace(ORIGIN, '')}`);
+  await noteHydrated(a.page);
+  await waitPicker(a.page);
+  const as = await pickerState(a.page);
+  const want = exerciseByLinkId(chip.id);
+  check(engine, as.open && as.detailId === want?.id, `tapping the anatomy chip opens "${as.name}" in note.html (${as.detailId})`);
+  await a.page.goBack({ waitUntil: 'domcontentloaded' });
+  await waitReady(a.page);
+  const back = await a.page.evaluate(() => ({ path: location.pathname, hash: location.hash, sel: __anatomyDebug.selected()?.id }));
+  check(engine, back.path === '/anatomy.html' && back.sel === PEC, `browser back returns to anatomy.html with the muscle selected (${back.hash})`);
+  check(engine, a.errors.length === 0, 'anatomy → note → back: no page errors', a.errors.slice(0, 3));
+  await a.ctx.close();
+}
+
 async function runEngine(engine) {
   const type = engine === 'chromium' ? chromium : webkit;
   const browser = await type.launch(engine === 'chromium' ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {});
   const shots = SHOTS && engine === 'webkit';
   const metrics = (results.engines[engine] ||= { pass: 0, fail: 0, failures: [], metrics: {} }).metrics;
   try {
+    if (!PARTS.has('viewer')) {
+      if (PARTS.has('deeplink')) await noteDeepLinkChecks(browser, engine);
+      return;
+    }
     // ---------- load + progress ----------
     const { ctx, page, log, cdp } = await openPage(browser, engine, '', { delayShell: 900 });
     const t0 = Date.now();
@@ -243,6 +410,7 @@ async function runEngine(engine) {
     const st = await page.evaluate(() => __anatomyDebug.stats());
     metrics.initial = st;
     check(engine, st.drawCalls <= 6 && st.triangles > 100000, `draw calls ${st.drawCalls}, triangles ${st.triangles}`);
+    check(engine, st.antialias === true && st.samples >= 2 && st.dpr <= 2, `MSAA on at DPR ${st.dpr} (context antialias ${st.antialias}, ${st.samples} samples)`);
     if (shots) await shot(page, log, 'front');
     const front = await cam(page);
     check(engine, Math.abs(front.azimuth) < 0.05, `front preset azimuth ≈ 0 (${front.azimuth.toFixed(3)})`);
@@ -317,14 +485,20 @@ async function runEngine(engine) {
     const links = await page.evaluate(() => ({
       chem: [...document.querySelectorAll('#an-card a[data-chem]')].map((a) => a.getAttribute('href')),
       ex: [...document.querySelectorAll('#an-card [data-ex]')].map((e) => e.dataset.ex),
-      chips: document.querySelectorAll('#an-card .an3-sec .an3-tag[data-ex]').length,
+      chips: [...document.querySelectorAll('#an-card .an3-sec .an3-tag[data-ex]')].map((a) => ({ tag: a.tagName, id: a.dataset.ex, href: a.getAttribute('href') })),
+      rows: [...document.querySelectorAll('#an-card li[data-ex]')].map((li) => ({ id: li.dataset.ex, href: li.querySelector('a.an3-exlink')?.getAttribute('href') || '' })),
       hrefs: [...document.querySelectorAll('#an-card a[href]')].map((a) => a.getAttribute('href')),
       back: document.getElementById('an-back').getAttribute('href'),
     }));
-    metrics.cardLinks = { chem: links.chem.length, exercises: new Set(links.ex).size };
+    metrics.cardLinks = { chem: links.chem.length, exercises: new Set(links.ex).size, chips: links.chips.length, rows: links.rows.length };
     check(engine, links.chem.length >= 1 && links.chem.every((h) => /^chem\.html#/.test(h) && CHEM_IDS.has(decodeURIComponent(h.split('#')[1]))), `chem links resolve to chem entries (${links.chem.join(', ')})`);
     check(engine, links.ex.length >= 1 && links.ex.every((id) => EX_IDS.has(id)), `exercise chips exist in EXERCISE_DB (${new Set(links.ex).size})`);
-    check(engine, links.hrefs.every((h) => /^chem\.html#[a-z0-9-]+$/.test(h)), 'card has no links other than chem.html#id');
+    const chipOk = (c) => c.tag === 'A' && EX_HREF.test(c.href) && parseExerciseHash(c.href.slice(c.href.indexOf('#'))) === c.id;
+    check(engine, links.chips.length >= 1 && links.chips.every(chipOk), `exercise chips are <a href="note.html#exercise=<id>"> (${links.chips.length}, e.g. ${links.chips[0]?.href})`);
+    const unresolved = links.chips.filter((c) => !exerciseByLinkId(c.id));
+    check(engine, unresolved.length === 0, `every chip target exists in the note.html picker (${links.chips.map((c) => `${c.id}→${exerciseByLinkId(c.id)?.id}`).slice(0, 4).join(', ')})`, unresolved);
+    check(engine, links.rows.length >= links.chips.length && links.rows.every((r) => EX_HREF.test(r.href) && parseExerciseHash(r.href.slice(r.href.indexOf('#'))) === r.id), `ดูท่าทั้งหมด rows are links (${links.rows.length})`);
+    check(engine, links.hrefs.every((h) => /^chem\.html#[a-z0-9-]+$/.test(h) || EX_HREF.test(h)), 'card links are only chem.html#id and note.html#exercise=<id>');
     const noteHtml = fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8');
     check(engine, links.back === 'note.html' && /id="knowledge-anatomy-link"[^>]*href="anatomy\.html"/.test(noteHtml), 'back link → note.html and note.html #knowledge-anatomy-link → anatomy.html');
     const chemHtml = fs.existsSync(path.join(FRONTEND, 'chem.html'));
@@ -481,6 +655,8 @@ async function runEngine(engine) {
     check(engine, (await h2.page.textContent('#an-card-name')) === COR_TH && (await h2.page.isHidden('#an-card .an3-actions')), `chem.html → #cor opens an info card "${COR_TH}" (no 3D mesh)`);
     check(engine, (await h2.page.evaluate(() => window.__w)).length === 0, 'deep link: zero storage writes');
     await h2.ctx.close();
+
+    if (PARTS.has('deeplink')) await noteDeepLinkChecks(browser, engine);
   } catch (err) {
     check(engine, false, `run crashed: ${err.stack || err}`);
   } finally {

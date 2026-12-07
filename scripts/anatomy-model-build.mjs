@@ -113,7 +113,7 @@ function groupRegion(node) {
 
 function main() {
   if (process.argv.includes('--blender')) {
-    execFileSync(BLENDER, ['-b', '--python', join(ROOT, 'scripts/anatomy-model-build.py'), '--', SRC, BUILD], { stdio: 'inherit' });
+    execFileSync(BLENDER, ['-b', '--python-exit-code', '1', '--python', join(ROOT, 'scripts/anatomy-model-build.py'), '--', SRC, BUILD], { stdio: 'inherit' });
   }
   mkdirSync(OUT_MODELS, { recursive: true });
   const gt = join(TOOLS, 'node_modules/.bin/gltf-transform');

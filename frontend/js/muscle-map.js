@@ -3,9 +3,9 @@
  * (primary/secondary muscles), per-region recovery defaults and readiness math.
  * Pure data + string rendering; no DOM and no imports from muscle-tree.js.
  */
-import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=395';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=395';
-import { bodyMeasureInfo } from './measure-time.js?v=395';
+import { BODY_FRONT, BODY_BACK } from './vendor/body-muscles.js?v=396';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, exerciseImageUrls } from './exercise-db.js?v=396';
+import { bodyMeasureInfo } from './measure-time.js?v=396';
 
 export const MUSCLE_GROUPS = [
   { id: 'chest', name: 'อก' },
@@ -342,6 +342,32 @@ export function curatedLibraryId(libId) {
 
 export function libraryExerciseByName(name) {
   return LIB_BY_NAME.get(libNameKey(name)) || null;
+}
+
+let allById = null;
+let dbById = null;
+
+/**
+ * App move for an app library id ("push-up", "db-…") or an EXERCISE_DB id ("Push-Up"): the curated move that adopted
+ * the photo, else its "db-" move, else a library move with the same Thai/English name. Null when the app has none
+ * (e.g. cardio rows, which stay off the picker).
+ */
+export function exerciseByLinkId(id) {
+  const key = String(id || '').trim();
+  if (!key) return null;
+  allById ||= new Map(ALL_EXERCISES.map((e) => [e.id, e]));
+  dbById ||= new Map(EXERCISE_DB.map((d) => [d.id, d]));
+  const direct = allById.get(key) || allById.get(curatedLibraryId(key)) || allById.get(curatedLibraryId(`db-${key}`));
+  if (direct) return direct;
+  const d = dbById.get(key);
+  return d ? libraryExerciseByName(d.th) || libraryExerciseByName(d.en) : null;
+}
+
+/** EXERCISE_DB row for a free-exercise-db id (or "db-<id>"), for labels when the app has no move. */
+export function exerciseDbRow(id) {
+  dbById ||= new Map(EXERCISE_DB.map((d) => [d.id, d]));
+  const key = String(id || '').trim();
+  return dbById.get(key) || dbById.get(key.replace(/^db-/, '')) || null;
 }
 
 /** First match wins, so specific phrases precede broad ones (e.g. หลังขา before หลัง). */

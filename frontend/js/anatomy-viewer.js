@@ -12,7 +12,7 @@ import {
   PMREMGenerator, NeutralToneMapping, SRGBColorSpace, RGBAFormat, FloatType, UnsignedByteType,
   NearestFilter, Spherical, OrbitControls, GLTFLoader, RoomEnvironment, MeshoptDecoder,
 } from '../vendor/three/r187/three-anatomy.min.js';
-import { fiberFrame } from './anatomy-fiber.js?v=395';
+import { fiberFrame } from './anatomy-fiber.js?v=396';
 
 const STATE_W = 256;
 const FOV = 30;
@@ -221,7 +221,7 @@ const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
  */
 export function createViewer(canvas, hooks = {}) {
   const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
-  const renderer = new WebGLRenderer({ canvas, antialias: maxDpr < 2, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -295,7 +295,7 @@ export function createViewer(canvas, hooks = {}) {
     if (animating || dirty) {
       renderer.render(scene, camera);
       dirty = false;
-      if (lastFrame && now - lastFrame < 250) {
+      if (lastFrame && now - lastFrame < 2000) {
         frameTimes.push(now - lastFrame);
         if (frameTimes.length > 240) frameTimes.shift();
         adaptDpr();
@@ -306,9 +306,12 @@ export function createViewer(canvas, hooks = {}) {
     if (animating && !raf) raf = requestAnimationFrame(frame);
   }
   function adaptDpr() {
-    if (frameTimes.length < 40 || dpr <= 1) return;
-    const recent = frameTimes.slice(-40).sort((a, b) => a - b);
-    if (recent[20] > 36) {
+    if (dpr <= 1) return;
+    // very slow frames (software GL, weak GPU) drop after a few samples instead of 40
+    const n = frameTimes.length >= 40 ? 40 : frameTimes.length >= 8 ? 8 : 0;
+    if (!n) return;
+    const recent = frameTimes.slice(-n).sort((a, b) => a - b);
+    if (recent[n >> 1] > (n === 40 ? 36 : 120)) {
       dpr = Math.max(1, dpr - 0.5);
       renderer.setPixelRatio(dpr);
       resize();
@@ -757,9 +760,12 @@ export function createViewer(canvas, hooks = {}) {
       calls += 1 + (L.ghost.visible ? 1 : 0);
     }
     const ft = [...frameTimes].sort((a, b) => a - b);
+    const gl = renderer.getContext();
     return {
       triangles: tris,
       drawCalls: calls,
+      antialias: Boolean(gl.getContextAttributes()?.antialias),
+      samples: gl.getParameter(gl.SAMPLES),
       rendererCalls: renderer.info.render.calls,
       rendererTriangles: renderer.info.render.triangles,
       dpr,

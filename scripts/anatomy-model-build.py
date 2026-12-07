@@ -1,7 +1,7 @@
 """
 Blender stage of the anatomy.html 3D model build (see scripts/anatomy-model-build.mjs).
 
-  blender -b --python scripts/anatomy-model-build.py -- <src-dir> <out-dir>
+  blender -b --python-exit-code 1 --python scripts/anatomy-model-build.py -- <src-dir> <out-dir>
 
 <src-dir> holds the Z-Anatomy FBX exports (CC BY-SA 4.0, github.com/LluisV/Z-Anatomy,
 branch PC-Version, Resources/Models/FBX): MuscularSystem100.fbx, SkeletalSystem100.fbx and
@@ -24,10 +24,15 @@ os.makedirs(OUT, exist_ok=True)
 MUSCLE_RATIO = 0.4
 MUSCLE_MIN_TRIS = 200
 MUSCLE_MAX_TRIS = 9000
+# Small muscles (hand, foot, thin sheets) keep every triangle up to this many, and never drop below it.
+MUSCLE_KEEP_TRIS = 1600
 BONE_RATIO = 0.2
 BONE_MIN_TRIS = 60
 BONE_MAX_TRIS = 6000
 RAY_SPACING = 0.005
+WELD_DIST = 2e-5  # metres
+# Edges whose faces meet at more than this stay hard (thin-sheet rims, tips); everything else shades smooth.
+SMOOTH_ANGLE = math.radians(75)
 
 SKIP_GROUPS = (
     'Synovial bursae.g', 'Bursae of upper limb.g', 'Bursae of lower limb.g', 'Bursae of head.g', 'Cervical bursae.g',
@@ -79,13 +84,20 @@ def import_fbx(path, tag):
     return objs
 
 
-def bake_mesh(o, weight_fn, ratio, min_tris, max_tris):
-    """World-space, welded, decimated copy of `o` with COLOR_0 = weight_fn(material names per face)."""
+def bake_mesh(o, weight_fn, ratio, min_tris, max_tris, keep_tris=0):
+    """World-space, welded, decimated copy of `o` with COLOR_0 = weight_fn(material names per face) and
+    angle-weighted smooth normals (hard only above SMOOTH_ANGLE)."""
     me = o.data.copy()
+    # FBX custom split normals and smoothing-group sharp edges get smeared by decimation and split vertices
+    # into faceted seams; normals are rebuilt from the final geometry instead.
+    for name in ('custom_normal', 'sharp_edge', 'sharp_face'):
+        a = me.attributes.get(name)
+        if a is not None:
+            me.attributes.remove(a)
     me.transform(o.matrix_world)
     bm = bmesh.new()
     bm.from_mesh(me)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=WELD_DIST)
     bmesh.ops.triangulate(bm, faces=bm.faces)
     mats = [m.name if m else '' for m in me.materials]
     nv = len(bm.verts)
@@ -107,7 +119,7 @@ def bake_mesh(o, weight_fn, ratio, min_tris, max_tris):
     attr.data.foreach_set('color', rgba.ravel())
     me.color_attributes.active_color = attr
     tris = len(me.polygons)
-    target = min(max_tris, max(min_tris, int(tris * ratio)))
+    target = tris if tris <= keep_tris else min(max_tris, max(min_tris, keep_tris, int(tris * ratio)))
     out = bpy.data.objects.new(o.name + '__baked', me)
     bpy.context.scene.collection.objects.link(out)
     if target < tris:
@@ -120,7 +132,12 @@ def bake_mesh(o, weight_fn, ratio, min_tris, max_tris):
         new_me = bpy.data.meshes.new_from_object(ev)
         out.modifiers.clear()
         out.data = new_me
+    for name in ('custom_normal', 'sharp_edge', 'sharp_face'):
+        a = out.data.attributes.get(name)
+        if a is not None:
+            out.data.attributes.remove(a)
     out.data.shade_smooth()
+    out.data.set_sharp_from_angle(angle=SMOOTH_ANGLE)
     return out
 
 
@@ -160,7 +177,7 @@ def main():
             continue
         whole_tendon = is_tendon_name(base)
         fn = (lambda m: (1.0, 0.0, 0.0)) if whole_tendon else (lambda m: (1.0 if m.startswith('Tendon') else 0.0, 0.0, 0.0))
-        b = bake_mesh(o, fn, MUSCLE_RATIO, MUSCLE_MIN_TRIS, MUSCLE_MAX_TRIS)
+        b = bake_mesh(o, fn, MUSCLE_RATIO, MUSCLE_MIN_TRIS, MUSCLE_MAX_TRIS, MUSCLE_KEEP_TRIS)
         baked.append((b, {'kind': 'muscle', 'en': base, 'side': side, 'grp': [g[:-2] if g.endswith('.g') else g for g in path]}))
 
     for o in bone_src:

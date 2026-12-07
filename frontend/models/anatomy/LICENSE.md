@@ -30,7 +30,10 @@ Produced by `scripts/anatomy-model-build.py` (Blender) and `scripts/anatomy-mode
 
 - Removed bursae, tendon sheaths, most fasciae, larynx/pharynx/tongue/eye/ear/pelvic-floor
   muscles, bone attachment patches and auditory ossicles.
-- Welded, triangulated and decimated meshes (muscles ≈40 %, bones ≈20 % of source triangles).
+- Welded, triangulated and decimated meshes (muscles ≈40 %, bones ≈20 % of source triangles; small
+  muscles keep up to 1,600 triangles).
+- Replaced the source custom normals and sharp edges with angle-weighted smooth normals (edges sharper
+  than 75° stay hard).
 - Baked a tendon / cartilage / teeth mask into vertex colour; removed source materials.
 - Split muscles into superficial and deep layers by ray-cast visibility.
 - Renamed nodes to Latin names with `.l` / `.r` side suffix; English names kept in node extras.
