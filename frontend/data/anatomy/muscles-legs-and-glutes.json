@@ -1,0 +1,620 @@
+{
+  "kind": "muscle",
+  "region": "legs-and-glutes",
+  "entries": {
+    "musculus-gluteus-maximus": {
+      "names": {
+        "latin": "Musculus gluteus maximus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Gluteus maximus",
+        "thai": "กล้ามเนื้อก้นมัดใหญ่",
+        "thaiStatus": "established",
+        "aliases": ["glute max", "glutes", "ก้น"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามชั้นตื้นที่ให้รูปก้น คลุมส่วนหลังของ gluteus medius และกล้ามหมุนสะโพกชั้นลึก",
+      "origin": "ด้านหลังของกระดูกเชิงกรานหลังเส้น posterior gluteal line ด้านหลังกระดูกก้นกบ (sacrum, coccyx) เอ็น sacrotuberous และพังผืดหลังเอว",
+      "insertion": "แถบพังผืดข้างต้นขา (iliotibial tract) เป็นส่วนใหญ่ และปุ่ม gluteal tuberosity ของกระดูกต้นขา",
+      "innervation": "inferior gluteal nerve (L5–S2)",
+      "function": "เหยียดสะโพก (hip extension) และหมุนสะโพกออก (external rotation) ใยส่วนบนช่วยกางขา",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "เหยียดสะโพก (extension)" },
+        { "joint": "articulatio-coxae", "action": "หมุนสะโพกออก (external rotation)" },
+        { "joint": "articulatio-coxae", "action": "กางขา (abduction) โดยใยส่วนบน" }
+      ],
+      "exercises": [
+        {
+          "name": "Squat (ลึก)",
+          "exerciseId": "back-squat",
+          "angleGrip": "ลงลึก ปล่อยให้เข่าเลยปลายเท้าได้ถ้าไม่เจ็บ",
+          "why": "สะโพกงอมากที่ก้นลึก gluteus maximus จึงทำงานในช่วงกล้ามยาว งานฝึกจริงพบว่าสควอตลึกทำให้ก้นและต้นขาด้านในโตมากกว่าสควอตครึ่ง",
+          "evidence": "A",
+          "sources": ["kubo-2019-squat-depth"]
+        },
+        {
+          "name": "Hip thrust",
+          "exerciseId": "hip-thrust",
+          "angleGrip": "คางชิดอก กระดกเชิงกรานไปด้านหลังเล็กน้อยตอนบนสุด หน้าแข้งตั้งตรง",
+          "why": "แรงต้านสูงสุดตอนสะโพกเหยียดสุด งานฝึกจริงพบว่าก้นโตใกล้เคียงกับสควอต",
+          "evidence": "A",
+          "sources": ["plotkin-2023-hip-thrust"]
+        },
+        {
+          "name": "Romanian deadlift",
+          "exerciseId": "romanian-deadlift",
+          "angleGrip": "ดันสะโพกไปด้านหลัง เข่างอเล็กน้อย หลังเป็นกลาง",
+          "why": "เหยียดสะโพกจากท่าสะโพกงอ",
+          "evidence": "B"
+        },
+        {
+          "name": "Bulgarian split squat / lunge",
+          "exerciseId": "split-squat",
+          "angleGrip": "โน้มลำตัวไปหน้ามากขึ้นและก้าวยาวขึ้นเพื่อเน้นสะโพก",
+          "why": "การโน้มตัวเพิ่มการงอสะโพก จึงเพิ่มงานเหยียดสะโพก",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "A",
+      "mistakes": ["บังคับไม่ให้เข่าเลยปลายเท้า แรงจะย้ายไปที่สะโพกและหลังล่างมากขึ้น"],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy", "fry-2003-knee-position"]
+    },
+    "musculus-gluteus-medius": {
+      "names": {
+        "latin": "Musculus gluteus medius",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Gluteus medius",
+        "thai": "กล้ามเนื้อก้นมัดกลาง",
+        "thaiStatus": "established",
+        "aliases": ["glute med", "ก้นข้าง"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนหลังอยู่ใต้ gluteus maximus ส่วนหน้าด้านข้างอยู่ใต้พังผืดโดยตรง",
+      "origin": "ผิวนอกของกระดูกเชิงกราน (ilium) ระหว่างเส้น anterior และ posterior gluteal lines",
+      "insertion": "ผิวด้านข้างของปุ่มใหญ่กระดูกต้นขา (greater trochanter)",
+      "innervation": "superior gluteal nerve (L4–S1)",
+      "function": "กางขา (hip abduction) และยึดเชิงกรานให้ตรงตอนยืนขาเดียว ใยส่วนหน้าช่วยหมุนสะโพกเข้า",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "กางขา (abduction)" },
+        { "joint": "articulatio-coxae", "action": "ยึดเชิงกรานตอนยืนขาเดียว (frontal-plane stabilisation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Hip abduction machine / cable abduction",
+          "exerciseId": "hip-abduction",
+          "angleGrip": "โน้มตัวไปหน้าเล็กน้อย ควบคุมทั้งขาออกและขากลับ",
+          "why": "การกางขาคือหน้าที่หลัก",
+          "evidence": "B"
+        },
+        {
+          "name": "Bulgarian split squat / lunge",
+          "exerciseId": "split-squat",
+          "angleGrip": "คุมเข่าไม่ให้หุบเข้า",
+          "why": "ยืนขาเดียวต้องใช้ gluteus medius ยึดเชิงกราน",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-gluteus-minimus": {
+      "names": {
+        "latin": "Musculus gluteus minimus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Gluteus minimus",
+        "thai": "กล้ามเนื้อก้นมัดเล็ก",
+        "thaiStatus": "established",
+        "aliases": ["glute min"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้ gluteus medius",
+      "origin": "ผิวนอกของกระดูกเชิงกรานระหว่างเส้น anterior และ inferior gluteal lines",
+      "insertion": "ผิวด้านหน้าของปุ่มใหญ่กระดูกต้นขา (greater trochanter)",
+      "innervation": "superior gluteal nerve (L4–S1)",
+      "function": "กางขาและหมุนสะโพกเข้า ยึดเชิงกรานร่วมกับ gluteus medius",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "กางขา (abduction) และหมุนเข้า (internal rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Hip abduction machine",
+          "exerciseId": "hip-abduction",
+          "angleGrip": "เหมือน gluteus medius",
+          "why": "หน้าที่ซ้อนกับ gluteus medius",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-tensor-fasciae-latae": {
+      "names": {
+        "latin": "Musculus tensor fasciae latae",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Tensor fasciae latae",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": [],
+        "abbreviations": ["TFL"]
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ด้านหน้าข้างของสะโพก หุ้มอยู่ในชั้นของ fascia lata",
+      "origin": "ปุ่มกระดูกเชิงกรานด้านหน้าบน (anterior superior iliac spine, ASIS) และส่วนหน้าของสันกระดูกเชิงกราน",
+      "insertion": "แถบพังผืดข้างต้นขา (iliotibial tract)",
+      "innervation": "superior gluteal nerve (L4–S1)",
+      "function": "งอสะโพก กางขา และหมุนสะโพกเข้า ตึงแถบ iliotibial tract ช่วยยึดเข่าด้านนอก",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "งอ กาง และหมุนเข้า (flexion, abduction, internal rotation)" }
+      ],
+      "exercises": [],
+      "notes": ["ได้งานร่วมจากท่ากางขาและงอสะโพก ไม่มีท่าเฉพาะ"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-sartorius": {
+      "names": {
+        "latin": "Musculus sartorius",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Sartorius",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["tailor's muscle"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามแถบยาวชั้นตื้น พาดเฉียงหน้าต้นขาจากนอกไปใน",
+      "origin": "ปุ่มกระดูกเชิงกรานด้านหน้าบน (ASIS)",
+      "insertion": "ด้านในส่วนบนของกระดูกหน้าแข้ง (pes anserinus)",
+      "innervation": "femoral nerve (L2–L3)",
+      "function": "งอ กาง และหมุนสะโพกออก ร่วมกับงอเข่า (พาดสองข้อ)",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "งอ กาง และหมุนออก (flexion, abduction, external rotation)" },
+        { "joint": "articulatio-genus", "action": "งอเข่า (flexion)" }
+      ],
+      "exercises": [],
+      "notes": ["ยาวที่สุดในร่างกาย ไม่ใช่เป้าหมายการฝึกเฉพาะ"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-quadriceps-femoris": {
+      "names": {
+        "latin": "Musculus quadriceps femoris",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Quadriceps femoris",
+        "thai": "กล้ามเนื้อต้นขาด้านหน้า",
+        "thaiStatus": "established",
+        "aliases": ["quads", "quad", "ต้นขาหน้า", "VMO", "teardrop"],
+        "abbreviations": ["RF", "VL", "VM", "VI"]
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "partial",
+      "layerNote": "rectus femoris, vastus lateralis และ vastus medialis อยู่ชั้นตื้น vastus intermedius อยู่ลึกใต้ rectus femoris",
+      "origin": "สี่หัว: rectus femoris จากกระดูกเชิงกราน อีกสามหัว (vasti) จากกระดูกต้นขา",
+      "insertion": "เอ็นกล้ามต้นขาด้านหน้า (quadriceps tendon) → ลูกสะบ้า (patella) → เอ็นลูกสะบ้า (patellar ligament) → ปุ่มหน้าแข้ง (tibial tuberosity)",
+      "heads": [
+        {
+          "latin": "Musculus rectus femoris",
+          "latinStatus": "confirmed",
+          "english": "Rectus femoris",
+          "thai": null,
+          "origin": "ปุ่มกระดูกเชิงกรานด้านหน้าล่าง (AIIS) และกระดูกเหนือเบ้าสะโพก",
+          "note": "หัวเดียวที่พาดสองข้อ จึงทั้งเหยียดเข่าและงอสะโพก"
+        },
+        {
+          "latin": "Musculus vastus lateralis",
+          "latinStatus": "confirmed",
+          "english": "Vastus lateralis",
+          "thai": null,
+          "origin": "ปุ่มใหญ่กระดูกต้นขา (greater trochanter) และสันนอกของ linea aspera",
+          "note": "หัวที่ใหญ่ที่สุด อยู่ด้านนอก"
+        },
+        {
+          "latin": "Musculus vastus medialis",
+          "latinStatus": "confirmed",
+          "english": "Vastus medialis",
+          "thai": null,
+          "origin": "เส้น intertrochanteric line และสันในของ linea aspera",
+          "note": "ส่วนล่างที่ใยเฉียงมาก มักเรียก VMO (\"หยดน้ำ\") ไม่ใช่กล้ามแยก"
+        },
+        {
+          "latin": "Musculus vastus intermedius",
+          "latinStatus": "confirmed",
+          "english": "Vastus intermedius",
+          "thai": null,
+          "origin": "ด้านหน้าและด้านนอกของแกนกระดูกต้นขา",
+          "layer": "deep-muscles",
+          "note": "อยู่ลึกใต้ rectus femoris"
+        }
+      ],
+      "innervation": "femoral nerve (L2–L4)",
+      "function": "เหยียดเข่า (knee extension) rectus femoris ช่วยงอสะโพกด้วย",
+      "jointActions": [
+        { "joint": "articulatio-genus", "action": "เหยียดเข่า (extension)" },
+        { "joint": "articulatio-coxae", "action": "งอสะโพก (flexion) โดย rectus femoris" }
+      ],
+      "exercises": [
+        {
+          "name": "Squat / front squat",
+          "exerciseId": "back-squat",
+          "angleGrip": "ลงลึกเท่าที่คุมท่าได้",
+          "why": "เหยียดเข่าภายใต้น้ำหนักมาก vasti โตใกล้กันระหว่างสควอตลึกกับครึ่ง แต่ rectus femoris แทบไม่โตจากสควอต เพราะเมื่อสะโพกงอ หัวนี้ไม่ได้ยืดยาว",
+          "evidence": "A",
+          "sources": ["kubo-2019-squat-depth"]
+        },
+        {
+          "name": "Leg extension",
+          "exerciseId": "leg-extension",
+          "angleGrip": "เอนเบาะไปหลังมากขึ้นเพื่อให้ rectus femoris ยืดยาว (หลักฐานน้อย)",
+          "why": "แยกการเหยียดเข่าออกมาโดยไม่ต้องงอสะโพกมาก จึงช่วยหัว rectus femoris ที่สควอตเข้าไม่ถึง",
+          "evidence": "C"
+        },
+        {
+          "name": "Bulgarian split squat",
+          "exerciseId": "split-squat",
+          "angleGrip": "ลำตัวตั้งตรงและก้าวสั้น เพื่อเน้น quads",
+          "why": "ลำตัวตรงทำให้เข่างอมากกว่าสะโพก",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "A",
+      "contested": true,
+      "contestedNote": "การ \"แยกฝึก VMO\" ด้วยท่าเฉพาะยังไม่มีหลักฐานดี VMO เป็นส่วนหนึ่งของ vastus medialis",
+      "claimIds": ["isolate-single-head"],
+      "mistakes": [
+        "คิดว่าสควอตอย่างเดียวพอสำหรับ rectus femoris",
+        "ล็อกเข่าตอน leg press หรือให้ก้นลอยจากเบาะตอนลงลึก"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy", "kubo-2019-squat-depth"]
+    },
+    "musculus-biceps-femoris": {
+      "names": {
+        "latin": "Musculus biceps femoris",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Biceps femoris",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["hamstrings", "hammies", "ต้นขาหลัง", "แฮมสตริง"],
+        "abbreviations": ["BF", "BFlh", "BFsh"]
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "partial",
+      "layerNote": "หัวยาวอยู่ชั้นตื้น หัวสั้นอยู่ลึกใต้หัวยาว",
+      "origin": "หัวยาวจากปุ่มกระดูกนั่ง (ischial tuberosity) หัวสั้นจากสันนอกของ linea aspera",
+      "insertion": "หัวกระดูกน่อง (head of fibula)",
+      "heads": [
+        {
+          "latin": "Caput longum",
+          "latinStatus": "confirmed",
+          "english": "Long head",
+          "thai": null,
+          "origin": "ปุ่มกระดูกนั่ง (ischial tuberosity)",
+          "note": "พาดสองข้อ: งอเข่าและเหยียดสะโพก"
+        },
+        {
+          "latin": "Caput breve",
+          "latinStatus": "confirmed",
+          "english": "Short head",
+          "thai": null,
+          "origin": "สันนอกของ linea aspera กระดูกต้นขา",
+          "layer": "deep-muscles",
+          "note": "พาดข้อเดียว งอเข่าอย่างเดียว"
+        }
+      ],
+      "innervation": "sciatic nerve: หัวยาวจากส่วน tibial หัวสั้นจากส่วน common fibular",
+      "function": "งอเข่า (knee flexion) หัวยาวช่วยเหยียดสะโพก หมุนขาท่อนล่างออกเมื่อเข่างอ",
+      "jointActions": [
+        { "joint": "articulatio-genus", "action": "งอเข่า (flexion) และหมุนออกเมื่อเข่างอ" },
+        { "joint": "articulatio-coxae", "action": "เหยียดสะโพก (extension) โดยหัวยาว" }
+      ],
+      "exercises": [
+        {
+          "name": "Seated leg curl",
+          "exerciseId": "leg-curl-seated",
+          "angleGrip": "นั่ง สะโพกงอ",
+          "why": "สะโพกงอทำให้แฮมสตริง (ยกเว้นหัวสั้น) ยืดยาวกว่าแบบนอนคว่ำ งานฝึกจริงพบว่าโตมากกว่า",
+          "evidence": "A",
+          "sources": ["maeo-2021-hamstrings"]
+        },
+        {
+          "name": "Romanian deadlift",
+          "exerciseId": "romanian-deadlift",
+          "angleGrip": "ดันสะโพกไปหลัง ลงจนตึงต้นขาด้านหลัง",
+          "why": "เหยียดสะโพกจากท่าที่แฮมสตริงยืดยาว (ไม่ได้ใช้หัวสั้นมาก เพราะหัวสั้นไม่พาดสะโพก)",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "A",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy", "maeo-2021-hamstrings"]
+    },
+    "musculus-semitendinosus": {
+      "names": {
+        "latin": "Musculus semitendinosus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Semitendinosus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["hamstrings", "ต้นขาหลัง", "แฮมสตริง"],
+        "abbreviations": ["ST"]
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ด้านในของต้นขาด้านหลัง ชั้นตื้น คลุม semimembranosus บางส่วน",
+      "origin": "ปุ่มกระดูกนั่ง (ischial tuberosity)",
+      "insertion": "ด้านในส่วนบนของกระดูกหน้าแข้ง (pes anserinus)",
+      "innervation": "sciatic nerve (ส่วน tibial)",
+      "function": "งอเข่า เหยียดสะโพก และหมุนขาท่อนล่างเข้าเมื่อเข่างอ",
+      "jointActions": [
+        { "joint": "articulatio-genus", "action": "งอเข่า (flexion) และหมุนเข้าเมื่อเข่างอ" },
+        { "joint": "articulatio-coxae", "action": "เหยียดสะโพก (extension)" }
+      ],
+      "exercises": [
+        {
+          "name": "Seated leg curl",
+          "exerciseId": "leg-curl-seated",
+          "angleGrip": "นั่ง สะโพกงอ",
+          "why": "ฝึกช่วงกล้ามยาว (หลักฐาน A จากแฮมสตริงรวม)",
+          "evidence": "A",
+          "sources": ["maeo-2021-hamstrings"]
+        }
+      ],
+      "evidence": "A",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-semimembranosus": {
+      "names": {
+        "latin": "Musculus semimembranosus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Semimembranosus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["hamstrings", "ต้นขาหลัง", "แฮมสตริง"],
+        "abbreviations": ["SM"]
+      },
+      "region": "legs-and-glutes",
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนใหญ่อยู่ลึกใต้ semitendinosus ขอบด้านในคลำได้ใกล้เข่า",
+      "origin": "ปุ่มกระดูกนั่ง (ischial tuberosity)",
+      "insertion": "ด้านหลังของปุ่มด้านในกระดูกหน้าแข้ง (posterior medial tibial condyle)",
+      "innervation": "sciatic nerve (ส่วน tibial)",
+      "function": "งอเข่า เหยียดสะโพก และหมุนขาท่อนล่างเข้าเมื่อเข่างอ",
+      "jointActions": [
+        { "joint": "articulatio-genus", "action": "งอเข่า (flexion)" },
+        { "joint": "articulatio-coxae", "action": "เหยียดสะโพก (extension)" }
+      ],
+      "exercises": [
+        {
+          "name": "Seated leg curl / RDL",
+          "exerciseId": "leg-curl-seated",
+          "angleGrip": "สะโพกงอ",
+          "why": "เหมือน semitendinosus",
+          "evidence": "A",
+          "sources": ["maeo-2021-hamstrings"]
+        }
+      ],
+      "evidence": "A",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-adductor-magnus": {
+      "names": {
+        "latin": "Musculus adductor magnus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Adductor magnus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["adductors", "ต้นขาใน", "ต้นขาด้านใน"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามหุบขาที่ลึกและใหญ่ที่สุด อยู่หลัง adductor longus และ brevis",
+      "origin": "แขนงล่างกระดูกหัวหน่าวและกระดูกนั่ง (ischiopubic ramus) และปุ่มกระดูกนั่ง (ischial tuberosity)",
+      "insertion": "แนว linea aspera ของกระดูกต้นขา และปุ่ม adductor tubercle เหนือเข่าด้านใน",
+      "heads": [
+        {
+          "latin": null,
+          "latinStatus": "omitted",
+          "english": "Adductor part",
+          "thai": null,
+          "origin": "ischiopubic ramus",
+          "insertion": "linea aspera",
+          "note": "หุบขา รับเส้นประสาท obturator"
+        },
+        {
+          "latin": null,
+          "latinStatus": "omitted",
+          "english": "Ischiocondylar (hamstring) part",
+          "thai": null,
+          "origin": "ischial tuberosity",
+          "insertion": "adductor tubercle",
+          "note": "เหยียดสะโพก รับเส้นประสาทจากส่วน tibial ของ sciatic nerve"
+        }
+      ],
+      "innervation": "ส่วนหุบขา: obturator nerve (L2–L4) · ส่วนแฮมสตริง: sciatic nerve ส่วน tibial (L4)",
+      "function": "หุบขา (adduction) และเหยียดสะโพก (extension) ได้มาก โดยเฉพาะตอนสะโพกงอลึก เช่น ก้นสควอต",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "หุบขา (adduction)" },
+        { "joint": "articulatio-coxae", "action": "เหยียดสะโพก (extension) โดยส่วนแฮมสตริง" }
+      ],
+      "exercises": [
+        {
+          "name": "Squat (ลึก)",
+          "exerciseId": "back-squat",
+          "angleGrip": "ลงลึก",
+          "why": "งานฝึกจริงพบว่าสควอตลึกทำให้กลุ่มกล้ามหุบขาโตมากกว่าสควอตครึ่ง (เหยียดสะโพกจากท่างอลึก)",
+          "evidence": "A",
+          "sources": ["kubo-2019-squat-depth"]
+        }
+      ],
+      "evidence": "A",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-adductor-longus": {
+      "names": {
+        "latin": "Musculus adductor longus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Adductor longus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["adductors", "ต้นขาใน"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามหุบขาชั้นตื้นด้านหน้า",
+      "origin": "ตัวกระดูกหัวหน่าว ใต้สันหัวหน่าว (body of pubis)",
+      "insertion": "หนึ่งในสามกลางของ linea aspera",
+      "innervation": "obturator nerve (L2–L4)",
+      "function": "หุบขา และช่วยงอสะโพก (ขึ้นกับตำแหน่งสะโพก)",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "หุบขา (adduction)" }
+      ],
+      "exercises": [
+        {
+          "name": "Hip adduction machine / squat",
+          "exerciseId": "back-squat",
+          "angleGrip": "ควบคุมช่วงยืด",
+          "why": "หุบขาภายใต้แรงต้าน",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-gastrocnemius": {
+      "names": {
+        "latin": "Musculus gastrocnemius",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Gastrocnemius",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["calves", "calf", "น่อง", "gastroc", "gastrocs"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามน่องชั้นตื้น คลุม soleus",
+      "origin": "หัวในจากเหนือปุ่มด้านในกระดูกต้นขา (medial femoral condyle) หัวนอกจากปุ่มด้านนอก (lateral femoral condyle)",
+      "insertion": "กระดูกส้นเท้า (calcaneus) ผ่านเอ็นร้อยหวาย (calcaneal / Achilles tendon)",
+      "heads": [
+        { "latin": "Caput mediale", "latinStatus": "confirmed", "english": "Medial head", "thai": null, "note": "ใหญ่กว่าและลงต่ำกว่าหัวนอก" },
+        { "latin": "Caput laterale", "latinStatus": "confirmed", "english": "Lateral head", "thai": null }
+      ],
+      "innervation": "tibial nerve (S1–S2)",
+      "function": "กระดกปลายเท้าลง (plantarflexion) และช่วยงอเข่า (พาดสองข้อ) รวมกับ soleus เรียก triceps surae",
+      "jointActions": [
+        { "joint": "articulatio-talocruralis", "action": "กระดกปลายเท้าลง (plantarflexion)" },
+        { "joint": "articulatio-genus", "action": "ช่วยงอเข่า (flexion)" }
+      ],
+      "exercises": [
+        {
+          "name": "Standing calf raise",
+          "exerciseId": "standing-calf-raise",
+          "angleGrip": "เข่าตรง ค้างที่จุดยืดล่างสุด 1–2 วินาที ไม่เด้ง",
+          "why": "เข่าตรงทำให้ gastrocnemius ยาวพอจะออกแรงได้เต็มที่ การหันปลายเท้าเข้า/ออกเปลี่ยนสัดส่วนหัวได้เล็กน้อย",
+          "evidence": "B",
+          "sources": ["riemann-2011-calf-foot-position"]
+        }
+      ],
+      "evidence": "B",
+      "mistakes": ["เด้งเร็ว ๆ ได้แรงสปริงจากเอ็นร้อยหวายมากกว่าจากกล้าม"],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-soleus": {
+      "names": {
+        "latin": "Musculus soleus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Soleus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["calves", "น่อง"],
+        "abbreviations": []
+      },
+      "region": "legs-and-glutes",
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "อยู่ลึกใต้ gastrocnemius แต่ขอบสองข้างของขาท่อนล่างโผล่ใต้ผิว",
+      "origin": "หัวและด้านหลังส่วนบนของกระดูกน่อง (fibula) และเส้น soleal line กับขอบในของกระดูกหน้าแข้ง",
+      "insertion": "กระดูกส้นเท้าผ่านเอ็นร้อยหวาย",
+      "innervation": "tibial nerve (S1–S2)",
+      "function": "กระดกปลายเท้าลง (plantarflexion) พาดข้อเดียว จึงทำงานได้เต็มที่แม้เข่างอ",
+      "jointActions": [
+        { "joint": "articulatio-talocruralis", "action": "กระดกปลายเท้าลง (plantarflexion)" }
+      ],
+      "exercises": [
+        {
+          "name": "Seated calf raise",
+          "exerciseId": "seated-calf-raise",
+          "angleGrip": "เข่างอ ค้างช่วงยืด",
+          "why": "เข่างอทำให้ gastrocnemius เกิด active insufficiency ภาระจึงไปที่ soleus มากขึ้น (gastrocnemius ยังทำงานอยู่บ้าง)",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-tibialis-anterior": {
+      "names": {
+        "latin": "Musculus tibialis anterior",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Tibialis anterior",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["shin", "หน้าแข้ง"],
+        "abbreviations": ["TA"]
+      },
+      "region": "legs-and-glutes",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชั้นตื้นด้านนอกของสันหน้าแข้ง",
+      "origin": "ปุ่มด้านนอกและครึ่งบนด้านนอกของกระดูกหน้าแข้ง และเยื่อระหว่างกระดูก (interosseous membrane)",
+      "insertion": "กระดูก medial cuneiform และฐานกระดูกฝ่าเท้าที่ 1",
+      "innervation": "deep fibular nerve (L4–L5)",
+      "function": "กระดกข้อเท้าขึ้น (dorsiflexion) และบิดเท้าเข้า (inversion)",
+      "jointActions": [
+        { "joint": "articulatio-talocruralis", "action": "กระดกข้อเท้าขึ้น (dorsiflexion)" }
+      ],
+      "exercises": [
+        {
+          "name": "Tibialis raise",
+          "angleGrip": "พิงผนัง ยกปลายเท้าขึ้น",
+          "why": "การกระดกข้อเท้าขึ้นคือหน้าที่หลัก",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "notes": ["ตัวย่อ TA ซ้ำกับ \"Terminologia Anatomica\" ระวังสับสน"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    }
+  }
+}

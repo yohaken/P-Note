@@ -1,0 +1,118 @@
+{
+  "kind": "claim",
+  "entries": {
+    "upper-vs-lower-abs": {
+      "title": "ท้องบน / ท้องล่าง",
+      "claim": "ท้องบนกับท้องล่างเป็นคนละมัด ต้องฝึกแยกกัน",
+      "evidenceSays": "rectus abdominis เป็นกล้ามมัดเดียว มีเส้นประสาทเลี้ยงเป็นปล้อง (T7–T12) และแถบเอ็นขวางคั่น จึงอาจทำงานไม่เท่ากันทุกส่วนได้บ้าง EMG บางงานพบความต่างระหว่างส่วนบนกับล่าง (การม้วนเชิงกรานเพิ่มการทำงานส่วนล่าง) บางงานพบว่าความต่างน้อยมาก ยังไม่มีงานวัดการโตที่ยืนยันว่าเน้นส่วนบนหรือล่างได้ คนส่วนใหญ่เห็นท้องล่างช้าเพราะไขมันใต้สะดือมักลดทีหลัง ไม่ใช่เพราะกล้ามส่วนล่างอ่อน",
+      "confidence": "moderate",
+      "evidence": "B",
+      "relatedIds": ["musculus-rectus-abdominis"],
+      "sources": ["sarti-1996-rectus-abdominis", "lehman-mcgill-2001-rectus-abdominis"]
+    },
+    "inner-chest": {
+      "title": "อกด้านใน (inner chest)",
+      "claim": "อกด้านในแยกฝึกได้ด้วยการบีบหรือไขว้มือ",
+      "evidenceSays": "ใยกล้ามอกวิ่งจากแนวกลางลำตัวไปที่ต้นแขน \"อกด้านใน\" คือปลายด้านในของใยชุดเดียวกัน ยังไม่มีงานวิจัยที่แสดงว่าโตเฉพาะด้านในได้ การไขว้มือในท่าฟลายแทบไม่เพิ่มแรงตึงเพราะกล้ามอกสั้นมากอยู่แล้วในช่วงนั้น ร่องกลางอกชัดขึ้นจากขนาดอกโดยรวม ไขมันที่ลดลง และรูปจุดเกาะของแต่ละคน",
+      "confidence": "moderate",
+      "evidence": "C",
+      "relatedIds": ["musculus-pectoralis-major"]
+    },
+    "upper-vs-lower-pec": {
+      "title": "อกบน / อกล่าง",
+      "claim": "อกบนกับอกล่างเป็นกล้ามคนละมัด",
+      "evidenceSays": "ไม่ใช่ pectoralis major เป็นมัดเดียวที่มี 2–3 ส่วน ใช้เอ็นปลายร่วมกัน แต่ละส่วนมีทิศใยและเส้นประสาทเลี้ยงต่างกันบางส่วน จึงเน้นได้บางส่วนด้วยมุมการดัน (EMG ระดับ B งานวัดการโตยังน้อย) แต่ในท่าดันส่วนใหญ่ทุกส่วนทำงานพร้อมกัน ส่วน pectoralis minor เป็นกล้ามคนละมัดจริง อยู่ชั้นลึกและขยับสะบัก",
+      "confidence": "high",
+      "evidence": "B",
+      "relatedIds": ["musculus-pectoralis-major", "musculus-pectoralis-minor"],
+      "sources": ["trebs-2010-bench-angle", "rodriguez-ridao-2020-bench-inclination"]
+    },
+    "spot-reduction": {
+      "title": "ลดไขมันเฉพาะจุด (spot reduction)",
+      "claim": "เล่นท้องแล้วพุงจะยุบ",
+      "evidenceSays": "ทำไม่ได้ในทางปฏิบัติ งานฝึกท้อง 6 สัปดาห์ไม่ลดไขมันหน้าท้อง และงานฝึกขาข้างเดียวพบไขมันลดที่ส่วนอื่นของร่างกายมากกว่าที่ขา ไขมันลดจากการขาดพลังงานทั้งตัว และแต่ละคนลดคนละจุดตามพันธุกรรม การเห็นกล้ามท้องต้องอาศัยไขมันทั้งตัวต่ำพอ (ช่วงตัวเลขที่พูดกันเป็นค่าประมาณที่ต่างกันมากระหว่างคนและเครื่องวัด)",
+      "confidence": "high",
+      "evidence": "A",
+      "relatedIds": ["musculus-rectus-abdominis", "tela-subcutanea", "visceral-adipose-tissue"],
+      "sources": ["vispute-2011-abdominal-fat", "ramirez-campillo-2013-regional-fat"]
+    },
+    "isolate-single-head": {
+      "title": "แยกหัวเดียว 100%",
+      "claim": "แยกฝึกหัวเดียวของกล้ามได้ทั้งหมด",
+      "evidenceSays": "ไม่ได้ หัวที่ใช้เอ็นปลายร่วมกันมักทำงานพร้อมกัน สิ่งที่ทำได้คือเน้นผ่าน (1) ความยาวของกล้ามพาดสองข้อ เช่น ไตรเซปท่าเหนือหัว เลกเคิร์ลแบบนั่ง น่องตอนงอเข่า ซึ่งมีหลักฐานดีที่สุด (2) ทิศใยกล้ามและมุมข้อ เช่น อกส่วนไหปลาร้า และ (3) ทำให้กล้ามอื่นเสียเปรียบ เช่น คว่ำมือแล้วไบเซปอ่อนลง แม้แต่ seated calf raise ก็ยังใช้ gastrocnemius อยู่บ้าง",
+      "confidence": "high",
+      "evidence": "A",
+      "relatedIds": ["musculus-triceps-brachii", "musculus-biceps-femoris", "musculus-soleus", "musculus-deltoideus", "musculus-quadriceps-femoris"],
+      "sources": ["maeo-2023-triceps", "maeo-2021-hamstrings"]
+    },
+    "biceps-peak": {
+      "title": "ยอดไบเซป (biceps peak)",
+      "claim": "สร้างยอดไบเซปได้ด้วยท่าเฉพาะหรือการบิดข้อมือ",
+      "evidenceSays": "รูปทรงยอดไบเซปขึ้นกับพันธุกรรมและความยาวกล้ามเทียบกับเอ็นเป็นหลัก การเน้นหัวยาวหรือหัวสั้นด้วยมุมไหล่มีหลักฐานแค่ระดับ B/C การหงายมือช่วยให้ไบเซปทำงานได้เพราะเป็นหน้าที่ของมัน แต่ไม่ได้สร้างยอด",
+      "confidence": "moderate",
+      "evidence": "C",
+      "relatedIds": ["musculus-biceps-brachii"]
+    },
+    "emg-not-growth": {
+      "title": "EMG สูง ≠ โตกว่า",
+      "claim": "ท่าที่ EMG สูงกว่าทำให้กล้ามโตกว่า",
+      "evidenceSays": "ไม่เสมอไป EMG บอกระดับการกระตุ้นกล้ามในช่วงเวลานั้น และแปลผลได้ยาก ไม่ได้วัดการโตโดยตรง หลักฐานระดับ B ในเอกสารนี้จึงด้อยกว่าระดับ A",
+      "confidence": "high",
+      "evidence": "B",
+      "relatedIds": [],
+      "sources": ["vigotsky-2018-emg"]
+    },
+    "doms-not-growth": {
+      "title": "ปวดเมื่อย (DOMS) ไม่ใช่ตัวชี้วัด",
+      "claim": "ต้องปวด แสบ หรือปั๊มถึงจะโต",
+      "evidenceSays": "อาการปวดเมื่อยหลังเล่น (DOMS) อาการแสบ และอาการปั๊มไม่ได้บอกว่ากล้ามโต ตัวชี้วัดที่ดีกว่าคือน้ำหนักหรือจำนวนครั้งที่เพิ่มในท่าเดิม และรอบวงหรือรูปถ่ายระยะยาว",
+      "confidence": "high",
+      "evidence": "C",
+      "relatedIds": []
+    },
+    "sarcoplasmic-hypertrophy": {
+      "title": "Sarcoplasmic vs myofibrillar hypertrophy",
+      "claim": "เรปเยอะสร้างกล้ามแบบ sarcoplasmic (บวมแต่ไม่แรง) เรปน้อยสร้างแบบ myofibrillar",
+      "evidenceSays": "การมี sarcoplasmic hypertrophy (ส่วนที่ไม่ใช่ myofibril เพิ่มมากกว่าสัดส่วน) ในคนยังถกเถียง บางงานพบ บางงานไม่พบ และขึ้นกับวิธีวัด การผูกกับช่วงจำนวนครั้งเฉพาะไม่มีหลักฐานรองรับที่ดี",
+      "confidence": "low",
+      "evidence": "B",
+      "relatedIds": ["myofibrilla", "muscle-fiber"],
+      "sources": ["roberts-2020-sarcoplasmic"]
+    },
+    "hyperplasia": {
+      "title": "การเพิ่มจำนวนเส้นใย (hyperplasia)",
+      "claim": "เวทเทรนนิ่งเพิ่มจำนวนเส้นใยกล้าม",
+      "evidenceSays": "การโตในคนอธิบายได้ด้วยเส้นใยใหญ่ขึ้นเป็นหลัก หลักฐาน hyperplasia ในคนยังไม่ชัดและถ้ามีน่าจะมีส่วนน้อย",
+      "confidence": "moderate",
+      "evidence": "C",
+      "relatedIds": ["muscle-fiber"]
+    },
+    "satellite-cells": {
+      "title": "Satellite cell จำเป็นต่อการโตหรือไม่",
+      "claim": "กล้ามโตไม่ได้ถ้าไม่มี satellite cell เพิ่มนิวเคลียส",
+      "evidenceSays": "satellite cell เพิ่มนิวเคลียสให้เส้นใยระหว่างการโตได้ แต่ในหนูทดลองที่ไม่มี satellite cell เส้นใยยังโตได้ในระยะสั้น ความจำเป็นในการโตระยะยาวและในคนยังถกเถียง",
+      "confidence": "low",
+      "evidence": "B",
+      "relatedIds": ["satellite-cell", "myonucleus", "muscle-fiber"],
+      "sources": ["mccarthy-2011-satellite-cells"]
+    },
+    "sarcomeres-in-series": {
+      "title": "ซาร์โคเมียร์ต่อกันในแนวยาว",
+      "claim": "การฝึกช่วงกล้ามยาวได้ผลดีเพราะเพิ่มซาร์โคเมียร์ในแนวยาว",
+      "evidenceSays": "ความยาว fascicle เพิ่มได้จากการฝึก eccentric หรือช่วงกล้ามยาว และในสัตว์มีหลักฐานการเพิ่มซาร์โคเมียร์ในแนวยาว แต่ในคนยังวัดตรงไม่ได้ จึงยังไม่รู้ว่าอธิบายผลของการฝึกช่วงกล้ามยาวได้แค่ไหน",
+      "confidence": "low",
+      "evidence": "B",
+      "relatedIds": ["sarcomere", "muscle-fascicle"],
+      "sources": ["franchi-2014-eccentric-architecture"]
+    },
+    "knees-over-toes": {
+      "title": "เข่าห้ามเลยปลายเท้า",
+      "claim": "ตอนสควอตเข่าห้ามเลยปลายเท้า",
+      "evidenceSays": "ถ้าบังคับเข่าไว้ แรงจะย้ายไปที่สะโพกและหลังล่างมากขึ้น เข่าเลยปลายเท้าได้ถ้าไม่เจ็บ",
+      "confidence": "moderate",
+      "evidence": "B",
+      "relatedIds": ["musculus-quadriceps-femoris", "articulatio-genus"],
+      "sources": ["fry-2003-knee-position"]
+    }
+  }
+}

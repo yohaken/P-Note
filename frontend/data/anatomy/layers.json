@@ -1,0 +1,115 @@
+{
+  "kind": "layer",
+  "entries": {
+    "cutis": {
+      "names": {
+        "latin": "Cutis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Skin",
+        "thai": "ผิวหนัง",
+        "thaiStatus": "established",
+        "aliases": ["epidermis + dermis"],
+        "abbreviations": []
+      },
+      "order": 1,
+      "swatch": "skin",
+      "summary": "ชั้นนอกสุด ประกอบด้วยหนังกำพร้า (epidermis) และหนังแท้ (dermis) ความหนาต่างกันตามตำแหน่ง ไม่เกี่ยวกับการฝึกโดยตรง"
+    },
+    "tela-subcutanea": {
+      "names": {
+        "latin": "Tela subcutanea",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Subcutaneous tissue",
+        "thai": "เนื้อเยื่อใต้ผิวหนัง",
+        "thaiStatus": "established",
+        "aliases": ["ไขมันใต้ผิวหนัง", "subcutaneous fat", "hypodermis", "superficial fascia"],
+        "abbreviations": ["SAT"]
+      },
+      "order": 2,
+      "swatch": "fat",
+      "summary": "ชั้นไขมันและเนื้อเยื่อเกี่ยวพันหลวมใต้ผิวหนัง เป็นชั้นที่บังรูปกล้าม ความหนาที่หน้าท้องเป็นตัวกำหนดหลักว่าจะเห็นกล้ามท้องหรือไม่ ลดได้จากการขาดพลังงานทั้งตัว ไม่ใช่จากการเล่นท้องเฉพาะจุด",
+      "notes": [
+        "คำว่า superficial fascia ใช้ไม่ตรงกันระหว่างตำรา (บางตำราหมายถึงทั้งชั้นนี้ บางตำราหมายถึงแผ่นเยื่อในชั้นนี้) จึงเก็บไว้เป็นชื่อเล่นเท่านั้น"
+      ],
+      "sources": ["vispute-2011-abdominal-fat", "ramirez-campillo-2013-regional-fat"]
+    },
+    "fascia-profunda": {
+      "names": {
+        "latin": "Fascia profunda",
+        "latinStatus": "uncertain",
+        "latinSource": "other",
+        "english": "Deep fascia",
+        "thai": "พังผืดชั้นลึก",
+        "thaiStatus": "established",
+        "aliases": ["fascia musculorum", "investing fascia", "พังผืด"],
+        "abbreviations": []
+      },
+      "order": 3,
+      "swatch": "fascia",
+      "summary": "แผ่นเนื้อเยื่อเกี่ยวพันหนาแน่นที่หุ้มกล้ามและแบ่งกลุ่มกล้าม แต่ละส่วนของร่างกายมีชื่อเฉพาะ (เช่น fascia lata ที่ต้นขา) ที่ผนังหน้าท้องด้านหน้าชั้นนี้บางและไม่ชัด",
+      "notes": [
+        "ไม่แน่ใจว่า TA2 ใช้ \"Fascia profunda\" หรือ \"Fascia musculorum\" เป็นชื่อหลัก จึงติดป้าย Latin uncertain"
+      ]
+    },
+    "superficial-muscles": {
+      "names": {
+        "latin": null,
+        "latinStatus": "omitted",
+        "english": "Superficial muscles",
+        "thai": "กล้ามเนื้อชั้นตื้น",
+        "thaiStatus": "established",
+        "aliases": ["superficial layer"],
+        "abbreviations": []
+      },
+      "order": 4,
+      "swatch": "muscle",
+      "summary": "กล้ามที่อยู่ใต้พังผืดชั้นลึกโดยตรงและเป็นตัวกำหนดรูปร่างที่มองเห็น เช่น pectoralis major, deltoid, rectus abdominis, gluteus maximus",
+      "notes": ["ชั้นตื้น/ลึกเป็นการจัดกลุ่มเชิงตำแหน่ง ไม่ใช่ศัพท์ TA จึงไม่มีชื่อละติน"]
+    },
+    "deep-muscles": {
+      "names": {
+        "latin": null,
+        "latinStatus": "omitted",
+        "english": "Deep muscles",
+        "thai": "กล้ามเนื้อชั้นลึก",
+        "thaiStatus": "established",
+        "aliases": ["deep layer", "intermediate layer"],
+        "abbreviations": []
+      },
+      "order": 5,
+      "swatch": "muscle-deep",
+      "summary": "กล้ามที่อยู่ใต้กล้ามชั้นตื้น มักทำหน้าที่ยึดข้อ ขยับสะบัก หรือสร้างความดันในช่องท้อง เช่น pectoralis minor, transversus abdominis, กลุ่ม rotator cuff ส่วนใหญ่",
+      "notes": ["รวมกล้ามชั้นกลาง (intermediate) เช่น rhomboids ที่อยู่ใต้ trapezius ไว้ในชั้นนี้ โดยระบุในหมายเหตุของแต่ละมัด"]
+    },
+    "bones-joints": {
+      "names": {
+        "latin": null,
+        "latinStatus": "omitted",
+        "english": "Bones and joints",
+        "thai": "กระดูกและข้อต่อ",
+        "thaiStatus": "established",
+        "aliases": ["skeleton", "โครงกระดูก"],
+        "abbreviations": []
+      },
+      "order": 6,
+      "swatch": "bone",
+      "summary": "โครงที่กล้ามเกาะและข้อต่อที่กล้ามขยับ จุดเกาะและแกนของข้อเป็นตัวกำหนดว่ากล้ามทำอะไร"
+    },
+    "organs": {
+      "names": {
+        "latin": null,
+        "latinStatus": "omitted",
+        "english": "Organs (viscera)",
+        "thai": "อวัยวะภายใน",
+        "thaiStatus": "established",
+        "aliases": ["viscera", "อวัยวะ"],
+        "abbreviations": []
+      },
+      "order": 7,
+      "swatch": "organ",
+      "summary": "อวัยวะในช่องอกและช่องท้องที่ผนังกล้ามหุ้มไว้ ไขมันในช่องท้อง (visceral fat) อยู่ชั้นนี้ ใต้ผนังกล้ามท้อง ไม่ใช่ไขมันที่บีบได้ใต้ผิว"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "kind": "structure-level",
+  "entries": {
+    "musculus": {
+      "names": { "latin": "Musculus", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Skeletal muscle (belly + tendon)", "thai": "กล้ามเนื้อลาย", "thaiStatus": "established", "aliases": ["muscle", "กล้ามเนื้อ", "skeletal muscle", "whole muscle"], "abbreviations": [] },
+      "order": 1,
+      "diagram": "muscle",
+      "label": "กล้ามทั้งมัด",
+      "parts": ["venter", "tendo"],
+      "whatItIs": "กล้ามทั้งมัด ประกอบด้วยท้องกล้าม (belly) ที่หดตัวได้ และเอ็น (tendon) ที่ต่อกล้ามกับกระดูก",
+      "whatItDoes": "แปลงแรงหดตัวเป็นแรงดึงกระดูกผ่านเอ็น จุดเกาะและแนวแรงดึงกำหนดว่าข้อจะขยับอย่างไร",
+      "growth": "การโต (hypertrophy) วัดเป็นพื้นที่หน้าตัด (CSA) ความหนา หรือปริมาตรกล้าม การโตไม่สม่ำเสมอทั้งมัด (non-uniform / regional hypertrophy) ส่วนที่โตมากขึ้นกับท่าและความยาวกล้ามขณะฝึก เช่น ไตรเซปท่าเหนือหัว และสควอตลึก ตัวกระตุ้นหลักที่ยอมรับกันกว้างขวางคือแรงตึงเชิงกล (mechanical tension) ส่วนรายละเอียดกลไกระดับโมเลกุลยังศึกษาอยู่",
+      "evidence": "A",
+      "sources": ["wakahara-2013-nonuniform", "maeo-2023-triceps", "kubo-2019-squat-depth", "schoenfeld-2010-mechanisms"]
+    },
+    "venter": {
+      "kind": "structure-part",
+      "parent": "musculus",
+      "names": { "latin": "Venter", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Muscle belly", "thai": null, "thaiStatus": "omitted", "aliases": ["belly"], "abbreviations": [] },
+      "label": "ท้องกล้าม (belly)",
+      "summary": "ส่วนเนื้อกล้ามที่หดตัวได้ ระหว่างเอ็นสองปลาย"
+    },
+    "tendo": {
+      "kind": "structure-part",
+      "parent": "musculus",
+      "names": { "latin": "Tendo", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Tendon", "thai": "เอ็นกล้ามเนื้อ", "thaiStatus": "established", "aliases": ["เอ็น"], "abbreviations": [] },
+      "label": "เอ็น (tendon)",
+      "summary": "เนื้อเยื่อเกี่ยวพันหนาแน่นที่ส่งแรงจากกล้ามไปกระดูก ปรับตัวต่อการฝึก (เช่น แข็งขึ้น) แต่รายละเอียดเวลาและขนาดของการปรับตัวยังไม่แน่ชัด"
+    },
+    "epimysium": {
+      "names": { "latin": "Epimysium", "latinStatus": "uncertain", "latinSource": "TH", "english": "Epimysium", "thai": null, "thaiStatus": "omitted", "aliases": ["muscle sheath"], "abbreviations": [] },
+      "order": 2,
+      "diagram": "epimysium",
+      "label": "เอพิไมเซียม",
+      "whatItIs": "ปลอกเนื้อเยื่อเกี่ยวพันที่หุ้มกล้ามทั้งมัด ต่อเนื่องกับเอ็นและพังผืดชั้นลึกที่อยู่รอบ ๆ",
+      "whatItDoes": "รักษารูปทรงของกล้าม ให้กล้ามเลื่อนไถลกับโครงสร้างข้างเคียงได้ และช่วยส่งแรงไปถึงเอ็น",
+      "growth": "เนื้อเยื่อเกี่ยวพันรอบกล้าม (extracellular matrix) ปรับตัวและสร้างใหม่ระหว่างการฝึก แต่บทบาทในการจำกัดหรือช่วยให้กล้ามโตยังไม่ชัด แนวคิดว่าต้อง \"ยืดพังผืด\" เพื่อให้กล้ามมีที่โตไม่มีหลักฐานที่ดีรองรับ",
+      "evidence": "C",
+      "contested": true,
+      "contestedNote": "ข้อกล่าวอ้างว่าการยืดหรือ \"เปิดพังผืด\" ทำให้กล้ามโตมากขึ้นยังไม่มีงานวัดการโตที่ยืนยัน",
+      "sources": ["grays-anatomy-42", "ficat-th-2008"]
+    },
+    "muscle-fascicle": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Muscle fascicle", "thai": null, "thaiStatus": "omitted", "aliases": ["fascicle", "fasciculus", "muscle bundle"], "abbreviations": [] },
+      "order": 3,
+      "diagram": "fascicle",
+      "label": "มัดเส้นใย (fascicle)",
+      "parts": ["perimysium"],
+      "whatItIs": "มัดของเส้นใยกล้ามหลายสิบถึงหลายร้อยเส้น หุ้มด้วย perimysium กล้ามหนึ่งมัดประกอบด้วยหลาย fascicle",
+      "whatItDoes": "การเรียงตัวของ fascicle (architecture) กำหนดคุณสมบัติกล้าม: fascicle ยาวเหมาะกับช่วงการเคลื่อนไหวกว้างและความเร็ว มุมขนนก (pennation angle) มากทำให้อัดเส้นใยได้มากในพื้นที่เดียวกัน",
+      "growth": "เมื่อกล้ามโต มุมขนนกมักเพิ่มขึ้น ความยาว fascicle (วัดด้วยอัลตราซาวด์) เพิ่มได้จากการฝึกแบบ eccentric หรือฝึกที่ช่วงกล้ามยาว ซึ่งตีความว่าอาจมีการเพิ่มซาร์โคเมียร์ต่อกันในแนวยาว (in series) แต่ในคนยังวัดตรง ๆ ไม่ได้",
+      "evidence": "B",
+      "contested": true,
+      "contestedNote": "การตีความว่า fascicle ยาวขึ้นเท่ากับมีซาร์โคเมียร์ต่อกันเพิ่ม (sarcomerogenesis) ในคนยังเป็นการอนุมาน หลักฐานตรงมาจากสัตว์ทดลอง",
+      "claimIds": ["sarcomeres-in-series"],
+      "sources": ["franchi-2014-eccentric-architecture"]
+    },
+    "perimysium": {
+      "kind": "structure-part",
+      "parent": "muscle-fascicle",
+      "names": { "latin": "Perimysium", "latinStatus": "uncertain", "latinSource": "TH", "english": "Perimysium", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": [] },
+      "label": "เพริไมเซียม",
+      "summary": "เนื้อเยื่อเกี่ยวพันที่หุ้มแต่ละ fascicle มีหลอดเลือดและเส้นประสาทวิ่งผ่าน และช่วยส่งแรงด้านข้างระหว่างมัด"
+    },
+    "muscle-fiber": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Muscle fibre (muscle cell)", "thai": "เส้นใยกล้ามเนื้อ", "thaiStatus": "established", "aliases": ["muscle fiber", "myofiber", "myocyte", "เซลล์กล้ามเนื้อ"], "abbreviations": [] },
+      "order": 4,
+      "diagram": "fiber",
+      "label": "เส้นใยกล้าม (fibre)",
+      "parts": ["endomysium", "sarcolemma", "myonucleus", "satellite-cell"],
+      "whatItIs": "เซลล์กล้ามหนึ่งเซลล์ ยาวและมีหลายนิวเคลียส (multinucleated) หุ้มด้วยเยื่อเซลล์ (sarcolemma) และ endomysium ภายในอัดแน่นด้วย myofibril",
+      "whatItDoes": "รับสัญญาณจากเส้นประสาทสั่งการแล้วหดตัว เส้นใยหลายเส้นที่ประสาทเส้นเดียวควบคุมเรียกว่า motor unit",
+      "growth": "การโตของกล้ามในคนเกิดจากเส้นใยแต่ละเส้นใหญ่ขึ้น (fibre CSA ↑) เป็นหลัก การเพิ่มจำนวนเส้นใย (hyperplasia) ในคนยังถกเถียงและถ้ามีก็น่าจะน้อย เมื่อเส้นใยโต satellite cell สามารถหลอมรวมเพิ่มนิวเคลียสให้เส้นใย แต่จำเป็นแค่ไหนต่อการโตยังถกเถียง (ในหนูทดลอง เส้นใยโตได้ระยะหนึ่งแม้ไม่มี satellite cell)",
+      "evidence": "A",
+      "contested": true,
+      "contestedNote": "บทบาทที่จำเป็นของ satellite cell ต่อการโต และการเกิด hyperplasia ในคน ยังเป็นที่ถกเถียง",
+      "claimIds": ["satellite-cells", "hyperplasia"],
+      "sources": ["mccarthy-2011-satellite-cells", "schoenfeld-2010-mechanisms"]
+    },
+    "endomysium": {
+      "kind": "structure-part",
+      "parent": "muscle-fiber",
+      "names": { "latin": "Endomysium", "latinStatus": "uncertain", "latinSource": "TH", "english": "Endomysium", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": [] },
+      "label": "เอนโดไมเซียม",
+      "summary": "เนื้อเยื่อเกี่ยวพันบาง ๆ ที่หุ้มเส้นใยแต่ละเส้น มีหลอดเลือดฝอยอยู่ในชั้นนี้"
+    },
+    "sarcolemma": {
+      "kind": "structure-part",
+      "parent": "muscle-fiber",
+      "names": { "latin": "Sarcolemma", "latinStatus": "uncertain", "latinSource": "TH", "english": "Sarcolemma", "thai": null, "thaiStatus": "omitted", "aliases": ["muscle cell membrane"], "abbreviations": [] },
+      "label": "ซาร์โคเลมมา",
+      "summary": "เยื่อหุ้มเซลล์ของเส้นใยกล้าม นำสัญญาณไฟฟ้าเข้าไปในเซลล์ผ่านท่อ T (T-tubules)"
+    },
+    "myonucleus": {
+      "kind": "structure-part",
+      "parent": "muscle-fiber",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Myonucleus", "thai": null, "thaiStatus": "omitted", "aliases": ["myonuclei", "muscle nucleus"], "abbreviations": [] },
+      "label": "นิวเคลียสเส้นใย",
+      "summary": "นิวเคลียสจำนวนมากเรียงใต้เยื่อหุ้มเซลล์ แต่ละนิวเคลียสดูแลปริมาตรเซลล์ส่วนหนึ่ง (myonuclear domain) แนวคิดว่านิวเคลียสที่เพิ่มแล้วอยู่ถาวร (\"muscle memory\") ยังถกเถียง"
+    },
+    "satellite-cell": {
+      "kind": "structure-part",
+      "parent": "muscle-fiber",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Satellite cell (muscle stem cell)", "thai": null, "thaiStatus": "omitted", "aliases": ["muscle stem cell"], "abbreviations": [] },
+      "label": "satellite cell",
+      "summary": "เซลล์ต้นกำเนิดของกล้ามที่อยู่ระหว่างเยื่อหุ้มเซลล์กับ basal lamina ซ่อมแซมเส้นใยและหลอมรวมเพิ่มนิวเคลียสได้"
+    },
+    "myofibrilla": {
+      "names": { "latin": "Myofibrilla", "latinStatus": "uncertain", "latinSource": "TH", "english": "Myofibril", "thai": null, "thaiStatus": "omitted", "aliases": ["myofibrils"], "abbreviations": [] },
+      "order": 5,
+      "diagram": "myofibril",
+      "label": "ไมโอไฟบริล",
+      "whatItIs": "เส้นโปรตีนยาวในเส้นใยกล้าม ประกอบด้วยซาร์โคเมียร์ต่อกันเป็นสาย เห็นเป็นลายขวาง (striations) ใต้กล้องจุลทรรศน์",
+      "whatItDoes": "เป็นส่วนที่หดตัวจริง ซาร์โคเมียร์ทุกตัวในสายหดพร้อมกันทำให้ทั้งเส้นสั้นลง",
+      "growth": "การโตแบบ myofibrillar คือการเพิ่มโปรตีนที่หดตัวได้ ทำให้มี myofibril มากขึ้นในแนวขนาน (in parallel) กลไกที่เสนอคือ myofibril แตกตัว (splitting) ซึ่งมาจากงานในสัตว์ยุคก่อนและยังไม่ชัดในคน ส่วน \"sarcoplasmic hypertrophy\" (ส่วนที่ไม่ใช่ myofibril เพิ่มมากกว่าสัดส่วน) ยังถกเถียง บางงานพบ บางงานไม่พบ และขึ้นกับวิธีวัด",
+      "evidence": "B",
+      "contested": true,
+      "contestedNote": "การแบ่ง myofibrillar กับ sarcoplasmic hypertrophy และคำอ้างว่าเรปน้อยหรือเรปเยอะสร้างแต่ละแบบ ยังไม่มีหลักฐานชัด",
+      "claimIds": ["sarcoplasmic-hypertrophy"],
+      "sources": ["roberts-2020-sarcoplasmic"]
+    },
+    "sarcomere": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Sarcomere", "thai": null, "thaiStatus": "omitted", "aliases": ["sarcomeres"], "abbreviations": [] },
+      "order": 6,
+      "diagram": "sarcomere",
+      "label": "ซาร์โคเมียร์",
+      "parts": ["z-disc", "thin-filament", "thick-filament", "m-line", "a-band", "i-band", "h-zone", "titin"],
+      "whatItIs": "หน่วยหดตัวที่เล็กที่สุด จากเส้น Z ถึงเส้น Z ถัดไป มีเส้นใยบาง (actin) ยึดกับเส้น Z และเส้นใยหนา (myosin) อยู่ตรงกลาง",
+      "whatItDoes": "หัว myosin จับ actin แล้วดึงให้เส้นใยบางเลื่อนเข้าหากลาง (sliding filament) ซาร์โคเมียร์จึงสั้นลง แรงที่สร้างได้ขึ้นกับความยาวซาร์โคเมียร์ (length–tension relationship) ระยะซ้อนทับที่พอดีให้แรงมากที่สุด",
+      "growth": "ซาร์โคเมียร์ที่เพิ่ม \"ในแนวขนาน\" (in parallel) ทำให้พื้นที่หน้าตัดและแรงเพิ่ม ซึ่งคือการโตที่วัดกันทั่วไป ซาร์โคเมียร์ที่เพิ่ม \"ต่อกันในแนวยาว\" (in series) ทำให้ fascicle ยาวขึ้น มีหลักฐานตรงในสัตว์ ในคนเป็นการอนุมานจากความยาว fascicle ข้อเสนอว่าการฝึกช่วงกล้ามยาวได้ผลดีเพราะเพิ่มซาร์โคเมียร์ในแนวยาวจึงยังถกเถียง",
+      "evidence": "B",
+      "contested": true,
+      "contestedNote": "การเพิ่มซาร์โคเมียร์ในแนวยาวในคนยังวัดตรงไม่ได้ และยังไม่รู้ว่าอธิบายผลของการฝึกช่วงกล้ามยาวได้แค่ไหน",
+      "claimIds": ["sarcomeres-in-series"],
+      "sources": ["huxley-niedergerke-1954", "huxley-hanson-1954", "gordon-huxley-julian-1966"]
+    },
+    "z-disc": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Z-disc (Z-line)", "thai": null, "thaiStatus": "omitted", "aliases": ["Z line", "Z band"], "abbreviations": [] },
+      "label": "Z-disc",
+      "summary": "ขอบเขตของซาร์โคเมียร์แต่ละตัว เป็นที่ยึดของเส้นใยบาง (actin) และ titin"
+    },
+    "thin-filament": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Thin filament (actin)", "thai": null, "thaiStatus": "omitted", "aliases": ["actin"], "abbreviations": [] },
+      "label": "actin (บาง)",
+      "summary": "เส้นใยบางที่มี actin เป็นหลัก ร่วมกับ tropomyosin และ troponin ที่ควบคุมการจับของ myosin ตามระดับแคลเซียม"
+    },
+    "thick-filament": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Thick filament (myosin)", "thai": null, "thaiStatus": "omitted", "aliases": ["myosin"], "abbreviations": [] },
+      "label": "myosin (หนา)",
+      "summary": "เส้นใยหนาที่ประกอบด้วย myosin มีหัวยื่นออกมาจับ actin และใช้พลังงานจาก ATP ดึงเส้นใยบาง"
+    },
+    "m-line": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "M-line", "thai": null, "thaiStatus": "omitted", "aliases": ["M band"], "abbreviations": [] },
+      "label": "M-line",
+      "summary": "เส้นกลางซาร์โคเมียร์ที่ยึดเส้นใยหนาให้เรียงกัน"
+    },
+    "a-band": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "A band", "thai": null, "thaiStatus": "omitted", "aliases": ["anisotropic band"], "abbreviations": [] },
+      "label": "A band",
+      "summary": "แถบมืด กว้างเท่าความยาวเส้นใยหนา ความกว้างไม่เปลี่ยนตอนหดตัว"
+    },
+    "i-band": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "I band", "thai": null, "thaiStatus": "omitted", "aliases": ["isotropic band"], "abbreviations": [] },
+      "label": "I band",
+      "summary": "แถบสว่างสองข้างเส้น Z มีแต่เส้นใยบาง แคบลงตอนหดตัว"
+    },
+    "h-zone": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "H zone", "thai": null, "thaiStatus": "omitted", "aliases": ["H band"], "abbreviations": [] },
+      "label": "H zone",
+      "summary": "ช่วงกลาง A band ที่มีแต่เส้นใยหนา แคบลงหรือหายไปตอนหดตัว"
+    },
+    "titin": {
+      "kind": "structure-part",
+      "parent": "sarcomere",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Titin", "thai": null, "thaiStatus": "omitted", "aliases": ["connectin"], "abbreviations": [] },
+      "label": "titin",
+      "summary": "โปรตีนยักษ์ที่ยืดได้เหมือนสปริง จากเส้น Z ถึงเส้น M ให้แรงต้านเมื่อถูกยืด (passive tension) บทบาทเป็นตัวรับรู้แรง (mechanosensor) ในการโตยังศึกษาอยู่"
+    }
+  }
+}

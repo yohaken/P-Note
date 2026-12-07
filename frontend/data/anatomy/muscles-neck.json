@@ -1,0 +1,218 @@
+{
+  "kind": "muscle",
+  "region": "neck",
+  "entries": {
+    "platysma": {
+      "names": {
+        "latin": "Platysma",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Platysma",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": [],
+        "abbreviations": []
+      },
+      "region": "neck",
+      "layer": "tela-subcutanea",
+      "layerStatus": "certain",
+      "layerNote": "แผ่นกล้ามบางอยู่ในชั้นใต้ผิวหนัง เหนือพังผืดคอชั้นลึก จึงอยู่ตื้นกว่า SCM",
+      "origin": "พังผืดชั้นตื้นและผิวหนังบริเวณอกส่วนบนเหนือ pectoralis major และ deltoid",
+      "insertion": "ขอบล่างของขากรรไกรล่าง (mandible) และผิวหนัง/กล้ามบริเวณมุมปาก",
+      "innervation": "cervical branch ของ facial nerve (เส้นประสาทสมองคู่ที่ 7, CN VII)",
+      "function": "ตึงผิวหนังคอ และช่วยดึงมุมปากและขากรรไกรลง",
+      "jointActions": [
+        { "joint": null, "label": "ผิวหนังคอและมุมปาก", "action": "ตึงผิวหนัง ดึงมุมปากลง (ไม่ขยับข้อของลำตัว)" }
+      ],
+      "exercises": [],
+      "notes": ["เป็นกล้ามที่ควบคุมด้วยเส้นประสาทใบหน้า (กลุ่มกล้ามแสดงสีหน้า) ไม่ใช่เป้าหมายการฝึกคอ"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-sternocleidomastoideus": {
+      "names": {
+        "latin": "Musculus sternocleidomastoideus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Sternocleidomastoid",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["sternomastoid", "คอ", "กล้ามคอด้านหน้า"],
+        "abbreviations": ["SCM"]
+      },
+      "region": "neck",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้ platysma หุ้มด้วยพังผืดคอชั้นตื้นของ deep cervical fascia (investing layer)",
+      "origin": "หัวอกจากด้านหน้าของ manubrium ของกระดูกอก หัวไหปลาร้าจากหนึ่งในสามด้านในของไหปลาร้า",
+      "insertion": "ปุ่มกระดูกหลังหู (mastoid process) และครึ่งนอกของ superior nuchal line",
+      "heads": [
+        { "latin": "Caput sternale", "latinStatus": "uncertain", "english": "Sternal head", "thai": null, "origin": "ด้านหน้าของ manubrium" },
+        { "latin": "Caput claviculare", "latinStatus": "uncertain", "english": "Clavicular head", "thai": null, "origin": "หนึ่งในสามด้านในของไหปลาร้า" }
+      ],
+      "innervation": "accessory nerve (CN XI) เป็นประสาทสั่งการ และ C2–C3 ส่งใยรับความรู้สึก",
+      "function": "ทำงานข้างเดียว: เอียงคอไปข้างเดียวกันและหันหน้าไปฝั่งตรงข้าม ทำงานสองข้าง: ก้มคอ (flexion) และยื่นศีรษะไปหน้า ช่วยยกกระดูกอกตอนหายใจเข้าแรง",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลังคอ (cervical spine)", "action": "ก้มคอ (flexion) เมื่อทำงานสองข้าง" },
+        { "joint": null, "label": "กระดูกสันหลังคอ (cervical spine)", "action": "เอียงคอข้างเดียวกันและหันหน้าไปฝั่งตรงข้าม (contralateral rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Neck flexion บนม้า (แผ่นน้ำหนัก) / manual resistance",
+          "exerciseId": "neck-flexion-extension",
+          "angleGrip": "เริ่มเบามาก ทำ 15–25 ครั้ง ช่วงที่สบาย ห้ามกระตุก",
+          "why": "การก้มคอต้านแรงคือหน้าที่สองข้างของ SCM",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "mistakes": [
+        "คิดว่า shrug เท่ากับฝึกคอ shrug ฝึก trapezius เป็นหลัก SCM แทบไม่ได้งาน",
+        "ใช้สายรัดหัวยกน้ำหนักมากตั้งแต่แรก หรือเพิ่มน้ำหนักเร็ว"
+      ],
+      "notes": [
+        "ความปลอดภัย: ถ้ามีอาการชาหรือเจ็บร้าวลงแขน หรือเวียนศีรษะ ให้หยุดและพบแพทย์",
+        "ชื่อละตินของหัว (Caput sternale / Caput claviculare) ยังไม่แน่ใจว่าเป็นรูปที่ TA2 ใช้"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-splenius-capitis": {
+      "names": {
+        "latin": "Musculus splenius capitis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Splenius capitis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["splenius", "กล้ามคอด้านหลัง", "ต้นคอ"],
+        "abbreviations": []
+      },
+      "region": "neck",
+      "alsoIn": ["back"],
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนใหญ่อยู่ใต้ trapezius และ SCM ส่วนหนึ่งเป็นพื้นของสามเหลี่ยมคอด้านหลัง (posterior triangle)",
+      "origin": "ครึ่งล่างของ ligamentum nuchae และปุ่มหนามกระดูกสันหลัง C7–T3 (บางตำราถึง T4)",
+      "insertion": "ปุ่มกระดูกหลังหู (mastoid process) และส่วนนอกของ superior nuchal line",
+      "innervation": "posterior rami ของเส้นประสาทคอส่วนกลาง",
+      "function": "ทำงานสองข้าง: เหยียดศีรษะและคอ ทำงานข้างเดียว: เอียงและหันหน้าไปข้างเดียวกัน",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลังคอ (cervical spine)", "action": "เหยียด (extension) และหันไปข้างเดียวกัน (ipsilateral rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Neck extension บนม้า / manual resistance",
+          "exerciseId": "neck-flexion-extension",
+          "angleGrip": "เริ่มเบา ช่วงที่สบาย",
+          "why": "การเหยียดคอต้านแรงคือหน้าที่หลัก",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-levator-scapulae": {
+      "names": {
+        "latin": "Musculus levator scapulae",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Levator scapulae",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["levator", "บ่า"],
+        "abbreviations": []
+      },
+      "region": "neck",
+      "alsoIn": ["back", "shoulders"],
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนบนอยู่ใต้ SCM ส่วนล่างอยู่ใต้ trapezius ส่วนกลางเป็นพื้นของสามเหลี่ยมคอด้านหลัง",
+      "origin": "ปุ่มขวางกระดูกสันหลังคอ C1–C4 (transverse processes)",
+      "insertion": "ขอบในกระดูกสะบักจากมุมบน (superior angle) ถึงรากสันสะบัก",
+      "innervation": "dorsal scapular nerve (C5) และแขนงจาก C3–C4",
+      "function": "ยกสะบัก (elevation) หมุนสะบักลง และเอียงคอไปข้างเดียวกัน",
+      "jointActions": [
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ยกสะบัก (elevation) และหมุนสะบักลง (downward rotation)" },
+        { "joint": null, "label": "กระดูกสันหลังคอ (cervical spine)", "action": "เอียงคอข้างเดียวกัน (lateral flexion)" }
+      ],
+      "exercises": [
+        {
+          "name": "Shrug",
+          "exerciseId": "shrug",
+          "angleGrip": "ยกขึ้นตรง ๆ",
+          "why": "การยกสะบักใช้ levator scapulae ร่วมกับ trapezius ส่วนบน",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-longus-colli": {
+      "names": {
+        "latin": "Musculus longus colli",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Longus colli",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["deep neck flexors", "กล้ามคอชั้นลึกด้านหน้า"],
+        "abbreviations": ["DNF"]
+      },
+      "region": "neck",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชิดผิวหน้าของกระดูกสันหลังคอ อยู่หลังหลอดลมและหลอดอาหาร",
+      "origin": "ผิวหน้าของตัวกระดูกและปุ่มขวางของกระดูกสันหลังคอและอกส่วนบน (รายละเอียดการแบ่งส่วนซับซ้อน ต่างกันระหว่างตำรา)",
+      "insertion": "กระดูกสันหลังคอส่วนบน รวมถึงปุ่ม anterior tubercle ของ atlas (C1)",
+      "innervation": "anterior rami ของเส้นประสาทคอ (ราว C2–C6)",
+      "function": "ก้มคอ (flexion) และยึดกระดูกสันหลังคอให้นิ่ง ทำงานในท่าเก็บคาง (chin tuck)",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลังคอ (cervical spine)", "action": "ก้มคอ (flexion) และยึดให้นิ่ง" }
+      ],
+      "exercises": [
+        {
+          "name": "Chin tuck",
+          "exerciseId": "chin-tuck",
+          "angleGrip": "เก็บคางเข้าในแนวตรง (ทำ \"คางสองชั้น\") ไม่ใช่ก้มหน้า",
+          "why": "การเก็บคางโดยไม่ก้มหน้าใช้กล้ามคอชั้นลึกด้านหน้ามากกว่า SCM",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-longus-capitis": {
+      "names": {
+        "latin": "Musculus longus capitis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Longus capitis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["deep neck flexors"],
+        "abbreviations": ["DNF"]
+      },
+      "region": "neck",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่หน้ากระดูกสันหลังคอ เหนือและด้านข้างของ longus colli",
+      "origin": "ปุ่ม anterior tubercle ของปุ่มขวางกระดูกสันหลังคอ C3–C6",
+      "insertion": "ส่วน basilar ของกระดูกท้ายทอย (occipital bone)",
+      "innervation": "anterior rami ของเส้นประสาทคอ (ราว C1–C3)",
+      "function": "ก้มศีรษะและคอ ทำงานร่วมกับ longus colli ในท่าเก็บคาง",
+      "jointActions": [
+        { "joint": null, "label": "ศีรษะบนกระดูกสันหลังคอ (craniovertebral)", "action": "ก้มศีรษะ (head flexion)" }
+      ],
+      "exercises": [
+        {
+          "name": "Chin tuck",
+          "exerciseId": "chin-tuck",
+          "angleGrip": "เก็บคางในแนวตรง",
+          "why": "เหมือน longus colli",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    }
+  }
+}

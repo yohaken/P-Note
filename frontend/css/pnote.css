@@ -16567,7 +16567,8 @@ body.light {
 .calorie-muscle-sheet > .muscle-map-tile,
 .calorie-muscle-sheet > .muscle-week-tile,
 .calorie-muscle-sheet > .muscle-legend-card,
-.calorie-muscle-sheet > .muscle-range-row {
+.calorie-muscle-sheet > .muscle-range-row,
+.calorie-muscle-sheet > .muscle-anatomy-link {
   margin-left: 0.55rem !important;
   margin-right: 0.55rem !important;
   width: auto !important;
@@ -16922,6 +16923,20 @@ body.light {
 }
 .muscle-range-row {
   display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+}
+
+/* —— Build 393: link to the standalone anatomy reference (anatomy.html) —— */
+.muscle-anatomy-link {
+  display: flex; align-items: center; gap: 10px; min-height: 56px;
+  padding: 6px 12px; text-align: left; text-decoration: none;
+  border-radius: var(--r-tile, 16px); background: var(--surface);
+  border: 1px solid var(--line, var(--border)); box-shadow: var(--shadow-card, none);
+  color: var(--text); -webkit-tap-highlight-color: transparent;
+}
+.muscle-anatomy-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.muscle-anatomy-link .mal-ico {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 12px; background: var(--surface-2); color: var(--brand-strong, var(--brand));
 }
 
 /* —— Build 378: suggest countdown + readiness —— */

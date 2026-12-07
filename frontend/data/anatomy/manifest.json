@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "files": [
+    "meta.json",
+    "layers.json",
+    "regions.json",
+    "muscles-chest.json",
+    "muscles-back.json",
+    "muscles-shoulders.json",
+    "muscles-arms.json",
+    "muscles-core.json",
+    "muscles-legs-and-glutes.json",
+    "muscles-neck.json",
+    "fascia.json",
+    "bones-joints.json",
+    "organs.json",
+    "muscle-structure.json",
+    "exercises.json",
+    "claims.json",
+    "references.json"
+  ]
+}

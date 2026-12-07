@@ -1,0 +1,214 @@
+{
+  "kind": "bone",
+  "entries": {
+    "clavicula": {
+      "names": { "latin": "Clavicula", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Clavicle", "thai": "กระดูกไหปลาร้า", "thaiStatus": "established", "aliases": ["collarbone", "ไหปลาร้า"], "abbreviations": [] },
+      "regions": ["chest", "shoulders", "neck"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ค้ำระหว่างกระดูกอกกับสะบัก เป็นจุดเกาะของ pectoralis major (ส่วนไหปลาร้า) deltoid ส่วนหน้า trapezius ส่วนบน SCM และ subclavius",
+      "sources": ["grays-anatomy-42"]
+    },
+    "scapula": {
+      "names": { "latin": "Scapula", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Scapula", "thai": "กระดูกสะบัก", "thaiStatus": "established", "aliases": ["shoulder blade", "สะบัก"], "abbreviations": [] },
+      "regions": ["shoulders", "back"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกแบนที่เลื่อนบนผนังอก จุดสำคัญ: acromion, spine of scapula, coracoid process, supraglenoid/infraglenoid tubercles, ขอบใน (medial border) และมุมล่าง (inferior angle)",
+      "notes": ["การเคลื่อนของสะบักบนผนังอก (scapulothoracic) ไม่ใช่ข้อต่อแท้ จึงไม่มีรายการข้อต่อแยก"],
+      "sources": ["grays-anatomy-42"]
+    },
+    "humerus": {
+      "names": { "latin": "Humerus", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Humerus", "thai": "กระดูกต้นแขน", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["shoulders", "arms"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกต้นแขน จุดสำคัญ: greater/lesser tubercle, intertubercular sulcus, deltoid tuberosity, radial groove, medial/lateral epicondyle",
+      "sources": ["grays-anatomy-42"]
+    },
+    "radius": {
+      "names": { "latin": "Radius", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Radius", "thai": null, "thaiStatus": "omitted", "aliases": ["กระดูกปลายแขน"], "abbreviations": [] },
+      "regions": ["arms"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกปลายแขนฝั่งนิ้วโป้ง หมุนรอบ ulna ตอนคว่ำ-หงายมือ จุดเกาะของ biceps (radial tuberosity) และ brachioradialis",
+      "sources": ["grays-anatomy-42"]
+    },
+    "ulna": {
+      "names": { "latin": "Ulna", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Ulna", "thai": null, "thaiStatus": "omitted", "aliases": ["กระดูกปลายแขน"], "abbreviations": [] },
+      "regions": ["arms"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกปลายแขนฝั่งนิ้วก้อย ไม่หมุนตอนคว่ำ-หงายมือ จุดเกาะของ triceps (olecranon) และ brachialis (coronoid process, ulnar tuberosity)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "sternum": {
+      "names": { "latin": "Sternum", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Sternum", "thai": "กระดูกอก", "thaiStatus": "established", "aliases": ["breastbone", "กระดูกหน้าอก"], "abbreviations": [] },
+      "regions": ["chest", "neck"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ประกอบด้วย manubrium, body และ xiphoid process จุดเกาะของ pectoralis major, SCM (หัวอก), rectus abdominis และกะบังลม",
+      "sources": ["grays-anatomy-42"]
+    },
+    "costae": {
+      "names": { "latin": "Costae", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Ribs", "thai": "กระดูกซี่โครง", "thaiStatus": "established", "aliases": ["ซี่โครง", "rib cage"], "abbreviations": [] },
+      "regions": ["chest", "back", "core"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "12 คู่ ด้านหน้าต่อกับกระดูกอ่อนซี่โครง จุดเกาะของ serratus anterior, pectoralis minor, external oblique, latissimus dorsi (ซี่ล่าง) และ intercostals",
+      "sources": ["grays-anatomy-42"]
+    },
+    "columna-vertebralis": {
+      "names": { "latin": "Columna vertebralis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Vertebral column", "thai": "กระดูกสันหลัง", "thaiStatus": "established", "aliases": ["spine"], "abbreviations": [] },
+      "regions": ["back", "core"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "แกนลำตัว ส่วนคอ 7 อก 12 เอว 5 ชิ้น ต่อด้วย sacrum และ coccyx ปุ่มหนาม (spinous processes) และปุ่มขวาง (transverse processes) เป็นจุดเกาะของกล้ามหลังจำนวนมาก",
+      "sources": ["grays-anatomy-42"]
+    },
+    "vertebrae-cervicales": {
+      "names": { "latin": "Vertebrae cervicales", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Cervical vertebrae", "thai": "กระดูกสันหลังส่วนคอ", "thaiStatus": "established", "aliases": ["C1–C7", "atlas", "axis"], "abbreviations": [] },
+      "regions": ["neck"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "7 ชิ้น C1 (atlas) และ C2 (axis) รับการหมุนของศีรษะเป็นส่วนใหญ่ จุดเกาะของ levator scapulae, longus colli/capitis และ splenius",
+      "sources": ["grays-anatomy-42"]
+    },
+    "vertebrae-lumbales": {
+      "names": { "latin": "Vertebrae lumbales", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Lumbar vertebrae", "thai": "กระดูกสันหลังส่วนเอว", "thaiStatus": "established", "aliases": ["L1–L5"], "abbreviations": [] },
+      "regions": ["core", "back"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "5 ชิ้น ตัวใหญ่ที่สุด จุดเกาะของ psoas major, quadratus lumborum และขากะบังลม",
+      "sources": ["grays-anatomy-42"]
+    },
+    "os-coxae": {
+      "names": { "latin": "Os coxae", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Hip bone", "thai": "กระดูกสะโพก", "thaiStatus": "established", "aliases": ["pelvis", "เชิงกราน", "ilium", "ischium", "pubis", "innominate bone"], "abbreviations": ["ASIS", "AIIS"] },
+      "regions": ["core", "legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ประกอบด้วย ilium, ischium และ pubis จุดสำคัญ: iliac crest, ASIS, AIIS, ischial tuberosity, pubic crest/symphysis และเบ้าสะโพก (acetabulum)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "femur": {
+      "names": { "latin": "Femur", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Femur", "thai": "กระดูกต้นขา", "thaiStatus": "established", "aliases": ["thigh bone"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกที่ยาวที่สุด จุดสำคัญ: greater/lesser trochanter, gluteal tuberosity, linea aspera, femoral condyles, adductor tubercle",
+      "sources": ["grays-anatomy-42"]
+    },
+    "patella": {
+      "names": { "latin": "Patella", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Patella", "thai": "กระดูกสะบ้า", "thaiStatus": "established", "aliases": ["kneecap", "ลูกสะบ้า"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกงา (sesamoid) ในเอ็นของ quadriceps เพิ่มระยะคานของการเหยียดเข่า",
+      "sources": ["grays-anatomy-42"]
+    },
+    "tibia": {
+      "names": { "latin": "Tibia", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Tibia", "thai": "กระดูกหน้าแข้ง", "thaiStatus": "established", "aliases": ["shin bone"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกขาท่อนล่างที่รับน้ำหนัก จุดเกาะของ quadriceps (tibial tuberosity) เอ็นกลุ่ม pes anserinus และ soleus",
+      "sources": ["grays-anatomy-42"]
+    },
+    "fibula": {
+      "names": { "latin": "Fibula", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Fibula", "thai": "กระดูกน่อง", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "กระดูกขาท่อนล่างด้านนอก รับน้ำหนักน้อย หัวกระดูกเป็นจุดเกาะของ biceps femoris",
+      "sources": ["grays-anatomy-42"]
+    },
+    "calcaneus": {
+      "names": { "latin": "Calcaneus", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Calcaneus", "thai": "กระดูกส้นเท้า", "thaiStatus": "established", "aliases": ["heel bone"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "จุดเกาะของเอ็นร้อยหวาย (gastrocnemius และ soleus)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "cranium": {
+      "names": { "latin": "Cranium", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Skull", "thai": "กะโหลกศีรษะ", "thaiStatus": "established", "aliases": ["occipital bone", "mastoid process"], "abbreviations": [] },
+      "regions": ["neck"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ฐานกะโหลกด้านหลัง (external occipital protuberance, superior nuchal line) และปุ่มหลังหู (mastoid process) เป็นจุดเกาะของ trapezius, SCM และ splenius capitis",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-humeri": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio humeri", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Shoulder joint (glenohumeral)", "thai": "ข้อไหล่", "thaiStatus": "established", "aliases": ["glenohumeral joint", "articulatio glenohumeralis"], "abbreviations": ["GH"] },
+      "regions": ["shoulders"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อลูกกลมในเบ้า (ball-and-socket) ระหว่างหัวกระดูกต้นแขนกับเบ้า glenoid เคลื่อนได้มากที่สุดในร่างกาย จึงอาศัย rotator cuff ช่วยยึด",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-acromioclavicularis": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio acromioclavicularis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Acromioclavicular joint", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": ["AC joint"] },
+      "regions": ["shoulders"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อระหว่าง acromion กับปลายนอกของไหปลาร้า",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-sternoclavicularis": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio sternoclavicularis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Sternoclavicular joint", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": ["SC joint"] },
+      "regions": ["chest", "shoulders"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อเดียวที่เชื่อมแขนทั้งแขนกับลำตัวโดยตรง (ระหว่างไหปลาร้ากับ manubrium)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-cubiti": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio cubiti", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Elbow joint", "thai": "ข้อศอก", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["arms"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อบานพับ (hinge) งอ-เหยียด ร่วมกับข้อ radioulnar ส่วนบนที่ใช้คว่ำ-หงายมือ",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-radiocarpalis": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio radiocarpalis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Wrist joint (radiocarpal)", "thai": "ข้อมือ", "thaiStatus": "established", "aliases": ["wrist"], "abbreviations": [] },
+      "regions": ["arms"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อระหว่างปลายกระดูก radius กับกระดูกข้อมือแถวแรก งอ เหยียด และเอียงข้อมือ",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-coxae": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio coxae", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Hip joint", "thai": "ข้อสะโพก", "thaiStatus": "established", "aliases": ["hip"], "abbreviations": [] },
+      "regions": ["legs-and-glutes", "core"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อลูกกลมในเบ้าระหว่างหัวกระดูกต้นขากับ acetabulum มั่นคงกว่าข้อไหล่มาก",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-genus": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio genus", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Knee joint", "thai": "ข้อเข่า", "thaiStatus": "established", "aliases": ["knee"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้องอ-เหยียดหลัก หมุนได้เล็กน้อยเมื่อเข่างอ รวมข้อระหว่างกระดูกสะบ้ากับต้นขา",
+      "sources": ["grays-anatomy-42"]
+    },
+    "articulatio-talocruralis": {
+      "kind": "joint",
+      "names": { "latin": "Articulatio talocruralis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Ankle joint (talocrural)", "thai": "ข้อเท้า", "thaiStatus": "established", "aliases": ["ankle"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "bones-joints",
+      "layerStatus": "certain",
+      "summary": "ข้อบานพับระหว่าง tibia, fibula กับ talus กระดกข้อเท้าขึ้น (dorsiflexion) และลง (plantarflexion)",
+      "sources": ["grays-anatomy-42"]
+    }
+  }
+}

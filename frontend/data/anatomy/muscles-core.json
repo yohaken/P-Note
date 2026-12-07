@@ -1,0 +1,294 @@
+{
+  "kind": "muscle",
+  "region": "core",
+  "entries": {
+    "musculus-rectus-abdominis": {
+      "names": {
+        "latin": "Musculus rectus abdominis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Rectus abdominis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["abs", "six-pack", "ซิกซ์แพค", "หน้าท้อง", "ท้องบน", "ท้องล่าง", "upper abs", "lower abs"],
+        "abbreviations": ["RA"]
+      },
+      "region": "core",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามชั้นตื้นของผนังหน้าท้อง อยู่ในปลอกกล้ามท้องตรง (rectus sheath) ใต้ไขมันใต้ผิวหนัง",
+      "origin": "สันกระดูกหัวหน่าวและข้อต่อหัวหน่าว (pubic crest, pubic symphysis)",
+      "insertion": "ปลายกระดูกอก (xiphoid process) และกระดูกอ่อนซี่โครงซี่ 5–7",
+      "heads": [
+        {
+          "latin": "Intersectiones tendineae",
+          "latinStatus": "confirmed",
+          "english": "Tendinous intersections",
+          "thai": null,
+          "note": "แถบเอ็นขวางที่ยึดกับชั้นหน้าของ rectus sheath ปกติมี 3 แถบ (จำนวนแปรผันได้) ทำให้เห็นเป็น \"แพค\" จำนวนแพคเป็นพันธุกรรม ฝึกให้เพิ่มไม่ได้"
+        }
+      ],
+      "innervation": "thoracoabdominal nerves (T7–T11) และ subcostal nerve (T12) เลี้ยงเป็นปล้อง",
+      "function": "งอลำตัว (trunk flexion) กระดกเชิงกรานไปด้านหลัง (posterior pelvic tilt) และกันหลังแอ่น (anti-extension) ร่วมเพิ่มความดันในช่องท้อง",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลัง (vertebral column)", "action": "งอลำตัว (flexion)" },
+        { "joint": null, "label": "เชิงกราน (pelvis)", "action": "กระดกเชิงกรานไปด้านหลัง (posterior pelvic tilt)" }
+      ],
+      "exercises": [
+        {
+          "name": "Cable crunch",
+          "exerciseId": "cable-crunch",
+          "angleGrip": "สะโพกนิ่ง ม้วนซี่โครงเข้าหาเชิงกราน ไม่ใช่โน้มตัวด้วยสะโพก",
+          "why": "การงอกระดูกสันหลังจริงคือหน้าที่หลัก และเคเบิลเพิ่มน้ำหนักได้ทีละน้อย",
+          "evidence": "B"
+        },
+        {
+          "name": "Reverse crunch / hanging knee raise + posterior pelvic tilt",
+          "exerciseId": "hanging-leg-raise",
+          "angleGrip": "ต้องม้วนเชิงกรานขึ้นหาซี่โครงตอนท้าย ถ้าแค่ยกขาขึ้นลง งานส่วนใหญ่เป็นของ iliopsoas",
+          "why": "การม้วนเชิงกรานทำให้ rectus abdominis งอลำตัวจากด้านล่าง",
+          "evidence": "B",
+          "sources": ["sarti-1996-rectus-abdominis"]
+        },
+        {
+          "name": "Ab wheel / RKC plank",
+          "exerciseId": "plank",
+          "angleGrip": "เกร็งก้น ซี่โครงลง ไม่ให้หลังแอ่น",
+          "why": "ต้านการแอ่นหลัง (anti-extension) แบบเกร็งค้าง",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "contested": true,
+      "contestedNote": "\"ท้องบน/ท้องล่าง\" ไม่ใช่กล้ามคนละมัด EMG พบความต่างระหว่างส่วนบางงาน แต่ยังไม่มีงานวัดการโตที่ยืนยันว่าเน้นแยกได้ ส่วนการเล่นท้องไม่ได้ลดไขมันหน้าท้องเฉพาะจุด",
+      "claimIds": ["upper-vs-lower-abs", "spot-reduction"],
+      "mistakes": [
+        "ใช้มือดึงคอตอนครันช์",
+        "ยกขาแบบเหวี่ยงโดยไม่ม้วนเชิงกราน ซึ่งเป็นงานของกล้ามงอสะโพกเกือบทั้งหมด",
+        "เล่นท้องทุกวันเพื่อให้พุงยุบ (spot reduction) ไขมันลดจากการขาดพลังงานทั้งตัว"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy", "lehman-mcgill-2001-rectus-abdominis", "vispute-2011-abdominal-fat"]
+    },
+    "musculus-obliquus-externus-abdominis": {
+      "names": {
+        "latin": "Musculus obliquus externus abdominis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "External abdominal oblique",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["external oblique", "obliques", "ท้องข้าง"],
+        "abbreviations": ["EO"]
+      },
+      "region": "core",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชั้นนอกสุดของกล้ามผนังท้องด้านข้าง",
+      "origin": "ผิวนอกของซี่โครงซี่ 5–12",
+      "insertion": "เส้นกลางท้อง (linea alba) ปุ่มหัวหน่าว (pubic tubercle) และครึ่งหน้าของสันกระดูกเชิงกราน ขอบล่างของเอ็นแผ่นม้วนเป็นเอ็นขาหนีบ (inguinal ligament)",
+      "innervation": "thoracoabdominal nerves (T7–T11) และ subcostal nerve (T12)",
+      "function": "ทำงานสองข้าง: งอลำตัวและเพิ่มความดันในช่องท้อง ทำงานข้างเดียว: เอียงลำตัวไปข้างเดียวกันและหมุนลำตัวไปฝั่งตรงข้าม ใยวิ่งเฉียงลงไปข้างหน้า (ทิศเดียวกับการล้วงกระเป๋ากางเกง)",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลัง (vertebral column)", "action": "งอ (flexion) เมื่อทำงานสองข้าง" },
+        { "joint": null, "label": "กระดูกสันหลัง (vertebral column)", "action": "เอียงข้างเดียวกัน (lateral flexion) และหมุนไปฝั่งตรงข้าม (contralateral rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Pallof press / cable woodchop",
+          "exerciseId": "pallof-press",
+          "angleGrip": "ลำตัวนิ่ง มือดันตรงออกไปด้านหน้า",
+          "why": "ต้านการหมุน (anti-rotation) หรือหมุนลำตัวภายใต้แรงต้าน",
+          "evidence": "B"
+        },
+        {
+          "name": "Side plank / suitcase carry",
+          "exerciseId": "side-plank",
+          "angleGrip": "ลำตัวตรง ไม่เอียงไปฝั่งที่ถือน้ำหนัก",
+          "why": "ต้านการเอียงข้าง (anti-lateral flexion)",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-obliquus-internus-abdominis": {
+      "names": {
+        "latin": "Musculus obliquus internus abdominis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Internal abdominal oblique",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["internal oblique", "obliques", "ท้องข้าง"],
+        "abbreviations": ["IO"]
+      },
+      "region": "core",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชั้นกลางของผนังท้องด้านข้าง อยู่ใต้ external oblique เหนือ transversus abdominis",
+      "origin": "พังผืดหลังเอว (thoracolumbar fascia) สองในสามด้านหน้าของสันกระดูกเชิงกราน และส่วนนอกของเอ็นขาหนีบ",
+      "insertion": "ขอบล่างของซี่โครงซี่ 10–12 เส้นกลางท้อง (linea alba) และกระดูกหัวหน่าวผ่านเอ็นร่วม (conjoint tendon)",
+      "innervation": "thoracoabdominal nerves (T7–T11) subcostal nerve (T12) และ iliohypogastric/ilioinguinal nerves (L1)",
+      "function": "ทำงานสองข้าง: งอลำตัวและเพิ่มความดันในช่องท้อง ทำงานข้างเดียว: เอียงและหมุนลำตัวไปข้างเดียวกัน (ทำงานคู่กับ external oblique ฝั่งตรงข้ามตอนหมุน)",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลัง (vertebral column)", "action": "งอ เอียงข้าง และหมุนไปข้างเดียวกัน (ipsilateral rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Pallof press / cable woodchop",
+          "exerciseId": "pallof-press",
+          "angleGrip": "ลำตัวนิ่ง",
+          "why": "งานต้านการหมุนใช้ obliques ทั้งสองชั้นร่วมกัน",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-transversus-abdominis": {
+      "names": {
+        "latin": "Musculus transversus abdominis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Transversus abdominis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["transverse abdominis", "transversus", "กล้ามท้องชั้นลึก", "corset muscle"],
+        "abbreviations": ["TVA", "TrA"]
+      },
+      "region": "core",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชั้นในสุดของกล้ามผนังท้อง ใต้ internal oblique ด้านในชิดกับ fascia transversalis",
+      "origin": "ด้านในของกระดูกอ่อนซี่โครงซี่ 7–12 พังผืดหลังเอว (thoracolumbar fascia) สันกระดูกเชิงกราน และส่วนนอกของเอ็นขาหนีบ",
+      "insertion": "เส้นกลางท้อง (linea alba) และสันกระดูกหัวหน่าวผ่านเอ็นร่วม (conjoint tendon)",
+      "innervation": "thoracoabdominal nerves (T7–T11) subcostal nerve (T12) และ iliohypogastric/ilioinguinal nerves (L1)",
+      "function": "ใยวิ่งแนวขวางรอบท้อง รัดผนังท้องและเพิ่มความดันในช่องท้อง (intra-abdominal pressure) แทบไม่ขยับข้อ",
+      "jointActions": [
+        { "joint": null, "label": "ผนังท้อง (abdominal wall)", "action": "รัดผนังท้อง (compression) ไม่มีการขยับข้อโดยตรง" }
+      ],
+      "exercises": [
+        {
+          "name": "Plank / Pallof press / bracing ในท่าหนัก",
+          "exerciseId": "plank",
+          "angleGrip": "เกร็งรอบท้องแบบ 360° ไม่แขม่วจนหลังงอ",
+          "why": "ทำงานทุกครั้งที่ต้องเกร็งลำตัว",
+          "evidence": "C"
+        },
+        {
+          "name": "Stomach vacuum",
+          "angleGrip": "หายใจออกแล้วดึงท้องเข้า",
+          "why": "ฝึกการควบคุม transversus abdominis ได้ แต่ไม่ลดไขมัน และไม่มีหลักฐานว่าทำให้เอวแคบถาวร",
+          "evidence": "C",
+          "contested": true
+        }
+      ],
+      "evidence": "C",
+      "contested": true,
+      "contestedNote": "การบอกว่าการฝึก vacuum ทำให้พุงแบนถาวรไม่มีหลักฐานรองรับ ส่วนเรื่องที่ต้อง \"เปิด TVA ก่อน\" เพื่อกันปวดหลังยังถกเถียงกัน",
+      "claimIds": ["spot-reduction"],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-quadratus-lumborum": {
+      "names": {
+        "latin": "Musculus quadratus lumborum",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Quadratus lumborum",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["หลังล่าง", "เอว"],
+        "abbreviations": ["QL"]
+      },
+      "region": "core",
+      "alsoIn": ["back"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามผนังท้องด้านหลัง อยู่ลึกกว่า erector spinae ด้านข้าง ด้านหน้าชิดไต (kidney)",
+      "origin": "เอ็น iliolumbar และสันกระดูกเชิงกรานด้านหลัง",
+      "insertion": "ซี่โครงซี่ 12 และปุ่มขวางกระดูกสันหลังเอว L1–L4",
+      "innervation": "anterior rami ของ T12 และ L1–L4",
+      "function": "เอียงลำตัวไปข้าง (lateral flexion) ยึดซี่โครงซี่ 12 ตอนหายใจ และกันลำตัวเอียงเมื่อถือของข้างเดียว",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลังเอว (lumbar spine)", "action": "เอียงข้าง (lateral flexion) และช่วยเหยียดเมื่อทำงานสองข้าง" }
+      ],
+      "exercises": [
+        {
+          "name": "Suitcase carry / side plank",
+          "exerciseId": "suitcase-carry",
+          "angleGrip": "ลำตัวตั้งตรง",
+          "why": "QL ฝั่งตรงข้ามมือที่ถือต้องเกร็งกันลำตัวเอียง",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-iliopsoas": {
+      "names": {
+        "latin": "Musculus iliopsoas",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Iliopsoas",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["hip flexors", "psoas", "สะโพกหน้า", "กล้ามงอสะโพก"],
+        "abbreviations": []
+      },
+      "region": "core",
+      "alsoIn": ["legs-and-glutes"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ลึกในผนังท้องด้านหลังและแอ่งกระดูกเชิงกราน ลงมาผ่านใต้เอ็นขาหนีบสู่ต้นขา",
+      "origin": "psoas major จากตัวกระดูกและปุ่มขวางกระดูกสันหลัง T12–L5 iliacus จากแอ่งกระดูกเชิงกรานด้านใน (iliac fossa)",
+      "insertion": "ปุ่มเล็กของกระดูกต้นขา (lesser trochanter of femur)",
+      "members": [
+        { "latin": "Musculus psoas major", "latinStatus": "confirmed", "english": "Psoas major", "thai": null },
+        { "latin": "Musculus iliacus", "latinStatus": "confirmed", "english": "Iliacus", "thai": null }
+      ],
+      "innervation": "psoas major: anterior rami ของ L1–L3 · iliacus: femoral nerve (L2–L4)",
+      "function": "งอสะโพก (hip flexion) เป็นกล้ามหลักในท่ายกขาและซิทอัพ",
+      "jointActions": [
+        { "joint": "articulatio-coxae", "action": "งอสะโพก (flexion)" }
+      ],
+      "exercises": [
+        {
+          "name": "Hanging leg raise (ไม่ม้วนเชิงกราน)",
+          "exerciseId": "hanging-leg-raise",
+          "angleGrip": "ยกขาตรงขึ้นลง",
+          "why": "การยกขาโดยไม่ม้วนเชิงกรานคือการงอสะโพกเป็นหลัก",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "diaphragma": {
+      "names": {
+        "latin": "Diaphragma",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Diaphragm",
+        "thai": "กะบังลม",
+        "thaiStatus": "established",
+        "aliases": ["thoracic diaphragm"],
+        "abbreviations": []
+      },
+      "region": "core",
+      "alsoIn": ["chest"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "แผ่นกล้ามรูปโดมคั่นช่องอกกับช่องท้อง อยู่ลึกกว่าผนังลำตัวทั้งหมด",
+      "origin": "ปลายกระดูกอก (xiphoid process) ด้านในของกระดูกอ่อนซี่โครงล่าง 6 ซี่ และกระดูกสันหลังเอวส่วนบนผ่านขากะบังลม (crura) กับเอ็นโค้ง (arcuate ligaments)",
+      "insertion": "เอ็นกลาง (central tendon)",
+      "innervation": "phrenic nerve (C3–C5)",
+      "function": "กล้ามหลักของการหายใจเข้า เมื่อหดตัวโดมจะเลื่อนลง และร่วมกับกล้ามผนังท้องเพิ่มความดันในช่องท้องตอนเกร็งยกของหนัก",
+      "jointActions": [
+        { "joint": null, "label": "ช่องอก (thorax)", "action": "เพิ่มปริมาตรช่องอก (inspiration)" }
+      ],
+      "exercises": [],
+      "notes": ["ไม่ใช่เป้าหมายการฝึกเพื่อรูปร่าง ใส่ไว้เพราะเกี่ยวกับการเกร็งลำตัว (bracing)"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    }
+  }
+}

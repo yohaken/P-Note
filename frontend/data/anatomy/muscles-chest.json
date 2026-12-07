@@ -1,0 +1,272 @@
+{
+  "kind": "muscle",
+  "region": "chest",
+  "entries": {
+    "musculus-pectoralis-major": {
+      "names": {
+        "latin": "Musculus pectoralis major",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Pectoralis major",
+        "thai": "กล้ามเนื้อหน้าอกมัดใหญ่",
+        "thaiStatus": "established",
+        "aliases": ["pec major", "pecs", "อก", "อกบน", "อกกลาง", "อกล่าง", "chest", "upper chest"],
+        "abbreviations": []
+      },
+      "region": "chest",
+      "alsoIn": ["shoulders"],
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้พังผืดอก (fascia pectoralis) และเนื้อเยื่อใต้ผิวหนังโดยตรง คลุม pectoralis minor ทั้งมัด",
+      "origin": "สามส่วน: ส่วนไหปลาร้าจากครึ่งในของกระดูกไหปลาร้า ส่วน sternocostal จากกระดูกอกและกระดูกอ่อนซี่โครงซี่ 1–6 และส่วนท้องจากเอ็นแผ่นของ external oblique",
+      "insertion": "สันด้านนอกของร่องระหว่างปุ่มกระดูกต้นแขน (lateral lip of intertubercular sulcus of humerus) เอ็นปลายบิดตัว ใยส่วนล่างไปเกาะสูงกว่าใยส่วนบน",
+      "heads": [
+        {
+          "latin": "Pars clavicularis",
+          "latinStatus": "confirmed",
+          "english": "Clavicular part (head)",
+          "thai": null,
+          "origin": "ด้านหน้าของครึ่งในกระดูกไหปลาร้า (anterior surface of medial half of clavicle)",
+          "note": "ที่ยิมเรียก \"อกบน\" ใยวิ่งเฉียงขึ้นไปหาไหปลาร้า จึงทำงานมากเมื่อยกแขนไปข้างหน้า (shoulder flexion) ส่วนนี้รับเส้นประสาทจาก lateral pectoral nerve เป็นหลัก"
+        },
+        {
+          "latin": "Pars sternocostalis",
+          "latinStatus": "confirmed",
+          "english": "Sternocostal part (head)",
+          "thai": null,
+          "origin": "ด้านหน้ากระดูกอก (sternum) และกระดูกอ่อนซี่โครงซี่ 1–6 (costal cartilages 1–6)",
+          "note": "ส่วนที่ใหญ่ที่สุด ใยวิ่งเกือบแนวนอนจนถึงเฉียงขึ้น"
+        },
+        {
+          "latin": "Pars abdominalis",
+          "latinStatus": "confirmed",
+          "english": "Abdominal part (head)",
+          "thai": null,
+          "origin": "เอ็นแผ่นของ external oblique / ชั้นหน้าของปลอกกล้ามท้องตรง (external oblique aponeurosis / anterior rectus sheath)",
+          "note": "ส่วนเล็ก บางตำรานับรวมกับส่วน sternocostal ใยวิ่งเฉียงขึ้นจากด้านล่าง"
+        }
+      ],
+      "innervation": "medial และ lateral pectoral nerves (C5–T1)",
+      "function": "หุบแขน (adduction) หุบแขนในแนวนอน (horizontal adduction) และหมุนแขนเข้า (internal rotation) ที่ข้อไหล่ ส่วนไหปลาร้าช่วยยกแขนไปข้างหน้า (flexion) ส่วน sternocostal ช่วยเหยียดแขนจากท่ายกค้างลงมาข้างลำตัว (extension of the flexed arm)",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "หุบแขนในแนวนอน (horizontal adduction) ทั้งมัด" },
+        { "joint": "articulatio-humeri", "action": "หุบแขน (adduction) และหมุนแขนเข้า (internal rotation)" },
+        { "joint": "articulatio-humeri", "action": "ยกแขนไปข้างหน้า (flexion) โดยส่วนไหปลาร้า" },
+        { "joint": "articulatio-humeri", "action": "เหยียดแขนจากท่ายกค้าง (extension from flexion) โดยส่วน sternocostal" }
+      ],
+      "exercises": [
+        {
+          "name": "Incline press (ดัมเบลหรือบาร์)",
+          "exerciseId": "incline-press",
+          "angleGrip": "ม้าเอียงราว 30° (ช่วง 15–45°) ศอกทำมุมกับลำตัวราว 45–60° ลดลงที่ใต้ไหปลาร้า",
+          "why": "ทิศดันเฉียงขึ้นด้านหน้าเพิ่มการยกแขนไปข้างหน้า (flexion) ซึ่งตรงกับแนวใยส่วนไหปลาร้า ถ้าชันเกินราว 45° งานจะย้ายไปที่ไหล่หน้า (anterior deltoid)",
+          "evidence": "B",
+          "sources": ["trebs-2010-bench-angle", "rodriguez-ridao-2020-bench-inclination"]
+        },
+        {
+          "name": "Flat bench / dumbbell press",
+          "exerciseId": "bench-press",
+          "angleGrip": "บีบและกดสะบักลงเล็กน้อย ลดลงที่แนวหัวนม ศอกราว 45–70° กับลำตัว",
+          "why": "การเคลื่อนไหวหลักคือหุบแขนในแนวนอน ใช้ทั้งมัด โดยส่วน sternocostal ทำงานมากที่สุด",
+          "evidence": "B",
+          "sources": ["barnett-1995-bench-variations"]
+        },
+        {
+          "name": "Dips (โน้มตัวไปหน้า) หรือ decline press",
+          "exerciseId": "dips",
+          "angleGrip": "โน้มลำตัวไปหน้าราว 20–30° ลงเท่าที่ไหล่ไม่เจ็บ",
+          "why": "แขนเคลื่อนจากด้านบนลงมาหาลำตัว ตรงกับแนวใยส่วน sternocostal ล่างและส่วนท้อง",
+          "evidence": "B",
+          "sources": ["barnett-1995-bench-variations"]
+        },
+        {
+          "name": "Cable fly ดึงจากต่ำขึ้นสูง / จากสูงลงต่ำ",
+          "exerciseId": "cable-fly",
+          "angleGrip": "ศอกงอเล็กน้อยคงที่ ให้ทิศที่มือเคลื่อนขนานกับแนวใยส่วนที่ต้องการ ไม่จำเป็นต้องไขว้มือ",
+          "why": "ดึงจากต่ำขึ้นสูงรวม flexion กับ horizontal adduction จึงตรงแนวใยส่วนไหปลาร้า ดึงจากสูงลงต่ำเป็น adduction ลงล่าง ตรงแนวใยส่วนล่าง",
+          "evidence": "C"
+        },
+        {
+          "name": "Dumbbell fly / pec deck (ช่วงยืด)",
+          "exerciseId": "pec-deck",
+          "angleGrip": "ลงลึกเท่าที่ไหล่สบาย ควบคุมช่วงยืด",
+          "why": "แรงต้านสูงสุดอยู่ช่วงที่กล้ามยาว (lengthened) ส่วนช่วงบีบสุดแรงต้านต่ำ",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "B",
+      "contested": true,
+      "contestedNote": "การมอง \"อกบน / อกล่าง / อกด้านใน\" เป็นกล้ามแยกกันไม่ถูกต้องทางกายวิภาค เน้นสัดส่วนระหว่างส่วนได้บางส่วนด้วยมุม (หลักฐาน B) แต่งานวัดการโตแยกส่วนยังมีน้อย",
+      "claimIds": ["upper-vs-lower-pec", "inner-chest", "isolate-single-head"],
+      "mistakes": [
+        "กางศอกเกือบ 90° กับลำตัวตอนดันบาร์ ไหล่รับแรงมากและมักเจ็บ ควรอยู่ราว 45–70°",
+        "ตั้งม้าชันเกิน 45° แล้วคิดว่ายังเป็นท่าอกบน ทั้งที่งานย้ายไปไหล่หน้า",
+        "เด้งบาร์บนอกหรือลงไม่สุด จนเสียช่วงกล้ามยาว",
+        "ไขว้มือตอนฟลายเพื่อ \"อกด้านใน\" ซึ่งไม่มีหลักฐานว่าได้ผลเฉพาะส่วน"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-pectoralis-minor": {
+      "names": {
+        "latin": "Musculus pectoralis minor",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Pectoralis minor",
+        "thai": "กล้ามเนื้อหน้าอกมัดเล็ก",
+        "thaiStatus": "established",
+        "aliases": ["pec minor"],
+        "abbreviations": []
+      },
+      "region": "chest",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้ pectoralis major ทั้งมัด",
+      "origin": "ผิวนอกของซี่โครงซี่ 3–5 ใกล้กระดูกอ่อนซี่โครง (ribs 3–5)",
+      "insertion": "ขอบในและผิวบนของจะงอยกระดูกสะบัก (coracoid process of scapula)",
+      "innervation": "medial pectoral nerve (C8–T1) มักมีแขนงจาก lateral pectoral nerve ร่วม",
+      "function": "ดึงสะบักไปด้านหน้าและลง (protraction, depression) หมุนสะบักลง (downward rotation) และเอียงสะบักไปด้านหน้า (anterior tilt) เมื่อสะบักยึดอยู่จะช่วยยกซี่โครงตอนหายใจเข้าแรง",
+      "jointActions": [
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "กดสะบักลงและดึงไปหน้า (depression, protraction)" },
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "หมุนสะบักลง (downward rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Dips (ช่วงล่างของท่า)",
+          "exerciseId": "dips",
+          "angleGrip": "ลงเท่าที่ไหล่สบาย",
+          "why": "ช่วงล่างต้องกดสะบักลงและดึงไปหน้า ซึ่งตรงกับหน้าที่ของ pec minor",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "notes": [
+        "เป็นกล้ามคนละมัดกับ pectoralis major จริง อยู่ลึกและขยับสะบัก จึงไม่ได้ทำให้อกดูใหญ่โดยตรง",
+        "มักถูกพูดถึงว่าตึงสั้นในคนไหล่ห่อ แต่ความสัมพันธ์นี้ยังไม่ชัด (uncertain)"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-serratus-anterior": {
+      "names": {
+        "latin": "Musculus serratus anterior",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Serratus anterior",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["serratus", "ซี่โครง", "ซี่โครงข้าง", "boxer's muscle"],
+        "abbreviations": []
+      },
+      "region": "chest",
+      "alsoIn": ["shoulders"],
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนบนอยู่ใต้ pectoralis major และสะบัก ส่วนล่างด้านข้างอยู่ใต้ผิวโดยตรง เห็นเป็นหยักที่ซี่โครงข้างเมื่อไขมันต่ำ",
+      "origin": "ผิวนอกด้านข้างของซี่โครงซี่ 1–8 (บางตำรา 1–9)",
+      "insertion": "ผิวหน้า (costal surface) ของขอบในกระดูกสะบัก (medial border of scapula) จากมุมบนถึงมุมล่าง",
+      "innervation": "long thoracic nerve (C5–C7)",
+      "function": "ดันสะบักไปหน้า (protraction) หมุนสะบักขึ้น (upward rotation) ร่วมกับ trapezius และยึดสะบักแนบผนังอก ถ้าอ่อนแรงหรือเส้นประสาทเสีย ขอบในสะบักจะยกตัวออก (scapular winging)",
+      "jointActions": [
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ดันสะบักไปหน้า (protraction)" },
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "หมุนสะบักขึ้น (upward rotation) ตอนยกแขนเหนือศีรษะ" }
+      ],
+      "exercises": [
+        {
+          "name": "Push-up plus",
+          "exerciseId": "push-up-plus",
+          "angleGrip": "จังหวะท้ายดันพื้นออกไปอีกนิดให้สะบักกางออก โดยไม่งอศอก",
+          "why": "ช่วง \"plus\" คือการ protraction ล้วน ซึ่งเป็นหน้าที่หลักของ serratus",
+          "evidence": "B"
+        },
+        {
+          "name": "Landmine press / overhead press",
+          "exerciseId": "overhead-press",
+          "angleGrip": "ปล่อยให้สะบักหมุนขึ้นตามแขน ไม่ล็อกสะบักไว้",
+          "why": "การยกแขนเหนือศีรษะต้องหมุนสะบักขึ้น ซึ่ง serratus ทำร่วมกับ trapezius",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-subclavius": {
+      "names": {
+        "latin": "Musculus subclavius",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Subclavius",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": [],
+        "abbreviations": []
+      },
+      "region": "chest",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้ pectoralis major ใต้กระดูกไหปลาร้า",
+      "origin": "รอยต่อซี่โครงซี่ 1 กับกระดูกอ่อนซี่โครง (first rib and its costal cartilage)",
+      "insertion": "ร่องผิวล่างของส่วนกลางกระดูกไหปลาร้า (subclavian groove, middle third of clavicle)",
+      "innervation": "nerve to subclavius (C5–C6)",
+      "function": "ดึงไหปลาร้าลงและเข้าหาแนวกลาง ยึดข้อต่อกระดูกอกกับไหปลาร้าระหว่างขยับไหล่",
+      "jointActions": [
+        { "joint": "articulatio-sternoclavicularis", "action": "ยึดข้อและดึงไหปลาร้าลง (stabilises, depresses clavicle)" }
+      ],
+      "exercises": [],
+      "notes": ["ไม่มีท่าเฉพาะ และไม่ใช่เป้าหมายการฝึกเพื่อรูปร่าง"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculi-intercostales-externi": {
+      "names": {
+        "latin": "Musculi intercostales externi",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "External intercostal muscles",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["intercostals", "กล้ามระหว่างซี่โครง"],
+        "abbreviations": []
+      },
+      "region": "chest",
+      "alsoIn": ["back"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ระหว่างซี่โครง ใต้กล้ามผนังอกชั้นนอก",
+      "origin": "ขอบล่างของซี่โครงซี่บน",
+      "insertion": "ขอบบนของซี่โครงซี่ถัดลงมา ใยวิ่งเฉียงลงและไปทางหน้า",
+      "innervation": "intercostal nerves (anterior rami ของ T1–T11)",
+      "function": "ตามตำราคลาสสิก ยกซี่โครงช่วยหายใจเข้า และทำให้ช่องระหว่างซี่โครงแข็งแรง บทบาทจริงของแต่ละส่วนในการหายใจมีรายละเอียดซับซ้อนกว่านี้ (uncertain)",
+      "jointActions": [
+        { "joint": null, "label": "ซี่โครง (costovertebral)", "action": "ยกซี่โครง (rib elevation) ช่วยหายใจเข้า" }
+      ],
+      "exercises": [],
+      "notes": ["ไม่ใช่เป้าหมายการฝึกโดยตรง ใส่ไว้เพื่อให้ภาพชั้นของผนังอกครบ"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculi-intercostales-interni": {
+      "names": {
+        "latin": "Musculi intercostales interni",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Internal intercostal muscles",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["intercostals"],
+        "abbreviations": []
+      },
+      "region": "chest",
+      "alsoIn": ["back"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ลึกกว่า external intercostals ใยวิ่งตั้งฉากกับชั้นนอก",
+      "origin": "ขอบล่าง (ร่องซี่โครง) ของซี่โครงซี่บน",
+      "insertion": "ขอบบนของซี่โครงซี่ถัดลงมา",
+      "innervation": "intercostal nerves (anterior rami ของ T1–T11)",
+      "function": "ตามตำรา ส่วนที่อยู่ระหว่างกระดูกซี่โครงช่วยดึงซี่โครงลงตอนหายใจออกแรง ส่วนข้างกระดูกอก (parasternal) ช่วยหายใจเข้า",
+      "jointActions": [
+        { "joint": null, "label": "ซี่โครง (costovertebral)", "action": "ดึงซี่โครงลง (rib depression) ตอนหายใจออกแรง" }
+      ],
+      "exercises": [],
+      "notes": ["ไม่ใช่เป้าหมายการฝึกโดยตรง"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    }
+  }
+}

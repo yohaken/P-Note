@@ -1,0 +1,103 @@
+{
+  "kind": "organ",
+  "entries": {
+    "pleura": {
+      "names": { "latin": "Pleura", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Pleura", "thai": "เยื่อหุ้มปอด", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["chest"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "เยื่อสองชั้นบุผนังช่องอกด้านในและหุ้มปอด อยู่ใต้ซี่โครงและกล้ามระหว่างซี่โครง",
+      "sources": ["grays-anatomy-42"]
+    },
+    "pulmo": {
+      "names": { "latin": "Pulmo", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Lung", "thai": "ปอด", "thaiStatus": "established", "aliases": ["lungs", "pulmones"], "abbreviations": [] },
+      "regions": ["chest"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "อยู่ในช่องอกใต้ผนังอก (ผิว ไขมัน กล้ามอก ซี่โครง และเยื่อหุ้มปอด)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "cor": {
+      "names": { "latin": "Cor", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Heart", "thai": "หัวใจ", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["chest"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "อยู่หลังกระดูกอก ค่อนไปทางซ้าย ในช่องกลางอก (mediastinum)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "peritoneum": {
+      "names": { "latin": "Peritoneum", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Peritoneum", "thai": "เยื่อบุช่องท้อง", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "เยื่อบุผนังช่องท้องด้านใน (parietal) และหุ้มอวัยวะ (visceral) อยู่ใต้ fascia transversalis",
+      "sources": ["grays-anatomy-42"]
+    },
+    "omentum-majus": {
+      "names": { "latin": "Omentum majus", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Greater omentum", "thai": null, "thaiStatus": "omitted", "aliases": ["omentum"], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "แผ่นเยื่อบุช่องท้องห้อยจากกระเพาะอาหารคลุมหน้าลำไส้ เป็นที่สะสมไขมันในช่องท้องที่สำคัญแห่งหนึ่ง",
+      "sources": ["grays-anatomy-42"]
+    },
+    "hepar": {
+      "names": { "latin": "Hepar", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Liver", "thai": "ตับ", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "อยู่ช่องท้องด้านบนขวา ใต้กะบังลม ส่วนใหญ่ถูกซี่โครงล่างคลุม",
+      "sources": ["grays-anatomy-42"]
+    },
+    "gaster": {
+      "names": { "latin": "Gaster", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Stomach", "thai": "กระเพาะอาหาร", "thaiStatus": "established", "aliases": ["ventriculus"], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "อยู่ช่องท้องด้านบนซ้าย ใต้กะบังลม ขนาดเปลี่ยนตามปริมาณอาหาร ซึ่งทำให้ท้องดูป่องชั่วคราวได้",
+      "sources": ["grays-anatomy-42"]
+    },
+    "intestinum-tenue": {
+      "names": { "latin": "Intestinum tenue", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Small intestine", "thai": "ลำไส้เล็ก", "thaiStatus": "established", "aliases": [], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "กินพื้นที่ส่วนใหญ่ของช่องท้องกลางและล่าง อยู่หลังผนังหน้าท้องและ greater omentum",
+      "sources": ["grays-anatomy-42"]
+    },
+    "ren": {
+      "names": { "latin": "Ren", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Kidney", "thai": "ไต", "thaiStatus": "established", "aliases": ["nephros"], "abbreviations": [] },
+      "regions": ["back", "core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "อยู่หลังเยื่อบุช่องท้อง (retroperitoneal) แนบหน้ากล้าม quadratus lumborum และ psoas major ระดับราว T12–L3",
+      "sources": ["grays-anatomy-42"]
+    },
+    "trachea": {
+      "names": { "latin": "Trachea", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Trachea", "thai": "หลอดลม", "thaiStatus": "established", "aliases": ["windpipe"], "abbreviations": [] },
+      "regions": ["neck"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "อยู่แนวกลางด้านหน้าคอ หน้าหลอดอาหารและกล้ามคอชั้นลึก (longus colli)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "glandula-thyroidea": {
+      "names": { "latin": "Glandula thyroidea", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Thyroid gland", "thai": "ต่อมไทรอยด์", "thaiStatus": "established", "aliases": ["thyroid"], "abbreviations": [] },
+      "regions": ["neck"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "คร่อมหน้าหลอดลมส่วนบน ใต้กล้ามคอด้านหน้าและพังผืดคอ",
+      "sources": ["grays-anatomy-42"]
+    },
+    "visceral-adipose-tissue": {
+      "kind": "tissue",
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Visceral adipose tissue", "thai": "ไขมันในช่องท้อง", "thaiStatus": "established", "aliases": ["visceral fat", "ไขมันพอกอวัยวะ", "belly fat"], "abbreviations": ["VAT"] },
+      "regions": ["core"],
+      "layer": "organs",
+      "layerStatus": "certain",
+      "summary": "ไขมันที่อยู่ในช่องท้อง รอบอวัยวะและใน omentum อยู่ใต้ผนังกล้ามท้อง จึงบีบไม่ได้ ต่างจากไขมันใต้ผิวหนัง (subcutaneous fat) ที่อยู่เหนือกล้าม ทั้งสองแบบทำให้รอบเอวใหญ่ แต่ไขมันใต้ผิวเป็นตัวบังรูปกล้ามท้องโดยตรง",
+      "notes": ["ไม่มีศัพท์ TA เฉพาะ จึงไม่ใส่ชื่อละติน"],
+      "sources": ["grays-anatomy-42"]
+    }
+  }
+}

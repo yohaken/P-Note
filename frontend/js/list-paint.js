@@ -8,8 +8,8 @@ import {
   calorieToneCssVars,
   dockScaleToCss,
   dockOffsetYToLiftPx,
-} from './settings.js?v=392';
-import { applyAppIcon } from './app-icons.js?v=392';
+} from './settings.js?v=393';
+import { applyAppIcon } from './app-icons.js?v=393';
 
 function applyCalorieChrome() {
   document.body.classList.add('light', 'calorie-mode', 'calorie-only');

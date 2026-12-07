@@ -1,0 +1,242 @@
+{
+  "kind": "muscle",
+  "region": "shoulders",
+  "entries": {
+    "musculus-deltoideus": {
+      "names": {
+        "latin": "Musculus deltoideus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Deltoid",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["delts", "delt", "ไหล่", "ไหล่หน้า", "ไหล่ข้าง", "ไหล่กลาง", "ไหล่หลัง", "front delt", "side delt", "rear delt"],
+        "abbreviations": []
+      },
+      "region": "shoulders",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามชั้นตื้นที่ให้รูปหัวไหล่ คลุมกลุ่ม rotator cuff และข้อไหล่",
+      "origin": "หนึ่งในสามด้านนอกของไหปลาร้า ปุ่ม acromion และสันกระดูกสะบัก (spine of scapula)",
+      "insertion": "ปุ่ม deltoid ของกระดูกต้นแขน (deltoid tuberosity of humerus)",
+      "heads": [
+        {
+          "latin": "Pars clavicularis",
+          "latinStatus": "confirmed",
+          "english": "Clavicular (anterior) part",
+          "thai": null,
+          "origin": "หนึ่งในสามด้านนอกของไหปลาร้า",
+          "note": "ไหล่หน้า: ยกแขนไปข้างหน้า (flexion) หมุนแขนเข้า หุบแขนในแนวนอน"
+        },
+        {
+          "latin": "Pars acromialis",
+          "latinStatus": "confirmed",
+          "english": "Acromial (lateral) part",
+          "thai": null,
+          "origin": "ขอบด้านนอกของ acromion",
+          "note": "ไหล่ข้าง: กางแขน (abduction) ใยเรียงหลายแนว (multipennate) จึงสร้างแรงได้มากต่อพื้นที่"
+        },
+        {
+          "latin": "Pars spinalis",
+          "latinStatus": "confirmed",
+          "english": "Spinal (posterior) part",
+          "thai": null,
+          "origin": "ขอบล่างของสันกระดูกสะบัก",
+          "note": "ไหล่หลัง: เหยียดแขน (extension) หมุนแขนออก (external rotation) กางแขนในแนวนอน"
+        }
+      ],
+      "innervation": "axillary nerve (C5–C6)",
+      "function": "ทั้งมัดกางแขน (abduction) โดยส่วนข้างเป็นหลัก ส่วนหน้ายกแขนไปข้างหน้าและหมุนเข้า ส่วนหลังเหยียดแขนและหมุนออก",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "กางแขน (abduction) โดยส่วนข้าง" },
+        { "joint": "articulatio-humeri", "action": "ยกแขนไปข้างหน้า (flexion) และหมุนเข้า (internal rotation) โดยส่วนหน้า" },
+        { "joint": "articulatio-humeri", "action": "เหยียดแขน (extension) หมุนออก (external rotation) และกางแขนในแนวนอน (horizontal abduction) โดยส่วนหลัง" }
+      ],
+      "exercises": [
+        {
+          "name": "Overhead press",
+          "exerciseId": "overhead-press",
+          "angleGrip": "ดันบาร์ขึ้นในแนวตรงเหนือกลางเท้า เกร็งก้นและท้อง ไม่แอ่นหลัง",
+          "why": "การยกแขนเหนือศีรษะจากด้านหน้าใช้ส่วนหน้ามากที่สุด ส่วนข้างรองลงมา",
+          "evidence": "B"
+        },
+        {
+          "name": "Lateral raise (ดัมเบลหรือเคเบิล)",
+          "exerciseId": "lateral-raise",
+          "angleGrip": "ยกในระนาบสะบัก (scapular plane) เยื้องไปหน้าราว 20–30° ใช้ศอกนำ ยกถึงประมาณระดับไหล่ ไม่ยักไหล่ ไม่ต้องหมุนแขนแบบ \"เทน้ำ\"",
+          "why": "การกางแขนตรงกับแนวใยส่วนข้าง เคเบิลให้แรงต้านช่วงล่าง (ช่วงกล้ามยาวกว่า) มากกว่าดัมเบล",
+          "evidence": "B"
+        },
+        {
+          "name": "Reverse pec deck / rear delt fly",
+          "exerciseId": "rear-delt-fly",
+          "angleGrip": "แขนอยู่ระดับไหล่ กางแขนในแนวนอน",
+          "why": "การกางแขนในแนวนอนตรงกับแนวใยส่วนหลัง ข้อเสนอว่า \"บีบสะบักน้อยลงแล้วไหล่หลังทำงานมากขึ้น\" ยังเป็นการอนุมาน",
+          "evidence": "C",
+          "contested": true
+        },
+        {
+          "name": "Face pull",
+          "exerciseId": "face-pull",
+          "angleGrip": "ดึงเชือกเข้าหาระดับตา แยกมือ แล้วหมุนแขนออกตอนท้าย",
+          "why": "รวมการกางแขนในแนวนอนกับการหมุนแขนออก ใช้ส่วนหลังร่วมกับ infraspinatus และ teres minor",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "B",
+      "contested": true,
+      "contestedNote": "การแยกฝึกแต่ละส่วนของ deltoid ทำได้แค่เน้น (bias) ไม่ใช่แยกเดี่ยว ข้อแนะนำบางข้อ เช่น การบีบสะบักน้อยลงในท่า rear delt ยังเป็นหลักฐานระดับ C",
+      "claimIds": ["isolate-single-head"],
+      "mistakes": [
+        "ใช้ดัมเบลหนักจนต้องเหวี่ยงตัวและยักไหล่ตอน lateral raise งานไปที่ trapezius ส่วนบนมากกว่าไหล่ข้าง",
+        "หมุนแขนเข้าแบบ \"เทน้ำ\" (thumbs-down) ตอนยกด้านข้าง ซึ่งลดช่องใต้ acromion (subacromial space) และไม่จำเป็นต่อการเน้นไหล่ข้าง",
+        "เล่น front raise เพิ่มทั้งที่เล่นท่าดันเยอะ ไหล่หน้ามักได้งานจากท่าดันมากพอ",
+        "Upright row: ถ้าเล่น ให้จับกว้างและยกศอกไม่เกินระดับไหล่ ความเสี่ยงต่อการบาดเจ็บยังเป็นที่ถกเถียง"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-supraspinatus": {
+      "names": {
+        "latin": "Musculus supraspinatus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Supraspinatus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["rotator cuff", "rotator cuff muscle"],
+        "abbreviations": ["SSP"]
+      },
+      "region": "shoulders",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้ trapezius ในแอ่งเหนือสันสะบัก เอ็นลอดใต้ acromion",
+      "origin": "แอ่งเหนือสันสะบัก (supraspinous fossa)",
+      "insertion": "รอยบน (superior facet) ของปุ่มใหญ่กระดูกต้นแขน (greater tubercle)",
+      "innervation": "suprascapular nerve (C5–C6)",
+      "function": "ร่วมกับ deltoid ในการกางแขน (abduction) และกดหัวกระดูกต้นแขนให้อยู่ในเบ้า (stabilisation) คำกล่าวว่า \"ทำงานเฉพาะ 15° แรก\" ง่ายเกินไป เพราะทำงานตลอดช่วงการกาง",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "กางแขน (abduction) และยึดหัวกระดูกต้นแขนในเบ้า" }
+      ],
+      "exercises": [
+        {
+          "name": "Lateral raise ในระนาบสะบัก",
+          "exerciseId": "lateral-raise",
+          "angleGrip": "น้ำหนักเบาถึงปานกลาง ยกถึงระดับไหล่",
+          "why": "การกางแขนใช้ supraspinatus ร่วมกับไหล่ข้าง",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-infraspinatus": {
+      "names": {
+        "latin": "Musculus infraspinatus",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Infraspinatus",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["rotator cuff"],
+        "abbreviations": ["ISP"]
+      },
+      "region": "shoulders",
+      "alsoIn": ["back"],
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนบนถูก deltoid และ trapezius คลุม ส่วนกลางของแอ่งอยู่ใต้พังผืดโดยตรง",
+      "origin": "แอ่งใต้สันสะบัก (infraspinous fossa)",
+      "insertion": "รอยกลาง (middle facet) ของปุ่มใหญ่กระดูกต้นแขน",
+      "innervation": "suprascapular nerve (C5–C6)",
+      "function": "หมุนแขนออก (external rotation) และยึดข้อไหล่",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "หมุนแขนออก (external rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Cable / band external rotation",
+          "exerciseId": "external-rotation",
+          "angleGrip": "ศอกแนบลำตัว (มีผ้าม้วนคั่น) น้ำหนักเบา ควบคุมช้า",
+          "why": "การหมุนแขนออกคือหน้าที่หลัก",
+          "evidence": "B"
+        },
+        {
+          "name": "Face pull",
+          "exerciseId": "face-pull",
+          "angleGrip": "หมุนแขนออกตอนท้าย",
+          "why": "ช่วงท้ายของท่าเป็นการหมุนแขนออก",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-teres-minor": {
+      "names": {
+        "latin": "Musculus teres minor",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Teres minor",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["rotator cuff"],
+        "abbreviations": []
+      },
+      "region": "shoulders",
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนใหญ่ถูก deltoid คลุม",
+      "origin": "สองในสามด้านบนของขอบนอกกระดูกสะบัก (lateral border of scapula)",
+      "insertion": "รอยล่าง (inferior facet) ของปุ่มใหญ่กระดูกต้นแขน",
+      "innervation": "axillary nerve (C5–C6)",
+      "function": "หมุนแขนออก (external rotation) และยึดข้อไหล่",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "หมุนแขนออก (external rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Cable / band external rotation",
+          "exerciseId": "external-rotation",
+          "angleGrip": "เหมือน infraspinatus",
+          "why": "หน้าที่เหมือน infraspinatus",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-subscapularis": {
+      "names": {
+        "latin": "Musculus subscapularis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Subscapularis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["rotator cuff"],
+        "abbreviations": []
+      },
+      "region": "shoulders",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ด้านหน้าของสะบัก ระหว่างสะบักกับผนังอก",
+      "origin": "แอ่งหน้าสะบัก (subscapular fossa)",
+      "insertion": "ปุ่มเล็กกระดูกต้นแขน (lesser tubercle)",
+      "innervation": "upper และ lower subscapular nerves (C5–C6)",
+      "function": "หมุนแขนเข้า (internal rotation) และยึดข้อไหล่ด้านหน้า",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "หมุนแขนเข้า (internal rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Cable internal rotation",
+          "angleGrip": "ศอกแนบลำตัว น้ำหนักเบา",
+          "why": "การหมุนแขนเข้าคือหน้าที่หลัก (pec major และ lats ก็หมุนเข้าได้)",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    }
+  }
+}

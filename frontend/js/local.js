@@ -1,6 +1,6 @@
-import { STORAGE_KEYS } from './config.js?v=392';
-import { normalizeNotesData } from './notes.js?v=392';
-import { store } from './account-scope.js?v=392';
+import { STORAGE_KEYS } from './config.js?v=393';
+import { normalizeNotesData } from './notes.js?v=393';
+import { store } from './account-scope.js?v=393';
 
 export const LOCAL_DATA_KEY = STORAGE_KEYS.LOCAL_DATA;
 

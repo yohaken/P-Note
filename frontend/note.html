@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="392">
-  <meta name="pnote-built" content="2026-11-29T21:20:00+07:00">
+  <meta name="pnote-build" content="393">
+  <meta name="pnote-built" content="2026-12-07T12:00:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=392"></script>
+  <script src="js/cache-bootstrap.js?v=393"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -34,7 +34,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=392';
+      var src = 'icons/app/' + id + '-192.png?v=393';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -47,7 +47,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=392');
+      setLink('manifest', 'manifests/' + id + '.json?v=393');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -57,19 +57,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=392">
-  <link rel="modulepreload" href="js/boot.js?v=392">
-  <link rel="modulepreload" href="js/list-paint.js?v=392">
-  <link rel="modulepreload" href="js/settings.js?v=392">
-  <link rel="modulepreload" href="js/config.js?v=392">
-  <link rel="modulepreload" href="js/clock.js?v=392">
-  <link rel="modulepreload" href="js/bars.js?v=392">
-  <link rel="modulepreload" href="js/icons.js?v=392">
-  <link rel="modulepreload" href="js/app-icons.js?v=392">
-  <link rel="modulepreload" href="js/app.js?v=392">
-  <link rel="modulepreload" href="js/calorie.js?v=392">
-  <link rel="modulepreload" href="js/local.js?v=392">
-  <link rel="modulepreload" href="js/firebase.js?v=392">
+  <link rel="stylesheet" href="css/pnote.css?v=393">
+  <link rel="modulepreload" href="js/boot.js?v=393">
+  <link rel="modulepreload" href="js/list-paint.js?v=393">
+  <link rel="modulepreload" href="js/settings.js?v=393">
+  <link rel="modulepreload" href="js/config.js?v=393">
+  <link rel="modulepreload" href="js/clock.js?v=393">
+  <link rel="modulepreload" href="js/bars.js?v=393">
+  <link rel="modulepreload" href="js/icons.js?v=393">
+  <link rel="modulepreload" href="js/app-icons.js?v=393">
+  <link rel="modulepreload" href="js/app.js?v=393">
+  <link rel="modulepreload" href="js/calorie.js?v=393">
+  <link rel="modulepreload" href="js/local.js?v=393">
+  <link rel="modulepreload" href="js/firebase.js?v=393">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -161,7 +161,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=392" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=393" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -346,6 +346,11 @@
           <span class="muscle-range" id="muscle-range"></span>
           <button type="button" class="btn btn-secondary muscle-tool-btn" id="muscle-load-older" title="โหลดวันเก่าเพิ่มอีก 30 วัน · หรือเลื่อนตารางไปขวาสุด" hidden>ย้อนหลังเพิ่ม</button>
         </div>
+        <a class="muscle-anatomy-link" id="muscle-anatomy-link" href="anatomy.html">
+          <span class="mal-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></span>
+          <span class="mmt-text"><b class="mmt-title">กายวิภาคกล้ามเนื้อ</b><span class="mmt-sub">ตำรารายมัด · เลเยอร์ · โครงสร้างกล้าม</span></span>
+          <span class="mmt-chev" aria-hidden="true">›</span>
+        </a>
       </div>
     </section>
 
@@ -952,7 +957,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=392" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=393" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · ใช้ได้เฉพาะ @gmail.com</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
@@ -1125,7 +1130,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=392"></script>
-  <script src="js/update-watch.js?v=392"></script>
+  <script type="module" src="js/boot.js?v=393"></script>
+  <script src="js/update-watch.js?v=393"></script>
 </body>
 </html>

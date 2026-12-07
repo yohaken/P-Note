@@ -1,0 +1,371 @@
+{
+  "kind": "exercise",
+  "entries": {
+    "bench-press": {
+      "name": "Flat bench press",
+      "primary": [{ "id": "musculus-pectoralis-major", "part": "sternocostal > clavicular" }],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }, "musculus-triceps-brachii", "musculus-serratus-anterior"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "incline-press": {
+      "name": "Incline press 30°",
+      "primary": [{ "id": "musculus-pectoralis-major", "part": "ส่วนไหปลาร้า" }],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }, "musculus-triceps-brachii"],
+      "bias": "มุมราว 30° เน้นส่วนไหปลาร้า ถ้าชันเกิน 45° งานย้ายไปไหล่หน้า",
+      "evidence": "B",
+      "sources": ["trebs-2010-bench-angle", "rodriguez-ridao-2020-bench-inclination"]
+    },
+    "close-grip-bench": {
+      "name": "Close-grip bench press",
+      "primary": ["musculus-triceps-brachii", "musculus-pectoralis-major"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }],
+      "bias": null,
+      "evidence": "B"
+    },
+    "dips": {
+      "name": "Dips",
+      "primary": [{ "id": "musculus-pectoralis-major", "part": "sternocostal" }, "musculus-triceps-brachii"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }, "musculus-pectoralis-minor"],
+      "bias": "โน้มตัวไปหน้า = อกมากขึ้น ตัวตั้งตรง = ไตรเซปมากขึ้น",
+      "evidence": "C"
+    },
+    "push-up": {
+      "name": "Push-up",
+      "primary": ["musculus-pectoralis-major", "musculus-triceps-brachii"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }, "musculus-serratus-anterior", "musculus-rectus-abdominis"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "push-up-plus": {
+      "name": "Push-up plus",
+      "primary": ["musculus-serratus-anterior"],
+      "secondary": ["musculus-pectoralis-major", "musculus-triceps-brachii"],
+      "bias": "ช่วง \"plus\" (protraction) เน้น serratus anterior",
+      "evidence": "B"
+    },
+    "cable-fly": {
+      "name": "Cable fly",
+      "primary": ["musculus-pectoralis-major"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }, "musculus-biceps-brachii"],
+      "bias": "ทิศเคเบิลจากต่ำขึ้นสูง = ส่วนไหปลาร้า จากสูงลงต่ำ = ส่วนล่าง",
+      "evidence": "C"
+    },
+    "pec-deck": {
+      "name": "Pec deck / dumbbell fly",
+      "primary": ["musculus-pectoralis-major"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }],
+      "bias": null,
+      "evidence": "C"
+    },
+    "pullover": {
+      "name": "Dumbbell pullover",
+      "primary": [{ "id": "musculus-pectoralis-major", "part": "sternocostal" }, "musculus-latissimus-dorsi"],
+      "secondary": [{ "id": "musculus-triceps-brachii", "part": "หัวยาว" }, "musculus-teres-major"],
+      "bias": "ไม่ใช่ท่า lats ล้วน อกทำงานมาก",
+      "evidence": "B"
+    },
+    "overhead-press": {
+      "name": "Overhead press",
+      "primary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนข้าง" }, "musculus-triceps-brachii", "musculus-trapezius", "musculus-serratus-anterior"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "lateral-raise": {
+      "name": "Lateral raise",
+      "primary": [{ "id": "musculus-deltoideus", "part": "ส่วนข้าง" }],
+      "secondary": ["musculus-supraspinatus", { "id": "musculus-trapezius", "part": "ส่วนบน" }],
+      "bias": null,
+      "evidence": "B"
+    },
+    "front-raise": {
+      "name": "Front raise",
+      "primary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }],
+      "secondary": [{ "id": "musculus-pectoralis-major", "part": "ส่วนไหปลาร้า" }, "musculus-serratus-anterior"],
+      "bias": null,
+      "evidence": "C"
+    },
+    "rear-delt-fly": {
+      "name": "Rear delt fly / reverse pec deck",
+      "primary": [{ "id": "musculus-deltoideus", "part": "ส่วนหลัง" }],
+      "secondary": [{ "id": "musculus-trapezius", "part": "ส่วนกลาง" }, "musculus-rhomboideus-major", "musculus-infraspinatus"],
+      "bias": null,
+      "evidence": "C"
+    },
+    "face-pull": {
+      "name": "Face pull",
+      "primary": [{ "id": "musculus-deltoideus", "part": "ส่วนหลัง" }, { "id": "musculus-trapezius", "part": "ส่วนกลางและล่าง" }],
+      "secondary": ["musculus-infraspinatus", "musculus-teres-minor", "musculus-rhomboideus-major"],
+      "bias": null,
+      "evidence": "C"
+    },
+    "upright-row": {
+      "name": "Upright row",
+      "primary": [{ "id": "musculus-deltoideus", "part": "ส่วนข้าง" }, { "id": "musculus-trapezius", "part": "ส่วนบน" }],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหน้า" }, "musculus-biceps-brachii"],
+      "bias": "จับกว้าง = ไหล่ข้างมากขึ้น",
+      "evidence": "C"
+    },
+    "external-rotation": {
+      "name": "Cable / band external rotation",
+      "primary": ["musculus-infraspinatus", "musculus-teres-minor"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหลัง" }],
+      "bias": null,
+      "evidence": "B"
+    },
+    "shrug": {
+      "name": "Shrug",
+      "primary": [{ "id": "musculus-trapezius", "part": "ส่วนบน" }],
+      "secondary": ["musculus-levator-scapulae"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "lat-pulldown": {
+      "name": "Lat pulldown / pull-up",
+      "primary": ["musculus-latissimus-dorsi", "musculus-teres-major"],
+      "secondary": [{ "id": "musculus-trapezius", "part": "ส่วนล่าง" }, "musculus-rhomboideus-major", "musculus-biceps-brachii", "musculus-brachialis", { "id": "musculus-deltoideus", "part": "ส่วนหลัง" }],
+      "bias": "ความกว้างการจับมีผลไม่มาก",
+      "evidence": "B",
+      "sources": ["lusk-2010-lat-pulldown-grip", "andersen-2014-lat-pulldown-grip"]
+    },
+    "chin-up": {
+      "name": "Chin-up (หงายมือ)",
+      "primary": ["musculus-latissimus-dorsi", "musculus-biceps-brachii"],
+      "secondary": ["musculus-brachialis", "musculus-teres-major"],
+      "bias": "ไบเซปทำงานมากกว่า pull-up คว่ำมือ",
+      "evidence": "B"
+    },
+    "row": {
+      "name": "Barbell / dumbbell / cable row",
+      "primary": ["musculus-latissimus-dorsi", { "id": "musculus-trapezius", "part": "ส่วนกลาง" }, "musculus-rhomboideus-major"],
+      "secondary": [{ "id": "musculus-deltoideus", "part": "ส่วนหลัง" }, "musculus-biceps-brachii", "musculus-brachialis", "musculus-erector-spinae"],
+      "bias": "ศอกแนบ = lats มากขึ้น ศอกกาง = traps ส่วนกลางและไหล่หลังมากขึ้น",
+      "evidence": "C"
+    },
+    "straight-arm-pulldown": {
+      "name": "Straight-arm pulldown",
+      "primary": ["musculus-latissimus-dorsi", "musculus-teres-major"],
+      "secondary": [{ "id": "musculus-triceps-brachii", "part": "หัวยาว" }, { "id": "musculus-deltoideus", "part": "ส่วนหลัง" }],
+      "bias": null,
+      "evidence": "C"
+    },
+    "back-squat": {
+      "name": "Back squat",
+      "primary": ["musculus-quadriceps-femoris", "musculus-gluteus-maximus", "musculus-adductor-magnus"],
+      "secondary": ["musculus-erector-spinae", "musculus-soleus", "musculus-rectus-abdominis"],
+      "bias": "ลงลึก = ก้นและต้นขาด้านในโตมากขึ้น rectus femoris แทบไม่โต",
+      "evidence": "A",
+      "sources": ["kubo-2019-squat-depth"]
+    },
+    "front-squat": {
+      "name": "Front squat / goblet squat",
+      "primary": ["musculus-quadriceps-femoris"],
+      "secondary": ["musculus-gluteus-maximus", "musculus-adductor-magnus", "musculus-erector-spinae"],
+      "bias": "quads มากกว่า back squat เล็กน้อย",
+      "evidence": "B"
+    },
+    "leg-press": {
+      "name": "Leg press",
+      "primary": ["musculus-quadriceps-femoris", "musculus-gluteus-maximus"],
+      "secondary": ["musculus-adductor-magnus"],
+      "bias": "เท้าสูงและกว้าง = สะโพกมากขึ้น",
+      "evidence": "C"
+    },
+    "romanian-deadlift": {
+      "name": "Romanian deadlift",
+      "primary": ["musculus-biceps-femoris", "musculus-semitendinosus", "musculus-semimembranosus", "musculus-gluteus-maximus"],
+      "secondary": ["musculus-adductor-magnus", "musculus-erector-spinae", "forearm-flexor-group"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "deadlift": {
+      "name": "Conventional deadlift",
+      "primary": ["musculus-gluteus-maximus", "musculus-quadriceps-femoris", "musculus-biceps-femoris", "musculus-erector-spinae"],
+      "secondary": ["musculus-adductor-magnus", "musculus-trapezius", "musculus-latissimus-dorsi", "forearm-flexor-group"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "split-squat": {
+      "name": "Bulgarian split squat / lunge",
+      "primary": ["musculus-quadriceps-femoris", "musculus-gluteus-maximus"],
+      "secondary": ["musculus-gluteus-medius", "musculus-adductor-magnus"],
+      "bias": "ลำตัวโน้มไปหน้า = สะโพกมากขึ้น ลำตัวตรง = quads มากขึ้น",
+      "evidence": "C"
+    },
+    "hip-thrust": {
+      "name": "Hip thrust / glute bridge",
+      "primary": ["musculus-gluteus-maximus"],
+      "secondary": ["musculus-biceps-femoris", "musculus-quadriceps-femoris", "musculus-adductor-magnus"],
+      "bias": "ก้นโตใกล้เคียงสควอต",
+      "evidence": "A",
+      "sources": ["plotkin-2023-hip-thrust"]
+    },
+    "hip-abduction": {
+      "name": "Hip abduction machine",
+      "primary": ["musculus-gluteus-medius", "musculus-gluteus-minimus"],
+      "secondary": ["musculus-tensor-fasciae-latae"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "leg-extension": {
+      "name": "Leg extension",
+      "primary": ["musculus-quadriceps-femoris"],
+      "secondary": [],
+      "bias": "รวม rectus femoris ที่สควอตเข้าไม่ถึง",
+      "evidence": "C"
+    },
+    "leg-curl-seated": {
+      "name": "Seated leg curl",
+      "primary": ["musculus-biceps-femoris", "musculus-semitendinosus", "musculus-semimembranosus"],
+      "secondary": ["musculus-gastrocnemius"],
+      "bias": "แบบนั่งโตมากกว่าแบบนอนคว่ำ",
+      "evidence": "A",
+      "sources": ["maeo-2021-hamstrings"]
+    },
+    "leg-curl-lying": {
+      "name": "Lying leg curl",
+      "primary": ["musculus-biceps-femoris", "musculus-semitendinosus", "musculus-semimembranosus"],
+      "secondary": ["musculus-gastrocnemius"],
+      "bias": "แฮมสตริงสั้นกว่าแบบนั่ง (สะโพกเหยียด)",
+      "evidence": "A",
+      "sources": ["maeo-2021-hamstrings"]
+    },
+    "standing-calf-raise": {
+      "name": "Standing calf raise",
+      "primary": ["musculus-gastrocnemius", "musculus-soleus"],
+      "secondary": [],
+      "bias": "ปลายเท้าหันออก/เข้าเปลี่ยนสัดส่วนหัวได้เล็กน้อย",
+      "evidence": "B",
+      "sources": ["riemann-2011-calf-foot-position"]
+    },
+    "seated-calf-raise": {
+      "name": "Seated calf raise",
+      "primary": ["musculus-soleus"],
+      "secondary": ["musculus-gastrocnemius"],
+      "bias": "เข่างอ gastrocnemius ทำงานน้อยลง",
+      "evidence": "B"
+    },
+    "curl": {
+      "name": "Barbell / dumbbell curl",
+      "primary": ["musculus-biceps-brachii", "musculus-brachialis"],
+      "secondary": ["musculus-brachioradialis", { "id": "musculus-deltoideus", "part": "ส่วนหน้า" }],
+      "bias": null,
+      "evidence": "C"
+    },
+    "incline-curl": {
+      "name": "Incline dumbbell curl",
+      "primary": [{ "id": "musculus-biceps-brachii", "part": "หัวยาว (ยืดยาว)" }],
+      "secondary": ["musculus-brachialis"],
+      "bias": null,
+      "evidence": "C"
+    },
+    "preacher-curl": {
+      "name": "Preacher curl",
+      "primary": ["musculus-biceps-brachii", "musculus-brachialis"],
+      "secondary": ["musculus-brachioradialis"],
+      "bias": "เชื่อว่าเน้นหัวสั้น (อนุมาน)",
+      "evidence": "C"
+    },
+    "hammer-curl": {
+      "name": "Hammer curl / reverse curl",
+      "primary": ["musculus-brachialis", "musculus-brachioradialis"],
+      "secondary": ["musculus-biceps-brachii", "forearm-extensor-group"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "triceps-pushdown": {
+      "name": "Triceps pushdown",
+      "primary": [{ "id": "musculus-triceps-brachii", "part": "หัวข้างและหัวใน" }],
+      "secondary": [{ "id": "musculus-triceps-brachii", "part": "หัวยาว" }],
+      "bias": null,
+      "evidence": "B"
+    },
+    "overhead-triceps-extension": {
+      "name": "Overhead triceps extension",
+      "primary": [{ "id": "musculus-triceps-brachii", "part": "หัวยาว (ยืดยาว) และหัวอื่น" }],
+      "secondary": [],
+      "bias": "โตมากกว่า pushdown ทั้งหัวยาวและหัวอื่น",
+      "evidence": "A",
+      "sources": ["maeo-2023-triceps"]
+    },
+    "skull-crusher": {
+      "name": "Skull crusher",
+      "primary": ["musculus-triceps-brachii"],
+      "secondary": [],
+      "bias": "ลดบาร์ไปหลังศีรษะ = หัวยาวยืดมากขึ้น",
+      "evidence": "C"
+    },
+    "farmers-carry": {
+      "name": "Farmer's carry",
+      "primary": ["forearm-flexor-group", { "id": "musculus-trapezius", "part": "ส่วนบน" }],
+      "secondary": ["musculus-gluteus-medius", "musculus-quadratus-lumborum"],
+      "bias": null,
+      "evidence": "C"
+    },
+    "suitcase-carry": {
+      "name": "Suitcase carry",
+      "primary": ["musculus-obliquus-externus-abdominis", "musculus-obliquus-internus-abdominis", "musculus-quadratus-lumborum"],
+      "secondary": ["musculus-gluteus-medius", "forearm-flexor-group"],
+      "bias": "ฝั่งตรงข้ามมือที่ถือทำงานมากกว่า",
+      "evidence": "B"
+    },
+    "cable-crunch": {
+      "name": "Crunch / cable crunch",
+      "primary": ["musculus-rectus-abdominis"],
+      "secondary": ["musculus-obliquus-externus-abdominis", "musculus-obliquus-internus-abdominis"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "hanging-leg-raise": {
+      "name": "Hanging leg raise",
+      "primary": ["musculus-iliopsoas", { "id": "musculus-quadriceps-femoris", "part": "rectus femoris" }],
+      "secondary": ["musculus-rectus-abdominis", "musculus-obliquus-externus-abdominis"],
+      "bias": "ม้วนเชิงกรานขึ้น = rectus abdominis มากขึ้น",
+      "evidence": "B",
+      "sources": ["sarti-1996-rectus-abdominis"]
+    },
+    "plank": {
+      "name": "Plank / RKC plank / ab wheel",
+      "primary": ["musculus-rectus-abdominis", "musculus-transversus-abdominis", "musculus-obliquus-externus-abdominis"],
+      "secondary": ["musculus-gluteus-maximus", "musculus-quadriceps-femoris", "musculus-serratus-anterior"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "side-plank": {
+      "name": "Side plank",
+      "primary": ["musculus-obliquus-externus-abdominis", "musculus-obliquus-internus-abdominis", "musculus-quadratus-lumborum"],
+      "secondary": ["musculus-gluteus-medius"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "pallof-press": {
+      "name": "Pallof press / cable woodchop",
+      "primary": ["musculus-obliquus-externus-abdominis", "musculus-obliquus-internus-abdominis", "musculus-transversus-abdominis"],
+      "secondary": ["musculus-rectus-abdominis", "musculus-gluteus-medius"],
+      "bias": null,
+      "evidence": "B"
+    },
+    "back-extension": {
+      "name": "Back extension 45°",
+      "primary": ["musculus-erector-spinae", "musculus-gluteus-maximus", "musculus-biceps-femoris"],
+      "secondary": ["musculus-semitendinosus", "musculus-semimembranosus"],
+      "bias": "หลังม้วน = erector spinae มากขึ้น หลังตรงพับสะโพก = ก้นและแฮมสตริงมากขึ้น",
+      "evidence": "B"
+    },
+    "chin-tuck": {
+      "name": "Chin tuck",
+      "primary": ["musculus-longus-colli", "musculus-longus-capitis"],
+      "secondary": [],
+      "bias": null,
+      "evidence": "B"
+    },
+    "neck-flexion-extension": {
+      "name": "Neck flexion / extension (แผ่นน้ำหนักหรือแรงมือ)",
+      "primary": ["musculus-sternocleidomastoideus", "musculus-splenius-capitis"],
+      "secondary": [{ "id": "musculus-trapezius", "part": "ส่วนบน" }, "musculus-longus-colli"],
+      "bias": "ก้มคอ = SCM เหยียดคอ = splenius และกล้ามเหยียดคอ",
+      "evidence": "C"
+    }
+  }
+}

@@ -14,6 +14,8 @@ const FRONTEND = path.join(ROOT, 'frontend');
 const ALLOWED_LOCALSTORAGE_FILES = new Set([
   'js/account-scope.js',
   'js/cache-bootstrap.js',
+  // read-only theme bootstrap for anatomy.html (pnote_active_space + pnote_settings, no writes)
+  'js/anatomy-theme.js',
   'note.html',
 ]);
 

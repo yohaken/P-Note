@@ -1,0 +1,300 @@
+{
+  "kind": "muscle",
+  "region": "back",
+  "entries": {
+    "musculus-latissimus-dorsi": {
+      "names": {
+        "latin": "Musculus latissimus dorsi",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Latissimus dorsi",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["lats", "lat", "ปีก", "หลังกว้าง"],
+        "abbreviations": ["LD"]
+      },
+      "region": "back",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามชั้นตื้นของหลัง ขอบบนด้านในถูกส่วนล่างของ trapezius คลุมเล็กน้อย",
+      "origin": "ปุ่มหนามกระดูกสันหลังอก T7–T12 (บางตำรา T6) พังผืดหลังเอว (thoracolumbar fascia) สันกระดูกเชิงกราน (iliac crest) ซี่โครงล่าง 3–4 ซี่ และบางคนเกาะมุมล่างของสะบัก",
+      "insertion": "พื้นร่องระหว่างปุ่มกระดูกต้นแขน (floor of intertubercular sulcus of humerus)",
+      "innervation": "thoracodorsal nerve (C6–C8)",
+      "function": "เหยียดแขนไปด้านหลัง (extension) หุบแขน (adduction) และหมุนแขนเข้า (internal rotation) ช่วยกดสะบักลง เมื่อแขนยึดอยู่ (เช่น ดึงข้อ) จะดึงลำตัวขึ้นหาแขน",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "เหยียดแขน (extension) และหุบแขน (adduction)" },
+        { "joint": "articulatio-humeri", "action": "หมุนแขนเข้า (internal rotation)" },
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ช่วยกดสะบักลง (depression)" }
+      ],
+      "exercises": [
+        {
+          "name": "Lat pulldown / pull-up",
+          "exerciseId": "lat-pulldown",
+          "angleGrip": "ดึงศอกลงและเข้าหาสะโพก ไม่ยักไหล่ จับราว 1.5 เท่าความกว้างไหล่ ความกว้างการจับมีผลไม่มาก ไม่ต้องดึงหลังคอ",
+          "why": "แขนเคลื่อนจากเหนือศีรษะลงมาข้างลำตัว (adduction/extension) ตรงกับแนวใยของ lats",
+          "evidence": "B",
+          "sources": ["lusk-2010-lat-pulldown-grip", "andersen-2014-lat-pulldown-grip"]
+        },
+        {
+          "name": "Row ศอกแนบลำตัว ดึงเข้าหาสะโพก",
+          "exerciseId": "row",
+          "angleGrip": "ศอกชิดลำตัว",
+          "why": "ทิศดึงเป็นการเหยียดแขนไปด้านหลัง (shoulder extension) ซึ่ง lats ทำได้ดีในแนวนี้",
+          "evidence": "C"
+        },
+        {
+          "name": "Straight-arm pulldown",
+          "exerciseId": "straight-arm-pulldown",
+          "angleGrip": "แขนเกือบตรง กดบาร์จากระดับหน้าผากลงมาที่ต้นขา ไม่งอศอกเพิ่ม",
+          "why": "ตัดงานงอศอกของไบเซปออก เหลือการเหยียดแขนที่ไหล่เป็นหลัก",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "B",
+      "mistakes": [
+        "ยักไหล่ตอนดึงลง ทำให้ trapezius ส่วนบนแย่งงาน ควรเริ่มด้วยการกดสะบักลงเล็กน้อย",
+        "เหวี่ยงตัวตอนทำ row เพื่อยกให้หนัก",
+        "เชื่อว่า \"จับกว้างทำให้หลังกว้าง ส่วน row ทำให้หลังหนา\" ทั้งสองท่าใช้ lats และ traps ร่วมกัน ต่างกันที่สัดส่วนงาน"
+      ],
+      "notes": ["ท่า pullover ไม่ใช่ท่า lats ล้วน มีรายงาน EMG ว่า pec major ทำงานมาก (หลักฐาน B ไม่ได้อ้างงานเฉพาะ)"],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-teres-major": {
+      "names": {
+        "latin": "Musculus teres major",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Teres major",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["lat's little helper"],
+        "abbreviations": []
+      },
+      "region": "back",
+      "alsoIn": ["shoulders"],
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "ส่วนหนึ่งคลำได้ใต้ผิวที่ขอบรักแร้ด้านหลัง ส่วนที่เหลือถูก latissimus dorsi คลุม",
+      "origin": "ผิวหลังของมุมล่างกระดูกสะบัก (inferior angle of scapula)",
+      "insertion": "สันด้านในของร่องระหว่างปุ่มกระดูกต้นแขน (medial lip of intertubercular sulcus)",
+      "innervation": "lower subscapular nerve (C5–C6)",
+      "function": "ทำงานแบบเดียวกับ lats คือเหยียด หุบ และหมุนแขนเข้า",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "เหยียดแขน หุบแขน และหมุนแขนเข้า (extension, adduction, internal rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Lat pulldown / row",
+          "exerciseId": "lat-pulldown",
+          "angleGrip": "เหมือน lats",
+          "why": "หน้าที่ซ้อนกับ lats จึงได้งานจากท่าเดียวกัน",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-trapezius": {
+      "names": {
+        "latin": "Musculus trapezius",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Trapezius",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["traps", "trap", "บ่า", "กลางหลัง", "upper traps", "lower traps"],
+        "abbreviations": []
+      },
+      "region": "back",
+      "alsoIn": ["neck", "shoulders"],
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามชั้นตื้นที่สุดของหลังส่วนบนและต้นคอ คลุม rhomboids, levator scapulae และ supraspinatus",
+      "origin": "ฐานกะโหลกด้านหลัง (external occipital protuberance, superior nuchal line) เอ็นต้นคอ (ligamentum nuchae) และปุ่มหนามกระดูกสันหลัง C7–T12",
+      "insertion": "หนึ่งในสามด้านนอกของไหปลาร้า ปุ่ม acromion และสันกระดูกสะบัก (spine of scapula)",
+      "heads": [
+        {
+          "latin": "Pars descendens",
+          "latinStatus": "confirmed",
+          "english": "Descending (upper) part",
+          "thai": null,
+          "origin": "external occipital protuberance, ส่วนในของ superior nuchal line และ ligamentum nuchae",
+          "insertion": "หนึ่งในสามด้านนอกของไหปลาร้า",
+          "note": "ยกสะบัก (elevation) และหมุนสะบักขึ้น ที่ยิมเรียก \"บ่า\""
+        },
+        {
+          "latin": "Pars transversa",
+          "latinStatus": "confirmed",
+          "english": "Transverse (middle) part",
+          "thai": null,
+          "origin": "ปุ่มหนามกระดูกสันหลังราว C7–T3 (ช่วงตัวเลขต่างกันเล็กน้อยระหว่างตำรา)",
+          "insertion": "acromion และสันกระดูกสะบัก",
+          "note": "ดึงสะบักเข้าหากัน (retraction)"
+        },
+        {
+          "latin": "Pars ascendens",
+          "latinStatus": "confirmed",
+          "english": "Ascending (lower) part",
+          "thai": null,
+          "origin": "ปุ่มหนามกระดูกสันหลังอกส่วนล่างถึง T12",
+          "insertion": "ปลายด้านในของสันกระดูกสะบัก",
+          "note": "กดสะบักลง (depression) และหมุนสะบักขึ้น"
+        }
+      ],
+      "innervation": "accessory nerve (เส้นประสาทสมองคู่ที่ 11, CN XI) เป็นประสาทสั่งการ และ C3–C4 ส่งใยรับความรู้สึก",
+      "function": "ขยับและยึดสะบัก: ส่วนบนยกสะบักและหมุนขึ้น ส่วนกลางดึงสะบักเข้าหากัน ส่วนล่างกดสะบักลงและหมุนขึ้น ส่วนบนยังช่วยเหยียดและเอียงคอ",
+      "jointActions": [
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ยกสะบัก (elevation) โดยส่วนบน" },
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ดึงสะบักเข้าหากัน (retraction) โดยส่วนกลาง" },
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "กดสะบักลง (depression) โดยส่วนล่าง และหมุนสะบักขึ้น (upward rotation) โดยส่วนบนกับส่วนล่าง" },
+        { "joint": null, "label": "กระดูกสันหลังคอ (cervical spine)", "action": "เหยียดและเอียงคอ (extension, lateral flexion) โดยส่วนบน" }
+      ],
+      "exercises": [
+        {
+          "name": "Shrug",
+          "exerciseId": "shrug",
+          "angleGrip": "ยกขึ้นตรง ๆ หาหู ค้าง 1 วินาที ลงช้า ไม่หมุนไหล่วน",
+          "why": "ส่วนบนยกสะบักในแนวตรง การหมุนวนไม่ได้เพิ่มงาน",
+          "evidence": "B"
+        },
+        {
+          "name": "Row กางศอก 60–90° ดึงเข้าหาอกบน",
+          "exerciseId": "row",
+          "angleGrip": "ศอกกาง บีบสะบักตอนท้าย",
+          "why": "ทิศดึงเป็นการกางแขนในแนวนอนร่วมกับการดึงสะบักเข้า ซึ่งใช้ส่วนกลางมากขึ้น",
+          "evidence": "C"
+        },
+        {
+          "name": "Face pull / prone Y-raise",
+          "exerciseId": "face-pull",
+          "angleGrip": "ดึงเชือกเข้าหาระดับตา แยกมือ หมุนแขนออกตอนท้าย",
+          "why": "ต้องดึงสะบักเข้าและกดลงพร้อมหมุนขึ้น จึงได้ส่วนกลางและส่วนล่าง",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "B",
+      "mistakes": [
+        "หมุนไหล่วนตอนทำ shrug",
+        "ยักไหล่ตอน lateral raise หรือ pulldown ทำให้ส่วนบนแย่งงานกล้ามเป้าหมาย"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-rhomboideus-major": {
+      "names": {
+        "latin": "Musculus rhomboideus major",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Rhomboid major",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["rhomboids", "สะบัก", "กลางหลัง"],
+        "abbreviations": []
+      },
+      "region": "back",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชั้นกลาง (intermediate) อยู่ใต้ trapezius",
+      "origin": "ปุ่มหนามกระดูกสันหลัง T2–T5",
+      "insertion": "ขอบในกระดูกสะบัก (medial border) ใต้รากสันสะบักลงไปถึงมุมล่าง",
+      "innervation": "dorsal scapular nerve (C4–C5)",
+      "function": "ดึงสะบักเข้าหากัน (retraction) ยกสะบักเล็กน้อย และหมุนสะบักลง (downward rotation) ยึดสะบักแนบผนังอก",
+      "jointActions": [
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ดึงสะบักเข้า (retraction) และหมุนสะบักลง (downward rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Row กางศอก / chest-supported row",
+          "exerciseId": "row",
+          "angleGrip": "บีบสะบักเข้าหากันตอนท้ายของท่า",
+          "why": "การดึงสะบักเข้าเป็นหน้าที่หลักของ rhomboids",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-rhomboideus-minor": {
+      "names": {
+        "latin": "Musculus rhomboideus minor",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Rhomboid minor",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["rhomboids"],
+        "abbreviations": []
+      },
+      "region": "back",
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "ชั้นกลาง (intermediate) อยู่ใต้ trapezius เหนือ rhomboid major",
+      "origin": "ส่วนล่างของ ligamentum nuchae และปุ่มหนามกระดูกสันหลัง C7–T1",
+      "insertion": "ขอบในกระดูกสะบักระดับรากสันสะบัก (root of spine of scapula)",
+      "innervation": "dorsal scapular nerve (C4–C5)",
+      "function": "เหมือน rhomboid major คือดึงสะบักเข้าและหมุนสะบักลง",
+      "jointActions": [
+        { "joint": null, "label": "สะบักบนผนังอก (scapulothoracic)", "action": "ดึงสะบักเข้า (retraction) และหมุนสะบักลง (downward rotation)" }
+      ],
+      "exercises": [
+        {
+          "name": "Row กางศอก",
+          "exerciseId": "row",
+          "angleGrip": "บีบสะบักตอนท้าย",
+          "why": "เหมือน rhomboid major",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-erector-spinae": {
+      "names": {
+        "latin": "Musculus erector spinae",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Erector spinae",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["spinal erectors", "หลังล่าง", "lower back", "sacrospinalis"],
+        "abbreviations": ["ES"]
+      },
+      "region": "back",
+      "alsoIn": ["core"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามหลังชั้นลึก (intrinsic back muscles) อยู่ใต้ thoracolumbar fascia, latissimus dorsi และ trapezius",
+      "origin": "เอ็นร่วม (common tendon) จากสันกระดูกเชิงกรานด้านหลัง ด้านหลังกระดูกก้นกบ (sacrum) เอ็นข้อต่อ sacroiliac และปุ่มหนามกระดูกสันหลังเอว",
+      "insertion": "ซี่โครง ปุ่มขวางกระดูกสันหลัง (transverse processes) ปุ่มหนาม (spinous processes) และฐานกะโหลก/ปุ่มหลังหู ขึ้นกับแต่ละมัด",
+      "members": [
+        { "latin": "Musculus iliocostalis", "latinStatus": "confirmed", "english": "Iliocostalis", "thai": null, "note": "แถวนอกสุด เกาะซี่โครง" },
+        { "latin": "Musculus longissimus", "latinStatus": "confirmed", "english": "Longissimus", "thai": null, "note": "แถวกลาง ยาวที่สุด ขึ้นไปถึงปุ่มหลังหู" },
+        { "latin": "Musculus spinalis", "latinStatus": "confirmed", "english": "Spinalis", "thai": null, "note": "แถวในสุด ชิดปุ่มหนามกระดูกสันหลัง" }
+      ],
+      "innervation": "posterior rami ของเส้นประสาทไขสันหลังแต่ละระดับ",
+      "function": "ทำงานสองข้าง: เหยียดกระดูกสันหลัง ทำงานข้างเดียว: เอียงลำตัวไปข้างเดียวกัน ในท่ายกส่วนใหญ่ทำงานแบบเกร็งค้าง (isometric) เพื่อกันหลังงอ",
+      "jointActions": [
+        { "joint": null, "label": "กระดูกสันหลัง (vertebral column)", "action": "เหยียด (extension) เมื่อทำงานสองข้าง" },
+        { "joint": null, "label": "กระดูกสันหลัง (vertebral column)", "action": "เอียงข้าง (lateral flexion) เมื่อทำงานข้างเดียว" }
+      ],
+      "exercises": [
+        {
+          "name": "Back extension 45°",
+          "exerciseId": "back-extension",
+          "angleGrip": "ม้วนหลังลงแล้วเหยียดขึ้น = เน้น erector spinae หลังตรงแล้วพับที่สะโพก = เน้นก้นและต้นขาด้านหลัง",
+          "why": "การงอ-เหยียดกระดูกสันหลังจริงทำให้ erector spinae เปลี่ยนความยาว ส่วนการพับสะโพกให้หลังทำงานแบบเกร็งค้าง",
+          "evidence": "B"
+        },
+        {
+          "name": "Romanian deadlift / deadlift",
+          "exerciseId": "romanian-deadlift",
+          "angleGrip": "หลังเป็นกลาง (neutral spine) ขยับที่สะโพก",
+          "why": "erector spinae ต้องเกร็งค้างต้านแรงที่จะทำให้หลังงอ",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "mistakes": ["ทำ RDL หลังงอ หรือย่อเข่ามากจนกลายเป็นสควอต"],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    }
+  }
+}

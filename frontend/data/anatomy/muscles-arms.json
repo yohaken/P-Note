@@ -1,0 +1,357 @@
+{
+  "kind": "muscle",
+  "region": "arms",
+  "entries": {
+    "musculus-biceps-brachii": {
+      "names": {
+        "latin": "Musculus biceps brachii",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Biceps brachii",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["biceps", "bis", "ไบเซป", "ไบเซ็ป", "แขนหน้า"],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ใต้พังผืดต้นแขน (fascia brachii) โดยตรง คลุม brachialis",
+      "origin": "หัวยาวจากปุ่มเหนือเบ้าข้อไหล่ (supraglenoid tubercle) หัวสั้นจากปลายจะงอยกระดูกสะบัก (coracoid process)",
+      "insertion": "ปุ่มกระดูกเรเดียส (radial tuberosity) และพังผืดไบเซป (bicipital aponeurosis) ไปรวมกับพังผืดปลายแขน",
+      "heads": [
+        {
+          "latin": "Caput longum",
+          "latinStatus": "confirmed",
+          "english": "Long head",
+          "thai": null,
+          "origin": "ปุ่มเหนือเบ้าข้อไหล่ (supraglenoid tubercle) เอ็นลอดผ่านร่องระหว่างปุ่มกระดูกต้นแขน",
+          "note": "พาดผ่านข้อไหล่ จึงยืดยาวขึ้นเมื่อแขนอยู่หลังลำตัว (shoulder extension)"
+        },
+        {
+          "latin": "Caput breve",
+          "latinStatus": "confirmed",
+          "english": "Short head",
+          "thai": null,
+          "origin": "ปลายจะงอยกระดูกสะบัก (coracoid process)",
+          "note": "อยู่ด้านในของต้นแขน"
+        }
+      ],
+      "innervation": "musculocutaneous nerve (C5–C6)",
+      "function": "งอศอก (elbow flexion) และหงายปลายแขน (supination) ซึ่งแรงที่สุดเมื่อศอกงอราว 90° ช่วยยกแขนไปข้างหน้าเล็กน้อย",
+      "jointActions": [
+        { "joint": "articulatio-cubiti", "action": "งอศอก (flexion)" },
+        { "joint": "articulatio-cubiti", "action": "หงายปลายแขน (supination) ผ่านข้อ radioulnar" },
+        { "joint": "articulatio-humeri", "action": "ช่วยยกแขนไปข้างหน้า (flexion) เล็กน้อย" }
+      ],
+      "exercises": [
+        {
+          "name": "Incline dumbbell curl",
+          "exerciseId": "incline-curl",
+          "angleGrip": "นั่งพิงม้าเอียง 45–60° แขนห้อยหลังลำตัว ไม่ให้ศอกเลื่อนไปหน้า",
+          "why": "ไหล่อยู่ในท่าเหยียด ทำให้หัวยาวยืดยาวขึ้นขณะงอศอก (ฝึกช่วงกล้ามยาว)",
+          "evidence": "C"
+        },
+        {
+          "name": "Preacher curl",
+          "exerciseId": "preacher-curl",
+          "angleGrip": "ลงให้สุดช้า ๆ เพราะช่วงล่างหนักที่สุด",
+          "why": "ไหล่งออยู่ หัวยาวจึงหดสั้นลง เชื่อกันว่าเน้นหัวสั้น ยังเป็นการอนุมาน",
+          "evidence": "C",
+          "contested": true
+        },
+        {
+          "name": "Barbell / dumbbell curl (หงายมือ)",
+          "exerciseId": "curl",
+          "angleGrip": "ศอกนิ่งข้างลำตัว",
+          "why": "งอศอกพร้อมหงายมือ ใช้ทั้งสองหน้าที่ของไบเซป",
+          "evidence": "C"
+        },
+        {
+          "name": "Chin-up (หงายมือ)",
+          "exerciseId": "chin-up",
+          "angleGrip": "จับหงายมือกว้างราวช่วงไหล่",
+          "why": "การจับหงายมือให้ไบเซปอยู่ในตำแหน่งได้เปรียบ จึงทำงานมากกว่า pull-up คว่ำมือ",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "C",
+      "contested": true,
+      "contestedNote": "การเน้นหัวยาว/หัวสั้นด้วยมุมไหล่และความกว้างการจับมีหลักฐานแค่ระดับ B/C ส่วนรูปทรง \"ยอดไบเซป\" ขึ้นกับพันธุกรรมและความยาวกล้ามเทียบกับเอ็นเป็นหลัก",
+      "claimIds": ["biceps-peak", "isolate-single-head"],
+      "mistakes": [
+        "ศอกเลื่อนไปข้างหน้าตอนเคิร์ล ไหล่หน้าช่วยยก ช่วงยืดของไบเซปหายไป",
+        "เหวี่ยงตัว และลงไม่สุด",
+        "บิดข้อมือแรง ๆ เพื่อ \"สร้างยอด\" การหงายมือช่วยให้ไบเซปทำงานได้ แต่ไม่ได้สร้างยอด"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-brachialis": {
+      "names": {
+        "latin": "Musculus brachialis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Brachialis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["แขนหน้า"],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "อยู่ใต้ biceps แต่ขอบด้านนอกและด้านในโผล่ให้คลำได้ใกล้ศอก",
+      "origin": "ครึ่งล่างด้านหน้ากระดูกต้นแขน (distal half of anterior humerus)",
+      "insertion": "ส่วนยื่น coronoid และปุ่มกระดูกอัลนา (coronoid process, ulnar tuberosity)",
+      "innervation": "musculocutaneous nerve (C5–C6) ส่วนด้านนอกมักได้แขนงจาก radial nerve ร่วม",
+      "function": "งอศอกอย่างเดียว ไม่ว่าปลายแขนจะหงายหรือคว่ำ เพราะเกาะกระดูกอัลนาซึ่งไม่หมุน",
+      "jointActions": [
+        { "joint": "articulatio-cubiti", "action": "งอศอก (flexion) ทุกท่าทางของปลายแขน" }
+      ],
+      "exercises": [
+        {
+          "name": "Hammer curl / reverse curl",
+          "exerciseId": "hammer-curl",
+          "angleGrip": "มือหันเข้าหากัน (hammer) หรือคว่ำมือ (reverse)",
+          "why": "ท่าทางนี้ทำให้ไบเซปเสียเปรียบทางกล จึงเหลืองานให้ brachialis และ brachioradialis มากขึ้น",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-brachioradialis": {
+      "names": {
+        "latin": "Musculus brachioradialis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Brachioradialis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["ปลายแขน", "forearm"],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "layer": "superficial-muscles",
+      "layerStatus": "certain",
+      "layerNote": "กล้ามชั้นตื้นด้านนอกของปลายแขนส่วนบน",
+      "origin": "สองในสามด้านบนของสันเหนือปุ่มด้านนอกกระดูกต้นแขน (lateral supracondylar ridge)",
+      "insertion": "ด้านนอกปลายกระดูกเรเดียส เหนือปุ่ม styloid (distal radius)",
+      "innervation": "radial nerve (C5–C6)",
+      "function": "งอศอก ได้เปรียบที่สุดเมื่อปลายแขนอยู่กึ่งกลาง (neutral / mid-prone) เช่น ท่า hammer",
+      "jointActions": [
+        { "joint": "articulatio-cubiti", "action": "งอศอก (flexion) โดยเฉพาะเมื่อมือหันเข้าหากัน" }
+      ],
+      "exercises": [
+        {
+          "name": "Hammer curl",
+          "exerciseId": "hammer-curl",
+          "angleGrip": "มือหันเข้าหากัน",
+          "why": "ปลายแขนกึ่งกลางเป็นท่าที่ brachioradialis ได้เปรียบที่สุด",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "B",
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy"]
+    },
+    "musculus-coracobrachialis": {
+      "names": {
+        "latin": "Musculus coracobrachialis",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Coracobrachialis",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": [],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "alsoIn": ["shoulders"],
+      "layer": "deep-muscles",
+      "layerStatus": "partial",
+      "layerNote": "อยู่ด้านในต้นแขนส่วนบน ใต้และข้างหัวสั้นของ biceps",
+      "origin": "ปลายจะงอยกระดูกสะบัก (coracoid process)",
+      "insertion": "ด้านในกึ่งกลางกระดูกต้นแขน (medial surface of mid-humerus)",
+      "innervation": "musculocutaneous nerve (C5–C7)",
+      "function": "ช่วยยกแขนไปข้างหน้า (flexion) และหุบแขน (adduction)",
+      "jointActions": [
+        { "joint": "articulatio-humeri", "action": "ยกแขนไปข้างหน้า (flexion) และหุบแขน (adduction)" }
+      ],
+      "exercises": [],
+      "notes": ["ไม่มีท่าเฉพาะ ได้งานร่วมจากท่าดันและฟลาย"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "musculus-triceps-brachii": {
+      "names": {
+        "latin": "Musculus triceps brachii",
+        "latinStatus": "confirmed",
+        "latinSource": "TA2",
+        "english": "Triceps brachii",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["triceps", "tris", "ไตรเซป", "ไตรเซ็ป", "แขนหลัง"],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "layer": "superficial-muscles",
+      "layerStatus": "partial",
+      "layerNote": "หัวยาวและหัวข้างอยู่ชั้นตื้น หัวในอยู่ลึก ถูกสองหัวแรกคลุมเป็นส่วนใหญ่",
+      "origin": "หัวยาวจากปุ่มใต้เบ้าข้อไหล่ (infraglenoid tubercle) หัวข้างและหัวในจากด้านหลังกระดูกต้นแขน",
+      "insertion": "ปุ่มศอก (olecranon of ulna)",
+      "heads": [
+        {
+          "latin": "Caput longum",
+          "latinStatus": "confirmed",
+          "english": "Long head",
+          "thai": null,
+          "origin": "ปุ่มใต้เบ้าข้อไหล่ (infraglenoid tubercle of scapula)",
+          "note": "พาดสองข้อ (ไหล่และศอก) ยืดยาวที่สุดเมื่อยกแขนเหนือศีรษะ ยังช่วยเหยียดและหุบแขนที่ไหล่"
+        },
+        {
+          "latin": "Caput laterale",
+          "latinStatus": "confirmed",
+          "english": "Lateral head",
+          "thai": null,
+          "origin": "ด้านหลังกระดูกต้นแขน เหนือร่องเส้นประสาทเรเดียล (above radial groove)",
+          "note": "เห็นเป็นรูปเกือกม้าด้านนอก"
+        },
+        {
+          "latin": "Caput mediale",
+          "latinStatus": "confirmed",
+          "english": "Medial head",
+          "thai": null,
+          "origin": "ด้านหลังกระดูกต้นแขน ใต้ร่องเส้นประสาทเรเดียล (below radial groove)",
+          "layer": "deep-muscles",
+          "note": "อยู่ลึก ทำงานแม้ใช้แรงน้อย"
+        }
+      ],
+      "innervation": "radial nerve (C6–C8)",
+      "function": "เหยียดศอก (elbow extension) ทั้งสามหัว หัวยาวช่วยเหยียดและหุบแขนที่ไหล่",
+      "jointActions": [
+        { "joint": "articulatio-cubiti", "action": "เหยียดศอก (extension)" },
+        { "joint": "articulatio-humeri", "action": "เหยียดและหุบแขน (extension, adduction) โดยหัวยาว" }
+      ],
+      "exercises": [
+        {
+          "name": "Overhead cable / dumbbell extension",
+          "exerciseId": "overhead-triceps-extension",
+          "angleGrip": "ศอกชี้ขึ้น ลดลงให้สุดหลังศีรษะ",
+          "why": "แขนเหนือศีรษะทำให้หัวยาวยืดยาว งานฝึกจริงพบว่าหัวยาวโตมากกว่าท่า pushdown ชัดเจน และหัวอื่นก็โตมากกว่าด้วย",
+          "evidence": "A",
+          "sources": ["maeo-2023-triceps"]
+        },
+        {
+          "name": "Pushdown (เชือกหรือบาร์)",
+          "exerciseId": "triceps-pushdown",
+          "angleGrip": "ศอกแนบข้างลำตัว ไม่โน้มตัวทับน้ำหนัก",
+          "why": "แขนข้างลำตัว หัวยาวไม่ได้ยืดมาก หัวข้างและหัวในจึงรับงานเป็นสัดส่วนมากกว่า",
+          "evidence": "B"
+        },
+        {
+          "name": "Skull crusher",
+          "exerciseId": "skull-crusher",
+          "angleGrip": "ลดบาร์ไปหลังศีรษะเล็กน้อย",
+          "why": "ไหล่งอมากขึ้น หัวยาวยืดมากขึ้น",
+          "evidence": "C"
+        },
+        {
+          "name": "Close-grip bench / dips",
+          "exerciseId": "close-grip-bench",
+          "angleGrip": "จับกว้างประมาณช่วงไหล่ ไม่แคบจนข้อมือบิด",
+          "why": "ท่าดันหลายข้อที่เหยียดศอกภายใต้น้ำหนักมาก",
+          "evidence": "B"
+        }
+      ],
+      "evidence": "A",
+      "mistakes": [
+        "เล่นแต่ pushdown หัวยาวเป็นส่วนที่ใหญ่ที่สุดของไตรเซป และท่าเหนือหัวมีหลักฐานระดับ A ว่าดีกว่า",
+        "กางศอกออกมากจนไหล่รับแรงแทน"
+      ],
+      "sources": ["grays-anatomy-42", "kenhub", "teachmeanatomy", "maeo-2023-triceps"]
+    },
+    "forearm-flexor-group": {
+      "names": {
+        "latin": null,
+        "latinStatus": "omitted",
+        "english": "Forearm flexor group",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["forearm flexors", "ปลายแขน", "แขนท่อนล่าง", "wrist flexors", "grip"],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "layer": "superficial-muscles",
+      "layerStatus": "partial",
+      "layerNote": "กลุ่มนี้มีทั้งชั้นตื้นและชั้นลึก (ดูรายชื่อสมาชิก)",
+      "origin": "ส่วนใหญ่จากเอ็นร่วมที่ปุ่มด้านในของกระดูกต้นแขน (common flexor origin, medial epicondyle) บางมัดจากกระดูกเรเดียส อัลนา และเยื่อระหว่างกระดูก",
+      "insertion": "กระดูกข้อมือ ฝ่ามือ และนิ้วมือ ตามแต่ละมัด",
+      "members": [
+        { "latin": "Musculus pronator teres", "latinStatus": "confirmed", "english": "Pronator teres", "thai": null, "layer": "superficial-muscles", "note": "คว่ำปลายแขน" },
+        { "latin": "Musculus flexor carpi radialis", "latinStatus": "confirmed", "english": "Flexor carpi radialis", "thai": null, "layer": "superficial-muscles" },
+        { "latin": "Musculus palmaris longus", "latinStatus": "confirmed", "english": "Palmaris longus", "thai": null, "layer": "superficial-muscles", "note": "บางคนไม่มี" },
+        { "latin": "Musculus flexor carpi ulnaris", "latinStatus": "confirmed", "english": "Flexor carpi ulnaris", "thai": null, "layer": "superficial-muscles" },
+        { "latin": "Musculus flexor digitorum superficialis", "latinStatus": "confirmed", "english": "Flexor digitorum superficialis", "thai": null, "layer": "deep-muscles", "note": "ชั้นกลาง (intermediate)" },
+        { "latin": "Musculus flexor digitorum profundus", "latinStatus": "confirmed", "english": "Flexor digitorum profundus", "thai": null, "layer": "deep-muscles" },
+        { "latin": "Musculus flexor pollicis longus", "latinStatus": "confirmed", "english": "Flexor pollicis longus", "thai": null, "layer": "deep-muscles" }
+      ],
+      "innervation": "median nerve เป็นส่วนใหญ่ ส่วน flexor carpi ulnaris และครึ่งด้านในของ flexor digitorum profundus ได้จาก ulnar nerve",
+      "function": "งอข้อมือ งอนิ้ว กำมือ และคว่ำปลายแขน (pronator teres)",
+      "jointActions": [
+        { "joint": "articulatio-radiocarpalis", "action": "งอข้อมือ (wrist flexion)" },
+        { "joint": null, "label": "ข้อนิ้วมือ (finger joints)", "action": "งอนิ้ว กำมือ (finger flexion, grip)" }
+      ],
+      "exercises": [
+        {
+          "name": "Wrist curl / farmer's carry",
+          "exerciseId": "farmers-carry",
+          "angleGrip": "ถือหนักแบบกำแน่น หรือเคิร์ลข้อมือช่วงเต็ม",
+          "why": "การกำและงอข้อมือคือหน้าที่หลักของกลุ่มนี้",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "notes": ["\"กลุ่มกล้ามงอปลายแขน\" ไม่ใช่ศัพท์ TA จึงไม่มีชื่อละตินของกลุ่ม ใช้ชื่อละตินรายมัดในรายชื่อสมาชิก"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "forearm-extensor-group": {
+      "names": {
+        "latin": null,
+        "latinStatus": "omitted",
+        "english": "Forearm extensor group",
+        "thai": null,
+        "thaiStatus": "omitted",
+        "aliases": ["forearm extensors", "ปลายแขน", "wrist extensors"],
+        "abbreviations": []
+      },
+      "region": "arms",
+      "layer": "superficial-muscles",
+      "layerStatus": "partial",
+      "layerNote": "กลุ่มนี้มีทั้งชั้นตื้นและชั้นลึก รายชื่อด้านล่างเป็นเฉพาะมัดหลักชั้นตื้น",
+      "origin": "ส่วนใหญ่จากเอ็นร่วมที่ปุ่มด้านนอกของกระดูกต้นแขน (common extensor origin, lateral epicondyle) extensor carpi radialis longus เกาะสันเหนือปุ่มด้านนอก",
+      "insertion": "กระดูกฝ่ามือและนิ้วมือด้านหลัง ตามแต่ละมัด",
+      "members": [
+        { "latin": "Musculus extensor carpi radialis longus", "latinStatus": "confirmed", "english": "Extensor carpi radialis longus", "thai": null, "layer": "superficial-muscles" },
+        { "latin": "Musculus extensor carpi radialis brevis", "latinStatus": "confirmed", "english": "Extensor carpi radialis brevis", "thai": null, "layer": "superficial-muscles" },
+        { "latin": "Musculus extensor digitorum", "latinStatus": "confirmed", "english": "Extensor digitorum", "thai": null, "layer": "superficial-muscles" },
+        { "latin": "Musculus extensor carpi ulnaris", "latinStatus": "confirmed", "english": "Extensor carpi ulnaris", "thai": null, "layer": "superficial-muscles" }
+      ],
+      "innervation": "radial nerve และแขนง posterior interosseous nerve",
+      "function": "เหยียดข้อมือ เหยียดนิ้ว และยึดข้อมือให้นิ่งขณะกำของหนัก",
+      "jointActions": [
+        { "joint": "articulatio-radiocarpalis", "action": "เหยียดข้อมือ (wrist extension)" }
+      ],
+      "exercises": [
+        {
+          "name": "Reverse wrist curl / reverse curl",
+          "exerciseId": "hammer-curl",
+          "angleGrip": "คว่ำมือ",
+          "why": "การคว่ำมือขณะงอศอกต้องให้กล้ามเหยียดข้อมือยึดข้อมือไว้",
+          "evidence": "C"
+        }
+      ],
+      "evidence": "C",
+      "notes": ["\"กลุ่มกล้ามเหยียดปลายแขน\" ไม่ใช่ศัพท์ TA จึงไม่มีชื่อละตินของกลุ่ม"],
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    }
+  }
+}

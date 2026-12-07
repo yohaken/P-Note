@@ -1,0 +1,115 @@
+{
+  "kind": "fascia",
+  "entries": {
+    "fascia-pectoralis": {
+      "names": { "latin": "Fascia pectoralis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Pectoral fascia", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": [] },
+      "regions": ["chest"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "พังผืดชั้นลึกที่หุ้มผิวหน้าของ pectoralis major ต่อเนื่องกับพังผืดของ deltoid และผนังท้อง",
+      "sources": ["grays-anatomy-42"]
+    },
+    "fascia-deltoidea": {
+      "names": { "latin": "Fascia deltoidea", "latinStatus": "uncertain", "latinSource": "TA2", "english": "Deltoid fascia", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": [] },
+      "regions": ["shoulders"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "พังผืดชั้นลึกที่หุ้ม deltoid ต่อกับพังผืดอกด้านหน้าและพังผืดใต้สันสะบักด้านหลัง",
+      "notes": ["ไม่แน่ใจรูปชื่อละตินใน TA2"],
+      "sources": ["grays-anatomy-42"]
+    },
+    "fascia-brachii": {
+      "names": { "latin": "Fascia brachii", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Brachial fascia", "thai": null, "thaiStatus": "omitted", "aliases": ["arm fascia"], "abbreviations": [] },
+      "regions": ["arms"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "ปลอกพังผืดหุ้มต้นแขน แบ่งช่องกล้ามด้านหน้า (biceps, brachialis, coracobrachialis) กับด้านหลัง (triceps) ด้วยผนังกั้นระหว่างกล้าม (intermuscular septa)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "fascia-antebrachii": {
+      "names": { "latin": "Fascia antebrachii", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Antebrachial fascia", "thai": null, "thaiStatus": "omitted", "aliases": ["forearm fascia"], "abbreviations": [] },
+      "regions": ["arms"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "ปลอกพังผืดหุ้มปลายแขน รับแรงจากพังผืดไบเซป (bicipital aponeurosis)",
+      "sources": ["grays-anatomy-42"]
+    },
+    "fascia-thoracolumbalis": {
+      "names": { "latin": "Fascia thoracolumbalis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Thoracolumbar fascia", "thai": null, "thaiStatus": "omitted", "aliases": ["lumbodorsal fascia"], "abbreviations": ["TLF"] },
+      "regions": ["back", "core"],
+      "layer": "fascia-profunda",
+      "layerStatus": "partial",
+      "layerNote": "มีหลายชั้น ชั้นหลังอยู่ใต้ latissimus dorsi (ซึ่งเกาะมัน) และหุ้มเหนือ erector spinae",
+      "summary": "แผ่นพังผืดใหญ่ที่หลังส่วนเอว เป็นจุดเกาะของ latissimus dorsi, internal oblique และ transversus abdominis เชื่อมแรงระหว่างลำตัวกับสะโพก",
+      "sources": ["grays-anatomy-42"]
+    },
+    "vagina-musculi-recti-abdominis": {
+      "names": { "latin": "Vagina musculi recti abdominis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Rectus sheath", "thai": null, "thaiStatus": "omitted", "aliases": ["ปลอกกล้ามท้องตรง"], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "layerNote": "หุ้มทั้งหน้าและหลังของ rectus abdominis (ด้านหลังส่วนล่างไม่มีชั้นนี้ใต้ arcuate line)",
+      "summary": "ปลอกที่เกิดจากเอ็นแผ่น (aponeuroses) ของกล้ามผนังท้องด้านข้างทั้งสามชั้น แถบเอ็นขวางของ rectus abdominis ยึดกับชั้นหน้าของปลอกนี้",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "linea-alba": {
+      "names": { "latin": "Linea alba", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Linea alba", "thai": null, "thaiStatus": "omitted", "aliases": ["เส้นกลางท้อง"], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "แนวเอ็นกลางท้องจาก xiphoid ถึงหัวหน่าว เกิดจากเอ็นแผ่นของกล้ามผนังท้องสองข้างมาประสานกัน แบ่ง rectus abdominis ซ้าย-ขวา เห็นเป็นร่องกลางของซิกซ์แพค",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "fascia-transversalis": {
+      "names": { "latin": "Fascia transversalis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Transversalis fascia", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": [] },
+      "regions": ["core"],
+      "layer": "deep-muscles",
+      "layerStatus": "certain",
+      "layerNote": "อยู่ด้านในของ transversus abdominis ระหว่างกล้ามผนังท้องกับเยื่อบุช่องท้อง (peritoneum) จัดไว้ในชั้นกล้ามลึกเพราะอยู่ใต้กล้าม ไม่ใช่พังผืดชั้นนอก",
+      "summary": "พังผืดบุด้านในของผนังท้อง ใต้ transversus abdominis",
+      "sources": ["grays-anatomy-42", "teachmeanatomy"]
+    },
+    "fascia-lata": {
+      "names": { "latin": "Fascia lata", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Fascia lata", "thai": null, "thaiStatus": "omitted", "aliases": ["deep fascia of thigh"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "ปลอกพังผืดหุ้มต้นขาทั้งรอบ หนาขึ้นด้านนอกเป็น iliotibial tract",
+      "sources": ["grays-anatomy-42"]
+    },
+    "tractus-iliotibialis": {
+      "names": { "latin": "Tractus iliotibialis", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Iliotibial tract", "thai": null, "thaiStatus": "omitted", "aliases": ["IT band", "iliotibial band", "ไอทีแบนด์"], "abbreviations": ["ITB", "ITT"] },
+      "regions": ["legs-and-glutes"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "ส่วนหนาของ fascia lata ด้านนอกต้นขา รับใยจาก gluteus maximus และ tensor fasciae latae ไปเกาะปุ่มด้านนอกของกระดูกหน้าแข้ง (Gerdy's tubercle)",
+      "notes": ["เป็นพังผืดหนาแน่น การ \"คลาย\" หรือ \"ยืด\" ด้วยโฟมโรลเปลี่ยนความยาวโครงสร้างจริงได้หรือไม่ยังเป็นที่สงสัย (uncertain)"],
+      "sources": ["grays-anatomy-42"]
+    },
+    "fascia-cruris": {
+      "names": { "latin": "Fascia cruris", "latinStatus": "confirmed", "latinSource": "TA2", "english": "Crural fascia", "thai": null, "thaiStatus": "omitted", "aliases": ["deep fascia of leg"], "abbreviations": [] },
+      "regions": ["legs-and-glutes"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "ปลอกพังผืดหุ้มขาท่อนล่าง แบ่งช่องกล้ามด้านหน้า ด้านข้าง และด้านหลัง",
+      "sources": ["grays-anatomy-42"]
+    },
+    "lamina-superficialis-fasciae-cervicalis": {
+      "names": { "latin": "Lamina superficialis fasciae cervicalis", "latinStatus": "uncertain", "latinSource": "TA2", "english": "Investing layer of deep cervical fascia", "thai": null, "thaiStatus": "omitted", "aliases": ["superficial layer of deep cervical fascia", "investing fascia"], "abbreviations": [] },
+      "regions": ["neck"],
+      "layer": "fascia-profunda",
+      "layerStatus": "certain",
+      "summary": "ชั้นนอกสุดของพังผืดคอชั้นลึก แยกตัวหุ้ม SCM และ trapezius อยู่ใต้ platysma",
+      "notes": ["รูปชื่อละตินที่ใช้รวมคำนี้ยังไม่แน่ใจ"],
+      "sources": ["grays-anatomy-42"]
+    },
+    "fascia-nuchae": {
+      "names": { "latin": "Fascia nuchae", "latinStatus": "uncertain", "latinSource": "TA2", "english": "Nuchal fascia", "thai": null, "thaiStatus": "omitted", "aliases": [], "abbreviations": [] },
+      "regions": ["neck", "back"],
+      "layer": "fascia-profunda",
+      "layerStatus": "uncertain",
+      "summary": "พังผืดหลังคอที่หุ้มกล้ามคอด้านหลังชั้นลึก (เช่น splenius) ใต้ trapezius ตำแหน่งชั้นในแผนภาพเป็นค่าโดยประมาณ",
+      "sources": ["grays-anatomy-42"]
+    }
+  }
+}

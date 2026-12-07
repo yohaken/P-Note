@@ -1,0 +1,70 @@
+{
+  "kind": "region",
+  "entries": {
+    "chest": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Chest", "thai": "อก", "thaiStatus": "established", "aliases": ["หน้าอก", "pecs"], "abbreviations": [] },
+      "order": 1,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "deep-muscles", "bones-joints", "organs"],
+      "stackNote": "ตัดผ่านผนังอกด้านหน้า จากผิวเข้าไปถึงเยื่อหุ้มปอด ปอด และหัวใจ",
+      "hotspots": [{ "view": "front", "x": 38, "y": 52, "w": 44, "h": 30 }]
+    },
+    "back": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Back", "thai": "หลัง", "thaiStatus": "established", "aliases": ["upper back", "lower back", "หลังล่าง"], "abbreviations": [] },
+      "order": 2,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "deep-muscles", "bones-joints", "organs"],
+      "stackNote": "จากผิวหลังเข้าไปถึงกระดูกสันหลังและซี่โครง ส่วนเอว ไต (kidney) อยู่หน้ากล้าม quadratus lumborum และ psoas",
+      "hotspots": [{ "view": "back", "x": 158, "y": 50, "w": 44, "h": 76 }]
+    },
+    "shoulders": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Shoulders", "thai": "ไหล่", "thaiStatus": "established", "aliases": ["delts", "บ่า"], "abbreviations": [] },
+      "order": 3,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "deep-muscles", "bones-joints"],
+      "stackNote": "ตัดผ่านหัวไหล่: deltoid คลุมกลุ่ม rotator cuff ซึ่งหุ้มข้อไหล่",
+      "hotspots": [
+        { "view": "front", "x": 30, "y": 44, "w": 16, "h": 16 },
+        { "view": "front", "x": 74, "y": 44, "w": 16, "h": 16 },
+        { "view": "back", "x": 150, "y": 44, "w": 16, "h": 16 },
+        { "view": "back", "x": 194, "y": 44, "w": 16, "h": 16 }
+      ]
+    },
+    "arms": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Arms", "thai": "แขน", "thaiStatus": "established", "aliases": ["ต้นแขน", "ปลายแขน", "arm", "forearm"], "abbreviations": [] },
+      "order": 4,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "deep-muscles", "bones-joints"],
+      "stackNote": "ตัดผ่านต้นแขนและปลายแขน: biceps และ triceps อยู่ชั้นตื้น brachialis อยู่ใต้ biceps",
+      "hotspots": [
+        { "view": "front", "x": 21, "y": 62, "w": 14, "h": 88 },
+        { "view": "front", "x": 85, "y": 62, "w": 14, "h": 88 },
+        { "view": "back", "x": 141, "y": 62, "w": 14, "h": 88 },
+        { "view": "back", "x": 205, "y": 62, "w": 14, "h": 88 }
+      ]
+    },
+    "core": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Core (abdominal wall)", "thai": "แกนกลาง", "thaiStatus": "established", "aliases": ["ท้อง", "หน้าท้อง", "abs", "ซิกซ์แพค", "six-pack"], "abbreviations": [] },
+      "order": 5,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "deep-muscles", "organs", "bones-joints"],
+      "stackNote": "ตัดผ่านผนังหน้าท้องจากหน้าไปหลัง: ผิว → ไขมันใต้ผิว → กล้ามผนังท้อง → fascia transversalis → peritoneum → อวัยวะและไขมันในช่องท้อง → กระดูกสันหลังเอว",
+      "hotspots": [{ "view": "front", "x": 40, "y": 84, "w": 40, "h": 50 }]
+    },
+    "legs-and-glutes": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Legs and glutes", "thai": "ขาและก้น", "thaiStatus": "established", "aliases": ["ขา", "ก้น", "legs", "glutes", "thigh", "ต้นขา", "น่อง"], "abbreviations": [] },
+      "order": 6,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "deep-muscles", "bones-joints"],
+      "stackNote": "ตัดผ่านสะโพก ต้นขา และขาท่อนล่าง: ต้นขามี fascia lata หุ้มรอบ",
+      "hotspots": [
+        { "view": "front", "x": 38, "y": 136, "w": 44, "h": 132 },
+        { "view": "back", "x": 158, "y": 126, "w": 44, "h": 142 }
+      ]
+    },
+    "neck": {
+      "names": { "latin": null, "latinStatus": "omitted", "english": "Neck", "thai": "คอ", "thaiStatus": "established", "aliases": ["ต้นคอ"], "abbreviations": [] },
+      "order": 7,
+      "stack": ["cutis", "tela-subcutanea", "fascia-profunda", "superficial-muscles", "organs", "deep-muscles", "bones-joints"],
+      "stackNote": "ตัดจากด้านหน้าคอ: platysma อยู่ในชั้นใต้ผิวหนัง หลอดลมและต่อมไทรอยด์อยู่หน้ากล้ามคอชั้นลึก (longus colli) ซึ่งชิดกระดูกสันหลังคอ กล้ามคอด้านหลัง (splenius) อยู่อีกฝั่งของกระดูก ภาพนี้ไม่แยกด้านหน้าและด้านหลัง",
+      "hotspots": [
+        { "view": "front", "x": 53, "y": 33, "w": 14, "h": 13 },
+        { "view": "back", "x": 173, "y": 33, "w": 14, "h": 13 }
+      ]
+    }
+  }
+}

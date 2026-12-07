@@ -12,14 +12,14 @@ globalThis.localStorage = globalThis.localStorage || {
 };
 
 // Use the same ?v= query as frontend modules so setClockOffset hits one instance.
-const { setClockOffset, nowMs } = await import('../frontend/js/clock.js?v=392');
+const { setClockOffset, nowMs } = await import('../frontend/js/clock.js?v=393');
 const {
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
   MEASURE_MIN_MS,
   validMt,
-} = await import('../frontend/js/measure-time.js?v=392');
+} = await import('../frontend/js/measure-time.js?v=393');
 const {
   addDayFromLast,
   compactDayRowForStorage,
@@ -28,12 +28,12 @@ const {
   normalizeCalorie,
   normalizeDayRow,
   patchDay,
-} = await import('../frontend/js/calorie.js?v=392');
+} = await import('../frontend/js/calorie.js?v=393');
 const {
   applyOneOp,
   diffCalorieToPendingOps,
-} = await import('../frontend/js/pending-writes.js?v=392');
-const { upsertLabEntry, normalizeLogbook } = await import('../frontend/js/logbook.js?v=392');
+} = await import('../frontend/js/pending-writes.js?v=393');
+const { upsertLabEntry, normalizeLogbook } = await import('../frontend/js/logbook.js?v=393');
 
 let failed = 0;
 function assert(cond, msg) {
