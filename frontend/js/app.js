@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=396';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=396';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=396';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=396';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=396';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=396';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=397';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=397';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=397';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=397';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=397';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=397';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -20,7 +20,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=396';
+} from './auth.js?v=397';
 import {
   addTag,
   addNotepad,
@@ -65,7 +65,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=396';
+} from './notes.js?v=397';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -153,14 +153,19 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=396';
+} from './calorie.js?v=397';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=396';
+} from './measure-time.js?v=397';
+import {
+  mountEntryDate,
+  entryDateRelativeLabel,
+  formatEntryDateChip,
+} from './entry-date.js?v=397';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -239,7 +244,7 @@ import {
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=396';
+} from './muscle-tree.js?v=397';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -250,7 +255,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=396';
+} from './muscle-photos.js?v=397';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -274,17 +279,17 @@ import {
   mapRegionsOf,
   exerciseByLinkId,
   exerciseDbRow,
-} from './muscle-map.js?v=396';
-import { parseExerciseHash } from './exercise-link.js?v=396';
-import { zoneInfo } from './muscle-zones.js?v=396';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=396';
-import { progressCue } from './muscle-progress.js?v=396';
-import { groupVolumes } from './muscle-volume.js?v=396';
-import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=396';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=396';
-import { mountDrumPicker } from './drum-picker.js?v=396';
-import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=396';
-import { mountQuickAddPad } from './quick-add-pad.js?v=396';
+} from './muscle-map.js?v=397';
+import { parseExerciseHash } from './exercise-link.js?v=397';
+import { zoneInfo } from './muscle-zones.js?v=397';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=397';
+import { progressCue } from './muscle-progress.js?v=397';
+import { groupVolumes } from './muscle-volume.js?v=397';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=397';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=397';
+import { mountDrumPicker } from './drum-picker.js?v=397';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=397';
+import { mountQuickAddPad } from './quick-add-pad.js?v=397';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -325,14 +330,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=396';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=396';
+} from './schedule.js?v=397';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=397';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=396';
+} from './app-icons.js?v=397';
 import {
   allIcons,
   bestIconForLabel,
@@ -341,33 +346,33 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=396';
+} from './icons.js?v=397';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=396';
+} from './files.js?v=397';
 import {
   listAccounts,
   spaceForUser,
   store,
-} from './account-scope.js?v=396';
+} from './account-scope.js?v=397';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=396');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=397');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=396');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=397');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=396');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=397');
   return userContextModPromise;
 }
 
@@ -391,7 +396,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=396';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=397';
 import {
   fetchRemoteNotes,
   fetchLegacySpaceForMigration,
@@ -404,11 +409,11 @@ import {
   SHARED_SPACE_ID,
   ACTIVE_SPACE,
   __probeAnchorClock,
-} from './remote.js?v=396';
-import { normalizeNotesData } from './notes.js?v=396';
-import { SaveManager } from './sync.js?v=396';
-import { emptyDeletions } from './deletions.js?v=396';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=396';
+} from './remote.js?v=397';
+import { normalizeNotesData } from './notes.js?v=397';
+import { SaveManager } from './sync.js?v=397';
+import { emptyDeletions } from './deletions.js?v=397';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=397';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -420,7 +425,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=396';
+} from './pending-writes.js?v=397';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -433,11 +438,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=396';
+} from './logbook.js?v=397';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=396';
+} from './hormone-schedule.js?v=397';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -446,12 +451,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=396';
+} from './hormone-view.js?v=397';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=396';
+} from './body-stats.js?v=397';
 
 const state = {
   notesData: {
@@ -936,6 +941,7 @@ const els = {
   bodyEntryTime: document.getElementById('body-entry-time'),
   bodyEntryAutoPill: document.getElementById('body-entry-auto-pill'),
   bodyEntryHint: document.getElementById('body-entry-hint'),
+  bodyEntryDateHost: document.getElementById('body-entry-date-host'),
   bodyEntrySave: document.getElementById('body-entry-save'),
   calorieTodayAvgs: document.getElementById('calorie-today-avgs'),
   calorieTodayMus: document.getElementById('calorie-today-mus'),
@@ -996,6 +1002,7 @@ const els = {
   calorieQuickDelete: document.getElementById('calorie-quick-delete'),
   calorieQuickCancel: document.getElementById('calorie-quick-cancel'),
   calorieQuickOk: document.getElementById('calorie-quick-ok'),
+  calorieEntryDateHost: document.getElementById('calorie-entry-date-host'),
   dockModeCalorie: document.getElementById('dock-mode-calorie'),
   modeMenuCalorie: document.getElementById('mode-menu-calorie'),
 };
@@ -4152,6 +4159,7 @@ function closeBodyEntrySheet({ fromPopstate = false } = {}) {
   bodyEntryEdit = null;
   bodyEntryAutoTime = true;
   bodyEntryReplaceOnKey = false;
+  destroyBodyEntryDate();
   if (els.bodyEntryValue) els.bodyEntryValue.classList.remove('is-carried');
   if (els.bodyEntryHint) {
     els.bodyEntryHint.hidden = true;
@@ -4177,18 +4185,20 @@ function paintBodyEntrySaveLabel() {
   const hm = String(els.bodyEntryTime?.value || '').trim() || '—';
   const unit = BODY_ENTRY_UNITS[bodyEntryEdit.field] || '';
   const had = Boolean(bodyEntryEdit.originalHadValue);
+  const dateKey = bodyEntryDateCtl?.get() || bodyEntryEdit.date || toDateKey();
+  const suffix = entryDateBtnSuffix(dateKey);
   if (!raw) {
     if (!had) {
       els.bodyEntrySave.textContent = 'ใส่ค่า';
       els.bodyEntrySave.disabled = true;
     } else {
-      els.bodyEntrySave.textContent = 'ลบค่า';
+      els.bodyEntrySave.textContent = `ลบค่า${suffix}`;
       els.bodyEntrySave.disabled = false;
     }
     return;
   }
   els.bodyEntrySave.disabled = false;
-  els.bodyEntrySave.textContent = `บันทึก ${raw} ${unit} · ${hm}`;
+  els.bodyEntrySave.textContent = `บันทึก ${raw} ${unit} · ${hm}${suffix}`;
 }
 
 function syncBodyEntryFieldUi() {
@@ -4244,44 +4254,29 @@ function markBodyEntryValueEdited() {
   els.bodyEntryValue?.classList.remove('is-carried');
 }
 
-async function openBodyEntrySheet(field) {
-  if (!MEASURE_FIELDS.includes(field) || !els.bodyEntryOverlay) return;
+/** Repaint body-entry value/carry/delta for the current bodyEntryEdit date. */
+function paintBodyEntryForDate() {
+  if (!bodyEntryEdit) return;
   const sheet = ensureCaloriePayload();
-  const cardDay = findCalorieDay(
-    sheet,
-    els.calorieTodayCard?.dataset?.dayId,
-    els.calorieTodayCard?.dataset?.dayDate,
-  );
-  if (!cardDay) return;
-  if (!(await confirmPastDayEdit(cardDay.id))) return;
+  const key = String(bodyEntryEdit.date || toDateKey()).slice(0, 10);
+  const row = sheet.days.find((d) => d.date === key) || null;
+  const field = bodyEntryEdit.field;
+  // Synthetic day for carry/delta when the row does not exist yet.
+  const cardDay = row || { id: '', date: key, [field]: null };
   const info = bodyMeasureInfo(cardDay, field);
   const hasVal = cardDay[field] != null && cardDay[field] !== '';
   const carry = resolveBodyEntryCarry(cardDay, field, sheet);
   bodyEntryEdit = {
-    dayId: cardDay.id,
-    date: cardDay.date,
-    field,
+    ...bodyEntryEdit,
+    dayId: row?.id || '',
+    date: key,
     carriedValue: carry.value,
     carriedMeta: carry.meta,
     originalHadValue: hasVal,
   };
-  bodyEntryAutoTime = true;
   bodyEntryReplaceOnKey = hasVal;
   if (els.bodyEntryDate) {
-    const d = parseDateKey(cardDay.date);
-    const thaiMo = d
-      ? ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][d.getUTCMonth()]
-      : '';
-    const thaiDay = d
-      ? ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'][d.getUTCDay()]
-      : '';
-    els.bodyEntryDate.textContent = d
-      ? `${thaiDay} ${d.getUTCDate()} ${thaiMo}`
-      : formatDateDisplay(cardDay.date);
-  }
-  if (els.bodyEntryHint) {
-    els.bodyEntryHint.hidden = true;
-    els.bodyEntryHint.textContent = '';
+    els.bodyEntryDate.textContent = formatEntryDateChip(key);
   }
   if (els.bodyEntryValue) {
     els.bodyEntryValue.value = hasVal ? String(cardDay[field]) : '';
@@ -4303,13 +4298,55 @@ async function openBodyEntrySheet(field) {
       els.bodyEntryDelta.textContent = '';
     }
   }
-  if (els.bodyEntryTime) {
+  if (els.bodyEntryTime && bodyEntryAutoTime) {
     els.bodyEntryTime.value = info.kind === 'same' && info.hm
       ? info.hm
       : bangkokTimeHM(new Date(nowMs()));
   }
-  if (els.bodyEntryAutoPill) els.bodyEntryAutoPill.hidden = false;
   syncBodyEntryFieldUi();
+}
+
+async function openBodyEntrySheet(field) {
+  if (!MEASURE_FIELDS.includes(field) || !els.bodyEntryOverlay) return;
+  const sheet = ensureCaloriePayload();
+  const cardDay = findCalorieDay(
+    sheet,
+    els.calorieTodayCard?.dataset?.dayId,
+    els.calorieTodayCard?.dataset?.dayDate,
+  );
+  if (!cardDay) return;
+  // Opening for a new log defaults to today; picking a past date is consent.
+  const startKey = toDateKey();
+  bodyEntryEdit = {
+    dayId: '',
+    date: startKey,
+    field,
+    carriedValue: null,
+    carriedMeta: '',
+    originalHadValue: false,
+  };
+  bodyEntryAutoTime = true;
+  bodyEntryReplaceOnKey = false;
+  destroyBodyEntryDate();
+  if (els.bodyEntryDateHost) {
+    els.bodyEntryDateHost.hidden = false;
+    bodyEntryDateCtl = mountEntryDate(els.bodyEntryDateHost, {
+      value: startKey,
+      max: toDateKey(),
+      onInvalid: entryDateToast,
+      onChange: (key) => {
+        if (!bodyEntryEdit) return;
+        bodyEntryEdit = { ...bodyEntryEdit, date: key, dayId: '' };
+        paintBodyEntryForDate();
+      },
+    });
+  }
+  if (els.bodyEntryHint) {
+    els.bodyEntryHint.hidden = true;
+    els.bodyEntryHint.textContent = '';
+  }
+  if (els.bodyEntryAutoPill) els.bodyEntryAutoPill.hidden = false;
+  paintBodyEntryForDate();
   els.bodyEntryOverlay.hidden = false;
   if (!bodyEntryPushed) {
     try {
@@ -4358,9 +4395,10 @@ function bodyEntryKey(key) {
 
 async function reuseBodyEntryCarried() {
   if (!bodyEntryEdit) return;
-  const { dayId, date, field, carriedValue } = bodyEntryEdit;
+  const date = bodyEntryDateCtl?.get() || bodyEntryEdit.date;
+  const { field, carriedValue } = bodyEntryEdit;
   if (carriedValue == null || carriedValue === '') return;
-  if (!(await confirmPastDayEdit(dayId))) return;
+  // Date pick is consent — skip confirmPastDayEdit for new/backdated entry.
   const hm = String(els.bodyEntryTime?.value || '').trim() || bangkokTimeHM(new Date(nowMs()));
   const iso = measureTimeToIso(date, hm);
   if (!iso) return;
@@ -4371,14 +4409,14 @@ async function reuseBodyEntryCarried() {
     }
     return;
   }
-  const sheet = ensureCaloriePayload();
-  const next = patchDay(sheet, dayId, { [field]: Number(carriedValue) }, {
+  const { sheet: withDay, day } = ensureDay(ensureCaloriePayload(), date);
+  const next = patchDay(withDay, day.id, { [field]: Number(carriedValue) }, {
     measuredAt: { [field]: iso },
   });
   persistCalorie(next, { status: '', fullRender: false });
-  const day = next.days.find((d) => d.id === dayId);
-  paintTodayMeasureAt(day || {});
-  paintBodyAtCell(dayId, field);
+  const saved = next.days.find((d) => d.id === day.id);
+  paintTodayMeasureAt(saved || {});
+  paintBodyAtCell(day.id, field);
   if (els.calorieTodayWeight && field === 'weight') els.calorieTodayWeight.value = String(carriedValue);
   if (els.calorieTodayWaist && field === 'waist') els.calorieTodayWaist.value = String(carriedValue);
   if (els.calorieTodayFat && field === 'bodyFat') els.calorieTodayFat.value = String(carriedValue);
@@ -4389,8 +4427,9 @@ async function reuseBodyEntryCarried() {
 
 async function saveBodyEntrySheet() {
   if (!bodyEntryEdit) return;
-  const { dayId, date, field, originalHadValue } = bodyEntryEdit;
-  if (!(await confirmPastDayEdit(dayId))) return;
+  const date = bodyEntryDateCtl?.get() || bodyEntryEdit.date;
+  const { field, originalHadValue } = bodyEntryEdit;
+  // Date pick is consent for new entries; skip past-day confirm.
   const range = BODY_ENTRY_RANGES[field];
   const check = parseBodyMeasure(els.bodyEntryValue?.value ?? '', range);
   if (!check.ok) {
@@ -4421,6 +4460,7 @@ async function saveBodyEntrySheet() {
   if (check.value != null) {
     const iso = measureTimeToIso(date, hm);
     if (!iso) return;
+    // Future-time guard only for today.
     if (date === toDateKey() && new Date(iso).getTime() > nowMs() + 5 * 60 * 1000) {
       if (els.bodyEntryHint) {
         els.bodyEntryHint.textContent = 'เวลาเกินตอนนี้';
@@ -4430,18 +4470,18 @@ async function saveBodyEntrySheet() {
     }
     measuredAt = { [field]: iso };
   }
-  const sheet = ensureCaloriePayload();
-  const next = patchDay(sheet, dayId, { [field]: check.value }, measuredAt ? { measuredAt } : undefined);
-  persistCalorie(next, { status: '', fullRender: false });
-  const day = next.days.find((d) => d.id === dayId);
-  paintTodayMeasureAt(day || {});
-  paintBodyAtCell(dayId, field);
+  const { sheet: withDay, day } = ensureDay(ensureCaloriePayload(), date);
+  const next = patchDay(withDay, day.id, { [field]: check.value }, measuredAt ? { measuredAt } : undefined);
+  persistCalorie(next, { status: '', fullRender: true });
+  const saved = next.days.find((d) => d.id === day.id);
+  paintTodayMeasureAt(saved || {});
+  paintBodyAtCell(day.id, field);
   const input =
     field === 'weight' ? els.calorieTodayWeight
       : field === 'waist' ? els.calorieTodayWaist
         : field === 'bodyFat' ? els.calorieTodayFat
           : els.calorieTodayNeck;
-  if (input) input.value = check.value == null ? '' : String(check.value);
+  if (input && date === toDateKey()) input.value = check.value == null ? '' : String(check.value);
   setStatus(check.value == null ? `ลบ${bodyEntryFieldLabel(field)}แล้ว` : `บันทึก${bodyEntryFieldLabel(field)}แล้ว`, {
     forceToast: true,
     ms: 1400,
@@ -4574,11 +4614,18 @@ function copyYesterdayMeals(fromKey) {
 function appendTodayChipMeal(text, label = '') {
   if (!requireSyncReady()) return;
   const sheet = ensureCaloriePayload();
+  // Prefer the today-card's day (may be newest), else today.
+  const cardKey = String(
+    els.calorieTodayCard?.dataset?.dayDate
+    || findCalorieDay(sheet, els.calorieTodayCard?.dataset?.dayId)?.date
+    || toDateKey(),
+  ).slice(0, 10);
+  const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(cardKey) ? cardKey : toDateKey();
   try {
     const { sheet: next, slot, parsed } = appendQuickMeal(
       sheet,
       text,
-      toDateKey(),
+      dateKey,
       { label },
     );
     const slotIndex = Math.max(0, (slot || 1) - 1);
@@ -4586,12 +4633,13 @@ function appendTodayChipMeal(text, label = '') {
     const name = String(label || '').trim();
     const kcal = parsed?.cal ?? '';
     const toastName = name || String(text);
-    setStatus(`เพิ่ม ${toastName} ${kcal} แคล · มื้อ ${slot}`, {
+    const rel = entryDateRelativeLabel(dateKey);
+    setStatus(`เพิ่ม ${toastName} ${kcal} แคล · มื้อ ${slot}${dateKey === toDateKey() ? '' : ` · ${rel}`}`, {
       forceToast: true,
       undo: () => {
         if (!requireSyncReady()) return;
         const cur = ensureCaloriePayload();
-        const day = cur.days.find((d) => d.date === toDateKey());
+        const day = cur.days.find((d) => d.date === dateKey);
         if (!day) return;
         const meals = expandMealsForEdit(day.meals);
         if (slotIndex < meals.length) meals[slotIndex] = '';
@@ -4843,6 +4891,120 @@ function syncDockContextRail() {
 let calorieQuickMode = null; // 'meal' | 'mus'
 /** Edit existing cell: { dayId, mealIndex? } — null = append (FAB). */
 let calorieQuickEdit = null;
+/** @type {ReturnType<typeof mountEntryDate>|null} */
+let calorieEntryDateCtl = null;
+/** @type {ReturnType<typeof mountEntryDate>|null} */
+let bodyEntryDateCtl = null;
+/** @type {ReturnType<typeof mountEntryDate>|null} */
+let setsEntryDateCtl = null;
+/** Muscle marks placed by logMoveOn for the open sets sheet (undo on date change). */
+let setsSheetLoggedUndo = null;
+
+/** Toast when entry-date rejects a future/invalid pick. */
+function entryDateToast(msg) {
+  setStatus(msg || 'เลือกได้ถึงวันนี้เท่านั้น', { forceToast: true, ms: 1800 });
+}
+
+/** Active log date for the calorie quick sheet (meals / wheels). */
+function calorieQuickDateKey() {
+  if (calorieQuickEdit?.date) return String(calorieQuickEdit.date).slice(0, 10);
+  if (calorieEntryDateCtl) return calorieEntryDateCtl.get();
+  return toDateKey();
+}
+
+function destroyCalorieEntryDate() {
+  if (calorieEntryDateCtl) {
+    try { calorieEntryDateCtl.destroy(); } catch { /* */ }
+    calorieEntryDateCtl = null;
+  }
+  if (els.calorieEntryDateHost) els.calorieEntryDateHost.hidden = true;
+}
+
+/**
+ * Mount/reset the shared date control above the quick-sheet save row.
+ * New entry → today; edit from a row → that row's date (read-only).
+ */
+function ensureCalorieEntryDate({ dateKey = toDateKey(), readOnly = false } = {}) {
+  const host = els.calorieEntryDateHost;
+  if (!host) return;
+  destroyCalorieEntryDate();
+  host.hidden = false;
+  const initial = String(dateKey || toDateKey()).slice(0, 10) || toDateKey();
+  calorieEntryDateCtl = mountEntryDate(host, {
+    value: initial,
+    max: toDateKey(),
+    readOnly: Boolean(readOnly),
+    onInvalid: entryDateToast,
+    onChange: (key) => {
+      if (calorieQuickMode === 'mus' && !readOnly) {
+        onExerciseEntryDateChange(key);
+      }
+      syncCalorieQuickChrome();
+    },
+  });
+}
+
+/** Keep unsaved wheel picks when the target date changes; else reload that day. */
+function onExerciseEntryDateChange(nextKey) {
+  const key = String(nextKey || toDateKey()).slice(0, 10);
+  if (calorieQuickEdit) calorieQuickEdit = { ...calorieQuickEdit, date: key };
+  const sheet = ensureCaloriePayload();
+  const day = sheet.days.find((d) => d.date === key) || null;
+  const saved = day ? dayExerciseEntries(sheet, day) : [];
+  if (exDrumDirty || (exEntries.length && !sameExerciseEntries(saved, exEntries))) {
+    // Keep in-memory picks; only retarget the date.
+    if (els.calorieQuickTitle) {
+      els.calorieQuickTitle.textContent = key === toDateKey()
+        ? 'ออกกำลัง · วันนี้'
+        : `ออกกำลัง · ${formatDateDisplay(key)}`;
+    }
+    return;
+  }
+  openExerciseWheels(key);
+}
+
+function destroyBodyEntryDate() {
+  if (bodyEntryDateCtl) {
+    try { bodyEntryDateCtl.destroy(); } catch { /* */ }
+    bodyEntryDateCtl = null;
+  }
+  if (els.bodyEntryDateHost) els.bodyEntryDateHost.hidden = true;
+}
+
+function destroySetsEntryDate() {
+  if (setsEntryDateCtl) {
+    try { setsEntryDateCtl.destroy(); } catch { /* */ }
+    setsEntryDateCtl = null;
+  }
+}
+
+/** Selected date for sets sheet (falls back to ctx). */
+function setsSheetDateKey() {
+  if (setsEntryDateCtl) return setsEntryDateCtl.get();
+  return String(setsSheetCtx?.date || toDateKey()).slice(0, 10);
+}
+
+/** Primary-button suffix: ` · เมื่อวาน` when not today. */
+function entryDateBtnSuffix(dateKey) {
+  const key = String(dateKey || toDateKey()).slice(0, 10);
+  const today = toDateKey();
+  if (key === today) return '';
+  return ` · ${entryDateRelativeLabel(key, today)}`;
+}
+
+/** Scroll the calorie table to a day row after a backdated save. */
+function scrollCalorieToDate(dateKey) {
+  const key = String(dateKey || '').slice(0, 10);
+  if (!key || !els.calorieScroll) return;
+  requestAnimationFrame(() => {
+    const tr = els.calorieScroll.querySelector?.(`tr[data-date="${CSS.escape(key)}"]`);
+    if (tr && typeof tr.scrollIntoView === 'function') {
+      try { tr.scrollIntoView({ block: 'nearest', behavior: 'auto' }); } catch { /* */ }
+    }
+    syncCalorieMonthFromScroll();
+  });
+}
+
 /** Selected muscle tree node id (for +ย่อย / rename). */
 let muscleSelectedId = null;
 /** In-memory only — resets to 7d on reload. */
@@ -5229,9 +5391,10 @@ function syncMealBatchChrome() {
     // editing + empty pending: keep the hint set by openCalorieCellEditor
   }
   if (els.calorieQuickOk) {
+    const suffix = (!editing) ? entryDateBtnSuffix(calorieQuickDateKey()) : '';
     els.calorieQuickOk.textContent = mealBatch.length
-      ? `บันทึกรวม ${items.length} อย่าง`
-      : (editing ? 'บันทึก' : 'เพิ่ม');
+      ? `บันทึกรวม ${items.length} อย่าง${suffix}`
+      : (editing ? 'บันทึก' : `เพิ่ม${suffix}`);
     // Add mode: nothing to save until parked foods or a positive dirty pad/drum pick.
     els.calorieQuickOk.disabled = !editing && items.length === 0;
   }
@@ -5941,7 +6104,7 @@ function sameExerciseEntries(a, b) {
 
 function submitExerciseWheels() {
   if (exDrumDirty && !upsertExerciseFromDrums()) return false;
-  const dateKey = calorieQuickEdit?.date || toDateKey();
+  const dateKey = calorieQuickDateKey();
   const sheet = ensureCaloriePayload();
   const day = calorieQuickEdit
     ? findCalorieDay(sheet, calorieQuickEdit.dayId, dateKey)
@@ -5995,7 +6158,7 @@ function submitExerciseWheels() {
 
 /** Leaving the wheels for the muscle table would drop picks not saved yet — offer to save them first. */
 async function onExerciseManage() {
-  const dateKey = calorieQuickEdit?.date || toDateKey();
+  const dateKey = calorieQuickDateKey();
   const sheet = ensureCaloriePayload();
   const day = calorieQuickEdit
     ? findCalorieDay(sheet, calorieQuickEdit.dayId, dateKey)
@@ -6156,7 +6319,8 @@ function syncCalorieQuickChrome() {
   }
   if (els.calorieQuickDelete) els.calorieQuickDelete.hidden = !canDelete;
   if (els.calorieQuickOk) {
-    els.calorieQuickOk.textContent = editing || mus ? 'บันทึก' : 'เพิ่ม';
+    const suffix = (!editing && !mus) ? entryDateBtnSuffix(calorieQuickDateKey()) : '';
+    els.calorieQuickOk.textContent = editing || mus ? 'บันทึก' : `เพิ่ม${suffix}`;
   }
   syncMealBatchChrome();
 }
@@ -7176,13 +7340,93 @@ function paintSetsEditor() {
   const skip = skippable
     ? `<button type="button" class="btn btn-secondary" data-sets-skip>ข้าม</button>`
     : '';
-  els.muscleSetsBody.innerHTML = `${setsEditorHtml(rowKey, date, 'msets', { cue: true })}
+  els.muscleSetsBody.innerHTML = `<div id="sets-entry-date-host" class="entry-date-host"></div>
+    ${setsEditorHtml(rowKey, date, 'msets', { cue: true })}
     ${muscleNoteHtml(rowKey, date, 'msets', { skipSets: true })}
     ${photo}
     <div class="sets-actions">${skip}<button type="button" class="btn btn-primary" data-sets-done>เสร็จ</button></div>`;
+  mountSetsEntryDate(date);
   syncSetsUi();
   syncMuscleNoteUi();
   if (realRow) void loadSetsPhotoThumbs(rowKey, date);
+}
+
+/** Mount / remount the sets-sheet date control; locks while upload/save is busy. */
+function mountSetsEntryDate(dateKey) {
+  destroySetsEntryDate();
+  const host = els.muscleSetsBody?.querySelector?.('#sets-entry-date-host');
+  if (!host || !setsSheetCtx) return;
+  const initial = String(dateKey || setsSheetCtx.date || toDateKey()).slice(0, 10);
+  setsEntryDateCtl = mountEntryDate(host, {
+    value: initial,
+    max: toDateKey(),
+    onInvalid: entryDateToast,
+    onChange: (key) => { void onSetsEntryDateChange(key); },
+  });
+  syncSetsEntryDateLock();
+}
+
+function syncSetsEntryDateLock() {
+  if (!setsEntryDateCtl) return;
+  const key = setsSheetCtx ? setsKey(setsSheetCtx.rowKey, setsSheetCtx.date) : '';
+  const saving = key && setsSaveState.get(key) === 'saving';
+  setsEntryDateCtl.setDisabled(Boolean(saving || mphotoUpBusy()));
+}
+
+/**
+ * Retarget unsaved draft + muscle marks when the sets date changes.
+ * Never changes date while a photo upload is in progress.
+ */
+function onSetsEntryDateChange(nextKey) {
+  if (!setsSheetCtx) return;
+  const newDate = String(nextKey || toDateKey()).slice(0, 10);
+  const oldDate = String(setsSheetCtx.date || '').slice(0, 10);
+  if (!newDate || newDate === oldDate) return;
+  if (mphotoUpBusy()) {
+    setsEntryDateCtl?.set(oldDate, { silent: true });
+    entryDateToast('รออัปโหลดรูปให้เสร็จก่อน');
+    return;
+  }
+  const rowKey = setsSheetCtx.rowKey;
+  const oldKey = setsKey(rowKey, oldDate);
+  const newKey = setsKey(rowKey, newDate);
+  // Retarget ctx first so remounts / photo picks see the new date immediately.
+  setsSheetCtx = { ...setsSheetCtx, date: newDate };
+  // Move unsaved draft (and prefill-clean flag / note draft) to the new date key.
+  if (setsDrafts.has(oldKey)) {
+    const draft = setsDrafts.get(oldKey);
+    setsDrafts.set(newKey, draft);
+    setsDrafts.delete(oldKey);
+    if (setsPrefillClean.has(oldKey)) {
+      setsPrefillClean.set(newKey, setsPrefillClean.get(oldKey));
+      setsPrefillClean.delete(oldKey);
+    }
+    if (setsSaveState.has(oldKey)) {
+      setsSaveState.set(newKey, setsSaveState.get(oldKey));
+      setsSaveState.delete(oldKey);
+    }
+  } else if (!setsDrafts.has(newKey)) {
+    ensureSetsDraft(rowKey, newDate);
+  }
+  const oldNote = mnoteKey(rowKey, oldDate);
+  const newNote = mnoteKey(rowKey, newDate);
+  if (mnoteDrafts.has(oldNote)) {
+    mnoteDrafts.set(newNote, mnoteDrafts.get(oldNote));
+    mnoteDrafts.delete(oldNote);
+  }
+  // Undo muscle marks logMoveOn placed on the old date; re-mark on the new date
+  // only for move rows (`m:<label>`). Muscle-id cells are date-keyed already via draft.
+  if (typeof setsSheetLoggedUndo === 'function') {
+    try { setsSheetLoggedUndo(); } catch { /* */ }
+    setsSheetLoggedUndo = null;
+  }
+  if (String(rowKey).startsWith('m:') && setsSheetCtx.label) {
+    try {
+      const res = logMoveOn(setsSheetCtx.label, newDate, { openSetsSheet: false });
+      if (res?.logged) setsSheetLoggedUndo = res.undo;
+    } catch { /* keep date switch even if re-mark fails */ }
+  }
+  paintSetsEditor();
 }
 
 /** Short label for 44px day-sheet thumbs (full copy lives in the photo viewer). */
@@ -7242,6 +7486,7 @@ function openMuscleDaySheet(rowKey, date, opts = {}) {
   let label = opts.label || '';
   if (!label && String(rowKey).startsWith('m:')) label = String(rowKey).slice(2);
   else if (!label) label = musclePhotoRowLabel(rowKey) || rowKey;
+  setsSheetLoggedUndo = typeof opts.loggedUndo === 'function' ? opts.loggedUndo : null;
   setsSheetCtx = { rowKey, date, skippable: Boolean(opts.skippable), label };
   paintSetsEditor();
   els.muscleSetsOverlay.hidden = false;
@@ -7257,6 +7502,8 @@ async function closeMuscleSetsSheet({ discard = false } = {}) {
     setsPrefillClean.delete(skipKey);
     mnoteDrafts.delete(mnoteKey(setsSheetCtx.rowKey, setsSheetCtx.date));
   }
+  destroySetsEntryDate();
+  setsSheetLoggedUndo = null;
   if (els.muscleSetsOverlay) els.muscleSetsOverlay.hidden = true;
   setsSheetCtx = null;
   return true;
@@ -7272,11 +7519,13 @@ async function saveExSets(key, { force = false } = {}) {
   const v = encodeSetSpec(setsDrafts.get(key) || []);
   setsSaveState.set(key, 'saving');
   syncSetsUi();
+  syncSetsEntryDateLock();
   const ok = await persistMuscleTree(setExSets(tree, rowKey, date, v), { status: '' });
   setsDrafts.set(key, parseSetSpec(v));
   setsPrefillClean.delete(key);
   setsSaveState.set(key, ok ? 'cloud' : 'local');
   syncSetsUi();
+  syncSetsEntryDateLock();
   paintMuscleSheet();
   return true;
 }
@@ -7640,6 +7889,7 @@ function paintMusclePhotoUpload() {
   body.innerHTML = `${preview}${status}${note}${actions ? `<div class="mphoto-actions">${actions}</div>` : ''}`;
   syncMuscleNoteUi();
   syncSetsUi();
+  syncSetsEntryDateLock();
 }
 
 async function closeMusclePhotoUpload({ keepNote = false } = {}) {
@@ -7651,6 +7901,7 @@ async function closeMusclePhotoUpload({ keepNote = false } = {}) {
   if (!keepNote && !(await settleMuscleNotes())) return;
   if (overlay) overlay.hidden = true;
   releaseMusclePhotoUpload();
+  syncSetsEntryDateLock();
 }
 
 function onMusclePhotoUploadClick(e) {
@@ -9729,13 +9980,13 @@ function openMuscleMapSheet() {
 }
 
 /**
- * "เล่นแล้ว" on a guide move: marks its main muscles (and secondary ones) today and notes
- * its name. Undo puts back exactly what was there before.
+ * Mark a move's muscles on a given date (default today) and optionally open the sets sheet.
  * @param {string} name
- * @param {{ openSetsSheet?: boolean }} [opts] — false when the picker will call onLoggedSets after close
- * @returns {{ node: { name: string }, created: boolean, logged: boolean, undo: () => void }|null}
+ * @param {string} [dateKey]
+ * @param {{ openSetsSheet?: boolean }} [opts]
+ * @returns {{ node: { name: string }, created: boolean, logged: boolean, undo: () => void, date: string }|null}
  */
-function logMoveToday(name, opts = {}) {
+function logMoveOn(name, dateKey = toDateKey(), opts = {}) {
   if (!requireSyncReady()) return null;
   const lib = libraryExerciseByName(name);
   const move = lib || { name, ...resolveMoveMuscles({ name }, '') };
@@ -9743,49 +9994,63 @@ function logMoveToday(name, opts = {}) {
     setStatus(`ไม่รู้ว่า ${name} ใช้กล้ามไหน · แตะช่องกล้ามในตารางเอง`, { forceToast: true, ms: 2600 });
     return null;
   }
-  const todayKey = toDateKey();
+  const key = String(dateKey || toDateKey()).slice(0, 10) || toDateKey();
   const before = muscleLayoutForEdit();
   if (!before) return null;
-  const { tree, changed } = markMoveMuscles(before, move, todayKey);
+  const { tree, changed } = markMoveMuscles(before, move, key);
+  const rel = entryDateRelativeLabel(key);
   if (!changed) {
-    setStatus(`${move.name} บันทึกไว้แล้ววันนี้`);
-    return { node: { name: move.name }, created: false, logged: false, undo: () => {} };
+    setStatus(`${move.name} บันทึกไว้แล้ว${key === toDateKey() ? 'วันนี้' : ` · ${rel}`}`);
+    return { node: { name: move.name }, created: false, logged: false, undo: () => {}, date: key };
   }
-  const beforeNames = before.moveLog?.[todayKey]?.names || [];
-  const loggedName = (tree.moveLog?.[todayKey]?.names || []).find((n) => !beforeNames.includes(n)) || '';
-  persistMuscleTree(tree, { touchDates: [todayKey], status: `เล่น ${move.name} วันนี้ · ติ๊กกล้ามให้แล้ว` });
+  const beforeNames = before.moveLog?.[key]?.names || [];
+  const loggedName = (tree.moveLog?.[key]?.names || []).find((n) => !beforeNames.includes(n)) || '';
+  persistMuscleTree(tree, {
+    touchDates: [key],
+    status: `เล่น ${move.name}${key === toDateKey() ? ' วันนี้' : ` · ${rel}`} · ติ๊กกล้ามให้แล้ว`,
+  });
   paintMuscleSheet();
-  if (opts.openSetsSheet !== false) {
-    openMuscleDaySheet(moveSetsRowKey(move.name), todayKey, {
-      prefillLast: true,
-      skippable: true,
-      label: move.name,
-    });
-  }
   const undo = () => {
     const cur = normalizeMuscleTree(ensureCaloriePayload().muscleTree);
     const cells = { ...cur.cells };
     let touched = false;
     Object.keys(tree.cells).forEach((k) => {
-      if (!k.endsWith(`|${todayKey}`) || tree.cells[k] === before.cells[k] || cur.cells[k] !== tree.cells[k]) return;
+      if (!k.endsWith(`|${key}`) || tree.cells[k] === before.cells[k] || cur.cells[k] !== tree.cells[k]) return;
       if (before.cells[k] == null) delete cells[k];
       else cells[k] = before.cells[k];
       touched = true;
     });
-    const names = (cur.moveLog?.[todayKey]?.names || []).filter((n) => n !== loggedName);
+    const names = (cur.moveLog?.[key]?.names || []).filter((n) => n !== loggedName);
     let next = touched ? normalizeMuscleTree({ ...cur, cells, updatedAt: nowIso() }) : cur;
-    if (loggedName && names.length !== (cur.moveLog?.[todayKey]?.names || []).length) {
-      next = setMoveLogNames(next, todayKey, names);
+    if (loggedName && names.length !== (cur.moveLog?.[key]?.names || []).length) {
+      next = setMoveLogNames(next, key, names);
       touched = true;
     }
     if (!touched) {
       setStatus('ไม่มีอะไรให้ยกเลิกแล้ว', { forceToast: true, ms: 2200 });
       return;
     }
-    persistMuscleTree(next, { touchDates: [todayKey], status: 'ยกเลิกแล้ว' });
+    persistMuscleTree(next, { touchDates: [key], status: 'ยกเลิกแล้ว' });
     paintMuscleSheet();
   };
-  return { node: { name: move.name }, created: false, logged: true, undo };
+  if (opts.openSetsSheet !== false) {
+    openMuscleDaySheet(moveSetsRowKey(move.name), key, {
+      prefillLast: true,
+      skippable: true,
+      label: move.name,
+      loggedUndo: undo,
+    });
+  }
+  return { node: { name: move.name }, created: false, logged: true, undo, date: key };
+}
+
+/**
+ * "เล่นแล้ว" on a guide move: marks muscles today (wrapper around logMoveOn).
+ * @param {string} name
+ * @param {{ openSetsSheet?: boolean }} [opts]
+ */
+function logMoveToday(name, opts = {}) {
+  return logMoveOn(name, toDateKey(), opts);
 }
 
 function paintMuscleRestEditor() {
@@ -9905,6 +10170,8 @@ function openCalorieQuick(mode, opts = {}) {
   calorieQuickMode = mode === 'mus' ? 'mus' : 'meal';
   calorieQuickEdit = null;
   if (!els.calorieQuickOverlay) return;
+  // New entry always resets the date control to today (picking past = consent).
+  ensureCalorieEntryDate({ dateKey: toDateKey(), readOnly: false });
   if (els.calorieQuickTitle) {
     els.calorieQuickTitle.textContent = calorieQuickMode === 'mus'
       ? 'เพิ่มออกกำลัง'
@@ -9988,6 +10255,8 @@ async function openCalorieCellEditor(opts) {
     calorieQuickEdit = { dayId, mealIndex, date: day.date };
     // Edit uses an empty in-memory pending list; FAB parked items stay in localStorage.
     mealBatch = [];
+    // Edit from a row: date is fixed (read-only) — no moving between days.
+    ensureCalorieEntryDate({ dateKey: day.date, readOnly: true });
     if (els.calorieQuickTitle) {
       els.calorieQuickTitle.textContent = value ? `แก้มื้อ ${mealIndex + 1}` : `มื้อ ${mealIndex + 1}`;
     }
@@ -10007,6 +10276,7 @@ async function openCalorieCellEditor(opts) {
     paintMealBatch();
   } else {
     calorieQuickEdit = { dayId, mealIndex: null, date: day.date };
+    ensureCalorieEntryDate({ dateKey: day.date, readOnly: true });
     openExerciseWheels(day.date);
   }
 
@@ -10031,6 +10301,7 @@ function closeCalorieQuick() {
   exEntries = [];
   exDrumDirty = false;
   setExerciseQuickChrome(false);
+  destroyCalorieEntryDate();
   if (els.cqExList) els.cqExList.innerHTML = '';
   if (els.calorieQuickLabel) els.calorieQuickLabel.value = '';
   if (els.calorieQuickOverlay) els.calorieQuickOverlay.hidden = true;
@@ -10062,7 +10333,7 @@ async function clearCalorieQuickInput() {
     return;
   }
   if (calorieQuickMode === 'mus') {
-    const dateKey = calorieQuickEdit?.date || toDateKey();
+    const dateKey = calorieQuickDateKey();
     const sheet = ensureCaloriePayload();
     const day = calorieQuickEdit
       ? findCalorieDay(sheet, calorieQuickEdit.dayId, dateKey)
@@ -10252,27 +10523,33 @@ function submitCalorieQuick() {
       setStatus(mealEntryCopy().needValue, { forceToast: true });
       return;
     }
+    const dateKey = calorieQuickDateKey();
     const { sheet, slot } = appendQuickMeal(
       ensureCaloriePayload(),
       mealBatchPair(items),
-      toDateKey(),
+      dateKey,
       { label: mealBatchLabel(items) },
     );
-    state.calorieActiveMonth = monthKeyFromDate(toDateKey());
+    state.calorieActiveMonth = monthKeyFromDate(dateKey);
     const sum = mealBatchSum(items);
+    const rel = entryDateRelativeLabel(dateKey);
+    // Toast style: `เพิ่มมื้อ 2 · เมื่อวาน 8 ธ.ค.`
+    const pastLabel = dateKey === toDateKey()
+      ? ''
+      : ` · ${rel} ${(() => {
+        const d = parseDateKey(dateKey);
+        return d ? `${d.getUTCDate()} ${['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][d.getUTCMonth()]}` : dateKey;
+      })()}`;
     persistCalorie(sheet, {
       status: items.length > 1
-        ? `เพิ่มมื้อ ${slot} แล้ว · รวม ${items.length} อย่าง ${sum.cal} kcal`
-        : `เพิ่มมื้อ ${slot} แล้ว`,
+        ? `เพิ่มมื้อ ${slot} แล้ว · รวม ${items.length} อย่าง ${sum.cal} kcal${pastLabel}`
+        : `เพิ่มมื้อ ${slot}${pastLabel}`,
       fullRender: true,
     });
     mealBatch = [];
     saveMealBatch();
     closeCalorieQuick();
-    requestAnimationFrame(() => {
-      if (els.calorieScroll) els.calorieScroll.scrollTop = 0;
-      syncCalorieMonthFromScroll();
-    });
+    scrollCalorieToDate(dateKey);
   } catch (err) {
     setStatus(err?.message || 'เพิ่มไม่ได้', { forceToast: true, ms: 4200 });
   }
@@ -17972,6 +18249,19 @@ function attachSyncTestApi() {
         const days = state.notesData?.calorie?.days || [];
         return days.find((d) => d.date === dateKey || d.id === dateKey) || null;
       },
+      /** Build 397 — entry-date helpers for tests. */
+      entryDateKey: () => calorieQuickDateKey(),
+      entryDateCtl: () => calorieEntryDateCtl,
+      bodyEntryDateCtl: () => bodyEntryDateCtl,
+      setsEntryDateCtl: () => setsEntryDateCtl,
+      setsSheetDate: () => setsSheetCtx?.date || null,
+      openMealQuick: () => openCalorieQuick('meal'),
+      openMusQuick: () => openCalorieQuick('mus'),
+      openBodyEntry: (field) => openBodyEntrySheet(field || 'weight'),
+      logMoveOn: (name, dateKey, opts) => logMoveOn(name, dateKey, opts),
+      pickMusclePhoto: (rowId, date, src) => pickMusclePhoto(rowId, date, src),
+      mphotoTarget: () => (typeof mphotoTarget !== 'undefined' ? mphotoTarget : null),
+      mphotoUp: () => mphotoUp,
       syncStatus: () => ({
         state: els.syncStatusBtn?.dataset?.state || '',
         label: els.syncStatusBtn?.getAttribute('aria-label') || '',

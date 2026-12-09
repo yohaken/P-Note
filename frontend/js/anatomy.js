@@ -2,11 +2,11 @@
  * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
  * Read-only: same-origin fetches only, no storage, no Firebase.
  */
-import { createViewer } from './anatomy-viewer.js?v=396';
-import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=396';
-import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor } from './anatomy-links.js?v=396';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS } from './exercise-db.js?v=396';
-import { exerciseLinkHref } from './exercise-link.js?v=396';
+import { createViewer } from './anatomy-viewer.js?v=397';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=397';
+import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor } from './anatomy-links.js?v=397';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS } from './exercise-db.js?v=397';
+import { exerciseLinkHref } from './exercise-link.js?v=397';
 
 const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
 const base = new URL('../', import.meta.url);

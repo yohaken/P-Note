@@ -27,8 +27,12 @@ globalThis.localStorage = {
   clear() { for (const k of Object.keys(memStore)) delete memStore[k]; },
 };
 
-const { CONFIG } = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/config.js')).href}?v=393`);
-const scope = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/account-scope.js')).href}?v=393`);
+const BUILD = (await import('node:fs')).readFileSync(
+  path.join(ROOT, 'frontend/note.html'),
+  'utf8',
+).match(/pnote-build" content="(\d+)"/)?.[1] || '397';
+const { CONFIG } = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/config.js')).href}?v=${BUILD}`);
+const scope = await import(`${pathToFileURL(path.join(ROOT, 'frontend/js/account-scope.js')).href}?v=${BUILD}`);
 const {
   isGmailEmail,
   isGmailUser,

@@ -186,7 +186,14 @@ async function installSyncHook(context, localData) {
     window.__PNOTE_SYNC_TEST__ = {
       skipAuth: true,
       online: true,
-      getUser: () => ({ uid: 'sync-test-user', isAnonymous: true }),
+      getUser: () => ({
+        uid: 'google-owner',
+        email: 'yohaken@gmail.com',
+        emailVerified: true,
+        isAnonymous: false,
+        providerId: 'google.com',
+        providerData: [{ providerId: 'google.com', email: 'yohaken@gmail.com' }],
+      }),
       getRemote: () => remoteStore.payload,
       commitRemote: (_id, payload) => {
         remoteStore.payload = JSON.parse(JSON.stringify(payload));
@@ -225,6 +232,8 @@ async function installSyncHook(context, localData) {
     } catch { /* */ }
     try {
       localStorage.setItem('pnote_gate', 'v2:ok');
+      localStorage.setItem('pnote_active_space', 'sp-pnote-shared');
+      localStorage.setItem('pnote_auth_provider', 'google');
       localStorage.setItem('pnote_active_build',
         document.querySelector('meta[name="pnote-build"]')?.content || defaults.build);
       sessionStorage.removeItem('pnote_just_locked');
@@ -232,6 +241,7 @@ async function installSyncHook(context, localData) {
       localStorage.removeItem('pnote_pending_writes');
       localStorage.removeItem('pnote_cloud_pending');
       localStorage.removeItem('pnote_logbook_shadow');
+      localStorage.setItem('pnote_mode', 'calorie');
     } catch { /* */ }
   }, { localData, build: BUILD });
 }
@@ -240,9 +250,10 @@ async function waitReady(page) {
   await repinPageDate(page, PINNED_ISO);
   await page.waitForFunction(
     () => document.documentElement.dataset.pnoteHydrated === '1' && window.__PNOTE_SYNC_TEST__?.app,
+    null,
     { timeout: 20000 },
   );
-  await page.waitForFunction(() => window.__PNOTE_SYNC_TEST__.app.cloudHydrated(), { timeout: 15000 });
+  await page.waitForFunction(() => window.__PNOTE_SYNC_TEST__.app.cloudHydrated(), null, { timeout: 15000 });
 }
 
 async function openLogPane(page) {

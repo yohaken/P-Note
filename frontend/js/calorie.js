@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=396';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=397';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,19 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=396';
+} from './muscle-tree.js?v=397';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=396';
+} from './logbook.js?v=397';
 import {
   MEASURE_FIELDS,
   validMt,
   bodyMeasureInfo,
   formatMeasureAt,
   carryStampForField,
-} from './measure-time.js?v=396';
+} from './measure-time.js?v=397';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -40,13 +40,13 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=396';
+} from './body-stats.js?v=397';
 import {
   formatCompactNumber,
   formatCompactSigned,
   formatFullNumber,
   formatTitleNumber,
-} from './format-num.js?v=396';
+} from './format-num.js?v=397';
 
 export { parseMealCell };
 export { formatCompactNumber, formatCompactSigned, formatFullNumber, formatTitleNumber };
@@ -1555,9 +1555,17 @@ export function resolveDayBase(day, sheet) {
   return Math.round(fb);
 }
 
-/** Last non-null waist / weight walking newest → oldest. Base is always derived. */
-export function lastKnownBody(calorie) {
+/**
+ * Last non-null waist / weight walking newest → oldest. Base is always derived.
+ * @param {object} calorie
+ * @param {{ before?: string }} [opts] — when `before` is a YYYY-MM-DD key, only
+ *   consider rows with `date < before` (so a new past row carries from the
+ *   nearest *earlier* day, not a later one).
+ */
+export function lastKnownBody(calorie, opts = {}) {
   const sheet = normalizeCalorie(calorie);
+  const before = String(opts?.before || '').slice(0, 10);
+  const hasBefore = /^\d{4}-\d{2}-\d{2}$/.test(before);
   let waist = null;
   let weight = null;
   let waistAt = '';
@@ -1567,6 +1575,7 @@ export function lastKnownBody(calorie) {
   let waistSourceDate = '';
   let weightSourceDate = '';
   for (const d of sheet.days) {
+    if (hasBefore && !(String(d.date || '') < before)) continue;
     if (waist == null && Number.isFinite(d.waist)) {
       waist = d.waist;
       waistAt = d.waistAt || '';
@@ -1581,7 +1590,11 @@ export function lastKnownBody(calorie) {
     }
     if (waist != null && weight != null) break;
   }
-  const base = resolveDayBase({ weight, waist, date: toDateKey() }, sheet);
+  const base = resolveDayBase({
+    weight,
+    waist,
+    date: hasBefore ? before : toDateKey(),
+  }, sheet);
   return {
     waist, weight, base, waistAt, weightAt,
     waistCarryAt, weightCarryAt, waistSourceDate, weightSourceDate,
@@ -2915,10 +2928,30 @@ function hourFromStamp(stamp) {
   return Number(MEAL_AT_FMT.format(t).slice(0, 2));
 }
 
+/** Bangkok YYYY-MM-DD for a stamp (local helper — avoid measure-time import cycle). */
+const MEAL_BKK_DAY = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Bangkok',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+function bangkokDayOfStamp(stamp) {
+  const ms = stampMs(stamp);
+  if (!ms) return '';
+  try {
+    return MEAL_BKK_DAY.format(new Date(ms));
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Save-time label for one meal slot, or '' when there is no real per-slot
  * stamp. Legacy slots carry a fabricated day stamp in mealsAt but no
  * mealsPrev — those must stay blank (never show an invented time).
+ * Backdated meals stamp mealsAt = now (edit day ≠ row day) → hide the clock
+ * (same rule as bodyMeasureInfo for post-row stamps).
  */
 export function mealSlotTimeLabel(day, i) {
   const meals = Array.isArray(day?.meals) ? day.meals : [];
@@ -2928,6 +2961,9 @@ export function mealSlotTimeLabel(day, i) {
   const at = Array.isArray(day?.mealsAt) ? day.mealsAt : [];
   const ms = clampStampMs(stampMs(at[i]));
   if (!ms) return '';
+  const rowDate = String(day?.date || '').slice(0, 10);
+  const stampDay = bangkokDayOfStamp(new Date(ms).toISOString());
+  if (rowDate && stampDay && stampDay !== rowDate) return '';
   return MEAL_AT_FMT.format(new Date(ms));
 }
 
@@ -2954,14 +2990,22 @@ export function computeMealTimeStats(calorie, dayCount = 14, endKey = toDateKey(
     if (!day?.date || day.date < startKey || day.date > endKey) return;
     const meals = normalizeMeals(day.meals);
     const at = Array.isArray(day.mealsAt) ? day.mealsAt : [];
+    const rowDate = String(day.date || '').slice(0, 10);
     meals.forEach((cell, i) => {
       if (parseMealCell(cell).empty) return;
       totalLogs += 1;
       const slotStamp = String(at[i] || '').trim();
-      const stamp = slotStamp || String(day.updatedAt || '').trim();
+      const fallback = String(day.updatedAt || '').trim();
+      // Ignore stamps whose Bangkok day ≠ the row date (backdated edits).
+      const slotDay = slotStamp ? bangkokDayOfStamp(slotStamp) : '';
+      const useSlot = Boolean(slotStamp && (!rowDate || !slotDay || slotDay === rowDate));
+      const fbDay = !useSlot && fallback ? bangkokDayOfStamp(fallback) : '';
+      const useFb = !useSlot && Boolean(fallback && (!rowDate || !fbDay || fbDay === rowDate));
+      const stamp = useSlot ? slotStamp : (useFb ? fallback : '');
+      if (!stamp) return;
       const hour = hourFromStamp(stamp);
       if (hour == null) return;
-      if (slotStamp) stampedLogs += 1;
+      if (useSlot) stampedLogs += 1;
       hourCounts[hour] += 1;
     });
   });
@@ -5268,7 +5312,8 @@ export function addDayFromLast(calorie, dateKey = toDateKey()) {
   const sheet = normalizeCalorie(calorie);
   const existing = sheet.days.find((d) => d.date === dateKey);
   if (existing) return { sheet, day: existing, created: false };
-  const known = lastKnownBody(sheet);
+  // Carry body from the nearest earlier day only (never from a later day).
+  const known = lastKnownBody(sheet, { before: dateKey });
   // Copied body values keep the carry stamp (same-day source *Mt/*At or sentinel).
   // *Mt stays empty so the UI shows "ยกมา" rather than inventing today's clock.
   const inheritedAt = '1970-01-01T00:00:00.001Z';
