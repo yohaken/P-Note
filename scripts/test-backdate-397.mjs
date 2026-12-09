@@ -623,6 +623,144 @@ async function main() {
       await context.close();
     }
 
+    // ---- Review regressions (findings 1–3) ----
+    {
+      console.log('\n=== review regressions ===');
+      const { context, page } = await newApp(browser);
+
+      // 1) Today-card chip writes today even when card shows past "วันล่าสุด"
+      const chip = await page.evaluate(({ today, past, text }) => {
+        const card = document.getElementById('calorie-today-card');
+        const beforePast = window.__PNOTE_SYNC_TEST__.app.getDay(past);
+        const pastMealsBefore = [...(beforePast?.meals || [])];
+        // Simulate card showing newest past day (today has no row / วันล่าสุด).
+        if (card) {
+          card.dataset.dayDate = past;
+          card.dataset.dayId = beforePast?.id || `d-${past}`;
+        }
+        const cardDateBefore = card?.dataset?.dayDate || '';
+        window.__PNOTE_SYNC_TEST__.app.appendTodayChipMeal(text, 'โอ๊ต');
+        const t = window.__PNOTE_SYNC_TEST__.app.getDay(today);
+        const p = window.__PNOTE_SYNC_TEST__.app.getDay(past);
+        return {
+          cardDateBefore,
+          todayMeals: t?.meals || [],
+          pastMeals: p?.meals || [],
+          pastMealsBefore,
+        };
+      }, { today: DATE_KEY, past: D3, text: '333,33' });
+      assert(chip.cardDateBefore === D3, `card was past day before chip (${chip.cardDateBefore})`);
+      assert(chip.todayMeals.some((m) => String(m).includes('333')),
+        `chip meal landed on today (${chip.todayMeals})`);
+      assert(JSON.stringify(chip.pastMeals) === JSON.stringify(chip.pastMealsBefore),
+        `past day meals unchanged (${chip.pastMeals})`);
+
+      // 2) Wheels date change carries only NEW unsaved picks
+      await page.evaluate((today) => {
+        window.__PNOTE_SYNC_TEST__.app.addLifestyle('sex', 100, today);
+      }, DATE_KEY);
+      await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.openMusQuick());
+      await page.waitForSelector('#calorie-entry-date-host:not([hidden])', { timeout: 5000 });
+      await page.waitForTimeout(120);
+      const loaded = await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.exerciseEntries());
+      assert(loaded.some((e) => /เซ็กส์|sex/i.test(String(e.label || '')) || Number(e.burn) === 100),
+        `wheels loaded today's sex (${JSON.stringify(loaded)})`);
+      await page.locator('#cq-life-oral').tap();
+      await page.waitForTimeout(80);
+      const beforeSwitch = await page.evaluate(() => window.__PNOTE_SYNC_TEST__.app.exerciseEntries());
+      assert(beforeSwitch.length >= 2, `today+oral before switch (${beforeSwitch.length})`);
+      await page.evaluate((yday) => {
+        window.__PNOTE_SYNC_TEST__.app.entryDateCtl()?.set(yday);
+      }, YDAY);
+      await page.waitForTimeout(120);
+      const afterSwitch = await page.evaluate(({ today, yday }) => {
+        const entries = window.__PNOTE_SYNC_TEST__.app.exerciseEntries();
+        const key = window.__PNOTE_SYNC_TEST__.app.entryDateKey();
+        return { entries, key, today, yday };
+      }, { today: DATE_KEY, yday: YDAY });
+      assert(afterSwitch.key === YDAY, `wheels date → yday (${afterSwitch.key})`);
+      assert(afterSwitch.entries.length === 1, `only new pick carried (${afterSwitch.entries.length})`);
+      assert(
+        afterSwitch.entries.some((e) => /ออรัล|oral|ถูก/i.test(String(e.label || ''))),
+        `carried pick is oral (${JSON.stringify(afterSwitch.entries)})`,
+      );
+      assert(
+        !afterSwitch.entries.some((e) => Number(e.burn) === 100 && /เซ็กส์|sex/i.test(String(e.label || ''))),
+        `did not carry today's saved sex (${JSON.stringify(afterSwitch.entries)})`,
+      );
+      await page.locator('#calorie-quick-ok').tap();
+      await page.waitForTimeout(200);
+      const wheelsLand = await page.evaluate(({ today, yday }) => {
+        const t = window.__PNOTE_SYNC_TEST__.app.getDay(today);
+        const y = window.__PNOTE_SYNC_TEST__.app.getDay(yday);
+        return { tEx: t?.exercises || [], yEx: y?.exercises || [] };
+      }, { today: DATE_KEY, yday: YDAY });
+      assert(
+        (wheelsLand.tEx || []).some((x) => String(x).includes('100') || /เซ็กส์/.test(String(x))),
+        `today still has sex (${wheelsLand.tEx})`,
+      );
+      assert(
+        (wheelsLand.yEx || []).length > 0
+          && !(wheelsLand.yEx || []).some((x) => String(x).includes('100') && /เซ็กส์/.test(String(x))),
+        `yday got new pick only (${wheelsLand.yEx})`,
+      );
+
+      // 3) Sets date change moves draft only when dirty
+      const setsReg = await page.evaluate(async ({ today, yday }) => {
+        const app = window.__PNOTE_SYNC_TEST__.app;
+        const res = app.logMoveOn('Bench Press', today, { openSetsSheet: true });
+        await new Promise((r) => setTimeout(r, 150));
+        const rowKey = app.setsSheetRowKey() || 'm:Bench Press';
+        // Edit → save so today has a real saved set (clean draft = that saved value).
+        const touched = app.touchSetsDraft(rowKey, today);
+        const dirtyEdited = app.setsIsDirty(rowKey, today);
+        await app.saveSetsDraft(rowKey, today);
+        await new Promise((r) => setTimeout(r, 200));
+        const draftSaved = app.setsDraftSpec(rowKey, today);
+        const dirtyBefore = app.setsIsDirty(rowKey, today);
+        const savedT = app.getCalorie()?.muscleTree?.sets?.[`${rowKey}|${today}`]?.v || '';
+        app.setsEntryDateCtl()?.set(yday);
+        await new Promise((r) => setTimeout(r, 120));
+        const draftY = app.setsDraftSpec(rowKey, yday);
+        const dirtyY = app.setsIsDirty(rowKey, yday);
+        const sheetDate = app.setsSheetDate();
+        // Discard close (yday draft is clean/empty — no confirm).
+        document.querySelector('[data-sets-skip]')?.click()
+          || document.querySelector('[data-sets-done]')?.click();
+        await new Promise((r) => setTimeout(r, 100));
+        const cancel = [...document.querySelectorAll('button')].find((b) => /ไม่บันทึก|ยกเลิก/.test(b.textContent || ''));
+        cancel?.click();
+        await new Promise((r) => setTimeout(r, 80));
+        const tree2 = app.getCalorie()?.muscleTree;
+        return {
+          logged: Boolean(res?.logged || res?.node),
+          rowKey,
+          touched,
+          dirtyEdited,
+          draftSaved,
+          dirtyBefore,
+          sheetDate,
+          draftY,
+          dirtyY,
+          savedT,
+          savedTAfter: tree2?.sets?.[`${rowKey}|${today}`]?.v || '',
+          savedYAfter: tree2?.sets?.[`${rowKey}|${yday}`]?.v || '',
+        };
+      }, { today: DATE_KEY, yday: YDAY });
+      assert(setsReg.logged || setsReg.draftSaved != null, 'sets sheet opened for Bench Press');
+      assert(setsReg.dirtyEdited === true, `edited sets were dirty (${setsReg.dirtyEdited})`);
+      assert(setsReg.dirtyBefore === false, `saved draft clean before switch (${setsReg.dirtyBefore})`);
+      assert(Boolean(setsReg.draftSaved) && setsReg.draftSaved === setsReg.savedT,
+        `today draft matches saved (${setsReg.draftSaved} / ${setsReg.savedT})`);
+      assert(setsReg.sheetDate === YDAY, `sets switched to yday (${setsReg.sheetDate})`);
+      assert(setsReg.draftY === '', `clean saved draft not copied to yday (y=${setsReg.draftY})`);
+      assert(setsReg.dirtyY === false, `yday draft not dirty (${setsReg.dirtyY})`);
+      assert(setsReg.savedTAfter === setsReg.savedT, `today sets kept (${setsReg.savedTAfter})`);
+      assert(setsReg.savedYAfter === '', `yday tree sets stay empty (saved=${setsReg.savedYAfter})`);
+
+      await context.close();
+    }
+
     // ---- Layout screenshots light/dark 390 + 430 ----
     {
       console.log('\n=== layout shots ===');

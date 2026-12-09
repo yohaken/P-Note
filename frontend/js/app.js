@@ -4413,14 +4413,16 @@ async function reuseBodyEntryCarried() {
   const next = patchDay(withDay, day.id, { [field]: Number(carriedValue) }, {
     measuredAt: { [field]: iso },
   });
-  persistCalorie(next, { status: '', fullRender: false });
+  persistCalorie(next, { status: '', fullRender: true });
   const saved = next.days.find((d) => d.id === day.id);
   paintTodayMeasureAt(saved || {});
   paintBodyAtCell(day.id, field);
-  if (els.calorieTodayWeight && field === 'weight') els.calorieTodayWeight.value = String(carriedValue);
-  if (els.calorieTodayWaist && field === 'waist') els.calorieTodayWaist.value = String(carriedValue);
-  if (els.calorieTodayFat && field === 'bodyFat') els.calorieTodayFat.value = String(carriedValue);
-  if (els.calorieTodayNeck && field === 'neck') els.calorieTodayNeck.value = String(carriedValue);
+  const input =
+    field === 'weight' ? els.calorieTodayWeight
+      : field === 'waist' ? els.calorieTodayWaist
+        : field === 'bodyFat' ? els.calorieTodayFat
+          : els.calorieTodayNeck;
+  if (input && date === toDateKey()) input.value = String(carriedValue);
   setStatus(`ใช้ค่าเดิม · ${bodyEntryFieldLabel(field)}`, { forceToast: true, ms: 1400 });
   closeBodyEntrySheet();
 }
@@ -4614,13 +4616,15 @@ function copyYesterdayMeals(fromKey) {
 function appendTodayChipMeal(text, label = '') {
   if (!requireSyncReady()) return;
   const sheet = ensureCaloriePayload();
-  // Prefer the today-card's day (may be newest), else today.
+  // Today-card chips always log to today. When today has no row the card may
+  // show a past "วันล่าสุด" day — never write that past day without consent.
+  const todayKey = toDateKey();
   const cardKey = String(
     els.calorieTodayCard?.dataset?.dayDate
     || findCalorieDay(sheet, els.calorieTodayCard?.dataset?.dayId)?.date
-    || toDateKey(),
+    || '',
   ).slice(0, 10);
-  const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(cardKey) ? cardKey : toDateKey();
+  const dateKey = cardKey === todayKey ? cardKey : todayKey;
   try {
     const { sheet: next, slot, parsed } = appendQuickMeal(
       sheet,
@@ -4944,23 +4948,62 @@ function ensureCalorieEntryDate({ dateKey = toDateKey(), readOnly = false } = {}
   });
 }
 
-/** Keep unsaved wheel picks when the target date changes; else reload that day. */
+/** Multiset fingerprint for one wheel entry (order-sensitive lists use join). */
+function exercisePickFingerprint(e) {
+  return `${e?.nodeId || ''}|${e?.label}|${e?.burn}|${e?.key || ''}`;
+}
+
+/** Picks in `current` not accounted for in `saved` (multiset diff). */
+function unsavedExercisePicks(current, saved) {
+  const remaining = new Map();
+  for (const e of saved || []) {
+    const k = exercisePickFingerprint(e);
+    remaining.set(k, (remaining.get(k) || 0) + 1);
+  }
+  const out = [];
+  for (const e of current || []) {
+    const k = exercisePickFingerprint(e);
+    const n = remaining.get(k) || 0;
+    if (n > 0) remaining.set(k, n - 1);
+    else out.push(e);
+  }
+  return out;
+}
+
+/**
+ * When the wheels date changes: reload that day, but carry only NEW unsaved
+ * picks (not entries already saved on the previous day).
+ */
 function onExerciseEntryDateChange(nextKey) {
   const key = String(nextKey || toDateKey()).slice(0, 10);
+  const prevKey = String(
+    (calorieQuickEdit && calorieQuickEdit.date) || exWheelsDateKey || toDateKey(),
+  ).slice(0, 10);
   if (calorieQuickEdit) calorieQuickEdit = { ...calorieQuickEdit, date: key };
-  const sheet = ensureCaloriePayload();
-  const day = sheet.days.find((d) => d.date === key) || null;
-  const saved = day ? dayExerciseEntries(sheet, day) : [];
-  if (exDrumDirty || (exEntries.length && !sameExerciseEntries(saved, exEntries))) {
-    // Keep in-memory picks; only retarget the date.
-    if (els.calorieQuickTitle) {
-      els.calorieQuickTitle.textContent = key === toDateKey()
-        ? 'ออกกำลัง · วันนี้'
-        : `ออกกำลัง · ${formatDateDisplay(key)}`;
+  if (!key || key === prevKey) return;
+
+  if (exDrumDirty) {
+    if (!upsertExerciseFromDrums()) {
+      if (calorieQuickEdit) calorieQuickEdit = { ...calorieQuickEdit, date: prevKey };
+      calorieEntryDateCtl?.set(prevKey, { silent: true });
+      return;
     }
-    return;
   }
+
+  const sheet = ensureCaloriePayload();
+  const prevDay = sheet.days.find((d) => d.date === prevKey) || null;
+  const prevSaved = prevDay ? dayExerciseEntries(sheet, prevDay) : [];
+  const newPicks = unsavedExercisePicks(exEntries, prevSaved).map((e) => {
+    const copy = { ...e };
+    delete copy.key; // fresh key on the new day at save
+    return copy;
+  });
+
   openExerciseWheels(key);
+  if (newPicks.length) {
+    for (const p of newPicks) exEntries.push(p);
+    paintExerciseList();
+  }
 }
 
 function destroyBodyEntryDate() {
@@ -5618,6 +5661,8 @@ let exDrumBurn = null;
 let exCatalog = [];
 /** Working list for the day being edited — saved as a whole on บันทึก. */
 let exEntries = [];
+/** Date key that `exEntries` was last loaded/targeted for (wheels sheet). */
+let exWheelsDateKey = '';
 /** Wheels moved since the last add/load → บันทึก includes the current pick. */
 let exDrumDirty = false;
 /** Pick the wheels showed after the last add/load; landing back on it is not a change. */
@@ -6073,6 +6118,7 @@ function openExerciseWheels(dateKey) {
   setMealQuickChrome(false);
   const sheet = ensureCaloriePayload();
   const day = sheet.days.find((d) => d.date === dateKey) || null;
+  exWheelsDateKey = String(dateKey || toDateKey()).slice(0, 10);
   exEntries = day ? dayExerciseEntries(sheet, day) : [];
   setExerciseQuickChrome(true);
   exLifestyleKind = '';
@@ -7392,8 +7438,9 @@ function onSetsEntryDateChange(nextKey) {
   const newKey = setsKey(rowKey, newDate);
   // Retarget ctx first so remounts / photo picks see the new date immediately.
   setsSheetCtx = { ...setsSheetCtx, date: newDate };
-  // Move unsaved draft (and prefill-clean flag / note draft) to the new date key.
-  if (setsDrafts.has(oldKey)) {
+  // Move draft only when dirty; a clean draft is just the old day's saved sets
+  // and must not be copied onto the new date.
+  if (setsDirty(oldKey)) {
     const draft = setsDrafts.get(oldKey);
     setsDrafts.set(newKey, draft);
     setsDrafts.delete(oldKey);
@@ -7405,8 +7452,11 @@ function onSetsEntryDateChange(nextKey) {
       setsSaveState.set(newKey, setsSaveState.get(oldKey));
       setsSaveState.delete(oldKey);
     }
-  } else if (!setsDrafts.has(newKey)) {
-    ensureSetsDraft(rowKey, newDate);
+  } else {
+    setsDrafts.delete(oldKey);
+    setsPrefillClean.delete(oldKey);
+    setsSaveState.delete(oldKey);
+    if (!setsDrafts.has(newKey)) ensureSetsDraft(rowKey, newDate);
   }
   const oldNote = mnoteKey(rowKey, oldDate);
   const newNote = mnoteKey(rowKey, newDate);
@@ -10299,6 +10349,7 @@ function closeCalorieQuick() {
   setMealQuickChrome(false);
   destroyExerciseDrums();
   exEntries = [];
+  exWheelsDateKey = '';
   exDrumDirty = false;
   setExerciseQuickChrome(false);
   destroyCalorieEntryDate();
@@ -18258,6 +18309,25 @@ function attachSyncTestApi() {
       openMealQuick: () => openCalorieQuick('meal'),
       openMusQuick: () => openCalorieQuick('mus'),
       openBodyEntry: (field) => openBodyEntrySheet(field || 'weight'),
+      /** Build 397 review — today-card chip always targets today. */
+      appendTodayChipMeal: (text, label) => appendTodayChipMeal(text, label),
+      /** In-memory wheels picks (for date-carry regression). */
+      exerciseEntries: () => exEntries.map((e) => ({ ...e })),
+      setsDraftSpec: (rowKey, date) => encodeSetSpec(setsDrafts.get(setsKey(rowKey, date)) || []),
+      setsIsDirty: (rowKey, date) => setsDirty(setsKey(rowKey, date)),
+      setsSheetRowKey: () => setsSheetCtx?.rowKey || null,
+      /** Bump first-set reps so the draft is dirty (tests). */
+      touchSetsDraft: (rowKey, date) => {
+        const key = setsKey(rowKey, date);
+        const draft = ensureSetsDraft(rowKey, date);
+        if (!draft.length) draft.push({ count: 1, reps: 10, kg: 20, sec: null, bw: false });
+        draft[0].reps = Math.min(SETS_REPS_MAX, (Number(draft[0].reps) || 0) + 1);
+        setsDrafts.set(key, [...draft]);
+        markSetsEdited(key);
+        syncSetsUi();
+        return encodeSetSpec(draft);
+      },
+      saveSetsDraft: (rowKey, date) => saveExSets(setsKey(rowKey, date), { force: true }),
       logMoveOn: (name, dateKey, opts) => logMoveOn(name, dateKey, opts),
       pickMusclePhoto: (rowId, date, src) => pickMusclePhoto(rowId, date, src),
       mphotoTarget: () => (typeof mphotoTarget !== 'undefined' ? mphotoTarget : null),
