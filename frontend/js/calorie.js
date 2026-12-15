@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=398';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=399';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,19 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=398';
+} from './muscle-tree.js?v=399';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=398';
+} from './logbook.js?v=399';
 import {
   MEASURE_FIELDS,
   validMt,
   bodyMeasureInfo,
   formatMeasureAt,
   carryStampForField,
-} from './measure-time.js?v=398';
+} from './measure-time.js?v=399';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -40,13 +40,13 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=398';
+} from './body-stats.js?v=399';
 import {
   formatCompactNumber,
   formatCompactSigned,
   formatFullNumber,
   formatTitleNumber,
-} from './format-num.js?v=398';
+} from './format-num.js?v=399';
 
 export { parseMealCell };
 export { formatCompactNumber, formatCompactSigned, formatFullNumber, formatTitleNumber };
@@ -541,10 +541,10 @@ export function buildExerciseEntryMap(exercises, exAt, fallbackStamp = '', treeL
 }
 
 /**
- * Stamp / tombstone freeform exAt entries after an exercises patch.
- * Tree-backed labels keep alive marker keys in exAt (so a tree-only day is
- * never stored with empty exAt and mistaken for a 354 client); cells still own
- * the row content. Tree tombstones are not written.
+ * Stamp / tombstone exAt entries after an exercises patch.
+ * Freeform and tree-backed labels both get delete tombstones so a remote
+ * copy cannot resurrect a cleared row on merge. Alive tree markers still
+ * mark a tree-only day as a new client (non-empty exAt).
  */
 export function stampExAt(prevDay, nextExercises, now, entryAt = '', treeLabels = null) {
   const prevEx = normalizeExercises(prevDay?.exercises);
@@ -564,7 +564,11 @@ export function stampExAt(prevDay, nextExercises, now, entryAt = '', treeLabels 
   const nextKeySet = new Set(nextFree.map((e) => e.key));
   const out = new Map();
 
-  // Preserve prior tombstones (TTL prune happens on compact).
+  // Preserve prior tombstones (TTL prune happens on compact) — freeform + tree.
+  for (const raw of normalizeExAt(prevDay?.exAt)) {
+    const p = parseExAtEntry(raw);
+    if (p?.dead) out.set(p.key, { key: p.key, stamp: p.stamp, dead: true });
+  }
   for (const [key, ent] of prevMap) {
     if (ent.dead) out.set(key, { key, stamp: ent.stamp, dead: true });
   }
@@ -588,13 +592,26 @@ export function stampExAt(prevDay, nextExercises, now, entryAt = '', treeLabels 
     out.set(key, { key, stamp, dead: true });
   }
 
-  // Alive markers for tree-backed cells — new-client signal after compact.
+  // Tree-backed: alive markers for present cells; tombstones for removed ones.
   if (treeLabels && treeLabels.size) {
     const prevAtByKey = new Map();
     for (const raw of normalizeExAt(prevDay?.exAt)) {
       const p = parseExAtEntry(raw);
       if (p) prevAtByKey.set(p.key, p);
     }
+    // Prior tree cells may lack exAt markers (legacy) — still tombstone by key.
+    const prevTreeCounts = new Map();
+    for (const cell of prevEx) {
+      const p = parseExerciseCell(cell);
+      if (p.empty || !treeLabels.has(p.label)) continue;
+      const n = (prevTreeCounts.get(p.label) || 0) + 1;
+      prevTreeCounts.set(p.label, n);
+      const key = exerciseEntryKey(p.label, n);
+      if (!prevAtByKey.has(key)) {
+        prevAtByKey.set(key, { key, stamp: prevFb, dead: false });
+      }
+    }
+    const nextTreeKeys = new Set();
     const treeCounts = new Map();
     for (const cell of nextEx) {
       const p = parseExerciseCell(cell);
@@ -602,11 +619,23 @@ export function stampExAt(prevDay, nextExercises, now, entryAt = '', treeLabels 
       const n = (treeCounts.get(p.label) || 0) + 1;
       treeCounts.set(p.label, n);
       const key = exerciseEntryKey(p.label, n);
+      nextTreeKeys.add(key);
       const prevAt = prevAtByKey.get(key);
       const stamp = prevAt && !prevAt.dead && prevAt.stamp
         ? prevAt.stamp
         : pickMealStamp(entryAt, '', now);
       out.set(key, { key, stamp, dead: false });
+    }
+    for (const [key, prevAt] of prevAtByKey) {
+      const { label } = parseExerciseEntryKey(key);
+      if (!treeLabels.has(label)) continue;
+      if (nextTreeKeys.has(key)) continue;
+      if (prevAt.dead) {
+        if (!out.has(key)) out.set(key, { key, stamp: prevAt.stamp, dead: true });
+        continue;
+      }
+      const stamp = pickMealStamp(entryAt, prevAt.stamp || '', now);
+      out.set(key, { key, stamp, dead: true });
     }
   }
 
@@ -614,20 +643,15 @@ export function stampExAt(prevDay, nextExercises, now, entryAt = '', treeLabels 
 }
 
 /**
- * Keep alive tree-backed markers; drop tree tombstones; prune freeform
- * tombstones by TTL and cap at EX_AT_MAX_ENTRIES (oldest tombs first).
+ * Keep alive tree markers and tombstones (freeform + tree); prune tombs by
+ * TTL and cap at EX_AT_MAX_ENTRIES (oldest tombs first).
  */
-export function pruneExAt(exAt, { treeLabels = null, now = Date.now() } = {}) {
+export function pruneExAt(exAt, { treeLabels: _treeLabels = null, now = Date.now() } = {}) {
+  // treeLabels kept for call-site compatibility; tombs apply to freeform + tree.
   let list = [];
   for (const raw of normalizeExAt(exAt)) {
     const p = parseExAtEntry(raw);
     if (!p) continue;
-    const { label } = parseExerciseEntryKey(p.key);
-    if (treeLabels && treeLabels.has(label)) {
-      if (p.dead) continue; // tree rows are cell-owned; no tree tombs in storage
-      list.push(p);
-      continue;
-    }
     if (p.dead) {
       const t = stampMs(p.stamp);
       if (t && now - t >= EX_AT_TOMBSTONE_TTL_MS) continue;
@@ -644,6 +668,23 @@ export function pruneExAt(exAt, { treeLabels = null, now = Date.now() } = {}) {
     list = list.filter((p) => !(p.dead && p.key === dropKey && p.stamp === dropStamp));
   }
   return normalizeExAt(list.map(formatExAtEntry));
+}
+
+/**
+ * Labels whose every exAt entry is a delete tombstone. A label with any alive
+ * #n stays: per-key tombs (e.g. #2 of two) are already resolved by merge, and
+ * dropping the whole label would eat the surviving occurrences.
+ */
+function tombstonedExerciseLabels(exAt) {
+  const dead = new Set();
+  const alive = new Set();
+  for (const raw of normalizeExAt(exAt)) {
+    const p = parseExAtEntry(raw);
+    if (!p) continue;
+    (p.dead ? dead : alive).add(parseExerciseEntryKey(p.key).label);
+  }
+  for (const label of alive) dead.delete(label);
+  return dead;
 }
 
 /** Lifestyle burns only (เซ็กส์ / ถูกออรัล) — for fixed/tdee goal bump. */
@@ -2056,10 +2097,12 @@ function treeMoveIndex(tree) {
 
 /**
  * Keep a day cell next to the table's slots? Freeform labels stay; a strength label is
- * only a copy of the table; cardio kcal typed before the table had a cell for it stays too.
+ * only a copy of the table; cardio kcal typed before the table had a cell for it stays too
+ * — unless that label has an exAt delete tombstone (intentional clear must stick).
  */
-function keepBesideSlots(cell, tree, moveIndex, dateKey) {
+function keepBesideSlots(cell, tree, moveIndex, dateKey, deadLabels = null) {
   const p = parseExerciseCell(cell);
+  if (deadLabels?.has(p.label)) return false;
   const leaves = moveIndex.get(p.label);
   if (!leaves) return true;
   if (!(p.burn > 0) || !leaves.some((l) => l.cardio)) return false;
@@ -2087,21 +2130,25 @@ function resolveAliasCell(cell, tree, moveIndex, dateKey) {
 
 function reconcileTreeExercises(day, tree, moveIndex) {
   if (!day?.date || !moveIndex.size) return day;
+  const deadLabels = tombstonedExerciseLabels(day.exAt);
   // A 0-kcal "group · move" cell whose move left the tree (renamed/removed) carries nothing.
   const orig = normalizeExercises(day.exercises);
   const list = orig.map((cell) => resolveAliasCell(cell, tree, moveIndex, day.date)).filter((cell) => {
     if (!cell) return false;
     const p = parseExerciseCell(cell);
+    if (deadLabels.has(p.label)) return false;
     return p.burn > 0 || !p.label.includes(' · ') || moveIndex.has(p.label);
   });
+  // Table slots stay even when exAt has a tomb — a fresh cell mark is the
+  // re-add path; orphan day-cell copies are dropped via keepBesideSlots.
   const slots = muscleSlotsForDate(tree, day.date);
   let exercises;
   if (slots.length) {
     // The table is the source of truth for dates it has marks on.
-    const kept = list.filter((cell) => keepBesideSlots(cell, tree, moveIndex, day.date));
+    const kept = list.filter((cell) => keepBesideSlots(cell, tree, moveIndex, day.date, deadLabels));
     exercises = normalizeExercises([...slots.map((s) => formatExerciseCell(s.burn, s.label)), ...kept]);
   } else {
-    if (!orig.length) return day;
+    if (!orig.length && !deadLabels.size) return day;
     // No table marks this date: a strength move listed here was never logged.
     exercises = list.filter((cell) => {
       const leaves = moveIndex.get(parseExerciseCell(cell).label);
@@ -2123,12 +2170,13 @@ function reconcileTreeExercises(day, tree, moveIndex) {
  */
 export function applyMuscleDayExercises(sheet, tree, dateKey, { staleLabels = null, prevTree = null } = {}) {
   const t = normalizeMuscleTree(tree || sheet?.muscleTree);
-  const muscleSlots = muscleSlotsForDate(t, dateKey).map((s) =>
-    formatExerciseCell(s.burn, s.label),
-  );
   const moveIndex = treeMoveIndex(t);
   const prevCells = prevTree ? normalizeMuscleTree(prevTree).cells : {};
   let { sheet: next, day } = ensureDay(sheet, dateKey);
+  const deadLabels = tombstonedExerciseLabels(day.exAt);
+  const muscleSlots = muscleSlotsForDate(t, dateKey).map((s) =>
+    formatExerciseCell(s.burn, s.label),
+  );
   const kept = normalizeExercises(day.exercises).filter((cell) => {
     const p = parseExerciseCell(cell);
     if (p.empty) return false;
@@ -2136,7 +2184,7 @@ export function applyMuscleDayExercises(sheet, tree, dateKey, { staleLabels = nu
     if (staleIds && (!(p.burn > 0) || staleIds.some((id) => prevCells[cellKey(id, dateKey)] > 0))) return false;
     return true;
   }).map((cell) => resolveAliasCell(cell, t, moveIndex, dateKey))
-    .filter((cell) => cell && keepBesideSlots(cell, t, moveIndex, dateKey));
+    .filter((cell) => cell && keepBesideSlots(cell, t, moveIndex, dateKey, deadLabels));
   const exercises = normalizeExercises([...muscleSlots, ...kept]);
   const mus = sumExerciseBurn(exercises) || null;
   return patchDay(next, day.id, { exercises, mus });

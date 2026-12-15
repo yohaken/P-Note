@@ -1,6 +1,6 @@
-import { CONFIG } from './config.js?v=398';
-import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=398';
-import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=398';
+import { CONFIG } from './config.js?v=399';
+import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=399';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=399';
 
 export class SaveManager {
   constructor() {

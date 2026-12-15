@@ -445,7 +445,7 @@ async function runReviewCases(browser, name, data) {
   mt.sets[`m:Squat|${FAR}`] = { v: '5x100/5x100', at };
   mt.cellNotes = { ...(mt.cellNotes || {}), [`m:${MOVE_B}|${DATE_KEY}`]: { text: 'โน้ตท่า', at } };
   seeded.calorie.days = (seeded.calorie.days || []).filter((d) => d.date !== FAR);
-  // Strength-only for the review block (cardio sticky-delete is a known open issue).
+  // Strength-only for the shared review block (cardio/❤️ sticky → test-delete-heart-399).
   delete mt.cells[`bg-cardio-0|${DATE_KEY}`];
   const todayRow = seeded.calorie.days.find((d) => d.date === DATE_KEY);
   todayRow.exercises = [];
@@ -576,7 +576,7 @@ async function runReviewCases(browser, name, data) {
 
 async function main() {
   console.log(`Build ${BUILD} · delete-set-398 · pin ${DATE_KEY}`);
-  assert(BUILD === '398', `build meta is 398 (got ${BUILD})`);
+  assert(Number(BUILD) >= 398, `build meta is 398+ (got ${BUILD})`);
 
   const { server, base } = await startServer();
   baseUrl = base;

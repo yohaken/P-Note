@@ -30,7 +30,7 @@ function assert(cond, msg) {
   }
 }
 
-assert(BUILD === '381', `build meta is 381 (got ${BUILD})`);
+assert(Number(BUILD) >= 381, `build meta is 381+ (got ${BUILD})`);
 
 const treeMod = await import(
   pathToFileURL(path.join(FRONTEND, 'js/muscle-tree.js')).href + `?v=${BUILD}`
