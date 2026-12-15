@@ -2,6 +2,8 @@
  * Regression: home pin layout must survive newer meal edits on the other device.
  * Run: node scripts/test-homepins-merge.mjs
  */
+globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+
 import { mergeCalorieByUpdatedAt, normalizeCalorie } from '../frontend/js/calorie.js';
 import { mergeNotesByUpdatedAt, localNeedsRemotePush } from '../frontend/js/import-data.js';
 

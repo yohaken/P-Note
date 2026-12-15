@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=397';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=397';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=397';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=397';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=397';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=397';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=398';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=398';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=398';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=398';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=398';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=398';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -20,7 +20,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=397';
+} from './auth.js?v=398';
 import {
   addTag,
   addNotepad,
@@ -65,7 +65,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=397';
+} from './notes.js?v=398';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -153,19 +153,19 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=397';
+} from './calorie.js?v=398';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=397';
+} from './measure-time.js?v=398';
 import {
   mountEntryDate,
   entryDateRelativeLabel,
   formatEntryDateChip,
-} from './entry-date.js?v=397';
+} from './entry-date.js?v=398';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -238,13 +238,15 @@ import {
   setExSets,
   parseSetSpec,
   encodeSetSpec,
+  expandSetList,
   formatSetSummary,
   lastSetSpec,
   summarizeSetsList,
+  moveLogNames,
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=397';
+} from './muscle-tree.js?v=398';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -255,7 +257,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=397';
+} from './muscle-photos.js?v=398';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -279,17 +281,17 @@ import {
   mapRegionsOf,
   exerciseByLinkId,
   exerciseDbRow,
-} from './muscle-map.js?v=397';
-import { parseExerciseHash } from './exercise-link.js?v=397';
-import { zoneInfo } from './muscle-zones.js?v=397';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=397';
-import { progressCue } from './muscle-progress.js?v=397';
-import { groupVolumes } from './muscle-volume.js?v=397';
-import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=397';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=397';
-import { mountDrumPicker } from './drum-picker.js?v=397';
-import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=397';
-import { mountQuickAddPad } from './quick-add-pad.js?v=397';
+} from './muscle-map.js?v=398';
+import { parseExerciseHash } from './exercise-link.js?v=398';
+import { zoneInfo } from './muscle-zones.js?v=398';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=398';
+import { progressCue } from './muscle-progress.js?v=398';
+import { groupVolumes } from './muscle-volume.js?v=398';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=398';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=398';
+import { mountDrumPicker } from './drum-picker.js?v=398';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=398';
+import { mountQuickAddPad } from './quick-add-pad.js?v=398';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -330,14 +332,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=397';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=397';
+} from './schedule.js?v=398';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=398';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=397';
+} from './app-icons.js?v=398';
 import {
   allIcons,
   bestIconForLabel,
@@ -346,33 +348,33 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=397';
+} from './icons.js?v=398';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=397';
+} from './files.js?v=398';
 import {
   listAccounts,
   spaceForUser,
   store,
-} from './account-scope.js?v=397';
+} from './account-scope.js?v=398';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=397');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=398');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=397');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=398');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=397');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=398');
   return userContextModPromise;
 }
 
@@ -396,7 +398,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=397';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=398';
 import {
   fetchRemoteNotes,
   fetchLegacySpaceForMigration,
@@ -409,11 +411,11 @@ import {
   SHARED_SPACE_ID,
   ACTIVE_SPACE,
   __probeAnchorClock,
-} from './remote.js?v=397';
-import { normalizeNotesData } from './notes.js?v=397';
-import { SaveManager } from './sync.js?v=397';
-import { emptyDeletions } from './deletions.js?v=397';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=397';
+} from './remote.js?v=398';
+import { normalizeNotesData } from './notes.js?v=398';
+import { SaveManager } from './sync.js?v=398';
+import { emptyDeletions } from './deletions.js?v=398';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=398';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -425,7 +427,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=397';
+} from './pending-writes.js?v=398';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -438,11 +440,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=397';
+} from './logbook.js?v=398';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=397';
+} from './hormone-schedule.js?v=398';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -451,12 +453,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=397';
+} from './hormone-view.js?v=398';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=397';
+} from './body-stats.js?v=398';
 
 const state = {
   notesData: {
@@ -5812,8 +5814,12 @@ function paintExerciseList(flashId = '') {
   if (!host) return;
   host.hidden = false;
   if (!exEntries.length) {
+    exDelConfirm = null;
     host.innerHTML = `<p class="cq-ex-empty">ยังไม่มีรายการ · หมุนเลือกกล้ามแล้วกดบันทึก หรือกด + เพื่อใส่หลายกล้าม</p>${EX_MANAGE_BTN}`;
     return;
+  }
+  if (exDelConfirm != null && (exDelConfirm < 0 || exDelConfirm >= exEntries.length)) {
+    exDelConfirm = null;
   }
   const burnsKcal = (e) => e.cardio || isLifestyleBurnLabel(e.label);
   const total = exEntries.reduce((s, e) => s + (burnsKcal(e) ? Number(e.burn) || 0 : 0), 0);
@@ -5825,7 +5831,16 @@ function paintExerciseList(flashId = '') {
       || (!tree && flashId === `life:${i}`)
       || (!tree && life && flashId === `life:${life}`);
     const lifeCls = life === 'sex' ? ' is-lifestyle is-sex' : life === 'oral' ? ' is-lifestyle is-oral' : '';
-    const cls = `cq-ex-row${flash ? ' is-flash' : ''}${tree ? '' : ' is-free'}${e.cardio && !life ? ' is-cardio' : ''}${lifeCls}`;
+    const cls = `cq-ex-row${flash ? ' is-flash' : ''}${tree ? '' : ' is-free'}${e.cardio && !life ? ' is-cardio' : ''}${lifeCls}${exDelConfirm === i ? ' is-confirm' : ''}`;
+    if (exDelConfirm === i) {
+      return `<div class="${cls}" data-ex-i="${i}">
+        <p class="cq-ex-del-ask">ลบท่านี้?</p>
+        <div class="cq-ex-del-actions">
+          <button type="button" class="btn btn-secondary cq-ex-del-cancel" data-ex-del-cancel="${i}">ยกเลิก</button>
+          <button type="button" class="btn btn-danger cq-ex-del-ok" data-ex-del-ok="${i}">ลบ</button>
+        </div>
+      </div>`;
+    }
     const tip = life
       ? `${e.label} · เบิร์นไลฟ์สไตล์ · หักดุลแคล · แตะเพื่อแก้`
       : !tree
@@ -5835,10 +5850,132 @@ function paintExerciseList(flashId = '') {
     const canPick = tree || Boolean(life);
     const upDis = i === 0 ? ' disabled' : '';
     const downDis = i === exEntries.length - 1 ? ' disabled' : '';
-    return `<div class="${cls}"><button type="button" class="cq-ex-pick" data-ex-pick="${i}" title="${escAttr(tip)}"${canPick ? '' : ' disabled'}><span class="cq-ex-name">${escapeHtml(e.label)}</span><span class="cq-ex-kcal">${val}</span></button><button type="button" class="cq-ex-up" data-ex-up="${i}" aria-label="เลื่อนขึ้น"${upDis}>↑</button><button type="button" class="cq-ex-down" data-ex-down="${i}" aria-label="เลื่อนลง"${downDis}>↓</button><button type="button" class="cq-ex-del" data-ex-del="${i}" aria-label="ลบ ${escAttr(e.label)}">×</button></div>`;
+    return `<div class="${cls}" data-ex-i="${i}"><button type="button" class="cq-ex-pick" data-ex-pick="${i}" title="${escAttr(tip)}"${canPick ? '' : ' disabled'}><span class="cq-ex-name">${escapeHtml(e.label)}</span><span class="cq-ex-kcal">${val}</span></button><button type="button" class="cq-ex-up" data-ex-up="${i}" aria-label="เลื่อนขึ้น"${upDis}>↑</button><button type="button" class="cq-ex-down" data-ex-down="${i}" aria-label="เลื่อนลง"${downDis}>↓</button><button type="button" class="cq-ex-del" data-ex-del="${i}" aria-label="ลบ ${escAttr(e.label)}">🗑 ลบ</button></div>`;
   }).join('');
   const head = total > 0 ? `เบิร์น −${total} kcal จากดุล` : 'ไม่หักแคล';
   host.innerHTML = `<div class="cq-ex-head"><span>${exEntries.length} ท่า</span><strong>${head}</strong></div>${rows}${EX_MANAGE_BTN}`;
+}
+
+/**
+ * Order keys for a wheel list. Unkeyed rows get the next label#n after the
+ * existing keys (mutates e.key) — stored keys are never renumbered.
+ */
+function exerciseOrderKeys(list) {
+  const keyCounts = new Map();
+  for (const e of list) {
+    if (!e?.key) continue;
+    const { label, n } = parseExerciseEntryKey(e.key);
+    keyCounts.set(label, Math.max(keyCounts.get(label) || 0, n));
+  }
+  return list.map((e) => {
+    if (e.key) return e.key;
+    const lab = String(e.label || '').trim().slice(0, 40);
+    const n = (keyCounts.get(lab) || 0) + 1;
+    keyCounts.set(lab, n);
+    const key = exerciseEntryKey(lab, n);
+    e.key = key;
+    return key;
+  });
+}
+
+function exerciseListSig(list) {
+  return (list || []).map((e) => `${e.nodeId || ''}|${e.label}|${e.burn}`).join('\n');
+}
+
+/**
+ * Remove one wheel-list entry. A stored entry is removed from storage right away
+ * (other unsaved picks stay in memory only); an unsaved pick is dropped locally.
+ * Snackbar undo puts it back in both places.
+ * @param {number} i
+ */
+function deleteExerciseEntryAt(i) {
+  const removed = Number.isInteger(i) && i >= 0 ? exEntries[i] : null;
+  if (!removed) return false;
+  const dateKey = calorieQuickDateKey();
+  const sheet = ensureCaloriePayload();
+  const day = calorieQuickEdit
+    ? findCalorieDay(sheet, calorieQuickEdit.dayId, dateKey)
+    : sheet.days.find((d) => d.date === dateKey);
+  const saved = day ? dayExerciseEntries(sheet, day) : [];
+  const savedIdx = removed.key ? saved.findIndex((e) => e.key === removed.key) : -1;
+  const stored = savedIdx >= 0;
+  if (stored && !requireSyncReady()) return false;
+  const dayId = day?.id || '';
+  const dayDate = day?.date || dateKey;
+  const nextSaved = stored ? saved.filter((_, idx) => idx !== savedIdx) : saved;
+  if (stored) {
+    let next = setDayExerciseEntries(sheet, dayDate, nextSaved, { order: nextSaved.map((e) => e.key) });
+    if (!nextSaved.length) next = pruneFrequentMus(next);
+    persistCalorie(next, { status: '', fullRender: true, immediate: true });
+  }
+  exEntries.splice(i, 1);
+  const applyKeys = (map) => {
+    exEntries = exEntries.map((e) => (e.key && map.has(e.key) ? { ...e, key: map.get(e.key) } : e));
+  };
+  let unkey = null;
+  if (stored) {
+    // Stored freeform keys can renumber (label#2 → label#1); keep memory in step.
+    const cur = ensureCaloriePayload();
+    const curDay = cur.days.find((d) => d.id === dayId) || cur.days.find((d) => d.date === dayDate);
+    const fresh = curDay ? dayExerciseEntries(cur, curDay) : [];
+    if (exerciseListSig(fresh) === exerciseListSig(nextSaved)) {
+      applyKeys(new Map(nextSaved.map((e, j) => [e.key, fresh[j].key])));
+      unkey = new Map(nextSaved.map((e, j) => [fresh[j].key, e.key]));
+    }
+  }
+  exDelConfirm = null;
+  if (exLifestyleEditIndex === i) {
+    exLifestyleEditIndex = -1;
+    syncLifestyleChrome();
+  } else if (exLifestyleEditIndex > i) {
+    exLifestyleEditIndex -= 1;
+  }
+  paintExerciseList();
+  syncExerciseBar();
+  syncCalorieQuickChrome();
+  const listOpen = () => Boolean(els.calorieQuickOverlay && !els.calorieQuickOverlay.hidden
+    && calorieQuickMode === 'mus' && calorieQuickDateKey() === dayDate);
+  setStatus('ลบท่าแล้ว · เลิกทำ', {
+    forceToast: true,
+    ms: 6500,
+    undo: () => {
+      let restoredKey = removed.key;
+      if (stored) {
+        if (!requireSyncReady()) return;
+        const cur = ensureCaloriePayload();
+        const curDay = cur.days.find((d) => d.id === dayId) || cur.days.find((d) => d.date === dayDate);
+        const curList = curDay ? dayExerciseEntries(cur, curDay) : [];
+        let list;
+        let order;
+        if (exerciseListSig(curList) === exerciseListSig(nextSaved)) {
+          list = saved;
+          order = saved.map((e) => e.key);
+          if (unkey && listOpen()) applyKeys(unkey);
+        } else {
+          // Day changed since the delete: re-insert without clobbering the newer edits.
+          list = curList.map((e) => ({ ...e }));
+          list.splice(Math.min(savedIdx, list.length), 0, { ...saved[savedIdx], key: '' });
+          order = exerciseOrderKeys(list);
+          restoredKey = '';
+        }
+        persistCalorie(setDayExerciseEntries(cur, dayDate, list, { order }), {
+          status: '',
+          fullRender: true,
+          immediate: true,
+        });
+      }
+      if (listOpen()) {
+        const at = Math.min(i, exEntries.length);
+        exEntries.splice(at, 0, { ...removed, key: restoredKey });
+        if (exLifestyleEditIndex >= at) exLifestyleEditIndex += 1;
+        paintExerciseList();
+        syncExerciseBar();
+        syncCalorieQuickChrome();
+      }
+      setStatus('คืนท่าแล้ว', { forceToast: true, ms: 1600 });
+    },
+  });
+  return true;
 }
 
 function syncLifestyleChrome() {
@@ -5950,6 +6087,7 @@ function appendTodayLifestyleBurn(kind, burnOverride = null, dateKey = null) {
   const prevUndo = lastUndoAction;
   setStatus(`${spec.label} · −${burn} kcal`, {
     forceToast: true,
+    ms: 6500,
     undo: () => {
       if (!requireSyncReady()) return;
       const cur = ensureCaloriePayload();
@@ -5957,7 +6095,7 @@ function appendTodayLifestyleBurn(kind, burnOverride = null, dateKey = null) {
       persistCalorie(restored, { status: '', fullRender: true, immediate: true });
       // Re-offer prior lifestyle undo on the toast (fab is hidden outside list view).
       if (prevUndo?.run) {
-        setStatus('ยกเลิกแล้ว', { forceToast: true, ms: 5200, undo: prevUndo.run });
+        setStatus('ยกเลิกแล้ว', { forceToast: true, ms: 6500, undo: prevUndo.run });
       } else {
         setStatus('ยกเลิกแล้ว', { forceToast: true, ms: 1600 });
       }
@@ -6171,23 +6309,7 @@ function submitExerciseWheels() {
   if (!requireSyncReady()) return false;
   const tableKey = (list) => list.filter((e) => e.nodeId).map((e) => `${e.nodeId}|${e.burn}`).sort().join('\n');
   if (tableKey(before) !== tableKey(exEntries) && !muscleLayoutForEdit()) return false;
-  // Keys for new (unkeyed) rows: next occurrence after existing keys — never
-  // renumber stored keys from display position.
-  const keyCounts = new Map();
-  for (const e of exEntries) {
-    if (!e?.key) continue;
-    const { label, n } = parseExerciseEntryKey(e.key);
-    keyCounts.set(label, Math.max(keyCounts.get(label) || 0, n));
-  }
-  const order = exEntries.map((e) => {
-    if (e.key) return e.key;
-    const lab = String(e.label || '').trim().slice(0, 40);
-    const n = (keyCounts.get(lab) || 0) + 1;
-    keyCounts.set(lab, n);
-    const key = exerciseEntryKey(lab, n);
-    e.key = key;
-    return key;
-  });
+  const order = exerciseOrderKeys(exEntries);
   let next = setDayExerciseEntries(sheet, day?.date || dateKey, exEntries, { order });
   if (!exEntries.length) next = pruneFrequentMus(next);
   const total = exEntries.reduce((s, e) => s + (e.cardio ? Number(e.burn) || 0 : 0), 0);
@@ -6363,7 +6485,11 @@ function syncCalorieQuickChrome() {
     els.calorieQuickClear.hidden = !editing && !mus;
     els.calorieQuickClear.textContent = mus ? 'ล้างทั้งหมด' : 'เคลียร์';
   }
-  if (els.calorieQuickDelete) els.calorieQuickDelete.hidden = !canDelete;
+  if (els.calorieQuickDelete) {
+    els.calorieQuickDelete.hidden = !canDelete;
+    if (mus) els.calorieQuickDelete.textContent = 'ลบทั้งวัน';
+    else els.calorieQuickDelete.textContent = 'ลบ';
+  }
   if (els.calorieQuickOk) {
     const suffix = (!editing && !mus) ? entryDateBtnSuffix(calorieQuickDateKey()) : '';
     els.calorieQuickOk.textContent = editing || mus ? 'บันทึก' : `เพิ่ม${suffix}`;
@@ -7188,8 +7314,12 @@ const setsDrafts = new Map();
 const setsSaveState = new Map();
 /** Prefill-only baseline (encoded): not dirty until the user edits away from it. */
 const setsPrefillClean = new Map();
-/** Active day-sheet context: { rowKey, date, skippable, label }. */
+/** Active day-sheet context: { rowKey, date, skippable, label, list? }. */
 let setsSheetCtx = null;
+/** Inline delete confirm: { key, i } — only one sets row at a time. */
+let setsDelConfirm = null;
+/** Inline exercise-list delete confirm index (or null). */
+let exDelConfirm = null;
 
 const NOTE_SETS_RE = /(\d+)\s*เซ็ต.*?(\d+)\s*ครั้ง.*?(\d+(?:\.\d+)?)\s*กก/;
 
@@ -7216,7 +7346,7 @@ function ensureSetsDraft(rowKey, date, { prefillLast = false } = {}) {
   if (!v && prefillLast) {
     v = lastSetSpec(ensureCaloriePayload().muscleTree, rowKey);
   }
-  const list = parseSetSpec(v);
+  const list = expandSetList(parseSetSpec(v));
   const draft = list.length
     ? list
     : (prefillLast ? [{ count: 1, reps: 10, kg: 20, sec: null, bw: false }] : []);
@@ -7248,8 +7378,8 @@ function parseSetsFromNoteText(text) {
   const count = Math.min(SETS_MAX_SETS, Math.max(1, Math.round(Number(m[1])) || 1));
   const reps = Math.min(SETS_REPS_MAX, Math.max(0, Math.round(Number(m[2])) || 0));
   const kg = Math.min(SETS_KG_MAX, Math.max(0, Math.round(Number(m[3]) * 2) / 2));
-  if (kg === 0) return [{ count, reps, kg: null, sec: null, bw: true }];
-  return [{ count, reps, kg, sec: null, bw: false }];
+  if (kg === 0) return expandSetList([{ count, reps, kg: null, sec: null, bw: true }]);
+  return expandSetList([{ count, reps, kg, sec: null, bw: false }]);
 }
 
 function formatSetsSumThai(list) {
@@ -7286,21 +7416,37 @@ function setsEditorHtml(rowKey, date, idPrefix, { cue = false } = {}) {
   const progress = cue ? progressCue(ensureCaloriePayload().muscleTree, rowKey, date) : null;
   const noteText = savedMuscleNote(rowKey, date);
   const fromNote = !savedExSets(rowKey, date) && parseSetsFromNoteText(noteText);
+  const confirmI = setsDelConfirm && setsDelConfirm.key === key ? setsDelConfirm.i : -1;
   const rows = draft.map((s, i) => {
+    if (confirmI === i) {
+      const lastSet = draft.length === 1;
+      const ask = !lastSet
+        ? 'ลบเซ็ตนี้?'
+        : lastSetDropsMove(rowKey, date)
+          ? 'ลบเซ็ตสุดท้าย? · ท่านี้จะถูกเอาออกจากวันนี้'
+          : 'ลบเซ็ตสุดท้าย?';
+      return `<div class="sets-row is-confirm" data-sets-i="${i}">
+        <p class="sets-del-ask">${escapeHtml(ask)}</p>
+        <div class="sets-del-actions">
+          <button type="button" class="btn btn-secondary sets-del-cancel" data-sets-del-cancel>ยกเลิก</button>
+          <button type="button" class="btn btn-danger sets-del-ok" data-sets-del-ok>ลบ</button>
+        </div>
+      </div>`;
+    }
     const kgVal = s.bw || s.kg == null ? '' : s.kg;
     return `<div class="sets-row" data-sets-i="${i}">
       <span class="sets-row-label">เซ็ต ${i + 1}</span>
-      <div class="sets-step-wrap">
+      <button type="button" class="btn btn-secondary sets-del" data-sets-del aria-label="ลบเซ็ต ${i + 1}">🗑 ลบ</button>
+      <div class="sets-step-wrap sets-reps">
         <button type="button" class="btn btn-secondary sets-step" data-sets-step="reps" data-sets-dir="-1" aria-label="ลดครั้ง">−</button>
         <input class="sets-num" type="text" inputmode="numeric" data-sets-field="reps" value="${escapeHtml(String(s.reps ?? 0))}" aria-label="ครั้ง" maxlength="3">
         <button type="button" class="btn btn-secondary sets-step" data-sets-step="reps" data-sets-dir="1" aria-label="เพิ่มครั้ง">+</button>
       </div>
-      <div class="sets-step-wrap">
+      <div class="sets-step-wrap sets-kg">
         <button type="button" class="btn btn-secondary sets-step" data-sets-step="kg" data-sets-dir="-1" aria-label="ลดกก.">−</button>
         <input class="sets-num" type="text" inputmode="decimal" data-sets-field="kg" value="${escapeHtml(String(kgVal))}" aria-label="กก." maxlength="6" placeholder="กก.">
         <button type="button" class="btn btn-secondary sets-step" data-sets-step="kg" data-sets-dir="1" aria-label="เพิ่มกก.">+</button>
       </div>
-      <button type="button" class="btn btn-secondary sets-del" data-sets-del aria-label="ลบเซ็ตนี้">✕</button>
     </div>`;
   }).join('');
   const lastSpan = lastSum && !progress?.last
@@ -7353,8 +7499,49 @@ function syncSetsUi() {
   });
 }
 
+/** Day sheet listing moveLog names so past `m:` sets stay reachable (build 398). */
+function openMuscleDayMovesSheet(dateKey) {
+  if (!dateKey || !els.muscleSetsOverlay) return;
+  hideMusclePhotoPrompt();
+  destroySetsEntryDate();
+  setsSheetLoggedUndo = null;
+  setsDelConfirm = null;
+  setsSheetCtx = { rowKey: '', date: dateKey, skippable: false, label: '', list: true };
+  paintSetsEditor();
+  els.muscleSetsOverlay.hidden = false;
+}
+
+function paintMuscleDayMovesList(dateKey) {
+  if (!els.muscleSetsBody) return;
+  const tree = muscleLayoutView();
+  const names = moveLogNames(tree, dateKey);
+  if (els.muscleSetsTitle) {
+    els.muscleSetsTitle.textContent = `ท่า · ${formatDateDisplay(dateKey)}`;
+  }
+  if (!names.length) {
+    const text = muscleDayText(tree, dateKey);
+    els.muscleSetsBody.innerHTML = `<p class="sets-day-empty">${escapeHtml(text)}</p>
+      <div class="sets-actions"><button type="button" class="btn btn-secondary" data-sets-done>ปิด</button></div>`;
+    return;
+  }
+  const rows = names.map((name) => {
+    const v = getExSets(tree, moveSetsRowKey(name), dateKey);
+    const sum = v ? formatSetSummary(v) : 'ยังไม่มีเซ็ต';
+    return `<button type="button" class="sets-day-move" data-day-move="${escAttr(name)}">
+      <span class="sets-day-move-name">${escapeHtml(name)}</span>
+      <span class="sets-day-move-sum">${escapeHtml(sum)}</span>
+    </button>`;
+  }).join('');
+  els.muscleSetsBody.innerHTML = `<div class="sets-day-moves">${rows}</div>
+    <div class="sets-actions"><button type="button" class="btn btn-secondary" data-sets-done>ปิด</button></div>`;
+}
+
 function paintSetsEditor() {
   if (!setsSheetCtx || !els.muscleSetsBody) return;
+  if (setsSheetCtx.list) {
+    paintMuscleDayMovesList(setsSheetCtx.date);
+    return;
+  }
   const { rowKey, date, skippable, label } = setsSheetCtx;
   if (els.muscleSetsTitle) {
     els.muscleSetsTitle.textContent = label
@@ -7438,6 +7625,7 @@ function onSetsEntryDateChange(nextKey) {
   const newKey = setsKey(rowKey, newDate);
   // Retarget ctx first so remounts / photo picks see the new date immediately.
   setsSheetCtx = { ...setsSheetCtx, date: newDate };
+  setsDelConfirm = null;
   // Move draft only when dirty; a clean draft is just the old day's saved sets
   // and must not be copied onto the new date.
   if (setsDirty(oldKey)) {
@@ -7537,12 +7725,21 @@ function openMuscleDaySheet(rowKey, date, opts = {}) {
   if (!label && String(rowKey).startsWith('m:')) label = String(rowKey).slice(2);
   else if (!label) label = musclePhotoRowLabel(rowKey) || rowKey;
   setsSheetLoggedUndo = typeof opts.loggedUndo === 'function' ? opts.loggedUndo : null;
-  setsSheetCtx = { rowKey, date, skippable: Boolean(opts.skippable), label };
+  setsDelConfirm = null;
+  setsSheetCtx = { rowKey, date, skippable: Boolean(opts.skippable), label, list: false };
   paintSetsEditor();
   els.muscleSetsOverlay.hidden = false;
 }
 
 async function closeMuscleSetsSheet({ discard = false } = {}) {
+  if (setsSheetCtx?.list) {
+    destroySetsEntryDate();
+    setsSheetLoggedUndo = null;
+    setsDelConfirm = null;
+    if (els.muscleSetsOverlay) els.muscleSetsOverlay.hidden = true;
+    setsSheetCtx = null;
+    return true;
+  }
   if (!discard) {
     if (!(await settleMuscleNotes())) return false;
     if (!(await settleExSets())) return false;
@@ -7554,6 +7751,7 @@ async function closeMuscleSetsSheet({ discard = false } = {}) {
   }
   destroySetsEntryDate();
   setsSheetLoggedUndo = null;
+  setsDelConfirm = null;
   if (els.muscleSetsOverlay) els.muscleSetsOverlay.hidden = true;
   setsSheetCtx = null;
   return true;
@@ -7571,12 +7769,125 @@ async function saveExSets(key, { force = false } = {}) {
   syncSetsUi();
   syncSetsEntryDateLock();
   const ok = await persistMuscleTree(setExSets(tree, rowKey, date, v), { status: '' });
-  setsDrafts.set(key, parseSetSpec(v));
+  setsDrafts.set(key, expandSetList(parseSetSpec(v)));
   setsPrefillClean.delete(key);
   setsSaveState.set(key, ok ? 'cloud' : 'local');
   syncSetsUi();
   syncSetsEntryDateLock();
   paintMuscleSheet();
+  return true;
+}
+
+/**
+ * Last saved set on an `m:` row drops the move from that day's moveLog —
+ * unless the day still has a note or photo on it (they'd become unreachable).
+ */
+function lastSetDropsMove(rowKey, date) {
+  if (!String(rowKey).startsWith('m:') || !savedExSets(rowKey, date)) return false;
+  if (savedMuscleNote(rowKey, date)) return false;
+  if (String(mnoteDrafts.get(mnoteKey(rowKey, date)) || '').trim()) return false;
+  return !hasMusclePhoto(rowKey, date);
+}
+
+/**
+ * Delete one draft set at index; persist immediately when the key was saved.
+ * Last set on an `m:` row also drops that name from moveLog (cells untouched).
+ */
+async function deleteSetAt(key, i) {
+  const [rowKey, date] = String(key || '').split('|');
+  if (!rowKey || !date) return false;
+  const draft = [...(ensureSetsDraft(rowKey, date) || [])];
+  if (!Number.isInteger(i) || i < 0 || i >= draft.length) return false;
+  const set = { ...draft[i], count: 1 };
+  const savedV = savedExSets(rowKey, date);
+  const wasSaved = Boolean(savedV);
+  const tree = wasSaved && requireSyncReady() ? muscleLayoutForEdit() : null;
+  if (wasSaved && !tree) {
+    setsDelConfirm = null;
+    paintSetsEditorInPlace(key);
+    return false;
+  }
+  const dropMove = draft.length === 1 && lastSetDropsMove(rowKey, date);
+  const namesNow = dropMove ? [...moveLogNames(tree, date)] : [];
+  // moveLog stores display names; rowKey is m:<labelKey>.
+  const moveNameIndex = namesNow.findIndex((n) => moveSetsRowKey(n) === rowKey);
+  const moveName = moveNameIndex >= 0 ? namesNow[moveNameIndex] : '';
+  const snap = { key, i, set, wasSaved, moveName, moveNameIndex };
+  draft.splice(i, 1);
+  setsDrafts.set(key, draft);
+  markSetsEdited(key);
+  setsDelConfirm = null;
+  setsSaveState.delete(key);
+  if (wasSaved) {
+    setsSaveState.set(key, 'saving');
+    syncSetsUi();
+    syncSetsEntryDateLock();
+    let next = setExSets(tree, rowKey, date, encodeSetSpec(draft));
+    if (moveName) {
+      next = setMoveLogNames(next, date, namesNow.filter((n) => moveSetsRowKey(n) !== rowKey));
+    }
+    const ok = await persistMuscleTree(next, { status: '' });
+    // A newer delete/undo may have replaced the draft while this one saved.
+    if (setsDrafts.get(key) === draft) setsDrafts.set(key, expandSetList(parseSetSpec(encodeSetSpec(draft))));
+    setsPrefillClean.delete(key);
+    setsSaveState.set(key, ok ? 'cloud' : 'local');
+    syncSetsUi();
+    syncSetsEntryDateLock();
+    paintMuscleSheet();
+  }
+  paintSetsEditorInPlace(key);
+  setStatus('ลบเซ็ตแล้ว', {
+    forceToast: true,
+    ms: 6500,
+    undo: () => { void restoreSetAt(snap); },
+  });
+  return true;
+}
+
+/** Undo for deleteSetAt — restores set at min(i, len) and moveLog name when needed. */
+async function restoreSetAt(snap) {
+  if (!snap?.key || !snap.set) return false;
+  const [rowKey, date] = String(snap.key).split('|');
+  if (!rowKey || !date) return false;
+  const tree = snap.wasSaved && requireSyncReady() ? muscleLayoutForEdit() : null;
+  if (snap.wasSaved && !tree) return false;
+  // Open sheet → restore into what the user sees; closed → into the stored value
+  // (a leftover draft from an earlier visit may be stale).
+  const sheetOpen = Boolean(setsSheetCtx && !setsSheetCtx.list
+    && setsKey(setsSheetCtx.rowKey, setsSheetCtx.date) === snap.key);
+  // A never-saved draft is gone once its sheet closed; nothing to restore into.
+  if (!snap.wasSaved && !sheetOpen) return false;
+  const draft = sheetOpen && setsDrafts.has(snap.key)
+    ? [...setsDrafts.get(snap.key)]
+    : expandSetList(parseSetSpec(getExSets(ensureCaloriePayload().muscleTree, rowKey, date)));
+  const at = Math.min(Math.max(0, snap.i), draft.length);
+  draft.splice(at, 0, { ...snap.set, count: 1 });
+  setsDrafts.set(snap.key, draft);
+  markSetsEdited(snap.key);
+  setsDelConfirm = null;
+  setsSaveState.delete(snap.key);
+  if (snap.wasSaved) {
+    setsSaveState.set(snap.key, 'saving');
+    syncSetsUi();
+    let next = setExSets(tree, rowKey, date, encodeSetSpec(draft));
+    if (snap.moveName) {
+      const curNames = moveLogNames(next, date);
+      if (!curNames.some((n) => moveSetsRowKey(n) === rowKey)) {
+        const names = [...curNames];
+        names.splice(Math.min(snap.moveNameIndex, names.length), 0, snap.moveName);
+        next = setMoveLogNames(next, date, names);
+      }
+    }
+    const ok = await persistMuscleTree(next, { status: '' });
+    if (setsDrafts.get(snap.key) === draft) setsDrafts.set(snap.key, expandSetList(parseSetSpec(encodeSetSpec(draft))));
+    setsPrefillClean.delete(snap.key);
+    setsSaveState.set(snap.key, ok ? 'cloud' : 'local');
+    syncSetsUi();
+    syncSetsEntryDateLock();
+    paintMuscleSheet();
+  }
+  paintSetsEditorInPlace(snap.key);
+  setStatus('คืนเซ็ตแล้ว', { forceToast: true, ms: 2200 });
   return true;
 }
 
@@ -7631,10 +7942,12 @@ function paintSetsEditorInPlace(key) {
     if (setsSheetCtx && setsKey(setsSheetCtx.rowKey, setsSheetCtx.date) === key) paintSetsEditor();
     return;
   }
-  // Rebuild rows only when structure changes; otherwise sync values.
+  // Rebuild when structure or inline-confirm changes; otherwise sync values.
   const draft = setsDrafts.get(key) || [];
   const host = box.querySelector('.sets-rows');
-  if (!host || host.children.length !== draft.length) {
+  const confirming = setsDelConfirm?.key === key;
+  const hasConfirmUi = Boolean(host?.querySelector?.('.sets-row.is-confirm'));
+  if (!host || host.children.length !== draft.length || confirming || hasConfirmUi) {
     if (setsSheetCtx && setsKey(setsSheetCtx.rowKey, setsSheetCtx.date) === key) paintSetsEditor();
     else {
       const [rowKey, date] = key.split('|');
@@ -8108,6 +8421,14 @@ async function onMusclePhotoDelete(storagePath) {
 
 function onSetsUiClick(e) {
   const t = e.target;
+  const dayMove = t?.closest?.('[data-day-move]');
+  if (dayMove && els.muscleSetsBody?.contains(dayMove) && setsSheetCtx?.list) {
+    const name = dayMove.getAttribute('data-day-move') || '';
+    if (name) {
+      openMuscleDaySheet(moveSetsRowKey(name), setsSheetCtx.date, { label: name });
+    }
+    return true;
+  }
   const box = t?.closest?.('.sets-block[data-sets-key]');
   const sheetHit = t?.closest?.('[data-sets-skip],[data-sets-done],[data-sets-photo]');
   if (sheetHit && !box) {
@@ -8117,6 +8438,10 @@ function onSetsUiClick(e) {
     }
     if (t.closest('[data-sets-done]')) {
       void (async () => {
+        if (setsSheetCtx?.list) {
+          await closeMuscleSetsSheet({ discard: true });
+          return;
+        }
         if (setsSheetCtx) {
           const key = setsKey(setsSheetCtx.rowKey, setsSheetCtx.date);
           if (setsDirty(key)) await saveExSets(key);
@@ -8155,14 +8480,22 @@ function onSetsUiClick(e) {
     paintSetsEditorInPlace(key);
     return true;
   }
+  if (t.closest('[data-sets-del-cancel]')) {
+    setsDelConfirm = null;
+    paintSetsEditorInPlace(key);
+    return true;
+  }
+  if (t.closest('[data-sets-del-ok]')) {
+    const row = t.closest('[data-sets-i]');
+    const i = Number(row?.dataset.setsI);
+    if (Number.isInteger(i) && i >= 0) void deleteSetAt(key, i);
+    return true;
+  }
   if (t.closest('[data-sets-del]')) {
     const row = t.closest('[data-sets-i]');
     const i = Number(row?.dataset.setsI);
     if (Number.isInteger(i) && i >= 0) {
-      draft.splice(i, 1);
-      setsDrafts.set(key, draft);
-      markSetsEdited(key);
-      setsSaveState.delete(key);
+      setsDelConfirm = { key, i };
       paintSetsEditorInPlace(key);
     }
     return true;
@@ -8192,9 +8525,10 @@ function onSetsUiClick(e) {
   if (t.closest('[data-sets-pref-last]')) {
     const last = lastSetSpec(ensureCaloriePayload().muscleTree, rowKey);
     if (last) {
-      setsDrafts.set(key, parseSetSpec(last));
+      setsDrafts.set(key, expandSetList(parseSetSpec(last)));
       markSetsEdited(key);
       setsSaveState.delete(key);
+      setsDelConfirm = null;
       paintSetsEditorInPlace(key);
     }
     return true;
@@ -8202,9 +8536,10 @@ function onSetsUiClick(e) {
   if (t.closest('[data-sets-from-note]')) {
     const parsed = parseSetsFromNoteText(savedMuscleNote(rowKey, date) || mnoteDrafts.get(mnoteKey(rowKey, date)) || '');
     if (parsed) {
-      setsDrafts.set(key, parsed);
+      setsDrafts.set(key, expandSetList(parsed));
       markSetsEdited(key);
       setsSaveState.delete(key);
+      setsDelConfirm = null;
       paintSetsEditorInPlace(key);
     }
     return true;
@@ -8342,7 +8677,7 @@ function onMuscleScrollClick(e) {
   const daySum = e.target?.closest?.('[data-day-sum]');
   if (daySum && els.muscleScroll?.contains(daySum)) {
     const dk = daySum.dataset.date;
-    setStatus(`${formatDateDisplay(dk)}: ${muscleDayText(muscleLayoutView(), dk)}`, { forceToast: true, ms: 6000 });
+    if (dk) openMuscleDayMovesSheet(dk);
     return;
   }
   const hit = e.target?.closest?.('[data-mv-group]');
@@ -10351,6 +10686,7 @@ function closeCalorieQuick() {
   exEntries = [];
   exWheelsDateKey = '';
   exDrumDirty = false;
+  exDelConfirm = null;
   setExerciseQuickChrome(false);
   destroyCalorieEntryDate();
   if (els.cqExList) els.cqExList.innerHTML = '';
@@ -10417,18 +10753,68 @@ async function deleteCalorieExercise(dayId) {
     setStatus('ไม่มีออกกำลังให้ลบ', { forceToast: true, ms: 1600 });
     return;
   }
-  const label = day?.date ? formatDateDisplay(day.date) : 'วันนี้';
-  const ok = await showConfirm(`ลบออกกำลังของ ${label}?\nข้อมูลจะหายถาวร`, {
-    okLabel: 'ลบ',
+  const dateKey = day.date;
+  const entries = dayExerciseEntries(sheet, day);
+  const n = entries.length || (dayHasExercise(day) ? 1 : 0);
+  const label = dateKey ? formatDateDisplay(dateKey) : 'วันนี้';
+  const ok = await showConfirm(`ลบ ${n} ท่าของ ${label}?`, {
+    okLabel: 'ลบทั้งวัน',
     cancelLabel: 'ยกเลิก',
     danger: true,
   });
   if (!ok) return;
-  persistCalorie(pruneFrequentMus(clearDayExercises(sheet, id)), {
+  if (entries.some((e) => e.nodeId) && !muscleLayoutForEdit()) return;
+  // Snapshot for undo: day exercises + tree cells / moveLog for that date only
+  // (same layout tree setDayExerciseEntries clears).
+  const tree = toMuscleLayout(sheet.muscleTree).tree;
+  const cellSnap = {};
+  Object.keys(tree.cells || {}).forEach((k) => {
+    if (k.endsWith(`|${dateKey}`)) cellSnap[k] = tree.cells[k];
+  });
+  const moveSnap = tree.moveLog?.[dateKey]
+    ? { names: [...(tree.moveLog[dateKey].names || [])], at: tree.moveLog[dateKey].at }
+    : null;
+  const daySnap = {
+    exercises: Array.isArray(day.exercises) ? [...day.exercises] : [],
+    mus: day.mus ?? null,
+    note: day.note || '',
+    exOrder: Array.isArray(day.exOrder) ? [...day.exOrder] : null,
+  };
+  let next = setDayExerciseEntries(sheet, dateKey, [], { order: [] });
+  next = pruneFrequentMus(clearDayExercises(next, id));
+  persistCalorie(next, {
     status: `ลบออกกำลัง ${label} แล้ว`,
     fullRender: true,
   });
   closeCalorieQuick();
+  setStatus(`ลบ ${n} ท่าแล้ว · เลิกทำ`, {
+    forceToast: true,
+    ms: 6500,
+    undo: () => {
+      if (!requireSyncReady()) return;
+      const cur = ensureCaloriePayload();
+      const curDay = cur.days.find((d) => d.id === id) || cur.days.find((d) => d.date === dateKey);
+      if (!curDay) return;
+      // Tree first (normalizeCalorie rebuilds tree slots from cells), then the day row.
+      // Fresh stamps: the delete stamped this date newer, so old `at`s would lose on sync.
+      let t = normalizeMuscleTree(cur.muscleTree);
+      const cells = { ...t.cells };
+      Object.keys(cells).forEach((k) => {
+        if (k.endsWith(`|${dateKey}`)) delete cells[k];
+      });
+      Object.assign(cells, cellSnap);
+      t = normalizeMuscleTree({ ...t, cells, updatedAt: nowIso() });
+      if (moveSnap) t = setMoveLogNames(t, dateKey, [...moveSnap.names]);
+      const withTree = { ...cur, muscleTree: t, muscleTreeAt: nowIso() };
+      const restored = patchDay(withTree, curDay.id, {
+        exercises: daySnap.exercises,
+        mus: daySnap.mus,
+        note: daySnap.note,
+        ...(daySnap.exOrder ? { exOrder: daySnap.exOrder } : {}),
+      });
+      persistCalorie(restored, { status: 'คืนท่าทั้งวันแล้ว', fullRender: true, immediate: true });
+    },
+  });
 }
 
 async function onCalorieQuickDelete() {
@@ -16881,6 +17267,12 @@ async function init({ fromBoot = false } = {}) {
     }
     if (els.muscleSetsOverlay && !els.muscleSetsOverlay.hidden) {
       e.preventDefault();
+      if (setsDelConfirm) {
+        const key = setsDelConfirm.key;
+        setsDelConfirm = null;
+        paintSetsEditorInPlace(key);
+        return;
+      }
       void closeMuscleSetsSheet();
       return;
     }
@@ -16917,6 +17309,15 @@ async function init({ fromBoot = false } = {}) {
     if (els.muscleManageOverlay && !els.muscleManageOverlay.hidden) {
       e.preventDefault();
       closeMuscleManage();
+      return;
+    }
+    if (els.calorieQuickOverlay && !els.calorieQuickOverlay.hidden) {
+      if (exDelConfirm != null) {
+        e.preventDefault();
+        exDelConfirm = null;
+        paintExerciseList();
+        return;
+      }
     }
   });
   els.muscleSettingsList?.addEventListener('pointerdown', onMuscleDragStart);
@@ -17250,32 +17651,24 @@ async function init({ fromBoot = false } = {}) {
       }
       return;
     }
+    const delCancel = e.target?.closest?.('[data-ex-del-cancel]');
+    if (delCancel && els.cqExList.contains(delCancel)) {
+      exDelConfirm = null;
+      paintExerciseList();
+      return;
+    }
+    const delOk = e.target?.closest?.('[data-ex-del-ok]');
+    if (delOk && els.cqExList.contains(delOk)) {
+      const i = Number(delOk.dataset.exDelOk);
+      if (Number.isInteger(i)) deleteExerciseEntryAt(i);
+      return;
+    }
     const del = e.target?.closest?.('[data-ex-del]');
     if (del && els.cqExList.contains(del)) {
       const i = Number(del.dataset.exDel);
       if (Number.isInteger(i) && exEntries[i]) {
-        const removed = exEntries[i];
-        const at = i;
-        exEntries.splice(i, 1);
-        if (exLifestyleEditIndex === i) {
-          exLifestyleEditIndex = -1;
-          syncLifestyleChrome();
-        } else if (exLifestyleEditIndex > i) {
-          exLifestyleEditIndex -= 1;
-        }
+        exDelConfirm = i;
         paintExerciseList();
-        syncExerciseBar();
-        if (isLifestyleBurnLabel(removed?.label)) syncLifestyleChrome();
-        setStatus(`ลบ ${removed.label || 'รายการ'}`, {
-          undo: () => {
-            const idx = Math.min(at, exEntries.length);
-            exEntries.splice(idx, 0, removed);
-            paintExerciseList();
-            syncExerciseBar();
-            if (isLifestyleBurnLabel(removed?.label)) syncLifestyleChrome();
-            setStatus('คืนรายการแล้ว');
-          },
-        });
       }
       return;
     }
@@ -17573,6 +17966,12 @@ async function init({ fromBoot = false } = {}) {
       if (e.target.closest('#ctc-life-add')) {
         e.preventDefault();
         applyTodayLifeCustomFields();
+        return;
+      }
+      const lifeBadge = e.target.closest('#ctc-life-badge');
+      if (lifeBadge) {
+        e.preventDefault();
+        openCalorieQuick('mus');
         return;
       }
       const sexBtn = e.target.closest('#ctc-life-sex');
@@ -18314,8 +18713,18 @@ function attachSyncTestApi() {
       /** In-memory wheels picks (for date-carry regression). */
       exerciseEntries: () => exEntries.map((e) => ({ ...e })),
       setsDraftSpec: (rowKey, date) => encodeSetSpec(setsDrafts.get(setsKey(rowKey, date)) || []),
+      setsDraftLen: (rowKey, date) => (setsDrafts.get(setsKey(rowKey, date)) || []).length,
       setsIsDirty: (rowKey, date) => setsDirty(setsKey(rowKey, date)),
       setsSheetRowKey: () => setsSheetCtx?.rowKey || null,
+      setsDelConfirm: () => (setsDelConfirm ? { ...setsDelConfirm } : null),
+      openMuscleDaySheet: (rowKey, date, opts) => openMuscleDaySheet(rowKey, date, opts || {}),
+      openMuscleDayMovesSheet: (dateKey) => openMuscleDayMovesSheet(dateKey),
+      deleteSetAt: (rowKey, date, i) => deleteSetAt(setsKey(rowKey, date), i),
+      /** Build 398 review — unsaved wheel pick / exercise row delete / whole-day delete. */
+      pushExerciseEntry: (e) => { exEntries.push({ ...e }); paintExerciseList(); },
+      deleteExerciseEntryAt: (i) => deleteExerciseEntryAt(i),
+      openMusCellEditor: (dayId) => openCalorieCellEditor({ mode: 'mus', dayId }),
+      deleteDayExercises: (dayId) => deleteCalorieExercise(dayId),
       /** Bump first-set reps so the draft is dirty (tests). */
       touchSetsDraft: (rowKey, date) => {
         const key = setsKey(rowKey, date);

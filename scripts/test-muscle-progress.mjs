@@ -329,11 +329,13 @@ function sessionFromRaw(v) {
   assert(before === after, 'P10 normalize keys unchanged');
   const NEW_380 = ['setMuscleTarget', 'TARGET_MAX'];
   const NEW_381 = ['setMuscleNodeEx', 'MUSCLE_EX_MAX'];
-  const wantExports = beforeMetrics.treeExports + NEW_380.length + NEW_381.length;
+  const NEW_398 = ['expandSetList'];
+  const wantExports = beforeMetrics.treeExports + NEW_380.length + NEW_381.length + NEW_398.length;
   assert(
     Object.keys(treeMod).length === wantExports,
-    `P10 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}+${NEW_380.length}+${NEW_381.length}=${wantExports}`,
+    `P10 treeExports ${Object.keys(treeMod).length} vs ${beforeMetrics.treeExports}+${NEW_380.length}+${NEW_381.length}+${NEW_398.length}=${wantExports}`,
   );
+  assert(NEW_398.every((k) => k in treeMod), `P10 new 398 exports present (${NEW_398.join(',')})`);
   assert(NEW_380.every((k) => k in treeMod), `P10 new 380 exports present (${NEW_380.join(',')})`);
   assert(NEW_381.every((k) => k in treeMod), `P10 new 381 exports present (${NEW_381.join(',')})`);
   const exportNames = Object.keys(prog).sort();

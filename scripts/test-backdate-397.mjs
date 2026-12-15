@@ -324,7 +324,7 @@ let baseUrl = '';
 
 async function main() {
   console.log(`Build ${BUILD} · backdate-397 · pin ${DATE_KEY}`);
-  assert(BUILD === '397', `build meta is 397 (got ${BUILD})`);
+  assert(Number(BUILD) >= 397, `build meta is 397 (got ${BUILD})`);
 
   const { server, base } = await startServer();
   baseUrl = base;

@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=397';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=397';
+} from './muscle-map.js?v=398';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=398';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;
@@ -818,6 +818,32 @@ function isBodyweightKg(kg, bw) {
   return Number.isFinite(n) && n === 0;
 }
 
+/** Most single sets a stored value can hold (12 groups × count 12). */
+const SETS_MAX_EXPANDED = SETS_MAX_SETS * SETS_MAX_SETS;
+
+/**
+ * Expand count* groups into one editor row per set (count always 1).
+ * Storage stays compact via encodeSetSpec; the draft must be 1 row = 1 set.
+ * Older values can total more than SETS_MAX_SETS sets — keep every one.
+ */
+export function expandSetList(list) {
+  const out = [];
+  for (const s of Array.isArray(list) ? list : []) {
+    if (!s || typeof s !== 'object') continue;
+    const c = clampCount(s.count || 1);
+    const bw = isBodyweightKg(s.kg, s.bw);
+    const row = {
+      count: 1,
+      reps: clampReps(s.reps),
+      kg: bw ? null : clampKg(s.kg),
+      sec: s.sec != null ? clampSec(s.sec) : null,
+      bw,
+    };
+    for (let i = 0; i < c && out.length < SETS_MAX_EXPANDED; i++) out.push({ ...row });
+  }
+  return out;
+}
+
 function encodeOneSet(s) {
   if (s.sec != null && s.sec > 0) {
     const body = `${Math.round(s.sec)}s`;
@@ -830,9 +856,12 @@ function encodeOneSet(s) {
   return s.count > 1 ? `${s.count}*${body}` : body;
 }
 
-/** Compact consecutive identical sets into count* form, then join with `/`. */
+/**
+ * Compact consecutive identical sets into count* form, then join with `/`.
+ * Merge before capping groups so an expanded (1 row = 1 set) list keeps all sets.
+ */
 export function encodeSetSpec(list) {
-  const raw = (Array.isArray(list) ? list : []).slice(0, SETS_MAX_SETS).map((s) => {
+  const raw = (Array.isArray(list) ? list : []).slice(0, SETS_MAX_EXPANDED).map((s) => {
     const bw = isBodyweightKg(s.kg, s.bw);
     return {
       count: clampCount(s.count || 1),
@@ -855,7 +884,7 @@ export function encodeSetSpec(list) {
     else merged.push({ ...s });
   });
   // Drop whole trailing sets when over the length cap (never mid-token slice).
-  const parts = merged.map(encodeOneSet);
+  const parts = merged.slice(0, SETS_MAX_SETS).map(encodeOneSet);
   while (parts.length > 1 && parts.join('/').length > SETS_MAX_LEN) parts.pop();
   const out = parts.join('/');
   return out.length > SETS_MAX_LEN ? '' : out;

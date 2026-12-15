@@ -5,6 +5,8 @@
  *
  * Run: node scripts/test-sync-race-merge.mjs
  */
+globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+
 import { mergeNotesByUpdatedAt, localNeedsRemotePush, hasCloudContent } from '../frontend/js/import-data.js';
 import { normalizeCalorie } from '../frontend/js/calorie.js';
 

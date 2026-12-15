@@ -5,8 +5,8 @@
  * ทำซ้ำประจำ (recurrence) = advances the note's due date when completed.
  * แจ้งเตือนซ้ำ (notifyRepeat) = nag interval until the note is done — separate.
  */
-import { notePriority, NOTE_PRIORITY } from './notes.js?v=397';
-import { appIconSrc, peekStoredAppIconId } from './app-icons.js?v=397';
+import { notePriority, NOTE_PRIORITY } from './notes.js?v=398';
+import { appIconSrc, peekStoredAppIconId } from './app-icons.js?v=398';
 import {
   advanceNotifyFireAt,
   normalizeNotifyRepeat,
@@ -14,8 +14,8 @@ import {
   notifyRepeatLabel,
   reminderFireAtMs,
   remindBeforeLabel,
-} from './schedule.js?v=397';
-import { store } from './account-scope.js?v=397';
+} from './schedule.js?v=398';
+import { store } from './account-scope.js?v=398';
 
 const NOTIFIED_KEY = 'pnote_notified_map';
 const SW_URL = './sw-notify.js';
