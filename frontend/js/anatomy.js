@@ -1,12 +1,13 @@
 /**
  * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
- * Read-only: same-origin fetches only, no storage, no Firebase.
+ * Read-only: no storage, no Firebase. Exercise photos load from jsDelivr (img-src); anatomy JSON stays same-origin.
  */
-import { createViewer } from './anatomy-viewer.js?v=399';
-import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=399';
-import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor } from './anatomy-links.js?v=399';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS } from './exercise-db.js?v=399';
-import { exerciseLinkHref } from './exercise-link.js?v=399';
+import { createViewer } from './anatomy-viewer.js?v=400';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=400';
+import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor, stripFor, stripSelectionKey, shortThaiName } from './anatomy-links.js?v=400';
+import { EXERCISE_DB, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=400';
+import { exerciseLinkHref } from './exercise-link.js?v=400';
+import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=400';
 
 const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
 const base = new URL('../', import.meta.url);
@@ -31,6 +32,13 @@ const TAP_MAX_MS = 450;
 const DOUBLE_MS = 320;
 const DOUBLE_PX = 32;
 const EVIDENCE = { A: 'หลักฐานดี', B: 'หลักฐานพอใช้', C: 'หลักฐานจำกัด / ความเห็นผู้เชี่ยวชาญ' };
+const EX_BY_ID = new Map(EXERCISE_DB.map((e) => [e.id, e]));
+const LIB_TO_FEDB = LIBRARY_IMAGE_IDS;
+const FEDB_TO_LIB = new Map();
+for (const [lib, fedb] of Object.entries(LIB_TO_FEDB)) {
+  if (!FEDB_TO_LIB.has(fedb)) FEDB_TO_LIB.set(fedb, []);
+  FEDB_TO_LIB.get(fedb).push(lib);
+}
 
 const state = {
   ready: false,
@@ -41,11 +49,17 @@ const state = {
   boneByName: new Map(),
   normBone: null,
   sel: null, // { keys, unit, part, recId }
+  strip: null,
+  stripKey: null,
+  exList: [],
+  exId: null,
   side: 'front',
   loading: new Map(),
+  stripLock: false,
 };
 
 let viewer = null;
+let stripScrollTimer = 0;
 
 // ---------- boot ----------
 function showError(text) {
@@ -172,16 +186,32 @@ async function toggleLayer(key) {
   await setLayer(key, on);
 }
 
+async function revealLayer(layer) {
+  if (layer === 'deep') {
+    if (layerOn('shell')) await setLayer('shell', false);
+    if (!layerOn('deep')) await setLayer('deep', true);
+  } else if (!layerOn(layer)) {
+    await setLayer(layer, true);
+  }
+}
+
 // ---------- selection ----------
 function unitKeysFor(unit) {
   if (!unit.id) return [unit.key];
   return [...viewer.units.values()].filter((u) => u.id === unit.id).map((u) => u.key);
 }
 
-function selectUnit(unit, partNode) {
-  const part = partNode ? partNode.replace(/\.(l|r)$/, '') : null;
+function unitForId(id) {
+  const units = [...viewer.units.values()].filter((u) => u.id === id);
+  return units.find((u) => u.side === 'l') || units[0] || null;
+}
+
+function selectUnit(unit, partNode, { keepStrip = false } = {}) {
+  const part = partNode ? String(partNode).replace(/\.(l|r)$/, '') : null;
   const keys = unitKeysFor(unit);
   state.sel = { keys, unit, part, recId: unit.id || null };
+  if (!keepStrip) state.strip = null;
+  state.exId = null;
   viewer.select(keys, part);
   if (unit.id) history.replaceState(null, '', `#${unit.id}`);
   else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -191,8 +221,14 @@ function selectUnit(unit, partNode) {
 function closeCard() {
   if (!state.sel && $('an-card').hidden) return;
   state.sel = null;
+  state.strip = null;
+  state.stripKey = null;
+  state.exList = [];
+  state.exId = null;
   viewer.select([]);
   $('an-card').hidden = true;
+  $('an-strip').hidden = true;
+  $('an-actions').hidden = true;
   document.body.classList.remove('has-card');
   viewer.setInsets(TOP_INSET, BOTTOM_INSET);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -206,13 +242,8 @@ function tappedMesh(sel) {
 /** English model part name when the tapped mesh is a mapped head/part of a multi-part muscle. */
 function partEnglish(sel) {
   const mesh = tappedMesh(sel);
-  if (!mesh || sel.unit.meshes.length < 2) return null;
-  return state.map.nodes[mesh.name]?.part ? mesh.en : null;
-}
-
-function partLabel(sel) {
-  const en = partEnglish(sel);
-  return en ? en.replace(/\s+of\s+.*$/i, '').replace(/\s+muscle$/i, '') : '';
+  if (!mesh || sel.unit.meshes.length < 2) return sel?.part || null;
+  return state.map.nodes[mesh.name]?.part ? mesh.en : sel.part;
 }
 
 function firstSentence(s) {
@@ -232,20 +263,91 @@ function textOf(v) {
   return v == null ? '' : String(v);
 }
 
-function exerciseSection(regions) {
+function regionName(id) {
+  return state.appMap?.appRegions?.[id] || id;
+}
+
+function photoUrls(e) {
+  return (e?.img || []).map((p) => EXERCISE_IMG_BASE + p);
+}
+
+function thumbSide(e) {
+  const back = new Set(['lats', 'mid-back', 'lower-back', 'triceps', 'glutes', 'glute-med', 'hamstrings', 'calves', 'delt-rear']);
+  return (e.p || []).some((r) => back.has(r)) ? 'back' : 'front';
+}
+
+function musclePaint(e) {
+  return (id) => ((e.p || []).includes(id) ? { cls: 'xp-p' } : (e.s || []).includes(id) ? { cls: 'xp-s' } : {});
+}
+
+function photoHtml(e, { detail = false } = {}) {
+  const urls = photoUrls(e);
+  const name = exerciseLabel(e);
+  if (!urls.length) {
+    return `<span class="an3-ex-photo">${renderBodySvg(thumbSide(e), musclePaint(e), { label: name, mini: true })}</span>`;
+  }
+  if (detail) {
+    const frames = urls.slice(0, 2).map((u, i) => `<img class="xp-frame xp-frame-${i}" src="${esc(u)}" alt="${esc(`${name} จังหวะที่ ${i + 1}`)}" decoding="async">`).join('');
+    return `<div class="an3-detail-photo${urls.length > 1 ? ' is-anim' : ''}">${frames}</div>`;
+  }
+  return `<span class="an3-ex-photo"><img src="${esc(urls[0])}" alt="" loading="lazy" decoding="async"></span>`;
+}
+
+function exerciseRows(regions) {
   const { primary, secondary } = exercisesFor(regions, EXERCISE_DB, LIBRARY_IMAGE_IDS);
-  if (!primary.length && !secondary.length) return { head: '', all: '' };
-  const chip = (e, cls) => `<a class="an3-tag an3-ex${cls}" href="${esc(exerciseLinkHref(e.id))}" data-ex="${esc(e.id)}">${esc(exerciseLabel(e))}</a>`;
-  let head = '<section class="an3-sec" data-sec="exercises"><h3 class="an3-sec-title">ท่าฝึกในแอป</h3><div class="an3-tags">';
-  head += primary.slice(0, 4).map((e) => chip(e, '')).join('');
-  head += secondary.slice(0, primary.length ? 2 : 4).map((e) => chip(e, ' an3-tag-2')).join('');
-  head += '</div></section>';
-  const allList = (rows) => list(rows.map((e) => `<li data-ex="${esc(e.id)}"><a class="an3-exlink" href="${esc(exerciseLinkHref(e.id))}">${esc(exerciseLabel(e))}${e.th && e.en ? ` <span class="an3-muted">${esc(e.en)}</span>` : ''}</a></li>`));
-  let all = `<details class="an3-all"><summary>ดูท่าทั้งหมด (${primary.length + secondary.length})</summary>`;
-  if (primary.length) all += `<p class="an3-note">เน้นมัดนี้ (${primary.length})</p>${allList(primary)}`;
-  if (secondary.length) all += `<p class="an3-note">มัดนี้ช่วย (${secondary.length})</p>${allList(secondary)}`;
-  all += '</details>';
-  return { head, all };
+  const seen = new Set();
+  const rows = [];
+  for (const e of [...primary, ...secondary]) {
+    if (seen.has(e.id)) continue;
+    seen.add(e.id);
+    rows.push(e);
+    if (rows.length >= 20) break;
+  }
+  return rows;
+}
+
+function cuesFor(ex, rec) {
+  const libs = new Set([ex.id, ...(FEDB_TO_LIB.get(ex.id) || [])]);
+  const recs = [];
+  if (rec) recs.push(rec);
+  for (const it of state.strip?.items || []) {
+    const r = it.muscleId && state.data?.get(it.muscleId);
+    if (r && !recs.includes(r)) recs.push(r);
+  }
+  for (const r of recs) {
+    for (const x of r.exercises || []) {
+      if (!x.exerciseId || !libs.has(x.exerciseId)) continue;
+      return [x.angleGrip, x.why].filter(Boolean).map((s) => {
+        const t = String(s).trim();
+        return t.length > 96 ? `${t.slice(0, 94)}…` : t;
+      }).slice(0, 3);
+    }
+  }
+  return [];
+}
+
+function cardsHtml(rows) {
+  if (!rows.length) return '<p class="an3-note">ยังไม่มีท่าในแอปสำหรับส่วนนี้</p>';
+  return `<div class="an3-exstrip" data-sec="exercises">${rows.map((e) => (
+    `<button type="button" class="an3-excard" data-ex="${esc(e.id)}">${photoHtml(e)}<span class="an3-ex-name">${esc(exerciseLabel(e))}</span></button>`
+  )).join('')}</div>`;
+}
+
+function detailHtml(ex, rec) {
+  const i = Math.max(0, state.exList.findIndex((e) => e.id === ex.id));
+  const eq = EQUIPMENT_TH[ex.eq] || '';
+  const prim = (ex.p || []).map(regionName).filter(Boolean).join(' · ');
+  const sec = (ex.s || []).map(regionName).filter(Boolean).join(' · ');
+  const cues = cuesFor(ex, rec);
+  let h = `<section class="an3-detail" id="an-detail" data-ex="${esc(ex.id)}">`;
+  h += `<div class="an3-detail-nav"><button type="button" id="an-ex-prev" aria-label="ท่าก่อนหน้า">‹</button><span class="an3-detail-count">${i + 1} / ${state.exList.length}</span><button type="button" id="an-ex-next" aria-label="ท่าถัดไป">›</button></div>`;
+  h += photoHtml(ex, { detail: true });
+  h += `<h3 class="an3-detail-name">${esc(exerciseLabel(ex))}</h3>`;
+  h += `<p class="an3-detail-meta">${[eq, prim ? `หลัก: ${prim}` : '', sec ? `ช่วย: ${sec}` : ''].filter(Boolean).join(' · ')}</p>`;
+  if (cues.length) h += `<ul class="an3-cues">${cues.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  h += `<a class="an3-loglink" href="${esc(exerciseLinkHref(ex.id))}">ไปบันทึกเซ็ต</a>`;
+  h += '</section>';
+  return h;
 }
 
 function chemSection(rec) {
@@ -256,13 +358,16 @@ function chemSection(rec) {
     + `</div>${links.some((c) => c.scope === 'skeletal') ? '<p class="an3-note">เกี่ยวกับกล้ามเนื้อโครงร่างทุกมัด ไม่ได้เจาะจงมัดนี้</p>' : ''}</section>`;
 }
 
-function detailsFor(rec, regions, allExercises) {
+function detailsFor(rec, regions) {
   const d = state.data;
   const dl = (k, v) => (v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : '');
-  let h = '<details class="an3-more"><summary>เพิ่มเติม</summary>';
+  let h = '<details class="an3-more"><summary>รายละเอียดวิชาการ</summary>';
   if (rec) {
     const layer = rec.layer && d?.get(rec.layer) ? displayName(d.get(rec.layer)) : '';
-    h += `<dl class="an3-dl">${dl('ละติน', rec.names?.latin)}${dl('จุดเกาะต้น', rec.origin)}${dl('จุดเกาะปลาย', rec.insertion)}${dl('เส้นประสาท', rec.innervation)}${dl('หน้าที่', rec.function || rec.summary)}${dl('ชั้น', [layer, rec.layerNote].filter(Boolean).join(' — '))}</dl>`;
+    const aliases = (rec.names?.aliases || []).join(' · ');
+    h += `<dl class="an3-dl">${dl('ละติน', rec.names?.latin)}${dl('อังกฤษ', rec.names?.english)}${dl('ชื่อไทย', rec.names?.thai)}${dl('ชื่ออื่น', aliases)}${dl('จุดเกาะต้น', rec.origin)}${dl('จุดเกาะปลาย', rec.insertion)}${dl('เส้นประสาท', rec.innervation)}${dl('หน้าที่', rec.function || rec.summary)}${dl('ชั้น', [layer, rec.layerNote].filter(Boolean).join(' — '))}</dl>`;
+    const fn = rec ? firstSentence(rec.function || rec.summary) : '';
+    if (fn && fn !== (rec.function || rec.summary)) h += `<p class="an3-note">${esc(fn)}</p>`;
     const parts = [...(rec.heads || []), ...(rec.members || [])];
     if (parts.length) {
       h += '<h3 class="an3-sec-title">หัว / ส่วน</h3>' + list(parts.map((p) => `<li><b>${esc(p.thai || p.english || p.latin)}</b>${p.latin ? ` <span class="an3-muted">${esc(p.latin)}</span>` : ''}${p.origin ? `<br>${esc(p.origin)}` : ''}${p.note ? `<br><span class="an3-muted">${esc(p.note)}</span>` : ''}</li>`));
@@ -282,11 +387,11 @@ function detailsFor(rec, regions, allExercises) {
       const cites = rec.sources.map((s) => d.get(s)).filter(Boolean).map((r) => shortCite(r));
       if (cites.length) h += `<p class="an3-note an3-muted">อ้างอิง: ${esc(cites.join(' · '))}</p>`;
     }
+    h += chemSection(rec);
   } else {
     h += d ? '<p class="an3-note">ยังไม่มีข้อมูลรายมัดสำหรับโครงสร้างนี้ในตำราของแอป</p>' : '<p class="an3-note">กำลังโหลดข้อมูล…</p>';
   }
-  if (regions.length) h += `<p class="an3-note">โซนกล้ามในแอป: ${esc(regions.map((r) => state.appMap.appRegions[r] || r).join(' · '))}</p>`;
-  h += allExercises;
+  if (regions.length) h += `<p class="an3-note">โซนกล้ามในแอป: ${esc(regions.map((r) => regionName(r)).join(' · '))}</p>`;
   h += '</details>';
   return h;
 }
@@ -301,6 +406,31 @@ function boneRec(unit) {
   return null;
 }
 
+function paintStrip(strip, key) {
+  const wrap = $('an-strip');
+  const scroller = $('an-strip-scroller');
+  if (!strip?.items?.length) {
+    wrap.hidden = true;
+    scroller.innerHTML = '';
+    return;
+  }
+  wrap.hidden = false;
+  scroller.innerHTML = strip.items.map((it) => (
+    `<button type="button" class="an3-sub" role="tab" data-strip="${esc(it.key)}" aria-selected="${it.key === key ? 'true' : 'false'}">${esc(it.label)}</button>`
+  )).join('');
+  const on = scroller.querySelector(`[data-strip="${CSS.escape(key)}"]`);
+  state.stripLock = true;
+  on?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+  requestAnimationFrame(() => { state.stripLock = false; });
+}
+
+function currentRegions(rec, sel) {
+  const strip = state.strip;
+  const item = strip?.items?.find((it) => it.key === state.stripKey);
+  if (item?.regions?.length) return item.regions;
+  return rec?.kind === 'muscle' ? appRegionsFor(state.appMap, rec.id, partEnglish(sel)) : [];
+}
+
 function renderCard({ rec: forced = null } = {}) {
   const sel = state.sel;
   if (!sel) return;
@@ -311,29 +441,37 @@ function renderCard({ rec: forced = null } = {}) {
   if (!rec && unit?.kind === 'bone') rec = boneRec(unit);
   const mesh = unit?.meshes[0];
   const english = rec?.names?.english || (mesh ? mesh.en.replace(/^(left|right)\s+/i, '') : '');
-  const thai = rec?.names?.thai || null;
+  const thai = rec ? (shortThaiName(rec) || rec.names?.thai || english) : (english || sel.recId || '');
   $('an-card-name').textContent = thai || english || sel.recId || '';
-  const side = unit?.side === 'l' ? 'ซ้าย' : unit?.side === 'r' ? 'ขวา' : '';
-  const where = sel.keys.length > 1 ? 'ทั้งสองข้าง' : side;
-  const latin = rec ? '' : (mesh ? mesh.la : '');
-  $('an-card-sub').textContent = [thai ? english : '', latin && latin !== english ? latin : '', where].filter(Boolean).join(' · ');
-  const pl = partLabel(sel);
-  $('an-card-part').hidden = !pl;
-  $('an-card-part').textContent = pl ? `ส่วนที่แตะ: ${pl}` : '';
-  const fn = rec ? firstSentence(rec.function || rec.summary) : unit?.kind === 'bone' ? 'กระดูก' : d ? 'ยังไม่มีข้อมูลรายมัดในแอป' : '';
-  $('an-card-fn').textContent = fn;
-  const actions = card.querySelector('.an3-actions');
+  $('an-card-sub').hidden = true;
+  $('an-card-part').hidden = true;
+  $('an-card-fn').hidden = true;
+  $('an-card-fn').textContent = '';
+  const actions = $('an-actions');
   actions.hidden = !unit;
   if (unit) {
     actions.querySelector('[data-act="ghost"]').setAttribute('aria-pressed', String(sel.keys.every((k) => viewer.ui.ghost.has(k))));
     actions.querySelector('[data-act="isolate"]').setAttribute('aria-pressed', String(sel.keys.every((k) => viewer.ui.isolate.has(k))));
   }
   const isMuscle = rec ? rec.kind === 'muscle' : unit?.kind === 'muscle';
-  const regions = rec?.kind === 'muscle' ? appRegionsFor(state.appMap, rec.id, partEnglish(sel)) : [];
-  const ex = exerciseSection(regions);
-  let body = ex.head;
-  if (isMuscle) body += chemSection(rec);
-  body += detailsFor(rec, regions, ex.all);
+  if (isMuscle && sel.recId) {
+    if (!state.strip) state.strip = stripFor(sel.recId, { map: state.map, appMap: state.appMap, data: d });
+    state.stripKey = stripSelectionKey(state.strip, sel);
+  } else {
+    state.strip = null;
+    state.stripKey = null;
+  }
+  paintStrip(state.strip, state.stripKey);
+  const regions = isMuscle ? currentRegions(rec, sel) : [];
+  state.exList = isMuscle ? exerciseRows(regions) : [];
+  let body = '';
+  if (state.exId && state.exList.some((e) => e.id === state.exId)) {
+    body += detailHtml(EX_BY_ID.get(state.exId) || state.exList.find((e) => e.id === state.exId), rec);
+  } else {
+    state.exId = null;
+    if (isMuscle) body += cardsHtml(state.exList);
+  }
+  body += detailsFor(rec, regions);
   $('an-card-body').innerHTML = body;
   card.hidden = false;
   document.body.classList.add('has-card');
@@ -342,7 +480,7 @@ function renderCard({ rec: forced = null } = {}) {
 
 function cardInset() {
   const card = $('an-card');
-  return card.hidden ? BOTTOM_INSET : Math.min(card.offsetHeight + 16, innerHeight * 0.6);
+  return card.hidden ? BOTTOM_INSET : Math.min(card.offsetHeight + 16, innerHeight * 0.64);
 }
 
 /** Shift the model above the card only when the card would cover the selected muscle. */
@@ -359,6 +497,50 @@ function keepSelectionVisible() {
 function focusSel(keys, normal = null) {
   viewer.setInsets(TOP_INSET, cardInset());
   viewer.focusKeys(keys, normal);
+}
+
+async function applyStripItem(item) {
+  if (!item) return;
+  if (item.layer === 'deep') await revealLayer('deep');
+  let unit = item.muscleId ? unitForId(item.muscleId) : state.sel?.unit;
+  if (item.muscleId && !unit) {
+    await revealLayer('deep');
+    unit = unitForId(item.muscleId);
+  }
+  if (!unit && state.sel?.unit) unit = state.sel.unit;
+  if (!unit) return;
+  const keep = true;
+  selectUnit(unit, item.part, { keepStrip: keep });
+  state.stripKey = item.key;
+  paintStrip(state.strip, state.stripKey);
+  if (item.part || item.layer === 'deep') focusSel(state.sel.keys);
+}
+
+function openExercise(id) {
+  if (!state.exList.some((e) => e.id === id)) return;
+  state.exId = id;
+  renderCard();
+}
+
+function stepExercise(dir) {
+  if (!state.exList.length) return;
+  const i = Math.max(0, state.exList.findIndex((e) => e.id === state.exId));
+  const n = (i + dir + state.exList.length) % state.exList.length;
+  state.exId = state.exList[n].id;
+  renderCard();
+}
+
+function nearestStripKey() {
+  const scroller = $('an-strip-scroller');
+  const mid = scroller.scrollLeft + scroller.clientWidth / 2;
+  let best = null;
+  let dist = Infinity;
+  for (const btn of scroller.querySelectorAll('.an3-sub')) {
+    const c = btn.offsetLeft + btn.offsetWidth / 2;
+    const d = Math.abs(c - mid);
+    if (d < dist) { dist = d; best = btn.dataset.strip; }
+  }
+  return best;
 }
 
 // ---------- actions ----------
@@ -432,15 +614,6 @@ function resetAll() {
 }
 
 // ---------- hash deep link ----------
-async function revealLayer(layer) {
-  if (layer === 'deep') {
-    if (layerOn('shell')) await setLayer('shell', false);
-    if (!layerOn('deep')) await setLayer('deep', true);
-  } else if (!layerOn(layer)) {
-    await setLayer(layer, true);
-  }
-}
-
 async function applyHash() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id || state.sel?.recId === id) return;
@@ -524,11 +697,58 @@ function bindGestures(canvas) {
   }
 }
 
+function bindCard() {
+  const card = $('an-card');
+  card.addEventListener('click', (e) => {
+    const sub = e.target.closest('.an3-sub');
+    if (sub) {
+      const item = state.strip?.items.find((it) => it.key === sub.dataset.strip);
+      applyStripItem(item);
+      return;
+    }
+    const cardBtn = e.target.closest('.an3-excard');
+    if (cardBtn) {
+      openExercise(cardBtn.dataset.ex);
+      return;
+    }
+    if (e.target.closest('#an-ex-prev')) { stepExercise(-1); return; }
+    if (e.target.closest('#an-ex-next')) { stepExercise(1); return; }
+  });
+  const scroller = $('an-strip-scroller');
+  const settle = () => {
+    if (state.stripLock || !state.strip) return;
+    const key = nearestStripKey();
+    if (!key || key === state.stripKey) return;
+    const item = state.strip.items.find((it) => it.key === key);
+    applyStripItem(item);
+  };
+  scroller.addEventListener('scroll', () => {
+    clearTimeout(stripScrollTimer);
+    stripScrollTimer = setTimeout(settle, 90);
+  }, { passive: true });
+  scroller.addEventListener('scrollend', settle);
+
+  let swipe = null;
+  card.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest('#an-detail')) return;
+    swipe = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  card.addEventListener('pointerup', (e) => {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    const dx = e.clientX - swipe.x;
+    const dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    stepExercise(dx < 0 ? 1 : -1);
+  });
+}
+
 // ---------- wiring ----------
 function bindUi() {
   bindGestures($('an-canvas'));
+  bindCard();
   $('an-card-close').addEventListener('click', closeCard);
-  $('an-card').addEventListener('click', (e) => {
+  $('an-tools').addEventListener('click', (e) => {
     const b = e.target.closest('.an3-act');
     if (b) act(b.dataset.act);
   });
@@ -547,7 +767,12 @@ function bindUi() {
   $('an-credits-close').addEventListener('click', () => (dlg.close ? dlg.close() : dlg.removeAttribute('open')));
   addEventListener('hashchange', applyHash);
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !dlg.open) closeCard();
+    if (e.key === 'Escape' && !dlg.open) {
+      if (state.exId) { state.exId = null; renderCard(); return; }
+      closeCard();
+    }
+    if (state.exId && e.key === 'ArrowRight') stepExercise(1);
+    if (state.exId && e.key === 'ArrowLeft') stepExercise(-1);
   });
   viewer.controls.addEventListener('end', () => setSide(viewer.currentSide()));
 }
@@ -564,7 +789,7 @@ const debug = Object.freeze({
   ready: () => state.ready,
   build: BUILD,
   camera: () => (viewer ? viewer.cameraState() : null),
-  selected: () => (state.sel ? { id: state.sel.recId, keys: [...state.sel.keys], part: state.sel.part, name: $('an-card-name').textContent } : null),
+  selected: () => (state.sel ? { id: state.sel.recId, keys: [...state.sel.keys], part: state.sel.part, name: $('an-card-name').textContent, strip: state.stripKey, exercise: state.exId } : null),
   screenPoint: (id, side = 'l') => (viewer ? viewer.screenPointOf(id.includes(':') ? id : `${id}:${side}`) : null),
   pick: (x, y) => {
     const h = viewer?.pickAt(x, y);

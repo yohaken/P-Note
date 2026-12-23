@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="399">
-  <meta name="theme-color" content="#0b0d10">
-  <meta name="color-scheme" content="dark">
+  <meta name="pnote-build" content="400">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="กายวิภาคกล้ามเนื้อ 3 มิติ: หมุน ซูม แตะกล้ามเพื่อดูข้อมูลและท่าฝึก">
   <title>กายวิภาค 3D · แคลโน้ต</title>
-  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=399">
-  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=399">
-  <link rel="stylesheet" href="css/anatomy.css?v=399">
+  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=400">
+  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=400">
+  <link rel="stylesheet" href="css/anatomy.css?v=400">
 </head>
 <body class="an3">
   <canvas id="an-canvas" class="an3-canvas" aria-label="โมเดลกล้ามเนื้อ 3 มิติ: ลากเพื่อหมุน บีบเพื่อซูม แตะกล้ามเนื้อเพื่อดูข้อมูล"></canvas>
@@ -37,11 +38,33 @@
     </button>
   </header>
 
-  <nav class="an3-layers" aria-label="ชั้นของร่างกาย">
-    <button type="button" class="an3-layer" data-layer="shell" aria-pressed="true"><i class="an3-dot an3-dot-shell"></i><span>ตื้น</span></button>
-    <button type="button" class="an3-layer" data-layer="deep" aria-pressed="false"><i class="an3-dot an3-dot-deep"></i><span>ลึก</span></button>
-    <button type="button" class="an3-layer" data-layer="skeleton" aria-pressed="true"><i class="an3-dot an3-dot-bone"></i><span>กระดูก</span></button>
-  </nav>
+  <div class="an3-tools" id="an-tools" role="toolbar" aria-label="ชั้นและการแสดงกล้ามเนื้อ">
+    <nav class="an3-layers" aria-label="ชั้นของร่างกาย">
+      <button type="button" class="an3-layer" data-layer="shell" aria-pressed="true" aria-label="ชั้นตื้น">
+        <span class="an3-face"><i class="an3-dot an3-dot-shell"></i><span>ตื้น</span></span>
+      </button>
+      <button type="button" class="an3-layer" data-layer="deep" aria-pressed="false" aria-label="ชั้นลึก">
+        <span class="an3-face"><i class="an3-dot an3-dot-deep"></i><span>ลึก</span></span>
+      </button>
+      <button type="button" class="an3-layer" data-layer="skeleton" aria-pressed="true" aria-label="กระดูก">
+        <span class="an3-face"><i class="an3-dot an3-dot-bone"></i><span>กระดูก</span></span>
+      </button>
+    </nav>
+    <div class="an3-actions" id="an-actions" role="group" aria-label="การแสดงกล้ามเนื้อนี้" hidden>
+      <button type="button" class="an3-act an3-tool" data-act="hide" aria-label="ซ่อน">
+        <span class="an3-face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20L20 4"/></svg></span>
+      </button>
+      <button type="button" class="an3-act an3-tool" data-act="ghost" aria-pressed="false" aria-label="จาง">
+        <span class="an3-face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg></span>
+      </button>
+      <button type="button" class="an3-act an3-tool" data-act="isolate" aria-pressed="false" aria-label="เดี่ยว">
+        <span class="an3-face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+      </button>
+      <button type="button" class="an3-act an3-tool" data-act="focus" aria-label="โฟกัส">
+        <span class="an3-face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
+      </button>
+    </div>
+  </div>
 
   <p class="an3-hint" id="an-hint">ลากหมุน · บีบซูม · แตะกล้ามเนื้อ</p>
 
@@ -59,19 +82,16 @@
     <div class="an3-card-head">
       <div class="an3-card-titles">
         <h2 class="an3-card-name" id="an-card-name"></h2>
-        <p class="an3-card-sub" id="an-card-sub"></p>
+        <p class="an3-card-sub" id="an-card-sub" hidden></p>
       </div>
       <button type="button" class="an3-btn an3-card-close" id="an-card-close" aria-label="ปิด">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <p class="an3-card-part" id="an-card-part" hidden></p>
-    <p class="an3-card-fn" id="an-card-fn"></p>
-    <div class="an3-actions" role="group" aria-label="การแสดงกล้ามเนื้อนี้">
-      <button type="button" class="an3-act" data-act="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20L20 4"/></svg><span>ซ่อน</span></button>
-      <button type="button" class="an3-act" data-act="ghost" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><span>จาง</span></button>
-      <button type="button" class="an3-act" data-act="isolate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>เดี่ยว</span></button>
-      <button type="button" class="an3-act" data-act="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>โฟกัส</span></button>
+    <p class="an3-card-fn" id="an-card-fn" hidden></p>
+    <div class="an3-strip" id="an-strip" hidden>
+      <div class="an3-strip-scroller" id="an-strip-scroller" role="tablist" aria-label="ส่วนของกล้ามเนื้อ"></div>
     </div>
     <div class="an3-card-body" id="an-card-body"></div>
   </section>
@@ -95,6 +115,6 @@
   </div>
   <noscript><p class="an3-error-title">หน้านี้ต้องเปิด JavaScript</p></noscript>
 
-  <script type="module" src="js/anatomy.js?v=399"></script>
+  <script type="module" src="js/anatomy.js?v=400"></script>
 </body>
 </html>

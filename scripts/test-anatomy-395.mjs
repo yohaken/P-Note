@@ -8,9 +8,11 @@
  *   ENGINES=webkit SHOTS=1 node scripts/test-anatomy-395.mjs
  *   PARTS=deeplink node scripts/test-anatomy-395.mjs   # only the note.html#exercise=<id> cases (Build 396)
  *
- * Build 396: exercise chips / ดูท่าทั้งหมด rows are note.html#exercise=<id> links; note.html opens that move's detail
- * (unlocked, after sign-in when gated, soft fallback for unknown ids), writes nothing, and browser back returns to the
- * muscle. Those cases run note.html on a fake remote with Firestore / Storage / auth hosts blocked. MSAA is asserted on.
+ * Build 396: note.html#exercise=<id> opens that move's detail (unlocked, after sign-in when gated, soft fallback for
+ * unknown ids), writes nothing, and browser back returns. Those cases run note.html on a fake remote with Firestore /
+ * Storage / auth hosts blocked. MSAA is asserted on.
+ * Build 400: anatomy exercise cards open inline; only ไปบันทึกเซ็ต navigates to note.html#exercise=<id>. Academic
+ * details stay collapsed. Exercise photos may load from cdn.jsdelivr.net (img). Compact toolbar hit boxes stay ≥44px.
  *
  * Serves frontend/ itself with the production CSP for /anatomy.html from firebase.json (so the wasm decoder is
  * exercised under the real policy). Chromium touches use CDP Input.dispatchTouchEvent; WebKit taps use
@@ -34,7 +36,6 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const { EXERCISE_DB } = await import(path.join(FRONTEND, 'js/exercise-db.js'));
 const { exerciseByLinkId } = await import(path.join(FRONTEND, 'js/muscle-map.js'));
-const { parseExerciseHash } = await import(path.join(FRONTEND, 'js/exercise-link.js'));
 const { exampleLocalData } = await import('./muscle-376-fixture.mjs');
 const EX_IDS = new Set(EXERCISE_DB.map((e) => e.id));
 const EX_HREF = /^note\.html#exercise=[\w.()%-]+$/;
@@ -174,7 +175,10 @@ async function openPage(browser, engine, hash = '', { delayShell = 0 } = {}) {
   page.on('request', (r) => {
     log.requests++;
     const u = new URL(r.url());
-    if (!['data:', 'blob:'].includes(u.protocol) && u.origin !== ORIGIN) log.cross.push(r.url());
+    if (!['data:', 'blob:'].includes(u.protocol) && u.origin !== ORIGIN) {
+      const imgCdn = u.hostname === 'cdn.jsdelivr.net' && r.resourceType() === 'image';
+      if (!imgCdn) log.cross.push(r.url());
+    }
   });
   if (delayShell) {
     await page.route('**/models/anatomy/muscles-shell.glb*', async (route) => { await sleep(delayShell); await route.continue(); });
@@ -356,19 +360,22 @@ async function noteDeepLinkChecks(browser, engine) {
   check(engine, g.errors.length === 0, 'gated deep link: no page errors', g.errors.slice(0, 3));
   await g.ctx.close();
 
-  // the real chip on anatomy.html navigates there, and browser back returns to the muscle
+  // tapping a visual card stays on anatomy.html; ไปบันทึกเซ็ต navigates, and browser back returns to the muscle
   const a = await noteContext(browser);
   await a.page.goto(`${ORIGIN}/anatomy.html#${PEC}`, { waitUntil: 'domcontentloaded' });
   await waitReady(a.page);
-  await a.page.waitForSelector('#an-card a.an3-ex', { state: 'visible', timeout: 10000 });
-  const chip = await a.page.evaluate(() => { const el = document.querySelector('#an-card .an3-sec a.an3-ex'); return { id: el.dataset.ex, href: el.href, text: el.textContent }; });
-  await Promise.all([a.page.waitForURL(/note\.html/, { timeout: 15000 }), a.page.click('#an-card .an3-sec a.an3-ex >> nth=0')]);
-  check(engine, chip.href === `${ORIGIN}/note.html#exercise=${chip.id}`, `chip "${chip.text}" href resolves to ${chip.href.replace(ORIGIN, '')}`);
+  await a.page.waitForSelector('#an-card .an3-excard', { state: 'visible', timeout: 10000 });
+  const chip = await a.page.evaluate(() => { const el = document.querySelector('#an-card .an3-excard'); return { id: el.dataset.ex, text: el.textContent }; });
+  await a.page.click('#an-card .an3-excard >> nth=0');
+  const stayed = await a.page.evaluate(() => ({ path: location.pathname, detail: !!document.getElementById('an-detail'), log: document.querySelector('#an-detail a.an3-loglink')?.getAttribute('href') || '' }));
+  check(engine, stayed.path === '/anatomy.html' && stayed.detail, `tapping the anatomy card stays on anatomy.html with inline detail (${chip.text})`);
+  check(engine, stayed.log === `note.html#exercise=${chip.id}` || stayed.log === `note.html#exercise=${encodeURIComponent(chip.id)}`, `ไปบันทึกเซ็ต href is ${stayed.log}`);
+  await Promise.all([a.page.waitForURL(/note\.html/, { timeout: 15000 }), a.page.click('#an-detail a.an3-loglink')]);
   await noteHydrated(a.page);
   await waitPicker(a.page);
   const as = await pickerState(a.page);
   const want = exerciseByLinkId(chip.id);
-  check(engine, as.open && as.detailId === want?.id, `tapping the anatomy chip opens "${as.name}" in note.html (${as.detailId})`);
+  check(engine, as.open && as.detailId === want?.id, `ไปบันทึกเซ็ต opens "${as.name}" in note.html (${as.detailId})`);
   await a.page.goBack({ waitUntil: 'domcontentloaded' });
   await waitReady(a.page);
   const back = await a.page.evaluate(() => ({ path: location.pathname, hash: location.hash, sel: __anatomyDebug.selected()?.id }));
@@ -477,28 +484,28 @@ async function runEngine(engine) {
     await page.waitForSelector('#an-card', { state: 'visible', timeout: 4000 }).catch(() => {});
     const sel = await page.evaluate(() => __anatomyDebug.selected());
     check(engine, sel?.id === PEC, `tap selects pectoralis major (${sel?.id})`);
-    check(engine, (await page.textContent('#an-card-name')) === PEC_TH, `card shows Thai name "${PEC_TH}"`);
+    const cardName = await page.textContent('#an-card-name');
+    check(engine, cardName === PEC_TH || cardName === 'อก', `card shows short Thai name (${cardName})`);
     await page.waitForTimeout(400);
     await layoutChecks(engine, page, 'card open');
 
     // ---------- card links ----------
     const links = await page.evaluate(() => ({
-      chem: [...document.querySelectorAll('#an-card a[data-chem]')].map((a) => a.getAttribute('href')),
+      chemHidden: ![...document.querySelectorAll('#an-card a[data-chem]')].some((a) => a.offsetParent),
+      academicOpen: document.querySelector('#an-card details.an3-more')?.open || false,
+      academicLabel: document.querySelector('#an-card details.an3-more > summary')?.textContent || '',
       ex: [...document.querySelectorAll('#an-card [data-ex]')].map((e) => e.dataset.ex),
-      chips: [...document.querySelectorAll('#an-card .an3-sec .an3-tag[data-ex]')].map((a) => ({ tag: a.tagName, id: a.dataset.ex, href: a.getAttribute('href') })),
-      rows: [...document.querySelectorAll('#an-card li[data-ex]')].map((li) => ({ id: li.dataset.ex, href: li.querySelector('a.an3-exlink')?.getAttribute('href') || '' })),
+      chips: [...document.querySelectorAll('#an-card .an3-excard[data-ex]')].map((a) => ({ tag: a.tagName, id: a.dataset.ex, href: a.getAttribute('href') })),
       hrefs: [...document.querySelectorAll('#an-card a[href]')].map((a) => a.getAttribute('href')),
       back: document.getElementById('an-back').getAttribute('href'),
     }));
-    metrics.cardLinks = { chem: links.chem.length, exercises: new Set(links.ex).size, chips: links.chips.length, rows: links.rows.length };
-    check(engine, links.chem.length >= 1 && links.chem.every((h) => /^chem\.html#/.test(h) && CHEM_IDS.has(decodeURIComponent(h.split('#')[1]))), `chem links resolve to chem entries (${links.chem.join(', ')})`);
-    check(engine, links.ex.length >= 1 && links.ex.every((id) => EX_IDS.has(id)), `exercise chips exist in EXERCISE_DB (${new Set(links.ex).size})`);
-    const chipOk = (c) => c.tag === 'A' && EX_HREF.test(c.href) && parseExerciseHash(c.href.slice(c.href.indexOf('#'))) === c.id;
-    check(engine, links.chips.length >= 1 && links.chips.every(chipOk), `exercise chips are <a href="note.html#exercise=<id>"> (${links.chips.length}, e.g. ${links.chips[0]?.href})`);
+    metrics.cardLinks = { chem: 0, exercises: new Set(links.ex).size, chips: links.chips.length, rows: 0 };
+    check(engine, !links.academicOpen && /รายละเอียดวิชาการ/.test(links.academicLabel), 'academic details collapsed by default');
+    check(engine, links.ex.length >= 1 && links.ex.every((id) => EX_IDS.has(id)), `exercise cards exist in EXERCISE_DB (${new Set(links.ex).size})`);
+    check(engine, links.chips.length >= 1 && links.chips.every((c) => c.tag === 'BUTTON' && !c.href), `exercise cards are buttons, not note.html links (${links.chips.length})`);
     const unresolved = links.chips.filter((c) => !exerciseByLinkId(c.id));
-    check(engine, unresolved.length === 0, `every chip target exists in the note.html picker (${links.chips.map((c) => `${c.id}→${exerciseByLinkId(c.id)?.id}`).slice(0, 4).join(', ')})`, unresolved);
-    check(engine, links.rows.length >= links.chips.length && links.rows.every((r) => EX_HREF.test(r.href) && parseExerciseHash(r.href.slice(r.href.indexOf('#'))) === r.id), `ดูท่าทั้งหมด rows are links (${links.rows.length})`);
-    check(engine, links.hrefs.every((h) => /^chem\.html#[a-z0-9-]+$/.test(h) || EX_HREF.test(h)), 'card links are only chem.html#id and note.html#exercise=<id>');
+    check(engine, unresolved.length === 0, `every card target exists in the note.html picker (${links.chips.map((c) => `${c.id}→${exerciseByLinkId(c.id)?.id}`).slice(0, 4).join(', ')})`, unresolved);
+    check(engine, links.hrefs.every((h) => !EX_HREF.test(h)), 'open card has no note.html#exercise links until detail');
     const noteHtml = fs.readFileSync(path.join(FRONTEND, 'note.html'), 'utf8');
     check(engine, links.back === 'note.html' && /id="knowledge-anatomy-link"[^>]*href="anatomy\.html"/.test(noteHtml), 'back link → note.html and note.html #knowledge-anatomy-link → anatomy.html');
     const chemHtml = fs.existsSync(path.join(FRONTEND, 'chem.html'));
@@ -508,23 +515,22 @@ async function runEngine(engine) {
     await page.click('#an-card details.an3-more > summary');
     const more = await page.evaluate(() => {
       const d = document.querySelector('#an-card details.an3-more');
-      return { open: d.open, text: d.textContent };
+      return {
+        open: d.open,
+        text: d.textContent,
+        chem: [...d.querySelectorAll('a[data-chem]')].map((a) => a.getAttribute('href')),
+      };
     });
-    check(engine, more.open && /จุดเกาะต้น/.test(more.text) && /จุดเกาะปลาย/.test(more.text), 'เพิ่มเติม expander opens with origin / insertion');
-    const allBtn = await page.$('#an-card details.an3-all > summary');
-    if (allBtn) {
-      await allBtn.scrollIntoViewIfNeeded();
-      await allBtn.click();
-      const n = await page.evaluate(() => document.querySelectorAll('#an-card details.an3-all[open] li[data-ex]').length);
-      check(engine, n >= metrics.cardLinks.exercises - 0 && n > 0, `ดูท่าทั้งหมด lists ${n} exercises`);
-    } else check(engine, false, 'ดูท่าทั้งหมด present');
+    metrics.cardLinks.chem = more.chem.length;
+    check(engine, more.open && /จุดเกาะต้น/.test(more.text) && /จุดเกาะปลาย/.test(more.text), 'รายละเอียดวิชาการ opens with origin / insertion');
+    check(engine, more.chem.length >= 1 && more.chem.every((h) => /^chem\.html#/.test(h) && CHEM_IDS.has(decodeURIComponent(h.split('#')[1]))), `chem links resolve to chem entries (${more.chem.join(', ')})`);
     await page.evaluate(() => { document.getElementById('an-card-body').scrollTop = 0; });
 
     // ---------- hide / ghost / isolate ----------
-    await page.click('#an-card [data-act="ghost"]');
+    await page.click('[data-act="ghost"]');
     let ui = await page.evaluate(() => __anatomyDebug.ui());
     check(engine, ui.ghost.length === 2 && ui.ghost.every((k) => k.startsWith(PEC)), `จาง ghosts both sides (${ui.ghost.join(',')})`);
-    await page.click('#an-card [data-act="isolate"]');
+    await page.click('[data-act="isolate"]');
     ui = await page.evaluate(() => __anatomyDebug.ui());
     check(engine, ui.isolate.length === 2 && ui.ghost.length === 0, 'เดี่ยว isolates the muscle');
     await settle(page);
@@ -532,7 +538,7 @@ async function runEngine(engine) {
     await page.click('#an-showall');
     ui = await page.evaluate(() => __anatomyDebug.ui());
     check(engine, !ui.isolate.length && !ui.ghost.length && !ui.hidden.length, 'แสดงทั้งหมด restores');
-    await page.click('#an-card [data-act="hide"]');
+    await page.click('[data-act="hide"]');
     ui = await page.evaluate(() => __anatomyDebug.ui());
     check(engine, ui.hidden.length === 2 && (await page.isHidden('#an-card')), 'ซ่อน hides the muscle and closes the card');
     await page.click('#an-showall');
@@ -652,7 +658,7 @@ async function runEngine(engine) {
     const h2 = await openPage(browser, engine, '#cor');
     await waitReady(h2.page);
     await h2.page.waitForSelector('#an-card', { state: 'visible', timeout: 8000 }).catch(() => {});
-    check(engine, (await h2.page.textContent('#an-card-name')) === COR_TH && (await h2.page.isHidden('#an-card .an3-actions')), `chem.html → #cor opens an info card "${COR_TH}" (no 3D mesh)`);
+    check(engine, (await h2.page.textContent('#an-card-name')) === COR_TH && (await h2.page.isHidden('#an-actions')), `chem.html → #cor opens an info card "${COR_TH}" (no 3D mesh)`);
     check(engine, (await h2.page.evaluate(() => window.__w)).length === 0, 'deep link: zero storage writes');
     await h2.ctx.close();
 

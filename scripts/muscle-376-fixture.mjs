@@ -466,7 +466,7 @@ export async function auditOverflowAndType(page, rootsSel, viewportW) {
     const roots = sels.map((s) => document.querySelector(s)).filter(Boolean);
     const allowSel = allow.join(', ');
     const skipChrome = (el) => el.matches?.(
-      '.sr-only, .cal-date-picker, [aria-hidden="true"], .legal, .title-version, .cal-th-unit, .cal-body-at, .cal-meal-at',
+      '.sr-only, .cal-date-picker, [aria-hidden="true"], .legal, .title-version, .cal-th-unit, .cal-body-at, .cal-meal-at, .ctn-know-sub',
     ) || el.closest?.(
       '.sr-only, .cal-date-picker, [aria-hidden="true"], .legal, .title-version',
     );

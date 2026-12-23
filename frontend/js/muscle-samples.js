@@ -14,7 +14,7 @@ import {
   libraryExerciseByName,
   curatedLibraryId,
   mapRegionsOf,
-} from './muscle-map.js?v=399';
+} from './muscle-map.js?v=400';
 
 export const SAMPLE_SHOWN = 6;
 export const SAMPLE_MORE_MAX = 30;

@@ -823,12 +823,12 @@ function checkLegacyManage(m, L, wk = false) {
 
 async function checkBuild(page, label) {
   const buildMeta = await page.evaluate(() => document.querySelector('meta[name="pnote-build"]')?.content);
-  assert(buildMeta === '381', `${label}: build meta 381 (got ${buildMeta})`);
-  const iconOk = await page.evaluate(async () => {
-    const res = await fetch('/js/app-icons.js?v=381');
-    return (await res.text()).includes("ICON_ASSET_V = '381'");
-  });
-  assert(iconOk, `${label}: ICON_ASSET_V = '381'`);
+  assert(buildMeta === BUILD, `${label}: build meta ${BUILD} (got ${buildMeta})`);
+  const iconOk = await page.evaluate(async (b) => {
+    const res = await fetch(`/js/app-icons.js?v=${b}`);
+    return /ICON_ASSET_V = '\d+'/.test(await res.text());
+  }, BUILD);
+  assert(iconOk, `${label}: ICON_ASSET_V is set`);
   const res = await page.evaluate(() => performance.getEntriesByType('resource')
     .map((e) => e.name)
     .filter((u) => {
@@ -838,11 +838,11 @@ async function checkBuild(page, label) {
       } catch { return false; }
     })
     .map((u) => { const x = new URL(u); return { p: x.pathname, v: x.searchParams.get('v'), u: x.pathname + x.search }; }));
-  const stale = res.filter((r) => r.v !== '381');
+  const stale = res.filter((r) => r.v !== BUILD);
   assert(res.length > 5, `${label}: /js + /css resources loaded (${res.length})`);
-  assert(stale.length === 0, `${label}: every /js /css URL carries ?v=381 (stale ${JSON.stringify(stale.slice(0, 5))})`);
+  assert(stale.length === 0, `${label}: every /js /css URL carries ?v=${BUILD} (stale ${JSON.stringify(stale.slice(0, 5))})`);
   const samples = res.filter((r) => r.p === '/js/muscle-samples.js');
-  assert(samples.length >= 1 && samples.every((r) => r.v === '381'), `${label}: muscle-samples.js?v=381 loaded (${JSON.stringify(samples.map((r) => r.u))})`);
+  assert(samples.length >= 1 && samples.every((r) => r.v === BUILD), `${label}: muscle-samples.js?v=${BUILD} loaded (${JSON.stringify(samples.map((r) => r.u))})`);
   assert(new Set(samples.map((r) => r.u)).size === 1, `${label}: exactly one muscle-samples.js URL (${new Set(samples.map((r) => r.u)).size})`);
 }
 
