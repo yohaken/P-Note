@@ -208,13 +208,13 @@ async function runEngine(engine) {
     const touch = makeTouch(engine, page, cdp);
     await tapPec(page, touch);
     const strip = await page.evaluate(() => [...document.querySelectorAll('#an-strip .an3-sub')].map((b) => b.textContent.trim()));
-    check(engine, ['อกบน', 'อกกลาง', 'อกล่าง'].every((l) => strip.includes(l)), `pec strip has อกบน/อกกลาง/อกล่าง (${strip.join(' · ')})`);
+    check(engine, ['Pectoralis major (Clavicular)', '(Sternocostal)', '(Abdominal)'].every((l) => strip.includes(l)), `pec strip has clavicular/sternocostal/abdominal (${strip.join(' · ')})`);
     check(engine, await page.isVisible('#an-tools'), 'compact toolbar present');
 
-    await page.click('#an-strip .an3-sub >> text=อกบน');
+    await page.click('#an-strip .an3-sub >> text=Pectoralis major (Clavicular)');
     await waitCardsReady(page);
     const upper = await page.evaluate(() => [...document.querySelectorAll('#an-card .an3-excard')].map((c) => c.dataset.ex));
-    await page.click('#an-strip .an3-sub >> text=อกล่าง');
+    await page.click('#an-strip .an3-sub >> text=(Abdominal)');
     await waitCardsReady(page);
     const lower = await page.evaluate(() => [...document.querySelectorAll('#an-card .an3-excard')].map((c) => ({
       id: c.dataset.ex,
@@ -223,7 +223,7 @@ async function runEngine(engine) {
     })));
     const shown = lower.filter((c, i) => i < 3);
     check(engine, shown.length >= 1 && shown.every((c) => (c.img && c.img.w > 0) || c.svg), `exercise cards have photos or svg fallback (${shown.length})`);
-    check(engine, upper.join() !== lower.map((c) => c.id).join(), `switching อกบน → อกล่าง updates cards (${upper[0]} → ${lower[0]?.id})`);
+    check(engine, upper.join() !== lower.map((c) => c.id).join(), `switching Clavicular → Abdominal updates cards (${upper[0]} → ${lower[0]?.id})`);
     await shot(page, log, 'shot-390-strip-cards');
 
     const academicClosed = await page.evaluate(() => {
@@ -279,7 +279,7 @@ async function runEngine(engine) {
     await waitReady(dark.page);
     const darkTouch = makeTouch(engine, dark.page, dark.cdp);
     await tapPec(dark.page, darkTouch);
-    await dark.page.click('#an-strip .an3-sub >> text=อกบน');
+    await dark.page.click('#an-strip .an3-sub >> text=Pectoralis major (Clavicular)');
     await waitCardsReady(dark.page);
     await shot(dark.page, dark.log, 'shot-390-strip-cards-dark');
     await dark.page.click('#an-card .an3-excard >> nth=0');

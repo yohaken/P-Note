@@ -12,14 +12,14 @@ import {
   renderBodyPairHtml,
   renderBodySvg,
   restRemaining,
-} from './muscle-map.js?v=400';
-import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=400';
-import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=400';
-import { searchExercises } from './muscle-samples.js?v=400';
+} from './muscle-map.js?v=401';
+import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=401';
+import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=401';
+import { searchExercises } from './muscle-samples.js?v=401';
 import {
   parseYoutubeVideoId,
   youtubeNocookieEmbedUrl,
-} from './settings.js?v=400';
+} from './settings.js?v=401';
 
 const FAV_GROUP = 'fav';
 const SEARCH_LIMIT = 60;
@@ -482,7 +482,7 @@ async function loadCuesIntoDetail(exercise) {
     return;
   }
   try {
-    const mod = await import(`./exercise-cues.js?v=400`);
+    const mod = await import(`./exercise-cues.js?v=401`);
     if (token !== cuesToken) return;
     const steps = await mod.loadExerciseInstructions(fedbId);
     if (token !== cuesToken) return;

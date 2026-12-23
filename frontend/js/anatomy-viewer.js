@@ -12,7 +12,7 @@ import {
   PMREMGenerator, NeutralToneMapping, SRGBColorSpace, RGBAFormat, FloatType, UnsignedByteType,
   NearestFilter, Spherical, OrbitControls, GLTFLoader, RoomEnvironment, MeshoptDecoder,
 } from '../vendor/three/r187/three-anatomy.min.js';
-import { fiberFrame } from './anatomy-fiber.js?v=400';
+import { fiberFrame } from './anatomy-fiber.js?v=401';
 
 const STATE_W = 256;
 const FOV = 30;
@@ -175,6 +175,7 @@ varying vec3 vInfo;`)
     vInfo = aInfo;
     bool pnGhost = vState.g > 0.5;
     if (vState.r < 0.5 || (uPass < 0.5 ? pnGhost : !pnGhost)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    else if (vState.a > 0.5 && position.y < 1.165) gl_Position.z -= 0.0012 * gl_Position.w;
   }`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${MUSCLE_FRAG_PARS}`)
@@ -271,7 +272,11 @@ export function createViewer(canvas, hooks = {}) {
   let bodyBox = null;
   /** mid-plane z of the body (|x| < 12 cm) per 2 cm height bin: front/back reference for framing */
   let torsoMid = null;
-  const ui = { selected: [], part: null, hidden: new Set(), ghost: new Set(), isolate: new Set(), region: null };
+  const ui = {
+    selected: [], part: null, partMatch: null, fiber: null,
+    hidden: new Set(), ghost: new Set(), isolate: new Set(), region: null,
+    forceShow: new Set(), hideWhenDeepOff: new Set(), pickPrefer: new Set(),
+  };
 
   // ---------- render loop ----------
   let raf = 0;
@@ -501,6 +506,7 @@ export function createViewer(canvas, hooks = {}) {
       const mapped = nodeMap?.[name] || {};
       const en = String(ud.en || name.replace(/\.(l|r)$/, ''));
       const side = /\.l$/.test(name) ? 'l' : /\.r$/.test(name) ? 'r' : '';
+      const layerOverride = mapped.layer;
       if (kind === 'muscle') {
         const fr = fiberFrame(pos, vo, P.count, { name: en, normals: nrm }, q);
         fibData.set(fr.params, mid * 4);
@@ -509,6 +515,7 @@ export function createViewer(canvas, hooks = {}) {
         mid, name, en, side, kind, layer: key,
         la: name.replace(/\.(l|r)$/, '').replace(/ \(\d+\)$/, ''),
         id: mapped.id || null, part: mapped.part || null, region: mapped.region || null,
+        mapLayer: layerOverride || key,
         vStart: vo, vCount: P.count, iStart, iCount: io - iStart,
         box, normal: nsum.lengthSq() > 0 ? nsum.normalize() : new Vector3(0, 0, 1),
         unit: null,
@@ -576,22 +583,31 @@ export function createViewer(canvas, hooks = {}) {
       let anyGhost = false;
       for (const r of L.recs) {
         const u = r.unit;
-        let visible = L.visible && !ui.hidden.has(u.key);
+        const forced = ui.forceShow.has(u.key);
+        const deepOffHide = ui.hideWhenDeepOff.has(u.key) && !layers.get('deep')?.visible && !forced;
+        let visible = (L.visible || forced) && !ui.hidden.has(u.key) && !deepOffHide;
         if (iso && u.kind === 'muscle' && !iso.has(u.key)) visible = false;
         let ghost = ui.ghost.has(u.key) || (!!ui.region && u.kind === 'muscle' && u.region !== ui.region);
         if (iso && iso.has(u.key)) ghost = false;
-        const hi = sel.has(u.key) ? (ui.part && r.name.replace(/\.(l|r)$/, '') === ui.part ? 255 : 190) : 0;
+        let hi = 0;
+        if (sel.has(u.key)) {
+          const base = r.name.replace(/\.(l|r)$/, '');
+          const partHit = ui.part && base === ui.part;
+          const matchHit = ui.partMatch && (base.includes(ui.partMatch) || String(r.part || '').includes(ui.partMatch));
+          hi = (ui.part || ui.partMatch) ? ((partHit || matchHit) ? 255 : 160) : 190;
+        }
         r.hidden = !visible;
         r.ghosted = visible && ghost === true;
         if (r.ghosted) anyGhost = true;
         d[r.mid * 4] = visible ? 255 : 0;
         d[r.mid * 4 + 1] = ghost ? 255 : 0;
         d[r.mid * 4 + 2] = hi;
-        d[r.mid * 4 + 3] = 255;
+        d[r.mid * 4 + 3] = forced ? 255 : 0;
       }
       L.tex.state.needsUpdate = true;
-      L.opaque.visible = L.visible;
-      L.ghost.visible = L.visible && anyGhost;
+      const layerDraw = L.visible || L.recs.some((r) => !r.hidden);
+      L.opaque.visible = layerDraw;
+      L.ghost.visible = layerDraw && anyGhost;
     }
     requestRender();
   }
@@ -608,7 +624,6 @@ export function createViewer(canvas, hooks = {}) {
     const run = (wantGhost) => {
       const cands = [];
       for (const L of layers.values()) {
-        if (!L.visible) continue;
         for (const r of L.recs) {
           if (r.hidden || r.ghosted !== wantGhost) continue;
           if (ray.intersectBox(r.box, hitP)) cands.push([hitP.distanceTo(ray.origin), r, L]);
@@ -633,7 +648,39 @@ export function createViewer(canvas, hooks = {}) {
       }
       return best;
     };
-    return run(false) || run(true);
+    const first = run(false) || run(true);
+    if (first && ui.pickPrefer.size) {
+      const prefer = runPrefer();
+      if (prefer && prefer.dist - first.dist < 0.045) return prefer;
+    }
+    return first;
+    function runPrefer() {
+      const cands = [];
+      for (const L of layers.values()) {
+        for (const r of L.recs) {
+          if (r.hidden || !ui.pickPrefer.has(r.unit?.id)) continue;
+          if (ray.intersectBox(r.box, hitP)) cands.push([hitP.distanceTo(ray.origin), r, L]);
+        }
+      }
+      cands.sort((a, b) => a[0] - b[0]);
+      let best = null;
+      for (const [boxD, r, L] of cands) {
+        if (best && boxD > best.dist) break;
+        const P = L.pos;
+        const I = L.index;
+        for (let i = r.iStart; i < r.iStart + r.iCount; i += 3) {
+          ta.fromArray(P, I[i] * 3); tb.fromArray(P, I[i + 1] * 3); tc.fromArray(P, I[i + 2] * 3);
+          if (!ray.intersectTriangle(ta, tb, tc, false, hitP)) continue;
+          const dist = hitP.distanceTo(ray.origin);
+          if (!best || dist < best.dist) {
+            const n = new Vector3().subVectors(tb, ta).cross(tc.clone().sub(ta)).normalize();
+            if (n.dot(ray.direction) > 0) n.negate();
+            best = { dist, rec: r, point: hitP.clone(), normal: n };
+          }
+        }
+      }
+      return best;
+    }
   }
 
   // ---------- selection / focus ----------
@@ -644,9 +691,11 @@ export function createViewer(canvas, hooks = {}) {
     return b;
   }
   /** Highlight `keys` (a muscle's two sides); `part` = node name without side suffix gets the stronger tint. */
-  function select(keys, part = null) {
+  function select(keys, part = null, extra = {}) {
     ui.selected = (keys || []).filter((k) => units.has(k));
     ui.part = ui.selected.length ? part : null;
+    ui.partMatch = ui.selected.length ? (extra.partMatch || null) : null;
+    ui.fiber = ui.selected.length ? (extra.fiber || null) : null;
     applyState();
   }
   function torsoMidTable(pos, box) {
@@ -688,7 +737,7 @@ export function createViewer(canvas, hooks = {}) {
     const x = keys.length > 1 ? 0 : Math.max(-1, Math.min(1, center.x * 5));
     return new Vector3(x, 0, z).normalize();
   }
-  function focusKeys(keys, normalHint = null) {
+  function focusKeys(keys, normalHint = null, opts = {}) {
     const box = new Box3();
     for (const k of keys) {
       const u = units.get(k);
@@ -697,11 +746,16 @@ export function createViewer(canvas, hooks = {}) {
     if (box.isEmpty()) return;
     const sphere = box.getBoundingSphere(new Sphere());
     const cur = tmpV.copy(camera.position).sub(controls.target).normalize().clone();
-    let dir = normalHint ? normalHint.clone() : facing(keys, sphere.center, cur);
-    dir.y *= 0.6;
-    if (dir.lengthSq() < 1e-6) dir.copy(cur);
-    dir.normalize();
-    if (cur.dot(dir) > 0.55) dir = cur.lerp(dir, 0.35).normalize();
+    let dir;
+    if (opts.side === 'front' || opts.side === 'back') {
+      dir = new Vector3(0, 0, opts.side === 'back' ? -1 : 1);
+    } else {
+      dir = normalHint ? normalHint.clone() : facing(keys, sphere.center, cur);
+      dir.y *= 0.6;
+      if (dir.lengthSq() < 1e-6) dir.copy(cur);
+      dir.normalize();
+      if (cur.dot(dir) > 0.55) dir = cur.lerp(dir, 0.35).normalize();
+    }
     const s = new Spherical().setFromVector3(dir);
     s.phi = Math.min(Math.max(s.phi, 0.35), Math.PI - 0.35);
     s.radius = fitDistance(sphere) * 1.25;
@@ -823,8 +877,24 @@ export function createViewer(canvas, hooks = {}) {
     renderer, camera, controls, layers, units, ui,
     loadLayer, setLayerVisible, applyState, requestRender, setInsets,
     pickAt, select, focusKeys, setRegion, preset, currentSide, cameraState, screenPointOf,
+    setForceShow: (ids) => {
+      ui.forceShow.clear();
+      ui.pickPrefer.clear();
+      for (const id of ids || []) {
+        for (const u of units.values()) if (u.id === id) { ui.forceShow.add(u.key); ui.pickPrefer.add(id); }
+      }
+      applyState();
+    },
+    setHideWhenDeepOff: (ids) => {
+      ui.hideWhenDeepOff.clear();
+      for (const id of ids || []) {
+        for (const u of units.values()) if (u.id === id) ui.hideWhenDeepOff.add(u.key);
+      }
+      applyState();
+    },
+    highlightInfo: () => ({ keys: [...ui.selected], part: ui.part, partMatch: ui.partMatch, fiber: ui.fiber, side: currentSide() }),
     unitBox, unitCenter, projectPoint, samplePixels, stats, frameTimes, dispose,
     resetPerf: () => { frameTimes.length = 0; },
-    isTweening: () => !!tween,
+    isTweening: () => !!tween || Math.abs(insets.goal - insets.dy) >= 0.3,
   };
 }

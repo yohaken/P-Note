@@ -32,7 +32,7 @@ const SWATCHES = ['skin', 'fat', 'fascia', 'muscle', 'muscle-deep', 'bone', 'org
 const VIEWS = ['front', 'back'];
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Viewer sidecars: not entry docs, validated by validateSidecars(). */
-const SIDECARS = ['model-map.json', 'app-map.json'];
+const SIDECARS = ['model-map.json', 'app-map.json', 'submuscles.json'];
 const MODEL_LAYERS = ['shell', 'deep'];
 const MODEL_BUDGET_BYTES = 15 * 1024 * 1024;
 const THAI_RE = /[\u0E00-\u0E7F]/;

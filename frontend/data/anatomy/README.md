@@ -29,6 +29,7 @@ No JS change and no build-number bump are needed for data-only edits (`/data/**`
 | `references.json` | `reference` | Citations. Shown as plain text; no outbound links. |
 | `model-map.json` | — (sidecar, not in manifest) | **Generated** by `scripts/anatomy-model-build.mjs`: model files (url, bytes, hash), source + licence, and `nodes{ "<Latin node>.l|.r": { id, part, region, layer } }` linking each 3D mesh to a muscle id. Do not edit by hand. |
 | `app-map.json` | — (sidecar, not in manifest) | Hand-maintained: muscle id → app muscle regions (`js/muscle-map.js` `MUSCLE_REGIONS`; optional per-part narrowing) for the card's exercise list, plus chem entries related to skeletal muscle in general (`label` must equal the chem entry's Thai or English name). |
+| `submuscles.json` | — (sidecar, not in manifest) | Hand-maintained region sub-muscle strips, runtime layer fixes, and anatomy-only exercise overrides. Pill labels are anatomical English; gym slang stays in aliases. |
 
 ### File shape
 

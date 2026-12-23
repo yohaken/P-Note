@@ -303,7 +303,7 @@ button { font: inherit; color: inherit; }
   overscroll-behavior-x: contain;
   touch-action: pan-x;
   scrollbar-width: none;
-  padding: 2px 2px 4px;
+  padding: 2px 42% 4px;
 }
 .an3-strip-scroller::-webkit-scrollbar { display: none; }
 .an3-sub {
@@ -538,7 +538,13 @@ a.an3-tag { min-height: var(--tap); min-width: var(--tap); justify-content: cent
 .an3-error-title { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--text); }
 .an3-error-text { margin: 0; font-size: 13px; color: var(--text-2); }
 
-body.has-card .an3-regions, body.has-card .an3-hint, body.has-card .an3-credit { visibility: hidden; }
+body.has-card .an3-hint, body.has-card .an3-credit { visibility: hidden; }
+body.has-card .an3-tools { z-index: 10; }
+body.has-card .an3-regions {
+  left: 54px;
+  bottom: calc(min(60dvh, 60vh) + var(--safe-b) + 10px);
+  z-index: 9;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .an3-card, .an3-layer.is-loading .an3-dot, .an3-detail-photo.is-anim img { animation: none; }

@@ -2,12 +2,12 @@
  * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
  * Read-only: no storage, no Firebase. Exercise photos load from jsDelivr (img-src); anatomy JSON stays same-origin.
  */
-import { createViewer } from './anatomy-viewer.js?v=400';
-import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=400';
-import { appRegionsFor, exercisesFor, exerciseLabel, chemLinksFor, stripFor, stripSelectionKey, shortThaiName } from './anatomy-links.js?v=400';
-import { EXERCISE_DB, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=400';
-import { exerciseLinkHref } from './exercise-link.js?v=400';
-import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=400';
+import { createViewer } from './anatomy-viewer.js?v=401';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=401';
+import { appRegionsFor, exercisesFor, exercisesForItem, exerciseLabel, chemLinksFor, stripFor, regionStrip, stripSelectionKey, shortThaiName, anatomyExerciseDb } from './anatomy-links.js?v=401';
+import { EXERCISE_DB as EXERCISE_DB_RAW, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=401';
+import { exerciseLinkHref } from './exercise-link.js?v=401';
+import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=401';
 
 const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
 const base = new URL('../', import.meta.url);
@@ -32,7 +32,8 @@ const TAP_MAX_MS = 450;
 const DOUBLE_MS = 320;
 const DOUBLE_PX = 32;
 const EVIDENCE = { A: 'หลักฐานดี', B: 'หลักฐานพอใช้', C: 'หลักฐานจำกัด / ความเห็นผู้เชี่ยวชาญ' };
-const EX_BY_ID = new Map(EXERCISE_DB.map((e) => [e.id, e]));
+let EXERCISE_DB = EXERCISE_DB_RAW;
+let EX_BY_ID = new Map(EXERCISE_DB.map((e) => [e.id, e]));
 const LIB_TO_FEDB = LIBRARY_IMAGE_IDS;
 const FEDB_TO_LIB = new Map();
 for (const [lib, fedb] of Object.entries(LIB_TO_FEDB)) {
@@ -44,6 +45,9 @@ const state = {
   ready: false,
   map: null,
   appMap: null,
+  sidecar: null,
+  layerSnap: null,
+  autoGhost: [],
   chemIds: [],
   data: null,
   boneByName: new Map(),
@@ -60,6 +64,7 @@ const state = {
 
 let viewer = null;
 let stripScrollTimer = 0;
+let swallowChipClick = false;
 
 // ---------- boot ----------
 function showError(text) {
@@ -104,13 +109,17 @@ async function boot() {
   }
   viewer.setInsets(TOP_INSET, BOTTOM_INSET, { instant: true });
   try {
-    const [map, appMap, chem] = await Promise.all([
+    const [map, appMap, sidecar, chem] = await Promise.all([
       fetchJson('data/anatomy/model-map.json'),
       fetchJson('data/anatomy/app-map.json'),
+      fetchJson('data/anatomy/submuscles.json'),
       fetchJson('data/chem/manifest.json').catch(() => null),
     ]);
     state.map = map;
     state.appMap = appMap;
+    state.sidecar = sidecar;
+    EXERCISE_DB = anatomyExerciseDb(EXERCISE_DB_RAW, sidecar);
+    EX_BY_ID = new Map(EXERCISE_DB.map((e) => [e.id, e]));
     state.chemIds = (chem?.entries || []).map((e) => (typeof e === 'string' ? e : e.id)).filter(Boolean);
     state.dataPromise = loadData().then(() => { if (state.sel) renderCard(); }).catch(() => {});
 
@@ -127,6 +136,10 @@ async function boot() {
       viewer.loadLayer('shell', modelUrl(files.shell), { bytes: files.shell.bytes, nodeMap: map.nodes, onProgress: prog('shell') }),
       viewer.loadLayer('skeleton', modelUrl(files.skeleton), { bytes: files.skeleton.bytes, kind: 'bone', onProgress: prog('skeleton') }),
     ]);
+    await ensureLayer('deep');
+    viewer.setLayerVisible('deep', false);
+    applyRegionOverrides();
+    applySurfaceConfig();
   } catch {
     showError('โหลดโมเดลไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่');
     return;
@@ -169,6 +182,58 @@ function layerOn(key) {
   return layerBtn(key)?.getAttribute('aria-pressed') === 'true';
 }
 
+function applySurfaceConfig() {
+  const ids = state.sidecar?.surfaceVisibleIds || [];
+  viewer.setForceShow(ids);
+  const hide = Object.entries(state.sidecar?.runtimeLayer || {}).filter(([, layer]) => layer === 'deep').map(([id]) => id);
+  viewer.setHideWhenDeepOff(hide);
+}
+
+function applyRegionOverrides() {
+  const over = state.sidecar?.regionOverrides || {};
+  for (const u of viewer.units.values()) {
+    if (u.id && over[u.id]) u.region = over[u.id];
+  }
+}
+
+function snapLayers() {
+  if (state.layerSnap) return;
+  state.layerSnap = { shell: layerOn('shell'), deep: layerOn('deep'), skeleton: layerOn('skeleton') };
+}
+
+async function restoreLayers() {
+  const snap = state.layerSnap;
+  state.layerSnap = null;
+  clearAutoGhost();
+  if (!snap) return;
+  await setLayer('shell', snap.shell);
+  await setLayer('deep', snap.deep);
+  await setLayer('skeleton', snap.skeleton);
+  applySurfaceConfig();
+}
+
+function clearAutoGhost() {
+  if (!state.autoGhost.length) return;
+  for (const k of state.autoGhost) viewer.ui.ghost.delete(k);
+  state.autoGhost = [];
+  viewer.applyState();
+}
+
+function ghostCovers(ids, keepIds = []) {
+  clearAutoGhost();
+  const keep = new Set(keepIds || []);
+  for (const id of ids || []) {
+    if (keep.has(id)) continue;
+    for (const u of viewer.units.values()) {
+      if (u.id !== id) continue;
+      if (viewer.ui.ghost.has(u.key)) continue;
+      viewer.ui.ghost.add(u.key);
+      state.autoGhost.push(u.key);
+    }
+  }
+  if (state.autoGhost.length) viewer.applyState();
+}
+
 async function setLayer(key, on) {
   layerBtn(key)?.setAttribute('aria-pressed', on ? 'true' : 'false');
   if (on && !(await ensureLayer(key))) {
@@ -176,7 +241,8 @@ async function setLayer(key, on) {
     return;
   }
   if (viewer.layers.has(key)) viewer.setLayerVisible(key, layerOn(key));
-  if (state.sel?.unit && state.sel.keys.every((k) => viewer.units.get(k)?.meshes.every((r) => r.hidden))) closeCard();
+  applySurfaceConfig();
+  if (!state.strip && state.sel?.unit && state.sel.keys.every((k) => viewer.units.get(k)?.meshes.every((r) => r.hidden))) closeCard();
 }
 
 async function toggleLayer(key) {
@@ -206,13 +272,31 @@ function unitForId(id) {
   return units.find((u) => u.side === 'l') || units[0] || null;
 }
 
-function selectUnit(unit, partNode, { keepStrip = false } = {}) {
-  const part = partNode ? String(partNode).replace(/\.(l|r)$/, '') : null;
-  const keys = unitKeysFor(unit);
-  state.sel = { keys, unit, part, recId: unit.id || null };
+function recRegion(id) {
+  if (!id) return null;
+  if (id === 'musculus-serratus-anterior') return 'core';
+  const rec = state.data?.get(id);
+  if (rec?.region && state.sidecar?.regions?.[rec.region]) return rec.region;
+  for (const [region, spec] of Object.entries(state.sidecar?.regions || {})) {
+    if ((spec.items || []).some((it) => it.muscleId === id || (it.muscleIds || []).includes(id))) return region;
+  }
+  const node = Object.values(state.map?.nodes || {}).find((n) => n.id === id);
+  return node?.region || rec?.region || null;
+}
+
+function keysForIds(ids) {
+  const want = new Set(ids || []);
+  return [...viewer.units.values()].filter((u) => want.has(u.id)).map((u) => u.key);
+}
+
+function selectUnit(unit, partNode, { keepStrip = false, item = null } = {}) {
+  const part = item?.part || (partNode ? String(partNode).replace(/\.(l|r)$/, '') : null);
+  const ids = item?.muscleIds?.length ? item.muscleIds : (unit?.id ? [unit.id] : []);
+  const keys = ids.length ? keysForIds(ids) : (unit ? unitKeysFor(unit) : []);
+  state.sel = { keys, unit, part, recId: unit?.id || item?.muscleId || null, fiber: item?.fiber || null, partMatch: item?.partMatch || null, stripKey: item?.key || state.stripKey };
   if (!keepStrip) state.strip = null;
   state.exId = null;
-  viewer.select(keys, part);
+  viewer.select(keys, part, { partMatch: item?.partMatch || null, fiber: item?.fiber || null });
   if (unit.id) history.replaceState(null, '', `#${unit.id}`);
   else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   renderCard();
@@ -232,6 +316,7 @@ function closeCard() {
   document.body.classList.remove('has-card');
   viewer.setInsets(TOP_INSET, BOTTOM_INSET);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  restoreLayers().then(() => applySurfaceConfig());
 }
 
 function tappedMesh(sel) {
@@ -293,7 +378,8 @@ function photoHtml(e, { detail = false } = {}) {
   return `<span class="an3-ex-photo"><img src="${esc(urls[0])}" alt="" loading="lazy" decoding="async"></span>`;
 }
 
-function exerciseRows(regions) {
+function exerciseRows(regions, item = null) {
+  if (item) return exercisesForItem(item, EXERCISE_DB, state.sidecar, LIBRARY_IMAGE_IDS);
   const { primary, secondary } = exercisesFor(regions, EXERCISE_DB, LIBRARY_IMAGE_IDS);
   const seen = new Set();
   const rows = [];
@@ -380,6 +466,8 @@ function detailsFor(rec, regions) {
     }
     if (rec.mistakes) h += `<h3 class="an3-sec-title">ที่มักเข้าใจผิด</h3><p class="an3-note">${esc(textOf(rec.mistakes))}</p>`;
     if (rec.notes) h += `<p class="an3-note">${esc(textOf(rec.notes))}</p>`;
+    const fiberNote = state.strip?.items?.find((it) => it.key === state.stripKey)?.note;
+    if (fiberNote) h += `<p class="an3-note">${esc(fiberNote)}</p>`;
     if (rec.contested && rec.contestedNote) h += `<p class="an3-note"><b>ยังถกเถียง:</b> ${esc(rec.contestedNote)}</p>`;
     const ev = textOf(rec.evidence);
     if (ev) h += `<p class="an3-note">ระดับหลักฐาน: <span class="an3-ev">${esc(ev)}</span> ${esc(EVIDENCE[ev] || '')}</p>`;
@@ -432,8 +520,11 @@ function currentRegions(rec, sel) {
 }
 
 function renderCard({ rec: forced = null } = {}) {
+  if (!state.sel && !state.strip) return;
+  if (!state.sel) {
+    state.sel = { keys: [], unit: null, part: null, recId: null, fiber: null, partMatch: null, stripKey: state.stripKey, overview: true };
+  }
   const sel = state.sel;
-  if (!sel) return;
   const card = $('an-card');
   const d = state.data;
   const unit = sel.unit;
@@ -441,9 +532,18 @@ function renderCard({ rec: forced = null } = {}) {
   if (!rec && unit?.kind === 'bone') rec = boneRec(unit);
   const mesh = unit?.meshes[0];
   const english = rec?.names?.english || (mesh ? mesh.en.replace(/^(left|right)\s+/i, '') : '');
-  const thai = rec ? (shortThaiName(rec) || rec.names?.thai || english) : (english || sel.recId || '');
-  $('an-card-name').textContent = thai || english || sel.recId || '';
-  $('an-card-sub').hidden = true;
+  const item = state.strip?.items?.find((it) => it.key === state.stripKey);
+  const title = item?.overview ? (state.strip?.title || english || '') : (item && !item.overview ? item.label : (displayName(rec) || english || rec?.names?.latin || sel.recId || ''));
+  $('an-card-name').textContent = title;
+  const sub = $('an-card-sub');
+  const thaiCue = rec?.names?.thai || state.strip?.thai || '';
+  if (thaiCue && thaiCue !== title) {
+    sub.hidden = false;
+    sub.textContent = thaiCue;
+  } else {
+    sub.hidden = true;
+    sub.textContent = '';
+  }
   $('an-card-part').hidden = true;
   $('an-card-fn').hidden = true;
   $('an-card-fn').textContent = '';
@@ -453,17 +553,18 @@ function renderCard({ rec: forced = null } = {}) {
     actions.querySelector('[data-act="ghost"]').setAttribute('aria-pressed', String(sel.keys.every((k) => viewer.ui.ghost.has(k))));
     actions.querySelector('[data-act="isolate"]').setAttribute('aria-pressed', String(sel.keys.every((k) => viewer.ui.isolate.has(k))));
   }
-  const isMuscle = rec ? rec.kind === 'muscle' : unit?.kind === 'muscle';
-  if (isMuscle && sel.recId) {
-    if (!state.strip) state.strip = stripFor(sel.recId, { map: state.map, appMap: state.appMap, data: d });
-    state.stripKey = stripSelectionKey(state.strip, sel);
+  const isMuscle = rec ? rec.kind === 'muscle' : unit?.kind === 'muscle' || !!state.strip;
+  if ((isMuscle && sel.recId) || state.strip) {
+    if (!state.strip && sel.recId) state.strip = stripFor(sel.recId, { map: state.map, appMap: state.appMap, data: d, sidecar: state.sidecar });
+    if (!state.stripKey) state.stripKey = stripSelectionKey(state.strip, sel);
   } else {
     state.strip = null;
     state.stripKey = null;
   }
   paintStrip(state.strip, state.stripKey);
+  const stripItem = state.strip?.items?.find((it) => it.key === state.stripKey);
   const regions = isMuscle ? currentRegions(rec, sel) : [];
-  state.exList = isMuscle ? exerciseRows(regions) : [];
+  state.exList = isMuscle ? exerciseRows(regions, stripItem) : [];
   let body = '';
   if (state.exId && state.exList.some((e) => e.id === state.exId)) {
     body += detailHtml(EX_BY_ID.get(state.exId) || state.exList.find((e) => e.id === state.exId), rec);
@@ -494,26 +595,50 @@ function keepSelectionVisible() {
 }
 
 /** Frame `keys` in the space left above the card. */
-function focusSel(keys, normal = null) {
+function focusSel(keys, normal = null, side = null) {
   viewer.setInsets(TOP_INSET, cardInset());
-  viewer.focusKeys(keys, normal);
+  viewer.focusKeys(keys, normal, side ? { side } : {});
 }
 
 async function applyStripItem(item) {
   if (!item) return;
-  if (item.layer === 'deep') await revealLayer('deep');
+  if (item.overview) {
+    viewer.select([]);
+    await restoreLayers();
+    state.stripKey = item.key;
+    state.sel = { keys: [], unit: null, part: null, recId: null, fiber: null, partMatch: null, stripKey: item.key, overview: true };
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    const region = state.strip?.group;
+    paintStrip(state.strip, state.stripKey);
+    renderCard();
+    if (region) viewer.setRegion(region);
+    if (item.view === 'front' || item.view === 'back') setSide(item.view);
+    applySurfaceConfig();
+    return;
+  }
+  snapLayers();
+  if (item.layer === 'deep') {
+    await ensureLayer('deep');
+    await setLayer('deep', true);
+  }
   let unit = item.muscleId ? unitForId(item.muscleId) : state.sel?.unit;
   if (item.muscleId && !unit) {
     await revealLayer('deep');
     unit = unitForId(item.muscleId);
   }
+  if (!unit && item.muscleIds?.[0]) unit = unitForId(item.muscleIds[0]);
   if (!unit && state.sel?.unit) unit = state.sel.unit;
   if (!unit) return;
-  const keep = true;
-  selectUnit(unit, item.part, { keepStrip: keep });
+  selectUnit(unit, item.part, { keepStrip: true, item });
+  applySurfaceConfig();
   state.stripKey = item.key;
   paintStrip(state.strip, state.stripKey);
-  if (item.part || item.layer === 'deep') focusSel(state.sel.keys);
+  const covers = state.sidecar?.covers?.[item.muscleId] || [];
+  if (item.layer === 'deep' && covers.length) ghostCovers(covers, item.muscleIds || (item.muscleId ? [item.muscleId] : []));
+  else clearAutoGhost();
+  if (item.view === 'front' || item.view === 'back') setSide(item.view);
+  if (state.sel?.keys?.length) focusSel(state.sel.keys, null, item.view || null);
+  renderCard();
 }
 
 function openExercise(id) {
@@ -591,10 +716,20 @@ function markChip(region) {
   for (const b of document.querySelectorAll('.an3-chip')) b.setAttribute('aria-pressed', String(b.dataset.region === region));
 }
 
-function setRegionChip(region) {
+async function setRegionChip(region) {
   markChip(region);
-  if (region) viewer.setRegion(region);
-  else { viewer.setRegion(null); viewer.preset(state.side); }
+  if (!region) {
+    closeCard();
+    viewer.setRegion(null);
+    viewer.preset(state.side);
+    return;
+  }
+  viewer.setRegion(region);
+  const strip = regionStrip(region, { map: state.map, appMap: state.appMap, data: state.data, sidecar: state.sidecar });
+  if (!strip) return;
+  state.strip = strip;
+  state.stripKey = strip.items[0].key;
+  await applyStripItem(strip.items[0]);
 }
 
 function setSide(side) {
@@ -673,7 +808,11 @@ function bindGestures(canvas) {
     }
     onTap(e.clientX, e.clientY, now);
   };
-  canvas.addEventListener('pointerup', (e) => end(e, false));
+  canvas.addEventListener('pointerup', (e) => {
+    swallowChipClick = true;
+    setTimeout(() => { swallowChipClick = false; }, 450);
+    end(e, false);
+  });
   canvas.addEventListener('pointercancel', (e) => end(e, true));
 
   function onTap(x, y, now) {
@@ -684,7 +823,22 @@ function bindGestures(canvas) {
     if (hit) {
       const u = hit.rec.unit;
       const part = hit.rec.name.replace(/\.(l|r)$/, '');
-      if (!(state.sel?.keys.includes(u.key) && state.sel.part === part)) selectUnit(u, hit.rec.name);
+      if (!(state.sel?.keys.includes(u.key) && state.sel.part === part)) {
+        const region = u.region || recRegion(u.id);
+        if (region) {
+          markChip(region);
+          viewer.ui.region = region;
+          viewer.applyState();
+          state.strip = regionStrip(region, { map: state.map, appMap: state.appMap, data: state.data, sidecar: state.sidecar });
+        }
+        selectUnit(u, hit.rec.name, { keepStrip: !!state.strip });
+        applySurfaceConfig();
+        if (state.strip) {
+          state.stripKey = stripSelectionKey(state.strip, state.sel);
+          paintStrip(state.strip, state.stripKey);
+          renderCard();
+        }
+      }
       if (isDouble) focusSel([u.key], hit.normal);
     } else {
       closeCard();
@@ -715,18 +869,20 @@ function bindCard() {
     if (e.target.closest('#an-ex-next')) { stepExercise(1); return; }
   });
   const scroller = $('an-strip-scroller');
+  let stripUser = false;
   const settle = () => {
-    if (state.stripLock || !state.strip) return;
+    if (state.stripLock || !state.strip || !stripUser) return;
     const key = nearestStripKey();
     if (!key || key === state.stripKey) return;
     const item = state.strip.items.find((it) => it.key === key);
     applyStripItem(item);
   };
+  scroller.addEventListener('pointerdown', () => { stripUser = true; });
   scroller.addEventListener('scroll', () => {
     clearTimeout(stripScrollTimer);
     stripScrollTimer = setTimeout(settle, 90);
   }, { passive: true });
-  scroller.addEventListener('scrollend', settle);
+  scroller.addEventListener('scrollend', () => { settle(); stripUser = false; });
 
   let swipe = null;
   card.addEventListener('pointerdown', (e) => {
@@ -754,7 +910,18 @@ function bindUi() {
   });
   $('an-showall').addEventListener('click', showAll);
   for (const b of document.querySelectorAll('.an3-layer')) b.addEventListener('click', () => toggleLayer(b.dataset.layer));
-  for (const b of document.querySelectorAll('.an3-chip')) b.addEventListener('click', () => setRegionChip(b.dataset.region));
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest?.('.an3-chip')) swallowChipClick = false;
+  }, true);
+  document.addEventListener('click', (e) => {
+    if (!swallowChipClick) return;
+    if (e.target.closest?.('.an3-chip')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    swallowChipClick = false;
+  }, true);
+  for (const b of document.querySelectorAll('.an3-chip')) b.addEventListener('click', () => { setRegionChip(b.dataset.region); });
   $('an-flip').addEventListener('click', () => {
     const next = viewer.currentSide() === 'front' ? 'back' : 'front';
     setSide(next);
@@ -789,7 +956,10 @@ const debug = Object.freeze({
   ready: () => state.ready,
   build: BUILD,
   camera: () => (viewer ? viewer.cameraState() : null),
-  selected: () => (state.sel ? { id: state.sel.recId, keys: [...state.sel.keys], part: state.sel.part, name: $('an-card-name').textContent, strip: state.stripKey, exercise: state.exId } : null),
+  selected: () => (state.sel ? { id: state.sel.recId, keys: [...state.sel.keys], part: state.sel.part, fiber: state.sel.fiber, name: $('an-card-name').textContent, strip: state.stripKey, exercise: state.exId } : null),
+  highlight: () => (viewer ? viewer.highlightInfo() : null),
+  strip: () => (state.strip ? { group: state.strip.group, key: state.stripKey, labels: state.strip.items.map((it) => it.label) } : null),
+  side: () => (viewer ? viewer.currentSide() : null),
   screenPoint: (id, side = 'l') => (viewer ? viewer.screenPointOf(id.includes(':') ? id : `${id}:${side}`) : null),
   pick: (x, y) => {
     const h = viewer?.pickAt(x, y);
@@ -804,5 +974,6 @@ const debug = Object.freeze({
   busy: () => !!viewer && (viewer.isTweening() || state.loading.size > 0),
 });
 Object.defineProperty(window, '__anatomyDebug', { value: debug, writable: false, configurable: false });
+Object.defineProperty(window, '__an3', { value: debug, writable: false, configurable: false });
 
 boot();

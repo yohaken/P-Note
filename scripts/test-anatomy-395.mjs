@@ -485,7 +485,7 @@ async function runEngine(engine) {
     const sel = await page.evaluate(() => __anatomyDebug.selected());
     check(engine, sel?.id === PEC, `tap selects pectoralis major (${sel?.id})`);
     const cardName = await page.textContent('#an-card-name');
-    check(engine, cardName === PEC_TH || cardName === 'อก', `card shows short Thai name (${cardName})`);
+    check(engine, cardName === PEC_TH || cardName === 'อก' || /Pectoralis major/.test(cardName), `card shows pectoralis name (${cardName})`);
     await page.waitForTimeout(400);
     await layoutChecks(engine, page, 'card open');
 
@@ -584,6 +584,7 @@ async function runEngine(engine) {
     ui = await page.evaluate(() => __anatomyDebug.ui());
     const zoomChest = await cam(page);
     check(engine, ui.region === 'chest' && (await page.getAttribute('.an3-chip[data-region="chest"]', 'aria-pressed')) === 'true' && zoomChest.distance < front.distance * 0.8, `chip อก dims others and frames chest (d=${zoomChest.distance.toFixed(2)})`);
+    check(engine, await page.isVisible('#an-card') && await page.isVisible('#an-strip .an3-sub'), 'chip อก opens the sub-muscle sheet');
     await page.click('.an3-chip[data-region="back"]');
     const bk = await settle(page);
     check(engine, Math.abs(Math.cos(bk.azimuth) + 1) < 0.05, 'chip หลัง turns to the back');
@@ -591,6 +592,7 @@ async function runEngine(engine) {
     await settle(page);
     ui = await page.evaluate(() => __anatomyDebug.ui());
     check(engine, ui.region === null, 'chip ทั้งหมด clears the region');
+    check(engine, await page.isHidden('#an-card'), 'chip ทั้งหมด closes the sheet');
 
     // ---------- layers ----------
     await page.click('.an3-layer[data-layer="deep"]');

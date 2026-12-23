@@ -60,280 +60,129 @@ function hasMesh(map, id) {
   return Object.values(map?.nodes || {}).some((n) => n.id === id);
 }
 
-function partsOf(map, id) {
-  const out = [];
-  const seen = new Set();
-  for (const n of Object.values(map?.nodes || {})) {
-    if (n.id !== id || !n.part || seen.has(n.part)) continue;
-    seen.add(n.part);
-    out.push({ part: n.part, layer: n.layer || 'shell' });
+function itemPresent(it, map, data) {
+  if (it.overview) return true;
+  const ids = it.muscleIds || (it.muscleId ? [it.muscleId] : []);
+  return ids.some((id) => hasMesh(map, id) || recOf(data, id));
+}
+
+function copyItem(it) {
+  return {
+    ...it,
+    muscleIds: it.muscleIds ? [...it.muscleIds] : (it.muscleId ? [it.muscleId] : []),
+    regions: [...(it.regions || [])],
+  };
+}
+
+/**
+ * Apply anatomy-only p/s overrides and append curated extras. Does not mutate the shared DB.
+ */
+export function anatomyExerciseDb(db, sidecar) {
+  const over = sidecar?.exerciseOverrides || {};
+  const extras = sidecar?.extraExercises || [];
+  const out = (db || []).map((e) => {
+    const o = over[e.id];
+    return o ? { ...e, p: [...(o.p || e.p || [])], s: [...(o.s || e.s || [])] } : e;
+  });
+  const seen = new Set(out.map((e) => e.id));
+  for (const x of extras) {
+    if (!x?.id || seen.has(x.id)) continue;
+    seen.add(x.id);
+    out.push({ ...x, p: [...(x.p || [])], s: [...(x.s || [])], img: [...(x.img || [])] });
   }
   return out;
 }
 
-function item({ key, label, muscleId, part = null, regions, layer = null }) {
-  return { key, label, muscleId, part, regions: [...(regions || [])], layer };
-}
-
-function partItem(map, appMap, muscleId, partName, label) {
-  const found = partsOf(map, muscleId).find((p) => p.part === partName);
-  if (!found) return null;
-  return item({
-    key: `${muscleId}:${partName}`,
-    label,
-    muscleId,
-    part: partName,
-    regions: appRegionsFor(appMap, muscleId, partName),
-    layer: found.layer === 'deep' ? 'deep' : null,
+/**
+ * Region chip strip. First pill is a region overview; remaining pills are anatomical sub-muscles
+ * that map to real meshes / JSON records.
+ */
+export function regionStrip(region, { map, appMap, data, sidecar } = {}) {
+  const spec = sidecar?.regions?.[region];
+  if (!spec?.items?.length) return null;
+  const items = spec.items.filter((it) => itemPresent(it, map, data)).map((it) => {
+    const row = copyItem(it);
+    if (row.overview) row.regions = [...(spec.overviewRegions || [])];
+    if (!row.regions.length && row.muscleId) row.regions = appRegionsFor(appMap, row.muscleId, row.part);
+    return row;
   });
+  return items.length ? { group: region, title: spec.title, thai: spec.thai, view: spec.view || 'front', items } : null;
 }
 
-function muscleItem(appMap, data, muscleId, label) {
-  const rec = recOf(data, muscleId);
-  return item({
-    key: `${muscleId}:all`,
-    label: label || shortThaiName(rec) || rec?.names?.english || muscleId,
-    muscleId,
-    part: null,
-    regions: appRegionsFor(appMap, muscleId),
-    layer: rec?.layer === 'deep-muscles' ? 'deep' : null,
-  });
-}
-
-function compact(items) {
-  return items.filter(Boolean);
-}
-
-function pecStrip(map, appMap, data) {
-  const id = 'musculus-pectoralis-major';
+function regionOfMuscle(id, { map, data, sidecar }) {
   const rec = recOf(data, id);
-  return compact([
-    item({ key: `${id}:all`, label: 'ทั้งอก', muscleId: id, regions: appRegionsFor(appMap, id) }),
-    partItem(map, appMap, id, 'Clavicular head of pectoralis major muscle', 'อกบน'),
-    partItem(map, appMap, id, 'Sternocostal head of pectoralis major muscle', 'อกกลาง'),
-    partItem(map, appMap, id, 'Abdominal part of pectoralis major muscle', 'อกล่าง'),
-  ]);
-}
-
-function deltStrip(map, appMap) {
-  const id = 'musculus-deltoideus';
-  return compact([
-    item({ key: `${id}:all`, label: 'ไหล่', muscleId: id, regions: appRegionsFor(appMap, id) }),
-    partItem(map, appMap, id, 'Clavicular part of deltoid muscle', 'ไหล่หน้า'),
-    partItem(map, appMap, id, 'Acromial part of deltoid muscle', 'ไหล่ข้าง'),
-    partItem(map, appMap, id, 'Scapular spinal part of deltoid muscle', 'ไหล่หลัง'),
-  ]);
-}
-
-function trapsStrip(map, appMap) {
-  const id = 'musculus-trapezius';
-  return compact([
-    item({ key: `${id}:all`, label: 'บ่า', muscleId: id, regions: appRegionsFor(appMap, id) }),
-    partItem(map, appMap, id, 'Descending part of trapezius muscle', 'ส่วนบน'),
-    partItem(map, appMap, id, 'Transverse part of trapezius muscle', 'ส่วนกลาง'),
-    partItem(map, appMap, id, 'Ascending part of trapezius muscle', 'ส่วนล่าง'),
-  ]);
-}
-
-function quadsStrip(map, appMap, data) {
-  const id = 'musculus-quadriceps-femoris';
-  const rec = recOf(data, id);
-  const abbr = rec?.names?.abbreviations || [];
-  return compact([
-    item({ key: `${id}:all`, label: 'ทั้งมัด', muscleId: id, regions: appRegionsFor(appMap, id) }),
-    partItem(map, appMap, id, 'Rectus femoris muscle', abbr.includes('RF') ? 'RF' : 'Rectus femoris'),
-    partItem(map, appMap, id, 'Vastus lateralis muscle', abbr.includes('VL') ? 'VL' : 'Vastus lateralis'),
-    partItem(map, appMap, id, 'Vastus medialis muscle', abbr.includes('VM') ? 'VM' : 'Vastus medialis'),
-    partItem(map, appMap, id, 'Vastus intermedius muscle', abbr.includes('VI') ? 'VI' : 'Vastus intermedius'),
-  ]);
-}
-
-function bicepsStrip(map, appMap, data) {
-  const id = 'musculus-biceps-brachii';
-  return compact([
-    muscleItem(appMap, data, id, shortThaiName(recOf(data, id)) || 'Biceps brachii'),
-    partItem(map, appMap, id, 'Long head of biceps brachii', 'หัวยาว'),
-    partItem(map, appMap, id, 'Short head of biceps brachii', 'หัวสั้น'),
-  ]);
-}
-
-function tricepsStrip(map, appMap, data) {
-  const id = 'musculus-triceps-brachii';
-  return compact([
-    muscleItem(appMap, data, id, shortThaiName(recOf(data, id)) || 'Triceps brachii'),
-    partItem(map, appMap, id, 'Long head of triceps brachii', 'หัวยาว'),
-    partItem(map, appMap, id, 'Lateral head of triceps brachii', 'หัวข้าง'),
-    partItem(map, appMap, id, 'Medial head of triceps brachii', 'หัวใน'),
-  ]);
-}
-
-function gastrocStrip(map, appMap, data) {
-  const id = 'musculus-gastrocnemius';
-  return compact([
-    muscleItem(appMap, data, id, shortThaiName(recOf(data, id)) || 'Gastrocnemius'),
-    partItem(map, appMap, id, 'Medial head of gastrocnemius', 'หัวใน'),
-    partItem(map, appMap, id, 'Lateral head of gastrocnemius', 'หัวนอก'),
-    hasMesh(map, 'musculus-soleus') ? muscleItem(appMap, data, 'musculus-soleus') : null,
-  ]);
-}
-
-function bicepsFemorisStrip(map, appMap, data) {
-  const id = 'musculus-biceps-femoris';
-  return compact([
-    muscleItem(appMap, data, id),
-    partItem(map, appMap, id, 'Long head of biceps femoris', 'หัวยาว'),
-    partItem(map, appMap, id, 'Short head of biceps femoris', 'หัวสั้น'),
-  ]);
-}
-
-const HAMSTRING_IDS = ['musculus-biceps-femoris', 'musculus-semitendinosus', 'musculus-semimembranosus'];
-const GLUTE_IDS = ['musculus-gluteus-maximus', 'musculus-gluteus-medius', 'musculus-gluteus-minimus', 'musculus-tensor-fasciae-latae'];
-const BACK_LATS = ['musculus-latissimus-dorsi', 'musculus-teres-major'];
-const BACK_MID = ['musculus-trapezius', 'musculus-rhomboideus-major', 'musculus-rhomboideus-minor'];
-const BACK_LOW = ['musculus-erector-spinae', 'musculus-quadratus-lumborum'];
-const CORE_IDS = ['musculus-rectus-abdominis', 'musculus-obliquus-externus-abdominis', 'musculus-obliquus-internus-abdominis', 'musculus-iliopsoas'];
-const CALF_IDS = ['musculus-gastrocnemius', 'musculus-soleus'];
-
-function siblingStrip(map, appMap, data, ids, labels = {}) {
-  return compact(ids.filter((id) => hasMesh(map, id) || recOf(data, id)).map((id) => muscleItem(appMap, data, id, labels[id])));
-}
-
-function backStrip(map, appMap) {
-  const regions = appMap?.appRegions || {};
-  return compact([
-    item({
-      key: 'back:lats',
-      label: regions.lats || 'ปีก',
-      muscleId: 'musculus-latissimus-dorsi',
-      regions: appRegionsFor(appMap, 'musculus-latissimus-dorsi'),
-    }),
-    item({
-      key: 'back:mid',
-      label: regions['mid-back'] || 'กลางหลัง',
-      muscleId: 'musculus-trapezius',
-      regions: ['mid-back'],
-    }),
-    item({
-      key: 'back:low',
-      label: regions['lower-back'] || 'หลังล่าง',
-      muscleId: 'musculus-erector-spinae',
-      regions: appRegionsFor(appMap, 'musculus-erector-spinae'),
-      layer: 'deep',
-    }),
-  ]);
-}
-
-function coreStrip(map, appMap) {
-  const regions = appMap?.appRegions || {};
-  return compact([
-    hasMesh(map, 'musculus-rectus-abdominis') ? item({
-      key: 'core:abs',
-      label: regions.abs || 'หน้าท้อง',
-      muscleId: 'musculus-rectus-abdominis',
-      regions: appRegionsFor(appMap, 'musculus-rectus-abdominis'),
-      layer: 'deep',
-    }) : null,
-    item({
-      key: 'core:obliques',
-      label: regions.obliques || 'ท้องข้าง',
-      muscleId: 'musculus-obliquus-externus-abdominis',
-      regions: appRegionsFor(appMap, 'musculus-obliquus-externus-abdominis'),
-    }),
-    hasMesh(map, 'musculus-iliopsoas') ? item({
-      key: 'core:hip',
-      label: regions['hip-flexor'] || 'สะโพกหน้า',
-      muscleId: 'musculus-iliopsoas',
-      regions: appRegionsFor(appMap, 'musculus-iliopsoas'),
-      layer: 'deep',
-    }) : null,
-  ]);
-}
-
-function calvesGroupStrip(map, appMap, data) {
-  return compact([
-    hasMesh(map, 'musculus-gastrocnemius') ? muscleItem(appMap, data, 'musculus-gastrocnemius') : null,
-    partItem(map, appMap, 'musculus-gastrocnemius', 'Medial head of gastrocnemius', 'หัวใน'),
-    partItem(map, appMap, 'musculus-gastrocnemius', 'Lateral head of gastrocnemius', 'หัวนอก'),
-    hasMesh(map, 'musculus-soleus') ? muscleItem(appMap, data, 'musculus-soleus') : null,
-  ]);
+  if (rec?.region) return rec.region;
+  const node = Object.values(map?.nodes || {}).find((n) => n.id === id);
+  if (node?.region) return node.region;
+  for (const [region, spec] of Object.entries(sidecar?.regions || {})) {
+    if ((spec.items || []).some((it) => it.muscleId === id || (it.muscleIds || []).includes(id))) return region;
+  }
+  return null;
 }
 
 /**
- * Horizontal sub-muscle strip for a tapped muscle. Labels come from existing aliases,
- * app-map region names, JSON abbreviations, and Thai words already in the records.
- * @returns {{ group: string, items: object[] } | null}
+ * Horizontal sub-muscle strip for a tapped muscle: the full region strip, not gym-slang parts.
  */
-export function stripFor(id, { map, appMap, data } = {}) {
+export function stripFor(id, { map, appMap, data, sidecar } = {}) {
   if (!id) return null;
-  const PART_STRIPS = {
-    'musculus-pectoralis-major': () => pecStrip(map, appMap, data),
-    'musculus-deltoideus': () => deltStrip(map, appMap),
-    'musculus-trapezius': () => trapsStrip(map, appMap),
-    'musculus-quadriceps-femoris': () => quadsStrip(map, appMap, data),
-    'musculus-biceps-brachii': () => bicepsStrip(map, appMap, data),
-    'musculus-triceps-brachii': () => tricepsStrip(map, appMap, data),
-    'musculus-gastrocnemius': () => gastrocStrip(map, appMap, data),
-    'musculus-biceps-femoris': () => bicepsFemorisStrip(map, appMap, data),
-  };
-  if (PART_STRIPS[id]) {
-    const items = PART_STRIPS[id]();
-    return items.length >= 2 ? { group: id, items } : null;
-  }
-  if (HAMSTRING_IDS.includes(id)) {
-    const items = siblingStrip(map, appMap, data, HAMSTRING_IDS);
-    return items.length >= 2 ? { group: 'hamstrings', items } : null;
-  }
-  if (GLUTE_IDS.includes(id)) {
-    const items = siblingStrip(map, appMap, data, GLUTE_IDS);
-    return items.length >= 2 ? { group: 'glutes', items } : null;
-  }
-  if ([...BACK_LATS, ...BACK_MID, ...BACK_LOW].includes(id) && id !== 'musculus-trapezius') {
-    const items = backStrip(map, appMap);
-    return items.length >= 2 ? { group: 'back', items } : null;
-  }
-  if (CORE_IDS.includes(id)) {
-    const items = coreStrip(map, appMap);
-    return items.length >= 2 ? { group: 'core', items } : null;
-  }
-  if (CALF_IDS.includes(id)) {
-    const items = calvesGroupStrip(map, appMap, data);
-    return items.length >= 2 ? { group: 'calves', items } : null;
-  }
-  const parts = partsOf(map, id);
-  if (parts.length >= 2) {
-    const rec = recOf(data, id);
-    const items = [
-      item({
-        key: `${id}:all`,
-        label: shortThaiName(rec) || rec?.names?.english || id,
-        muscleId: id,
-        regions: appRegionsFor(appMap, id),
-      }),
-      ...parts.map((p) => item({
-        key: `${id}:${p.part}`,
-        label: p.part.replace(/\s+of\s+.*$/i, '').replace(/\s+(muscle|head|part)$/i, ''),
-        muscleId: id,
-        part: p.part,
-        regions: appRegionsFor(appMap, id, p.part),
-        layer: p.layer === 'deep' ? 'deep' : null,
-      })),
-    ];
-    return { group: id, items };
-  }
+  const region = regionOfMuscle(id, { map, data, sidecar });
+  if (region && sidecar?.regions?.[region]) return regionStrip(region, { map, appMap, data, sidecar });
   return null;
 }
 
 /** Which strip item matches the current selection. */
 export function stripSelectionKey(strip, sel) {
   if (!strip?.items?.length || !sel) return strip?.items?.[0]?.key || null;
+  if (sel.stripKey && strip.items.some((it) => it.key === sel.stripKey)) return sel.stripKey;
+  if (sel.fiber) {
+    const hit = strip.items.find((it) => it.fiber === sel.fiber && it.muscleId === sel.recId);
+    if (hit) return hit.key;
+  }
   if (sel.part) {
     const hit = strip.items.find((it) => it.part === sel.part && (!it.muscleId || it.muscleId === sel.recId));
     if (hit) return hit.key;
+    const match = strip.items.find((it) => it.partMatch && String(sel.part).includes(it.partMatch) && it.muscleId === sel.recId);
+    if (match) return match.key;
   }
-  const whole = strip.items.find((it) => it.muscleId === sel.recId && !it.part);
+  const whole = strip.items.find((it) => !it.overview && it.muscleId === sel.recId && !it.part && !it.partMatch && !it.fiber);
   if (whole) return whole.key;
-  const any = strip.items.find((it) => it.muscleId === sel.recId);
-  return any?.key || strip.items[0].key;
+  const any = strip.items.find((it) => !it.overview && (it.muscleId === sel.recId || (it.muscleIds || []).includes(sel.recId)));
+  if (any) return any.key;
+  const overview = strip.items.find((it) => it.overview);
+  return overview?.key || strip.items[0].key;
+}
+
+function byIds(db, ids) {
+  const map = new Map((db || []).map((e) => [e.id, e]));
+  const rows = [];
+  const seen = new Set();
+  for (const id of ids || []) {
+    const e = map.get(id);
+    if (!e || seen.has(e.id)) continue;
+    seen.add(e.id);
+    rows.push(e);
+  }
+  return rows;
+}
+
+/**
+ * Sub-muscle exercise cards: explicit mapping first, then region tags, then parent-group fallback.
+ */
+export function exercisesForItem(item, db, sidecar, libraryIds = {}) {
+  if (!item) return [];
+  const spec = sidecar?.subExercises?.[item.key];
+  const primary = byIds(db, spec?.primary);
+  const seen = new Set(primary.map((e) => e.id));
+  const regions = spec?.fallbackRegions || item.regions || [];
+  const { primary: tagP, secondary: tagS } = exercisesFor(regions, db, libraryIds);
+  const rows = [...primary];
+  for (const e of [...tagP, ...tagS]) {
+    if (seen.has(e.id)) continue;
+    seen.add(e.id);
+    rows.push(e);
+    if (rows.length >= 20) break;
+  }
+  return rows.slice(0, 20);
 }
 
 /**
