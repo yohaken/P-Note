@@ -14,8 +14,8 @@ import {
   sanitizeRegionIds,
   restRemaining,
   regionById,
-} from './muscle-map.js?v=402';
-import { nowIso, nowMs as clockNowMs } from './clock.js?v=402';
+} from './muscle-map.js?v=403';
+import { nowIso, nowMs as clockNowMs } from './clock.js?v=403';
 
 export const MUSCLE_DATE_COLS = 30;
 export const MUSCLE_NAME_MAX = 40;

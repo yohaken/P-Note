@@ -3,8 +3,8 @@
  * Chips: วันนี้ / เมื่อวาน / 2 วันก่อน + native date picker over the 4th cell.
  * State is in-memory only; callers reset to today on each sheet open.
  */
-import { toDateKey, parseDateKey, thaiDayName } from './calorie.js?v=402';
-import { nowMs } from './clock.js?v=402';
+import { toDateKey, parseDateKey, thaiDayName } from './calorie.js?v=403';
+import { nowMs } from './clock.js?v=403';
 
 const THAI_MONTHS_SHORT = [
   'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',

@@ -17766,3 +17766,483 @@ body.light {
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Build 403 — read-only nutrition trends and progressive overload */
+.calorie-health-sheet .tr-top {
+  margin-bottom: 10px;
+}
+.calorie-health-sheet .tr-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.45fr;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.calorie-health-sheet .tr-summary[hidden],
+.calorie-health-sheet .tr-panel[hidden] {
+  display: none !important;
+}
+.calorie-health-sheet .tr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.calorie-health-sheet .tr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.calorie-health-sheet .tr-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.calorie-health-sheet .tr-detail:empty { display: none; }
+.calorie-health-sheet :is(.tr-top, .tr-panel) button {
+  appearance: none;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.calorie-health-sheet :is(.tr-top, .tr-panel) :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.calorie-health-sheet .tr-tab {
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+}
+.calorie-health-sheet .tr-tab.is-active {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-card);
+  font-weight: 750;
+}
+.calorie-health-sheet .tr-period {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.calorie-health-sheet .tr-period .tr-segment {
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+.calorie-health-sheet .tr-period-dates,
+.calorie-health-sheet .tr-muted {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.calorie-health-sheet .tr-segment {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.calorie-health-sheet .tr-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.calorie-health-sheet .tr-seg {
+  flex: 1 1 0;
+  padding: 4px 3px;
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+}
+.calorie-health-sheet .tr-btn.is-active {
+  background: var(--brand-soft);
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  color: var(--brand-strong);
+  font-weight: 750;
+}
+.calorie-health-sheet .tr-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.calorie-health-sheet .tr-kpis-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.calorie-health-sheet .tr-kpis-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.calorie-health-sheet .tr-kpi,
+.calorie-health-sheet .tr-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.calorie-health-sheet .tr-kpi { padding: 10px 12px; }
+.calorie-health-sheet .tr-card { padding: 12px; }
+.calorie-health-sheet .tr-kpi-label {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+.calorie-health-sheet .tr-kpi-value {
+  margin-top: 3px;
+  color: var(--text);
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.calorie-health-sheet .tr-kpi-value small {
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.calorie-health-sheet .tr-kpi-sub {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.calorie-health-sheet :is(.tr-kpis-4, .tr-kpis-3) .tr-kpi { padding: 8px 6px; }
+.calorie-health-sheet :is(.tr-kpis-4, .tr-kpis-3) .tr-kpi-value { font-size: 18px; }
+.calorie-health-sheet :is(.tr-kpis-4, .tr-kpis-3) .tr-kpi-value small {
+  display: block;
+  margin: 0;
+}
+.calorie-health-sheet .tr-card-head,
+.calorie-health-sheet .tr-ex-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+}
+.calorie-health-sheet .tr-ex-head { margin: 4px 2px -4px; }
+.calorie-health-sheet .tr-card-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+}
+.calorie-health-sheet .tr-ex-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.calorie-health-sheet .tr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.calorie-health-sheet .tr-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.calorie-health-sheet .tr-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+.calorie-health-sheet .tr-key-protein-low { background: color-mix(in srgb, var(--brand) 45%, var(--surface)); }
+.calorie-health-sheet .tr-key-calorie { background: var(--accent); }
+.calorie-health-sheet .tr-key-weight {
+  width: 16px;
+  height: 0;
+  border-top: 2.5px solid var(--info);
+  border-radius: 0;
+  background: none;
+}
+.calorie-health-sheet .tr-key-target {
+  width: 16px;
+  height: 0;
+  border-top: 2px dashed var(--accent);
+  border-radius: 0;
+  background: none;
+}
+.calorie-health-sheet .tr-readout {
+  box-sizing: border-box;
+  min-height: 46px;
+  margin: 0 0 4px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.calorie-health-sheet [data-tr-card="exercise"] .tr-readout { margin-top: 8px; }
+.calorie-health-sheet .tr-readout-date {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.calorie-health-sheet .tr-readout strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.calorie-health-sheet .tr-readout-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.calorie-health-sheet .tr-chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 188px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+  border-radius: 6px;
+}
+.calorie-health-sheet .tr-svg {
+  display: block;
+  width: 100%;
+  height: 188px;
+  overflow: hidden;
+  color: var(--brand);
+}
+.calorie-health-sheet .tr-tone-calorie { color: var(--accent); }
+.calorie-health-sheet .tr-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.calorie-health-sheet .tr-tick {
+  fill: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.calorie-health-sheet .tr-tick-calorie { fill: var(--accent); }
+.calorie-health-sheet .tr-tick-weight { fill: var(--info); }
+.calorie-health-sheet .tr-bar {
+  fill: currentColor;
+  opacity: .88;
+}
+.calorie-health-sheet .tr-bar.is-low {
+  fill: color-mix(in srgb, var(--brand) 45%, var(--surface));
+  opacity: 1;
+}
+.calorie-health-sheet .tr-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.calorie-health-sheet .tr-area {
+  fill: currentColor;
+  opacity: .1;
+}
+.calorie-health-sheet .tr-dot { fill: currentColor; }
+.calorie-health-sheet .tr-line-weight { stroke: var(--info); }
+.calorie-health-sheet .tr-dot-weight { fill: var(--info); }
+.calorie-health-sheet .tr-target {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.calorie-health-sheet .tr-cross { pointer-events: none; }
+.calorie-health-sheet .tr-cross-v,
+.calorie-health-sheet .tr-cross-h {
+  stroke: var(--text-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.calorie-health-sheet .tr-cross-dot {
+  fill: currentColor;
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.calorie-health-sheet .tr-cross-dot.is-weight,
+.calorie-health-sheet .tr-cross-dot2 { fill: var(--info); }
+.calorie-health-sheet .tr-cross rect { fill: var(--text); }
+.calorie-health-sheet .tr-cross text {
+  fill: var(--surface);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.calorie-health-sheet .tr-search {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px; /* avoid iOS zoom on focus */
+}
+.calorie-health-sheet .tr-search::placeholder { color: var(--text-muted); }
+.calorie-health-sheet .tr-filters,
+.calorie-health-sheet .tr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.calorie-health-sheet .tr-chips {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.calorie-health-sheet .tr-more { border-style: dashed; }
+.calorie-health-sheet .tr-wide {
+  width: 100%;
+  margin-top: 8px;
+}
+.calorie-health-sheet .tr-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.calorie-health-sheet .tr-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.calorie-health-sheet .tr-badge.is-pr {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.calorie-health-sheet .tr-badge.is-up {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+.calorie-health-sheet .tr-badge.is-down {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.calorie-health-sheet .tr-badge-note {
+  font-weight: 500;
+  color: var(--text-2);
+}
+.calorie-health-sheet .tr-sessions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.calorie-health-sheet .tr-sessions li + li { border-top: 1px solid var(--border); }
+.calorie-health-sheet .tr-session {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.calorie-health-sheet .tr-session:active { background: var(--surface-2); }
+.calorie-health-sheet .tr-session-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.calorie-health-sheet .tr-session-sets { font-size: 13px; color: var(--text); }
+.calorie-health-sheet .tr-session-meta { font-size: 12px; color: var(--text-muted); }
+.calorie-health-sheet .tr-mini-pr {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 12px;
+  font-weight: 750;
+}
+.calorie-health-sheet .tr-empty {
+  padding: 24px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  font-size: 14px;
+}
+.calorie-health-sheet .tr-empty p,
+.calorie-health-sheet .tr-no-match {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.calorie-health-sheet .tr-empty .tr-btn { margin-top: 12px; }
+.calorie-health-sheet .tr-foot {
+  margin: 0 2px 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (min-width: 800px) {
+  .calorie-health-sheet .tr-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .calorie-health-sheet .tr-kpis-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  .calorie-health-sheet .tr-kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.calorie-health-sheet .tr-tone-calorie .tr-bar { opacity: .62; }
