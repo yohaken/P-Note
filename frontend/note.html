@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="403">
+  <meta name="pnote-build" content="404">
   <meta name="pnote-built" content="2026-12-07T12:00:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=403"></script>
+  <script src="js/cache-bootstrap.js?v=404"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -34,7 +34,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=403';
+      var src = 'icons/app/' + id + '-192.png?v=404';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -47,7 +47,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=403');
+      setLink('manifest', 'manifests/' + id + '.json?v=404');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -57,19 +57,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=403">
-  <link rel="modulepreload" href="js/boot.js?v=403">
-  <link rel="modulepreload" href="js/list-paint.js?v=403">
-  <link rel="modulepreload" href="js/settings.js?v=403">
-  <link rel="modulepreload" href="js/config.js?v=403">
-  <link rel="modulepreload" href="js/clock.js?v=403">
-  <link rel="modulepreload" href="js/bars.js?v=403">
-  <link rel="modulepreload" href="js/icons.js?v=403">
-  <link rel="modulepreload" href="js/app-icons.js?v=403">
-  <link rel="modulepreload" href="js/app.js?v=403">
-  <link rel="modulepreload" href="js/calorie.js?v=403">
-  <link rel="modulepreload" href="js/local.js?v=403">
-  <link rel="modulepreload" href="js/firebase.js?v=403">
+  <link rel="stylesheet" href="css/pnote.css?v=404">
+  <link rel="modulepreload" href="js/boot.js?v=404">
+  <link rel="modulepreload" href="js/list-paint.js?v=404">
+  <link rel="modulepreload" href="js/settings.js?v=404">
+  <link rel="modulepreload" href="js/config.js?v=404">
+  <link rel="modulepreload" href="js/clock.js?v=404">
+  <link rel="modulepreload" href="js/bars.js?v=404">
+  <link rel="modulepreload" href="js/icons.js?v=404">
+  <link rel="modulepreload" href="js/app-icons.js?v=404">
+  <link rel="modulepreload" href="js/app.js?v=404">
+  <link rel="modulepreload" href="js/calorie.js?v=404">
+  <link rel="modulepreload" href="js/local.js?v=404">
+  <link rel="modulepreload" href="js/firebase.js?v=404">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -161,7 +161,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=403" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=404" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -701,51 +701,7 @@
       <div class="settings-panel" role="dialog" aria-labelledby="settings-title">
         <h2 id="settings-title">ตั้งค่า</h2>
 
-        <details class="settings-group" id="app-icon-settings-row" open>
-          <summary class="settings-group-summary">ไอคอนแอพ</summary>
-          <div class="settings-group-body">
-            <div class="settings-row settings-row-tight">
-              <p class="settings-hint" style="margin-top:0">
-                เลือกไอคอนสำหรับโลโก้ในแอพ · แท็บเบราว์เซอร์ · และตอนติดตั้งจาก Chrome · แตะแล้วบันทึกทันที
-              </p>
-              <div id="app-icon-grid" class="app-icon-grid" role="listbox" aria-label="เลือกไอคอนแอพ"></div>
-              <p class="settings-hint" id="app-icon-hint">แท็บเปลี่ยนทันที · ปุ่ม Open in app / ไอคอนที่ติดตั้งแล้วเป็นของ Chrome — ต้องลบแอพแล้วติดตั้งใหม่หลังเลือกไอคอน</p>
-            </div>
-          </div>
-        </details>
-
-        <!-- Body profile: rare-change fields only (weight/waist stay on today card) -->
-        <details class="settings-group" id="body-settings-row" open>
-          <summary class="settings-group-summary">ร่างกาย · คำนวณ base</summary>
-          <div class="settings-group-body">
-            <div class="settings-row settings-row-tight">
-              <p class="settings-hint" style="margin-top:0">
-                น้ำหนัก / รอบสะดือ / ไขมัน% รายวัน ใส่ที่การ์ด “วันนี้” ด้านบน
-              </p>
-              <label class="notify-field" for="calorie-height">
-                <span>ส่วนสูง (ซม.)</span>
-                <input id="calorie-height" class="notify-select" type="number" min="100" max="250" step="1" inputmode="numeric" aria-label="ส่วนสูงเซนติเมตร">
-              </label>
-              <label class="notify-field" for="calorie-birthdate" style="margin-top:0.45rem">
-                <span>วันเกิด</span>
-                <input id="calorie-birthdate" class="notify-select" type="date" aria-label="วันเกิด">
-              </label>
-              <p class="settings-hint" id="calorie-age-display" style="margin-top:0.25rem">อายุ — ปี</p>
-              <label class="notify-field" for="calorie-sex" style="margin-top:0.45rem">
-                <span>เพศ</span>
-                <select id="calorie-sex" class="notify-select" aria-label="เพศ">
-                  <option value="male">ชาย</option>
-                  <option value="female">หญิง</option>
-                </select>
-              </label>
-              <label class="notify-field" for="calorie-protein-factor" style="margin-top:0.45rem" id="calorie-protein-factor-row">
-                <span>เป้าโปรตีน × ต่อ กก. (โหมดเดิม)</span>
-                <input id="calorie-protein-factor" class="notify-select" type="number" min="0.5" max="4" step="0.05" inputmode="decimal" aria-label="ตัวคูณโปรตีนต่อกก.">
-              </label>
-              <p class="settings-hint">สูตร base (เผา): Mifflin–St Jeor จากน้ำหนักวันนั้น + ส่วนสูง/วันเกิด/เพศ</p>
-            </div>
-          </div>
-        </details>
+        <p class="settings-section-label">เป้าหมาย</p>
 
         <details class="settings-group" id="nutrition-goal-settings-row" open>
           <summary class="settings-group-summary">เป้าหมายแคล · โปรตีน</summary>
@@ -839,77 +795,40 @@
           </div>
         </details>
 
-        <details class="settings-group" id="ack-notes-settings-row" open>
-          <summary class="settings-group-summary">โน้ตตอบรับ</summary>
+        <!-- Body profile: rare-change fields only (weight/waist stay on today card) -->
+        <details class="settings-group" id="body-settings-row" open>
+          <summary class="settings-group-summary">ร่างกาย · คำนวณ base</summary>
           <div class="settings-group-body">
             <div class="settings-row settings-row-tight">
               <p class="settings-hint" style="margin-top:0">
-                ทุกครั้งที่เข้าหน้าที่ติ๊กไว้ ต้องกดรับทราบทีละข้อก่อนใช้หน้า · ไม่มีโน้ต = ไม่ขึ้นป๊อปอัพ
+                น้ำหนัก / รอบสะดือ / ไขมัน% รายวัน ใส่ที่การ์ด “วันนี้” ด้านบน
               </p>
-              <div id="ack-notes-list" class="ack-notes-list" aria-label="รายการโน้ตตอบรับ"></div>
-              <button type="button" class="btn btn-secondary btn-mini" id="ack-notes-add" style="margin-top:0.35rem">+ เพิ่มโน้ต</button>
+              <label class="notify-field" for="calorie-height">
+                <span>ส่วนสูง (ซม.)</span>
+                <input id="calorie-height" class="notify-select" type="number" min="100" max="250" step="1" inputmode="numeric" aria-label="ส่วนสูงเซนติเมตร">
+              </label>
+              <label class="notify-field" for="calorie-birthdate" style="margin-top:0.45rem">
+                <span>วันเกิด</span>
+                <input id="calorie-birthdate" class="notify-select" type="date" aria-label="วันเกิด">
+              </label>
+              <p class="settings-hint" id="calorie-age-display" style="margin-top:0.25rem">อายุ — ปี</p>
+              <label class="notify-field" for="calorie-sex" style="margin-top:0.45rem">
+                <span>เพศ</span>
+                <select id="calorie-sex" class="notify-select" aria-label="เพศ">
+                  <option value="male">ชาย</option>
+                  <option value="female">หญิง</option>
+                </select>
+              </label>
+              <label class="notify-field" for="calorie-protein-factor" style="margin-top:0.45rem" id="calorie-protein-factor-row">
+                <span>เป้าโปรตีน × ต่อ กก. (โหมดเดิม)</span>
+                <input id="calorie-protein-factor" class="notify-select" type="number" min="0.5" max="4" step="0.05" inputmode="decimal" aria-label="ตัวคูณโปรตีนต่อกก.">
+              </label>
+              <p class="settings-hint">สูตร base (เผา): Mifflin–St Jeor จากน้ำหนักวันนั้น + ส่วนสูง/วันเกิด/เพศ</p>
             </div>
           </div>
         </details>
 
-        <details class="settings-group" id="tone-settings-row" open>
-          <summary class="settings-group-summary">โทนสีตาราง</summary>
-          <div class="settings-group-body">
-            <div class="settings-row settings-row-tight">
-              <p class="settings-hint" style="margin-top:0">กิน = มื้อ · เบิร์น = ออกกำลัง · ว่าง = แถวบน · เส้น = คั่นวัน — เปลี่ยนแล้วเห็นทันที</p>
-              <div class="cal-tone-grid" role="group" aria-label="โทนสีแคลอรี่">
-                <label class="cal-tone-field" for="calorie-tone-eat">
-                  <span>กิน / มื้อ</span>
-                  <input id="calorie-tone-eat" type="color" value="#b45309" aria-label="โทนกิน">
-                </label>
-                <label class="cal-tone-field" for="calorie-tone-burn">
-                  <span>เบิร์น / ออกกำลัง</span>
-                  <input id="calorie-tone-burn" type="color" value="#3d5a4c" aria-label="โทนเบิร์น">
-                </label>
-                <label class="cal-tone-field" for="calorie-tone-empty">
-                  <span>พื้นว่าง</span>
-                  <input id="calorie-tone-empty" type="color" value="#ffffff" aria-label="โทนว่าง">
-                </label>
-                <label class="cal-tone-field" for="calorie-tone-line">
-                  <span>เส้นคั่นวัน</span>
-                  <input id="calorie-tone-line" type="color" value="#c5cec2" aria-label="สีเส้นคั่นวัน">
-                </label>
-              </div>
-              <div class="cal-tone-preview" aria-hidden="true">
-                <span data-tone-swatch="eat">มื้อ</span>
-                <span data-tone-swatch="burn">เบิร์น</span>
-                <span data-tone-swatch="empty">ว่าง</span>
-                <span data-tone-swatch="line">เส้น</span>
-              </div>
-              <button type="button" class="btn btn-secondary btn-mini" id="calorie-tone-reset" style="margin-top:0.4rem">คืนค่าเริ่มต้น</button>
-            </div>
-          </div>
-        </details>
-
-        <details class="settings-group" id="csv-settings-row" open>
-          <summary class="settings-group-summary">ส่งออกตาราง (CSV)</summary>
-          <div class="settings-group-body">
-            <div class="settings-row settings-row-last">
-              <p class="settings-hint" id="csv-export-hint">เดือนที่ดูอยู่ · เปิดได้ใน Excel / Numbers</p>
-              <button id="export-month-csv-btn" class="btn btn-primary" type="button">ดาวน์โหลด CSV เดือนนี้</button>
-            </div>
-          </div>
-        </details>
-
-                                                <details class="settings-group" id="backup-settings-row" hidden>
-          <summary class="settings-group-summary">สำรองแคลอรี่</summary>
-          <div class="settings-group-body">
-            <div class="settings-row settings-row-last">
-              <p class="settings-hint" style="margin-top:0">ปิดการสำรอง/ส่งออกแล้ว · ข้อมูลซิงค์ผ่านบัญชีคลาวด์</p>
-              <button id="export-notes-btn" class="btn btn-primary" type="button" hidden>ดาวน์โหลดสำรอง</button>
-              <button id="import-notes-btn" class="btn btn-secondary" type="button" hidden>เลือกไฟล์นำเข้า…</button>
-              <input id="import-notes-file" type="file" accept="application/json,.json" hidden>
-              <textarea id="import-notes-text" hidden></textarea>
-              <div id="import-merge-seg" hidden></div>
-              <button id="import-notes-paste-btn" type="button" hidden>นำเข้าจากข้อความ</button>
-            </div>
-          </div>
-        </details>
+        <p class="settings-section-label">บัญชีและการซิงค์</p>
 
         <details class="settings-group" open id="account-settings-group">
           <summary class="settings-group-summary">บัญชี / คลาวด์</summary>
@@ -942,6 +861,97 @@
           </div>
         </details>
 
+        <p class="settings-section-label">สำรองและส่งออก</p>
+
+        <details class="settings-group" id="csv-settings-row" open>
+          <summary class="settings-group-summary">ส่งออกตาราง (CSV)</summary>
+          <div class="settings-group-body">
+            <div class="settings-row settings-row-last">
+              <p class="settings-hint" id="csv-export-hint">เดือนที่ดูอยู่ · เปิดได้ใน Excel / Numbers</p>
+              <button id="export-month-csv-btn" class="btn btn-primary" type="button">ดาวน์โหลด CSV เดือนนี้</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="settings-group" id="backup-settings-row" hidden>
+          <summary class="settings-group-summary">สำรองแคลอรี่</summary>
+          <div class="settings-group-body">
+            <div class="settings-row settings-row-last">
+              <p class="settings-hint" style="margin-top:0">ปิดการสำรอง/ส่งออกแล้ว · ข้อมูลซิงค์ผ่านบัญชีคลาวด์</p>
+              <button id="export-notes-btn" class="btn btn-primary" type="button" hidden>ดาวน์โหลดสำรอง</button>
+              <button id="import-notes-btn" class="btn btn-secondary" type="button" hidden>เลือกไฟล์นำเข้า…</button>
+              <input id="import-notes-file" type="file" accept="application/json,.json" hidden>
+              <textarea id="import-notes-text" hidden></textarea>
+              <div id="import-merge-seg" hidden></div>
+              <button id="import-notes-paste-btn" type="button" hidden>นำเข้าจากข้อความ</button>
+            </div>
+          </div>
+        </details>
+
+        <p class="settings-section-label">การแสดงผล</p>
+
+        <details class="settings-group" id="tone-settings-row" open>
+          <summary class="settings-group-summary">โทนสีตาราง</summary>
+          <div class="settings-group-body">
+            <div class="settings-row settings-row-tight">
+              <p class="settings-hint" style="margin-top:0">กิน = มื้อ · เบิร์น = ออกกำลัง · ว่าง = แถวบน · เส้น = คั่นวัน — เปลี่ยนแล้วเห็นทันที</p>
+              <div class="cal-tone-grid" role="group" aria-label="โทนสีแคลอรี่">
+                <label class="cal-tone-field" for="calorie-tone-eat">
+                  <span>กิน / มื้อ</span>
+                  <input id="calorie-tone-eat" type="color" value="#b45309" aria-label="โทนกิน">
+                </label>
+                <label class="cal-tone-field" for="calorie-tone-burn">
+                  <span>เบิร์น / ออกกำลัง</span>
+                  <input id="calorie-tone-burn" type="color" value="#3d5a4c" aria-label="โทนเบิร์น">
+                </label>
+                <label class="cal-tone-field" for="calorie-tone-empty">
+                  <span>พื้นว่าง</span>
+                  <input id="calorie-tone-empty" type="color" value="#ffffff" aria-label="โทนว่าง">
+                </label>
+                <label class="cal-tone-field" for="calorie-tone-line">
+                  <span>เส้นคั่นวัน</span>
+                  <input id="calorie-tone-line" type="color" value="#c5cec2" aria-label="สีเส้นคั่นวัน">
+                </label>
+              </div>
+              <div class="cal-tone-preview" aria-hidden="true">
+                <span data-tone-swatch="eat"><b class="cal-tone-preview-label">มื้อ</b></span>
+                <span data-tone-swatch="burn"><b class="cal-tone-preview-label">เบิร์น</b></span>
+                <span data-tone-swatch="empty"><b class="cal-tone-preview-label">ว่าง</b></span>
+                <span data-tone-swatch="line"><b class="cal-tone-preview-label">เส้น</b></span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-mini" id="calorie-tone-reset" style="margin-top:0.4rem">คืนค่าเริ่มต้น</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="settings-group" id="app-icon-settings-row" open>
+          <summary class="settings-group-summary">ไอคอนแอพ</summary>
+          <div class="settings-group-body">
+            <div class="settings-row settings-row-tight">
+              <p class="settings-hint" style="margin-top:0">
+                เลือกไอคอนสำหรับโลโก้ในแอพ · แท็บเบราว์เซอร์ · และตอนติดตั้งจาก Chrome · แตะแล้วบันทึกทันที
+              </p>
+              <div id="app-icon-grid" class="app-icon-grid" role="listbox" aria-label="เลือกไอคอนแอพ"></div>
+              <p class="settings-hint" id="app-icon-hint">แท็บเปลี่ยนทันที · ปุ่ม Open in app / ไอคอนที่ติดตั้งแล้วเป็นของ Chrome — ต้องลบแอพแล้วติดตั้งใหม่หลังเลือกไอคอน</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="settings-section-label">การแจ้งเตือน</p>
+
+        <details class="settings-group" id="ack-notes-settings-row" open>
+          <summary class="settings-group-summary">โน้ตตอบรับ</summary>
+          <div class="settings-group-body">
+            <div class="settings-row settings-row-tight">
+              <p class="settings-hint" style="margin-top:0">
+                ทุกครั้งที่เข้าหน้าที่ติ๊กไว้ ต้องกดรับทราบทีละข้อก่อนใช้หน้า · ไม่มีโน้ต = ไม่ขึ้นป๊อปอัพ
+              </p>
+              <div id="ack-notes-list" class="ack-notes-list" aria-label="รายการโน้ตตอบรับ"></div>
+              <button type="button" class="btn btn-secondary btn-mini" id="ack-notes-add" style="margin-top:0.35rem">+ เพิ่มโน้ต</button>
+            </div>
+          </div>
+        </details>
+
         <button id="close-settings-btn" class="btn btn-secondary settings-close" type="button">ปิด</button>
       </div>
     </div>
@@ -954,7 +964,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=403" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=404" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · ใช้ได้เฉพาะ @gmail.com</p>
         <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
@@ -1140,7 +1150,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=403"></script>
-  <script src="js/update-watch.js?v=403"></script>
+  <script type="module" src="js/boot.js?v=404"></script>
+  <script src="js/update-watch.js?v=404"></script>
 </body>
 </html>

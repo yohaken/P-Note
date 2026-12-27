@@ -1,9 +1,9 @@
 /** Build 403 — read-only nutrition, body and progressive-overload trends. UI state is memory-only. */
-import { resolveNutritionGoals, normalizeGoalMode, toDateKey } from './calorie.js?v=403';
-import { parseMealCell } from './body-stats.js?v=403';
-import { parseSetSpec, defaultMuscleNodes, legacyMuscleNodes, regionOfLeaf } from './muscle-tree.js?v=403';
-import { libraryExerciseByName, regionById } from './muscle-map.js?v=403';
-import { bodyMeasureInfo } from './measure-time.js?v=403';
+import { resolveNutritionGoals, normalizeGoalMode, toDateKey } from './calorie.js?v=404';
+import { parseMealCell } from './body-stats.js?v=404';
+import { parseSetSpec, defaultMuscleNodes, legacyMuscleNodes, regionOfLeaf } from './muscle-tree.js?v=404';
+import { libraryExerciseByName, regionById } from './muscle-map.js?v=404';
+import { bodyMeasureInfo } from './measure-time.js?v=404';
 
 export const TREND_RANGES = [14, 30, 90];
 export const FALLBACK_PROTEIN = 165;
