@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="404">
+  <meta name="pnote-build" content="405">
   <meta name="pnote-built" content="2026-12-07T12:00:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=404"></script>
+  <script src="js/cache-bootstrap.js?v=405"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -34,7 +34,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=404';
+      var src = 'icons/app/' + id + '-192.png?v=405';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -47,7 +47,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=404');
+      setLink('manifest', 'manifests/' + id + '.json?v=405');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -57,19 +57,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=404">
-  <link rel="modulepreload" href="js/boot.js?v=404">
-  <link rel="modulepreload" href="js/list-paint.js?v=404">
-  <link rel="modulepreload" href="js/settings.js?v=404">
-  <link rel="modulepreload" href="js/config.js?v=404">
-  <link rel="modulepreload" href="js/clock.js?v=404">
-  <link rel="modulepreload" href="js/bars.js?v=404">
-  <link rel="modulepreload" href="js/icons.js?v=404">
-  <link rel="modulepreload" href="js/app-icons.js?v=404">
-  <link rel="modulepreload" href="js/app.js?v=404">
-  <link rel="modulepreload" href="js/calorie.js?v=404">
-  <link rel="modulepreload" href="js/local.js?v=404">
-  <link rel="modulepreload" href="js/firebase.js?v=404">
+  <link rel="stylesheet" href="css/pnote.css?v=405">
+  <link rel="modulepreload" href="js/boot.js?v=405">
+  <link rel="modulepreload" href="js/list-paint.js?v=405">
+  <link rel="modulepreload" href="js/settings.js?v=405">
+  <link rel="modulepreload" href="js/config.js?v=405">
+  <link rel="modulepreload" href="js/clock.js?v=405">
+  <link rel="modulepreload" href="js/bars.js?v=405">
+  <link rel="modulepreload" href="js/icons.js?v=405">
+  <link rel="modulepreload" href="js/app-icons.js?v=405">
+  <link rel="modulepreload" href="js/app.js?v=405">
+  <link rel="modulepreload" href="js/calorie.js?v=405">
+  <link rel="modulepreload" href="js/local.js?v=405">
+  <link rel="modulepreload" href="js/firebase.js?v=405">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -161,7 +161,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=404" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=405" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -843,6 +843,10 @@
                 </span>
                 <span class="acct-pill">กำลังใช้</span>
               </div>
+              <div class="acct-auth-status" id="acct-auth-status" role="status">
+                <span class="acct-auth-badge" id="acct-auth-badge" data-auth-method="none">ยังไม่ได้เข้าสู่ระบบ</span>
+                <span class="acct-auth-desc" id="acct-auth-desc" hidden></span>
+              </div>
               <p class="settings-hint" id="auth-account-hint">ยังไม่ได้เข้าสู่ระบบ</p>
               <p class="settings-hint acct-sync-row" id="db-sync-hint">สถานะ: กำลังเชื่อม…</p>
 
@@ -853,6 +857,7 @@
               </div>
 
               <div class="acct-actions">
+                <button id="acct-relink-btn" class="btn btn-primary acct-action-btn" type="button" hidden>เชื่อมคลาวด์ด้วย Google</button>
                 <button id="add-account-btn" class="btn btn-secondary acct-action-btn" type="button">เพิ่มบัญชี (Google)</button>
                 <button id="sign-out-btn" class="btn btn-danger acct-action-btn" type="button" hidden>ออกจากระบบ</button>
               </div>
@@ -963,14 +968,14 @@
     </div>
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
-      <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=404" width="36" height="36" alt="">แคลโน้ต</p>
+      <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-copy">
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=405" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
-        <p class="auth-copy" id="auth-copy">เข้าด้วย Google เพื่อซิงค์คลาวด์ · ใช้ได้เฉพาะ @gmail.com</p>
-        <p class="auth-nudge" id="auth-nudge">เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ</p>
+        <p class="auth-copy" id="auth-copy">เข้าสู่ระบบด้วย Google เพื่อซิงค์ข้อมูลทุกอุปกรณ์</p>
+        <p class="auth-nudge" id="auth-nudge">ใช้ Google เพื่อให้ระบบจดจำการเข้าสู่ระบบ</p>
         <div id="auth-account-list" class="auth-account-list" hidden></div>
         <button id="google-login-btn" class="btn btn-primary auth-login-btn" type="button">เข้าด้วย Google</button>
-        <button id="pin-fallback-btn" class="auth-pin-text-btn" type="button">ใช้รหัส PIN</button>
+        <button id="pin-fallback-btn" class="auth-pin-text-btn" type="button" aria-controls="auth-pin-block" aria-expanded="false">ใช้รหัส PIN</button>
         <div id="auth-pin-block" class="auth-pin-block" hidden>
           <label class="notify-field auth-pin-field" for="auth-pin-input">
             <span class="sr-only">รหัส PIN</span>
@@ -978,8 +983,9 @@
           </label>
           <button id="pin-login-btn" class="btn btn-secondary auth-login-btn" type="button">เข้าด้วย PIN</button>
         </div>
-        <p id="auth-error" class="auth-error" hidden></p>
-        <p class="auth-foot" id="auth-foot">ใช้ได้เฉพาะบัญชี @gmail.com</p>
+        <p id="auth-error" class="auth-error" role="alert" hidden></p>
+        <button id="auth-relink-cancel" class="auth-relink-cancel" type="button" hidden>กลับไปที่การตั้งค่า</button>
+        <p class="auth-foot" id="auth-foot">รองรับบัญชี Google ส่วนตัวที่ลงท้ายด้วย @gmail.com<br>ข้อมูลที่บันทึกไว้ในเครื่องจะยังคงอยู่</p>
       </div>
     </div>
     <section id="first-run-card" class="first-run-card" hidden>
@@ -1150,7 +1156,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=404"></script>
-  <script src="js/update-watch.js?v=404"></script>
+  <script type="module" src="js/boot.js?v=405"></script>
+  <script src="js/update-watch.js?v=405"></script>
 </body>
 </html>

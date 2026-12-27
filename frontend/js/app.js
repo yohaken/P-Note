@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=404';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=404';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=404';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=404';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=404';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=404';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=405';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=405';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=405';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=405';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=405';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=405';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -20,7 +20,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=404';
+} from './auth.js?v=405';
 import {
   addTag,
   addNotepad,
@@ -65,7 +65,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=404';
+} from './notes.js?v=405';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -153,19 +153,19 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=404';
+} from './calorie.js?v=405';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=404';
+} from './measure-time.js?v=405';
 import {
   mountEntryDate,
   entryDateRelativeLabel,
   formatEntryDateChip,
-} from './entry-date.js?v=404';
+} from './entry-date.js?v=405';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -246,7 +246,7 @@ import {
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=404';
+} from './muscle-tree.js?v=405';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -257,7 +257,7 @@ import {
   uploadMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=404';
+} from './muscle-photos.js?v=405';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -281,18 +281,18 @@ import {
   mapRegionsOf,
   exerciseByLinkId,
   exerciseDbRow,
-} from './muscle-map.js?v=404';
-import { parseExerciseHash } from './exercise-link.js?v=404';
-import { zoneInfo } from './muscle-zones.js?v=404';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=404';
-import { progressCue } from './muscle-progress.js?v=404';
-import { mountHealthTrends } from './trends-403.js?v=404';
-import { groupVolumes } from './muscle-volume.js?v=404';
-import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=404';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=404';
-import { mountDrumPicker } from './drum-picker.js?v=404';
-import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=404';
-import { mountQuickAddPad } from './quick-add-pad.js?v=404';
+} from './muscle-map.js?v=405';
+import { parseExerciseHash } from './exercise-link.js?v=405';
+import { zoneInfo } from './muscle-zones.js?v=405';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=405';
+import { progressCue } from './muscle-progress.js?v=405';
+import { mountHealthTrends } from './trends-403.js?v=405';
+import { groupVolumes } from './muscle-volume.js?v=405';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=405';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=405';
+import { mountDrumPicker } from './drum-picker.js?v=405';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=405';
+import { mountQuickAddPad } from './quick-add-pad.js?v=405';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -333,14 +333,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=404';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=404';
+} from './schedule.js?v=405';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=405';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=404';
+} from './app-icons.js?v=405';
 import {
   allIcons,
   bestIconForLabel,
@@ -349,33 +349,33 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=404';
+} from './icons.js?v=405';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=404';
+} from './files.js?v=405';
 import {
   listAccounts,
   spaceForUser,
   store,
-} from './account-scope.js?v=404';
+} from './account-scope.js?v=405';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=404');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=405');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=404');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=405');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=404');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=405');
   return userContextModPromise;
 }
 
@@ -399,7 +399,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=404';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=405';
 import {
   fetchRemoteNotes,
   fetchLegacySpaceForMigration,
@@ -412,11 +412,11 @@ import {
   SHARED_SPACE_ID,
   ACTIVE_SPACE,
   __probeAnchorClock,
-} from './remote.js?v=404';
-import { normalizeNotesData } from './notes.js?v=404';
-import { SaveManager } from './sync.js?v=404';
-import { emptyDeletions } from './deletions.js?v=404';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=404';
+} from './remote.js?v=405';
+import { normalizeNotesData } from './notes.js?v=405';
+import { SaveManager } from './sync.js?v=405';
+import { emptyDeletions } from './deletions.js?v=405';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=405';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -428,7 +428,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=404';
+} from './pending-writes.js?v=405';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -441,11 +441,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=404';
+} from './logbook.js?v=405';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=404';
+} from './hormone-schedule.js?v=405';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -454,12 +454,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=404';
+} from './hormone-view.js?v=405';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=404';
+} from './body-stats.js?v=405';
 
 const state = {
   notesData: {
@@ -1112,16 +1112,20 @@ function applyAuthOverlayChrome({ relink = false, pinMode = false } = {}) {
   }
   if (els.authCopy) {
     els.authCopy.textContent = relink
-      ? 'เข้าด้วย Google เพื่อซิงค์ต่อ · ข้อมูลในเครื่องยังอยู่'
+      ? 'เข้าสู่ระบบด้วย Google เพื่อซิงค์ข้อมูลต่อ'
       : (hasAccounts
-        ? 'เข้าด้วย Google เพื่อซิงค์คลาวด์'
-        : 'เข้าด้วย Google เพื่อซิงค์คลาวด์ · ใช้ได้เฉพาะ @gmail.com');
+        ? 'เลือกบัญชีที่เคยใช้ หรือเข้าสู่ระบบด้วยบัญชี Google อื่น'
+        : 'เข้าสู่ระบบด้วย Google เพื่อซิงค์ข้อมูลทุกอุปกรณ์');
   }
   if (els.authNudge) {
     els.authNudge.hidden = hasAccounts;
     els.authNudge.textContent = relink
-      ? 'ถ้ายังใช้ PIN อยู่ เข้าด้วย Google จะไม่เจอเซสชันหมดอายุบน iPhone'
-      : 'เคยใช้ PIN บน iPhone? เข้าด้วย Google เพื่อไม่ให้เซสชันหมดอายุ';
+      ? (pinOn
+        ? 'แนะนำให้ใช้ Google หรือใช้รหัส PIN สำรอง'
+        : 'เข้าสู่ระบบด้วย Google อีกครั้งเพื่อเชื่อมต่อคลาวด์')
+      : (pinOn
+        ? 'ใช้ Google เพื่อให้ระบบจดจำการเข้าสู่ระบบ'
+        : 'Google จะจดจำการเข้าสู่ระบบบนอุปกรณ์นี้');
   }
   renderGateAccountList();
   if (els.googleLoginBtn) {
@@ -1129,13 +1133,18 @@ function applyAuthOverlayChrome({ relink = false, pinMode = false } = {}) {
     els.googleLoginBtn.classList.toggle('btn-primary', !hasAccounts);
     els.googleLoginBtn.classList.toggle('btn-secondary', hasAccounts);
   }
-  if (els.pinFallbackBtn) els.pinFallbackBtn.hidden = !pinOn;
+  if (els.pinFallbackBtn) {
+    els.pinFallbackBtn.hidden = !pinOn;
+    els.pinFallbackBtn.setAttribute('aria-expanded', String(pinOn && pinMode));
+  }
   if (els.authPinBlock) els.authPinBlock.hidden = !(pinOn && pinMode);
   if (els.authFoot) els.authFoot.hidden = false;
 }
 
 function setAuthOverlayVisible(visible, opts = {}) {
   if (!els.authOverlay) return;
+  const relinkCancel = document.getElementById('auth-relink-cancel');
+  if (relinkCancel) relinkCancel.hidden = true;
   els.authOverlay.hidden = !visible;
   document.body.classList.toggle('auth-required', Boolean(visible));
   if (visible) {
@@ -1208,10 +1217,12 @@ function markCloudAuthNeeded() {
   refreshCloudRelinkChip();
 }
 
-function openCloudRelink() {
+function openCloudRelink({ fromSettings = false } = {}) {
   setAuthError('');
   if (els.authPinInput) els.authPinInput.value = '';
   setAuthOverlayVisible(true, { relink: true, pinMode: false });
+  const cancel = document.getElementById('auth-relink-cancel');
+  if (cancel) cancel.hidden = !fromSettings;
 }
 
 let syncRetryTimer = null;
@@ -1969,6 +1980,34 @@ function refreshAccountSwitcherUi() {
       }
     }
   }
+
+  const authBadge = document.getElementById('acct-auth-badge');
+  const authDesc = document.getElementById('acct-auth-desc');
+  const relinkBtn = document.getElementById('acct-relink-btn');
+  const provider = getAuthProvider();
+  let method = 'none';
+  if (unlocked) {
+    if (cloudOk) {
+      method = String(state.authUser.uid) === 'pnote-owner' ? 'pin' : (mapped ? 'google' : 'none');
+    } else if (provider === 'pin') {
+      method = 'pin';
+    }
+  }
+  if (authBadge) {
+    authBadge.dataset.authMethod = method;
+    authBadge.textContent = method === 'google'
+      ? 'เข้าสู่ระบบด้วย Google'
+      : (method === 'pin' ? 'ใช้รหัส PIN สำรอง' : (unlocked ? 'ยังไม่ได้เชื่อมคลาวด์' : 'ยังไม่ได้เข้าสู่ระบบ'));
+  }
+  if (authDesc) {
+    authDesc.hidden = method === 'none';
+    authDesc.textContent = method === 'google'
+      ? 'ซิงค์ข้อมูลด้วยบัญชี Google นี้'
+      : (method === 'pin'
+        ? (cloudOk ? 'เชื่อมคลาวด์ด้วยรหัส PIN ชั่วคราว' : 'ปลดล็อกในเครื่อง · ยังไม่ได้เชื่อมคลาวด์')
+        : '');
+  }
+  if (relinkBtn) relinkBtn.hidden = !(unlocked && (method === 'pin' || !cloudOk));
 
   if (els.authAccountHint) {
     if (els.acctCurrent && !els.acctCurrent.hidden) {
@@ -18475,6 +18514,18 @@ async function init({ fromBoot = false } = {}) {
   });
   els.cloudRelinkChip?.addEventListener('click', () => {
     openCloudRelink();
+  });
+  document.getElementById('acct-relink-btn')?.addEventListener('click', () => {
+    openCloudRelink({ fromSettings: true });
+  });
+  document.getElementById('auth-relink-cancel')?.addEventListener('click', () => {
+    const cancel = document.getElementById('auth-relink-cancel');
+    if (!cancel || cancel.hidden || !isPinUnlocked() || els.googleLoginBtn?.disabled) return;
+    setAuthError('');
+    if (els.authPinInput) els.authPinInput.value = '';
+    setAuthOverlayVisible(false);
+    refreshAuthAccountHint();
+    document.getElementById('acct-relink-btn')?.focus({ preventScroll: true });
   });
   els.authPinInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {

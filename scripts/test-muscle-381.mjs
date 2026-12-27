@@ -1261,7 +1261,27 @@ async function sectionI(page, L, ctx) {
     await page.waitForTimeout(100);
     await shot(page, dark(scheme) ? `${P}-table-dark` : `${P}-table`);
     const rd = await readRows(page);
-    checkRowGeometry(rd, beforeMetrics?.rows?.['custom-390'], `${L} I table rows (390 custom)`);
+    // Build 386 moved บ่า (r-traps-upper) from หลัง to ไหล่; with only หลัง expanded it is hidden.
+    const savedRows = beforeMetrics?.rows?.['custom-390'];
+    let expectedRows = savedRows;
+    if (savedRows) {
+      const moved = savedRows.rows.findIndex((r) => r.id === 'r-traps-upper');
+      assert(moved >= 0, `${L} I table rows (390 custom): baseline contains r-traps-upper`);
+      if (moved >= 0) {
+        const shift = savedRows.rows[moved].h;
+        expectedRows = {
+          ...savedRows,
+          rows: savedRows.rows.flatMap((r, i) => {
+            if (i === moved) return [];
+            if (i < moved || !r.name) return [r];
+            return [{ ...r, name: { ...r.name, y: r.name.y - shift } }];
+          }),
+        };
+      }
+      const traps = nodesOf(await snapState(page), 'mem').find((n) => n.id === 'r-traps-upper');
+      assert(traps?.parentId === 'bg-shoulders', `${L} I table rows (390 custom): r-traps-upper is under ไหล่ (${traps?.parentId})`);
+    }
+    checkRowGeometry(rd, expectedRows, `${L} I table rows (390 custom)`);
     await collapseAll(page);
   }
 
@@ -1641,7 +1661,12 @@ async function nodeChecks() {
       if (Number(BUILD) <= 381) {
         assert(!!base && html === base, 'node N: default table HTML = 380 byte for byte');
       } else {
-        assert(!!html && html.includes('muscle-log'), `node N: default table still renders (build ${BUILD})`);
+        const rowIds = (s) => [...String(s || '').matchAll(/<tr class="mt-row[^"]*"[^>]* data-node-id="([^"]+)"/g)].map((m) => m[1]);
+        const baseIds = rowIds(base);
+        const ids = rowIds(html);
+        assert(!!html && html.includes('<table class="muscle-table is-muscle-view" id="muscle-table"')
+          && baseIds.length > 0 && stableStr(ids) === stableStr(baseIds),
+          `node N: default table still renders (build ${BUILD})`);
         if (base && html !== base) console.log(`note: default table HTML drifted since 380 (build ${BUILD})`);
       }
     } else {

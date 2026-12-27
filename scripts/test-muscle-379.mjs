@@ -505,14 +505,60 @@ async function checkSetsCue(page, label, { takeShots = false, dark = false, vw =
   const beforeKey = vw >= 430 ? 'sets-430' : 'sets-390';
   const before = beforeMetrics?.setsSheets?.[beforeKey];
   if (before) {
-    assert(cue.rows.length === before.rows.length, `${label}: draft row count unchanged`);
-    cue.rows.forEach((r, i) => {
-      const b = before.rows[i];
-      assert(JSON.stringify(r.inputs) === JSON.stringify(b.inputs), `${label}: row ${i} inputs`);
-      assert(Math.abs(r.x - b.x) <= 0.5 && Math.abs(r.w - b.w) <= 0.5
+    // Build 398: one editor row per individual set, with a separate delete control.
+    // Storage remains compact; horizontal geometry and input values match the baseline.
+    const saved = exampleLocalData379({ variant: 'progress' }).calorie.muscleTree.sets['r-lats|2026-11-27'];
+    const savedSpec = typeof saved === 'string' ? saved : saved?.v;
+    const match = /^(\d+)\*(\d+)x([\d.]+)$/.exec(String(savedSpec || ''));
+    assert(!!match && before.rows.length === 1, `${label}: saved sets fixture is compact (${savedSpec})`);
+    const count = match ? Number(match[1]) : 0;
+    const fontPx = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    const rowH = 44 + 0.35 * fontPx + 44;
+    const rowGap = 0.45 * fontPx;
+    const expected = Array.from({ length: count }, (_, i) => ({
+      ...before.rows[0],
+      y: before.rows[0].y + i * (rowH + rowGap),
+      h: rowH,
+    }));
+    assert(cue.rows.length === expected.length, `${label}: draft row count unchanged`);
+    expected.forEach((b, i) => {
+      const r = cue.rows[i];
+      assert(!!r && JSON.stringify(r.inputs) === JSON.stringify(b.inputs)
+        && JSON.stringify(b.inputs) === JSON.stringify([match?.[2], match?.[3]]), `${label}: row ${i} inputs`);
+      assert(!!r && Math.abs(r.x - b.x) <= 0.5 && Math.abs(r.w - b.w) <= 0.5
         && Math.abs(r.h - b.h) <= 0.5 && Math.abs(r.y - b.y) <= 0.5,
         `${label}: row ${i} geometry vs .sets-rows`);
     });
+    const extraRows = cue.rows.slice(expected.length);
+    extraRows.forEach((r, i) => {
+      assert(false, `${label}: unexpected draft row ${expected.length + i}`);
+    });
+    const details = await page.evaluate(() => {
+      const root = document.querySelector('#muscle-sets-overlay .sets-rows');
+      const rr = root.getBoundingClientRect();
+      return {
+        overflow: root.scrollWidth - root.clientWidth,
+        stored: window.__PNOTE_SYNC_TEST__.app.getCalorie().muscleTree.sets['r-lats|2026-11-27'],
+        rows: [...root.querySelectorAll('.sets-row')].map((row) => {
+          const dels = [...row.querySelectorAll('[data-sets-del]')];
+          const d = dels[0]?.getBoundingClientRect();
+          const inputs = [...row.querySelectorAll('input')].map((el) => el.getBoundingClientRect());
+          return {
+            label: row.querySelector('.sets-row-label')?.textContent.trim(),
+            deletes: dels.length,
+            deleteOk: !!d && d.width >= 43.5 && d.height >= 43.5 && d.left >= rr.left - 0.5 && d.right <= rr.right + 0.5,
+            separate: !!d && inputs.every((r) => r.top >= d.bottom - 0.5),
+          };
+        }),
+      };
+    });
+    details.rows.forEach((r, i) => {
+      assert(r.label === `เซ็ต ${i + 1}` && r.deletes === 1 && r.deleteOk && r.separate,
+        `${label}: row ${i} individual set has its own ≥44px delete control`);
+    });
+    assert(details.overflow <= 0, `${label}: expanded set rows have no horizontal overflow (${details.overflow})`);
+    const stored = typeof details.stored === 'string' ? details.stored : details.stored?.v;
+    assert(stored === savedSpec, `${label}: stored sets remain compact (${stored})`);
   }
   if (takeShots) {
     let suffix = '';

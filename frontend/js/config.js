@@ -25,7 +25,7 @@ export const CONFIG = {
 
   // File attachments still use Cloud Run signed URLs when present.
   // Notes sync no longer uses this API — see remote.js (direct Firestore).
-  API_BASE_URL: window.location.hostname === 'localhost'
+  API_BASE_URL: (typeof window !== 'undefined' ? window.location.hostname : 'localhost') === 'localhost'
     ? 'http://localhost:8080'
     : '',
 };

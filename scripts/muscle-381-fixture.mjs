@@ -114,9 +114,11 @@ export function exampleLocalData381({ variant = 'default', plan = false, planFil
     const laid = toMuscleLayout(normalizeMuscleTree(base.calorie.muscleTree));
     const tree = JSON.parse(JSON.stringify(laid.tree));
     const at = Date.parse(PINNED_ISO) - 3 * 86400000;
+    // Append after the current หลัง children (บ่า moved to ไหล่ in build 386).
+    const nextBackOrder = Math.max(-1, ...tree.nodes.filter((n) => n.parentId === 'bg-back').map((n) => n.order)) + 1;
     tree.nodes.push(
-      { id: 'um-rear381', name: 'ไหล่หลัง', parentId: 'bg-back', order: 5, ex: ['rear-delt-fly', 'face-pull'], at },
-      { id: 'um-plain381', name: 'คอบ่า', parentId: 'bg-back', order: 6, at },
+      { id: 'um-rear381', name: 'ไหล่หลัง', parentId: 'bg-back', order: nextBackOrder, ex: ['rear-delt-fly', 'face-pull'], at },
+      { id: 'um-plain381', name: 'คอบ่า', parentId: 'bg-back', order: nextBackOrder + 1, at },
     );
     tree.updatedAt = new Date(at).toISOString();
     if (variant === 'unknown') {

@@ -7,8 +7,8 @@
  */
 globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
 
-import { mergeNotesByUpdatedAt, localNeedsRemotePush, hasCloudContent } from '../frontend/js/import-data.js';
-import { normalizeCalorie } from '../frontend/js/calorie.js';
+const { mergeNotesByUpdatedAt, localNeedsRemotePush, hasCloudContent } = await import('../frontend/js/import-data.js');
+const { normalizeCalorie } = await import('../frontend/js/calorie.js');
 
 function assert(cond, msg) {
   if (!cond) {

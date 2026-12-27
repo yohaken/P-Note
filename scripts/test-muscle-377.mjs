@@ -572,13 +572,30 @@ async function runSuite(browserEngine, { width, height, scheme, device, takeShot
       const t = document.getElementById('action-toast');
       if (t) { t.hidden = true; t.classList.remove('visible'); }
     });
+    // Build 398: tapping a day summary opens the day's detail sheet.
+    const dayBefore = await snapState(page);
     await page.locator('#muscle-scroll tr.mt-day-row td.mt-day-cell.is-today').tap();
     await page.waitForTimeout(150);
-    const toast = await page.evaluate(() => ({
-      hidden: document.getElementById('action-toast')?.hidden,
-      msg: document.getElementById('action-toast-msg')?.textContent || '',
-    }));
-    assert(!toast.hidden && toast.msg.includes('อก'), `${label}: today day-cell tap shows summary toast (${toast.msg.slice(0, 60)})`);
+    const daySheet = await page.evaluate(() => {
+      const ov = document.getElementById('muscle-sets-overlay');
+      const body = document.getElementById('muscle-sets-body');
+      const cs = ov ? getComputedStyle(ov) : null;
+      return {
+        visible: !!ov && !ov.hidden && cs.display !== 'none' && cs.visibility !== 'hidden' && ov.getClientRects().length > 0,
+        dialog: ov?.querySelector('[role="dialog"]')?.getAttribute('aria-modal') === 'true',
+        title: document.getElementById('muscle-sets-title')?.textContent || '',
+        msg: body?.innerText || '',
+      };
+    });
+    assert(daySheet.visible && daySheet.dialog && daySheet.msg.includes('อก'),
+      `${label}: today day-cell tap shows summary sheet (${daySheet.msg.slice(0, 60)})`);
+    assert(daySheet.title.includes('30/11'), `${label}: day summary sheet shows today's date (${daySheet.title})`);
+    await page.locator('#muscle-sets-close').tap();
+    await waitHidden(page, 'muscle-sets-overlay');
+    assert(!(await isVisible(page, '#muscle-sets-overlay')) && !(await isVisible(page, '#muscle-sets-backdrop')),
+      `${label}: closing day summary hides sheet and backdrop`);
+    const dayDiff = diffState(dayBefore, await snapState(page));
+    assert(dayDiff.length === 0, `${label}: opening and closing day summary writes nothing (${dayDiff.join(',')})`);
     await page.evaluate(() => {
       const t = document.getElementById('action-toast');
       if (t) { t.hidden = true; t.classList.remove('visible'); }

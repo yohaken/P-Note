@@ -2,12 +2,12 @@
  * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
  * Read-only: no storage, no Firebase. Exercise photos load from jsDelivr (img-src); anatomy JSON stays same-origin.
  */
-import { createViewer } from './anatomy-viewer.js?v=404';
-import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=404';
-import { appRegionsFor, exercisesFor, exercisesForItem, exerciseLabel, chemLinksFor, stripFor, regionStrip, stripSelectionKey, shortThaiName, anatomyExerciseDb } from './anatomy-links.js?v=404';
-import { EXERCISE_DB as EXERCISE_DB_RAW, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=404';
-import { exerciseLinkHref } from './exercise-link.js?v=404';
-import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=404';
+import { createViewer } from './anatomy-viewer.js?v=405';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=405';
+import { appRegionsFor, exercisesFor, exercisesForItem, exerciseLabel, chemLinksFor, stripFor, regionStrip, stripSelectionKey, shortThaiName, anatomyExerciseDb } from './anatomy-links.js?v=405';
+import { EXERCISE_DB as EXERCISE_DB_RAW, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=405';
+import { exerciseLinkHref } from './exercise-link.js?v=405';
+import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=405';
 
 const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
 const base = new URL('../', import.meta.url);
@@ -155,7 +155,7 @@ async function boot() {
   $('an-load').classList.add('is-done');
   bindUi();
   try {
-    const { createHeatmap } = await import('./anatomy-heatmap.js?v=404');
+    const { createHeatmap } = await import('./anatomy-heatmap.js?v=405');
     heatmap = createHeatmap({
       viewer,
       mapping: { map: state.map, appMap: state.appMap, sidecar: state.sidecar },
