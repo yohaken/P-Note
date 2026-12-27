@@ -2,12 +2,12 @@
  * anatomy.html — 3D muscle viewer UI: loading, tap / double-tap, info card, layers, regions, #hash deep links.
  * Read-only: no storage, no Firebase. Exercise photos load from jsDelivr (img-src); anatomy JSON stays same-origin.
  */
-import { createViewer } from './anatomy-viewer.js?v=401';
-import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=401';
-import { appRegionsFor, exercisesFor, exercisesForItem, exerciseLabel, chemLinksFor, stripFor, regionStrip, stripSelectionKey, shortThaiName, anatomyExerciseDb } from './anatomy-links.js?v=401';
-import { EXERCISE_DB as EXERCISE_DB_RAW, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=401';
-import { exerciseLinkHref } from './exercise-link.js?v=401';
-import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=401';
+import { createViewer } from './anatomy-viewer.js?v=402';
+import { loadAnatomyData, displayName, shortCite } from './anatomy-data.js?v=402';
+import { appRegionsFor, exercisesFor, exercisesForItem, exerciseLabel, chemLinksFor, stripFor, regionStrip, stripSelectionKey, shortThaiName, anatomyExerciseDb } from './anatomy-links.js?v=402';
+import { EXERCISE_DB as EXERCISE_DB_RAW, LIBRARY_IMAGE_IDS, EXERCISE_IMG_BASE } from './exercise-db.js?v=402';
+import { exerciseLinkHref } from './exercise-link.js?v=402';
+import { EQUIPMENT_TH, renderBodySvg } from './muscle-map.js?v=402';
 
 const BUILD = document.querySelector('meta[name="pnote-build"]')?.content || '';
 const base = new URL('../', import.meta.url);
@@ -25,6 +25,10 @@ const dataUrl = (p) => {
 };
 
 const TOP_INSET = 64;
+function topInset() {
+  // Full-body view clears the legend; focused views retain the original framing.
+  return document.body.classList.contains('has-heatmap') && !document.body.classList.contains('has-card') ? 142 : TOP_INSET;
+}
 const BOTTOM_INSET = 96;
 const TAP_SLOP_TOUCH = 10;
 const TAP_SLOP_MOUSE = 5;
@@ -63,6 +67,8 @@ const state = {
 };
 
 let viewer = null;
+let heatmap = null;
+let heatSelection = null;
 let stripScrollTimer = 0;
 let swallowChipClick = false;
 
@@ -148,8 +154,25 @@ async function boot() {
   viewer.preset('front');
   $('an-load').classList.add('is-done');
   bindUi();
+  try {
+    const { createHeatmap } = await import('./anatomy-heatmap.js?v=402');
+    heatmap = createHeatmap({
+      viewer,
+      mapping: { map: state.map, appMap: state.appMap, sidecar: state.sidecar },
+      getSelection: () => heatSelection,
+      onLayout: syncCardLayout,
+      onToggle: () => {
+        viewer.setTopInset(topInset());
+        if (!state.sel && !viewer.ui.region) viewer.preset(viewer.currentSide());
+      },
+    });
+  } catch {
+    $('an-heat-toggle').hidden = true;
+  }
   await state.dataPromise;
   if (location.hash.length > 1) await applyHash();
+  // The model is ready; remove any remaining loading indicator.
+  $('an-load').classList.add('is-hidden');
   state.ready = true;
   setTimeout(() => $('an-hint').classList.add('is-gone'), 6000);
 }
@@ -311,10 +334,13 @@ function closeCard() {
   state.exId = null;
   viewer.select([]);
   $('an-card').hidden = true;
+  heatSelection = null;
+  heatmap?.renderBadge();
   $('an-strip').hidden = true;
   $('an-actions').hidden = true;
   document.body.classList.remove('has-card');
-  viewer.setInsets(TOP_INSET, BOTTOM_INSET);
+  syncCardLayout();
+  viewer.setInsets(topInset(), BOTTOM_INSET);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   restoreLayers().then(() => applySurfaceConfig());
 }
@@ -574,14 +600,107 @@ function renderCard({ rec: forced = null } = {}) {
   }
   body += detailsFor(rec, regions);
   $('an-card-body').innerHTML = body;
+  const bone = unit?.kind === 'bone' || rec?.kind === 'bone';
+  heatSelection = (isMuscle || bone) ? {
+    sel, strip: state.strip, stripKey: state.stripKey, rec, bone,
+  } : null;
+  heatmap?.renderBadge();
   card.hidden = false;
   document.body.classList.add('has-card');
+  syncCardLayout();
   keepSelectionVisible();
+}
+
+/** Dock the region chips to the card's actual height, clear of the left toolbar. */
+function syncCardLayout() {
+  const card = $('an-card');
+  const bar = $('an-regions');
+  const toolsEl = $('an-tools');
+  const legend = $('an-heat-legend');
+  toolsEl.style.removeProperty('top');
+  toolsEl.classList.remove('is-compact');
+  toolsEl.style.removeProperty('--an-tool-cols');
+  legend?.classList.remove('is-side');
+  legend?.style.removeProperty('left');
+  card.style.removeProperty('max-height');
+  if (card.hidden) {
+    document.body.style.removeProperty('--an-card-h');
+    bar.classList.remove('is-clear');
+    bar.style.removeProperty('--an-chips-left');
+    return;
+  }
+  let h = card.getBoundingClientRect().height;
+  const cardBottomOffset = parseFloat(getComputedStyle(card).bottom) || 0;
+  document.body.style.setProperty('--an-card-h', `${h}px`);
+  let cardTop = innerHeight - cardBottomOffset - h;
+  const barH = bar.offsetHeight || 44;
+  let barBottom = cardTop - 8;
+  let barTop = barBottom - barH;
+  const rightOfTools = () => {
+    let right = toolsEl.getBoundingClientRect().right;
+    for (const el of toolsEl.querySelectorAll('button, .an3-face')) {
+      if (el.closest('[hidden]')) continue;
+      right = Math.max(right, el.getBoundingClientRect().right);
+    }
+    return right;
+  };
+  let tools = toolsEl.getBoundingClientRect();
+  const legendOn = legend && !legend.hidden;
+  if (barTop < tools.bottom + 6 && barBottom > tools.top - 6) {
+    const headerBottom = document.querySelector('.an3-top').getBoundingClientRect().bottom + 6;
+    let safeTop = headerBottom;
+    if (legendOn) safeTop = Math.max(safeTop, legend.getBoundingClientRect().bottom + 6);
+
+    // Use the space beside the heatmap toggle when the sheet needs more room.
+    if (legendOn && tools.height > barTop - 6 - safeTop) {
+      legend.classList.add('is-side');
+      legend.style.setProperty('left', `${Math.ceil(rightOfTools() + 8)}px`);
+      safeTop = headerBottom;
+    }
+
+    const wanted = barTop - 6 - tools.height;
+    const nextTop = Math.max(safeTop, Math.min(tools.top, wanted));
+    toolsEl.style.setProperty('top', `${nextTop}px`);
+    tools = toolsEl.getBoundingClientRect();
+
+    if (tools.bottom > cardTop - 6) {
+      // A tall sheet needs a shorter toolbar. Keep the legend at the top.
+      const count = [...toolsEl.querySelectorAll('button')].filter((b) => !b.closest('[hidden]')).length;
+      let compactTop = headerBottom;
+      if (legendOn) {
+        legend.classList.remove('is-side');
+        legend.style.removeProperty('left');
+        compactTop = Math.max(compactTop, legend.getBoundingClientRect().bottom + 4);
+      }
+      // Allow a small reduction of the sheet to avoid spreading the toolbar too widely.
+      const rows = Math.max(1, Math.floor((barTop - 6 - compactTop + 16) / 44));
+      const cols = Math.min(count, Math.max(2, Math.ceil(count / rows)));
+      toolsEl.classList.add('is-compact');
+      toolsEl.style.setProperty('--an-tool-cols', String(cols));
+      toolsEl.style.setProperty('top', `${compactTop}px`);
+      tools = toolsEl.getBoundingClientRect();
+      const deficit = tools.bottom + 6 - barTop;
+      if (deficit > 0) {
+        card.style.setProperty('max-height', `${Math.max(0, h - deficit)}px`);
+        h = card.getBoundingClientRect().height;
+        document.body.style.setProperty('--an-card-h', `${h}px`);
+        cardTop = innerHeight - cardBottomOffset - h;
+        barBottom = cardTop - 8;
+        barTop = barBottom - barH;
+      }
+    }
+  }
+  const clear = barTop >= tools.bottom + 6 || barBottom <= tools.top - 6;
+  bar.style.setProperty('--an-chips-left', `${Math.ceil(rightOfTools() + 6)}px`);
+  bar.classList.toggle('is-clear', clear);
+  bar.scrollLeft = 0;
 }
 
 function cardInset() {
   const card = $('an-card');
-  return card.hidden ? BOTTOM_INSET : Math.min(card.offsetHeight + 16, innerHeight * 0.64);
+  if (card.hidden) return BOTTOM_INSET;
+  // Keep the established framing; the chip bar is now docked directly above the sheet.
+  return Math.min(card.offsetHeight + 16, innerHeight * 0.64);
 }
 
 /** Shift the model above the card only when the card would cover the selected muscle. */
@@ -591,12 +710,12 @@ function keepSelectionVisible() {
   if (!pts.length) return;
   const c = [0, 1, 2].map((i) => pts.reduce((s, p) => s + p[i], 0) / pts.length);
   const p = viewer.projectPoint(c);
-  if (p.behind || p.y > innerHeight - cardInset() - 12) viewer.setInsets(TOP_INSET, cardInset());
+  if (p.behind || p.y > innerHeight - cardInset() - 12) viewer.setInsets(topInset(), cardInset());
 }
 
 /** Frame `keys` in the space left above the card. */
 function focusSel(keys, normal = null, side = null) {
-  viewer.setInsets(TOP_INSET, cardInset());
+  viewer.setInsets(topInset(), cardInset());
   viewer.focusKeys(keys, normal, side ? { side } : {});
 }
 
@@ -611,7 +730,10 @@ async function applyStripItem(item) {
     const region = state.strip?.group;
     paintStrip(state.strip, state.stripKey);
     renderCard();
-    if (region) viewer.setRegion(region);
+    if (region) {
+      viewer.setTopInset(topInset());
+      viewer.setRegion(region);
+    }
     if (item.view === 'front' || item.view === 'back') setSide(item.view);
     applySurfaceConfig();
     return;
@@ -853,6 +975,19 @@ function bindGestures(canvas) {
 
 function bindCard() {
   const card = $('an-card');
+  if (typeof ResizeObserver !== 'undefined') {
+    let layoutFrame = 0;
+    const observer = new ResizeObserver(() => {
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => {
+        layoutFrame = 0;
+        syncCardLayout();
+      });
+    });
+    observer.observe(card);
+    observer.observe($('an-tools'));
+  }
+  addEventListener('resize', syncCardLayout);
   card.addEventListener('click', (e) => {
     const sub = e.target.closest('.an3-sub');
     if (sub) {
@@ -969,6 +1104,9 @@ const debug = Object.freeze({
   pixels: () => (viewer ? viewer.samplePixels() : null),
   layers: () => (viewer ? [...viewer.layers.values()].map((L) => ({ key: L.key, visible: L.visible, tris: L.tris })) : []),
   ui: () => (viewer ? { hidden: [...viewer.ui.hidden], ghost: [...viewer.ui.ghost], isolate: [...viewer.ui.isolate], region: viewer.ui.region } : null),
+  heatmap: () => (viewer ? { ...(heatmap?.info() || { active: false, meshes: [] }), render: viewer.heatmapInfo() } : null),
+  renderHash: () => (viewer ? viewer.renderHash() : null),
+  pixelAt: (x, y) => (viewer ? viewer.pixelAt(x, y) : null),
   stats: () => (viewer ? viewer.stats() : null),
   resetPerf: () => viewer?.resetPerf(),
   busy: () => !!viewer && (viewer.isTweening() || state.loading.size > 0),

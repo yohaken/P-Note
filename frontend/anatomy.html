@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="401">
+  <meta name="pnote-build" content="402">
   <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="กายวิภาคกล้ามเนื้อ 3 มิติ: หมุน ซูม แตะกล้ามเพื่อดูข้อมูลและท่าฝึก">
   <title>กายวิภาค 3D · แคลโน้ต</title>
-  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=401">
-  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=401">
-  <link rel="stylesheet" href="css/anatomy.css?v=401">
+  <link rel="icon" type="image/png" href="icons/app/leaf-192.png?v=402">
+  <link rel="apple-touch-icon" href="icons/app/leaf-192.png?v=402">
+  <link rel="stylesheet" href="css/anatomy.css?v=402">
 </head>
 <body class="an3">
   <canvas id="an-canvas" class="an3-canvas" aria-label="โมเดลกล้ามเนื้อ 3 มิติ: ลากเพื่อหมุน บีบเพื่อซูม แตะกล้ามเนื้อเพื่อดูข้อมูล"></canvas>
@@ -66,6 +66,17 @@
     </div>
   </div>
 
+  <button type="button" class="an3-btn an3-heat-toggle" id="an-heat-toggle" aria-pressed="false" aria-controls="an-heat-legend" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>
+    <span>ความล้า 7 วัน</span>
+  </button>
+  <div class="an3-heat-legend" id="an-heat-legend" role="list" aria-label="สีตามจำนวนเซ็ตใน 7 วัน" hidden>
+    <span role="listitem" data-tier="0"><i aria-hidden="true"></i>0 เซ็ต</span>
+    <span role="listitem" data-tier="1"><i aria-hidden="true"></i>1–5 น้อย</span>
+    <span role="listitem" data-tier="2"><i aria-hidden="true"></i>6–12 กำลังดี</span>
+    <span role="listitem" data-tier="3"><i aria-hidden="true"></i>13+ ล้า/สูง</span>
+  </div>
+
   <p class="an3-hint" id="an-hint">ลากหมุน · บีบซูม · แตะกล้ามเนื้อ</p>
 
   <nav class="an3-regions" id="an-regions" aria-label="บริเวณร่างกาย">
@@ -88,6 +99,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+    <p class="an3-card-training" id="an-card-training" hidden></p>
     <p class="an3-card-part" id="an-card-part" hidden></p>
     <p class="an3-card-fn" id="an-card-fn" hidden></p>
     <div class="an3-strip" id="an-strip" hidden>
@@ -115,6 +127,6 @@
   </div>
   <noscript><p class="an3-error-title">หน้านี้ต้องเปิด JavaScript</p></noscript>
 
-  <script type="module" src="js/anatomy.js?v=401"></script>
+  <script type="module" src="js/anatomy.js?v=402"></script>
 </body>
 </html>

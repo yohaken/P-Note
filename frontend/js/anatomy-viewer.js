@@ -12,7 +12,7 @@ import {
   PMREMGenerator, NeutralToneMapping, SRGBColorSpace, RGBAFormat, FloatType, UnsignedByteType,
   NearestFilter, Spherical, OrbitControls, GLTFLoader, RoomEnvironment, MeshoptDecoder,
 } from '../vendor/three/r187/three-anatomy.min.js';
-import { fiberFrame } from './anatomy-fiber.js?v=401';
+import { fiberFrame } from './anatomy-fiber.js?v=402';
 
 const STATE_W = 256;
 const FOV = 30;
@@ -29,6 +29,11 @@ uniform vec3 uGroove;
 uniform vec3 uTendon;
 uniform vec3 uAlt;
 uniform vec3 uAlt2;
+uniform float uHeatOn;
+uniform vec3 uHeatColors[4];
+uniform vec3 uHeatRim;
+uniform float uHeatDpr;
+varying vec4 vHeat;
 varying vec4 vQ;
 varying vec4 vFib;
 varying vec4 vState;
@@ -94,8 +99,18 @@ const MUSCLE_COLOR = /* glsl */ `
     diffuseColor.rgb = mix(bone, uAlt2, smoothstep(0.3, 0.7, vInfo.z));
   }
   float pnSel = vState.b;
-  float pnLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-  diffuseColor.rgb = mix(diffuseColor.rgb, uTint * (0.3 + 2.2 * pnLuma), 0.82 * pnSel);
+  bool pnHeat = uHeatOn > 0.5 && uStriate > 0.5;
+  if (pnHeat) {
+    int ht = int(vHeat.r * 255.0 + 0.5);
+    vec3 hc = uHeatColors[0];
+    if (ht == 2) hc = uHeatColors[1];
+    else if (ht == 3) hc = uHeatColors[2];
+    else if (ht == 4) hc = uHeatColors[3];
+    diffuseColor.rgb = hc * (0.92 + 0.08 * pnH);
+  } else {
+    float pnLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+    diffuseColor.rgb = mix(diffuseColor.rgb, uTint * (0.3 + 2.2 * pnLuma), 0.82 * pnSel);
+  }
 `;
 
 const MUSCLE_ROUGH = /* glsl */ `
@@ -111,19 +126,46 @@ const MUSCLE_NORMAL = /* glsl */ `
 const MUSCLE_EMISSIVE = /* glsl */ `
   {
     float fr = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition)));
-    totalEmissiveRadiance += uTint * pnSel * (0.04 + 0.5 * fr * fr);
+    if (!pnHeat) totalEmissiveRadiance += uTint * pnSel * (0.04 + 0.5 * fr * fr);
+  }
+`;
+
+const MUSCLE_HEAT_LIGHT = /* glsl */ `
+  if (pnHeat) {
+    vec3 hn = normalize(normal);
+    float facing = abs(dot(hn, normalize(vViewPosition)));
+    float keyLight = max(dot(hn, normalize(vec3(-0.35, 0.55, 0.76))), 0.0);
+    float shade = 0.48 + 0.30 * sqrt(facing) + 0.27 * keyLight;
+    outgoingLight = diffuseColor.rgb * shade * (0.90 + 0.10 * pnH);
+    if (uPass < 0.5 && vState.g > 0.5 && vHeat.g <= 0.7) {
+      float mutedLuma = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+      outgoingLight = mix(outgoingLight, vec3(mutedLuma), 0.18) * 0.88;
+    }
+    if (vHeat.g > 0.7) {
+      float edge = 1.0 - facing;
+      float rim = smoothstep(0.32, 0.52, edge);
+      float phase = fract((gl_FragCoord.x - gl_FragCoord.y) / (18.0 * uHeatDpr));
+      float stripe = 1.0 - smoothstep(0.045, 0.085, abs(phase - 0.5));
+      outgoingLight = mix(outgoingLight, uHeatRim, max(rim, stripe * 0.65));
+    }
   }
 `;
 
 const MUSCLE_GHOST = /* glsl */ `
   if (uPass > 0.5) {
     float gf = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition)));
-    gl_FragColor.a = uGhostAlpha + 0.45 * gf * gf;
-    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75, 0.82, 0.86), 0.35);
+    if (pnHeat) {
+      float ghostLuma = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(ghostLuma), 0.12);
+      gl_FragColor.a = vHeat.b > 0.5 ? 0.18 + 0.30 * gf * gf : (vHeat.g > 0.7 ? 0.94 : 0.80 + 0.08 * gf);
+    } else {
+      gl_FragColor.a = uGhostAlpha + 0.45 * gf * gf;
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.75, 0.82, 0.86), 0.35);
+    }
   }
 `;
 
-function makeMaterial(kind, pass, stateTex, fibTex) {
+function makeMaterial(kind, pass, stateTex, fibTex, heatTex, heat) {
   const muscle = kind === 'muscle';
   const mat = new MeshPhysicalMaterial({
     color: 0xffffff,
@@ -140,6 +182,11 @@ function makeMaterial(kind, pass, stateTex, fibTex) {
   const uniforms = {
     uState: { value: stateTex },
     uFib: { value: fibTex },
+    uHeat: { value: heatTex },
+    uHeatOn: heat.on,
+    uHeatColors: heat.colors,
+    uHeatRim: heat.rim,
+    uHeatDpr: heat.dpr,
     uPass: { value: pass },
     uStriate: { value: muscle ? 1 : 0 },
     uBump: { value: 1.35 },
@@ -160,7 +207,11 @@ attribute vec4 aQ;
 attribute vec3 aInfo;
 uniform sampler2D uState;
 uniform sampler2D uFib;
+uniform sampler2D uHeat;
 uniform float uPass;
+uniform float uHeatOn;
+uniform float uStriate;
+varying vec4 vHeat;
 varying vec4 vQ;
 varying vec4 vFib;
 varying vec4 vState;
@@ -171,9 +222,12 @@ varying vec3 vInfo;`)
     ivec2 pnSt = ivec2(pnId % ${STATE_W}, pnId / ${STATE_W});
     vState = texelFetch(uState, pnSt, 0);
     vFib = texelFetch(uFib, pnSt, 0);
+    vHeat = texelFetch(uHeat, pnSt, 0);
     vQ = aQ;
     vInfo = aInfo;
     bool pnGhost = vState.g > 0.5;
+    // Render region-muted heatmap muscles with depth so overlapping layers do not mix tier colors.
+    if (uHeatOn > 0.5 && uStriate > 0.5 && pnGhost && vHeat.b < 0.5) pnGhost = false;
     if (vState.r < 0.5 || (uPass < 0.5 ? pnGhost : !pnGhost)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
     else if (vState.a > 0.5 && position.y < 1.165) gl_Position.z -= 0.0012 * gl_Position.w;
   }`);
@@ -183,7 +237,7 @@ varying vec3 vInfo;`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${MUSCLE_ROUGH}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${MUSCLE_NORMAL}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${MUSCLE_EMISSIVE}`)
-      .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${MUSCLE_GHOST}`);
+      .replace('#include <opaque_fragment>', `${MUSCLE_HEAT_LIGHT}\n#include <opaque_fragment>\n${MUSCLE_GHOST}`);
   };
   mat.customProgramCacheKey = () => `pnote-anatomy-${kind}-${pass}`;
   return mat;
@@ -318,6 +372,7 @@ export function createViewer(canvas, hooks = {}) {
     const recent = frameTimes.slice(-n).sort((a, b) => a - b);
     if (recent[n >> 1] > (n === 40 ? 36 : 120)) {
       dpr = Math.max(1, dpr - 0.5);
+      heat.dpr.value = dpr;
       renderer.setPixelRatio(dpr);
       resize();
       frameTimes.length = 0;
@@ -438,17 +493,56 @@ export function createViewer(canvas, hooks = {}) {
   }
 
   // ---------- layers ----------
+  const heat = {
+    on: { value: 0 },
+    colors: { value: [new Color(), new Color(), new Color(), new Color()] },
+    rim: { value: new Color('#7c3aed') },
+    dpr: { value: dpr },
+    data: null,
+  };
+
+  function applyHeat(L) {
+    if (L.kind !== 'muscle') return;
+    const d = L.tex.heat.image.data;
+    for (let i = 0; i < d.length; i += 4) {
+      d[i] = 0;
+      d[i + 3] = 0;
+    }
+    if (heat.data) {
+      for (const r of L.recs) {
+        const m = heat.data.meshes.get(r.name);
+        if (m && r.id) {
+          d[r.mid * 4] = Math.max(0, Math.min(3, m.tier)) + 1;
+          d[r.mid * 4 + 3] = 255;
+        }
+      }
+    }
+    L.tex.heat.needsUpdate = true;
+  }
+
+  function setHeatmap(data) {
+    heat.data = data || null;
+    heat.on.value = data ? 1 : 0;
+    if (data) {
+      data.colors.forEach((c, i) => heat.colors.value[i].set(c));
+      heat.rim.value.set(data.light ? '#6d28d9' : '#e9d5ff');
+    }
+    for (const L of layers.values()) applyHeat(L);
+    requestRender();
+  }
+
   function makeStateTextures(n) {
     const h = Math.max(1, Math.ceil(n / STATE_W));
     const state = new DataTexture(new Uint8Array(STATE_W * h * 4), STATE_W, h, RGBAFormat, UnsignedByteType);
     const fib = new DataTexture(new Float32Array(STATE_W * h * 4), STATE_W, h, RGBAFormat, FloatType);
-    for (const t of [state, fib]) {
+    const heatTex = new DataTexture(new Uint8Array(STATE_W * h * 4), STATE_W, h, RGBAFormat, UnsignedByteType);
+    for (const t of [state, fib, heatTex]) {
       t.magFilter = NearestFilter;
       t.minFilter = NearestFilter;
       t.generateMipmaps = false;
       t.needsUpdate = true;
     }
-    return { state, fib };
+    return { state, fib, heat: heatTex };
   }
 
   function buildLayer(key, gltf, nodeMap, kind) {
@@ -534,8 +628,8 @@ export function createViewer(canvas, hooks = {}) {
     geom.setIndex(new BufferAttribute(index, 1));
     geom.computeBoundingSphere();
     geom.computeBoundingBox();
-    const opaque = new Mesh(geom, makeMaterial(kind, 0, tex.state, tex.fib));
-    const ghost = new Mesh(geom, makeMaterial(kind, 1, tex.state, tex.fib));
+    const opaque = new Mesh(geom, makeMaterial(kind, 0, tex.state, tex.fib, tex.heat, heat));
+    const ghost = new Mesh(geom, makeMaterial(kind, 1, tex.state, tex.fib, tex.heat, heat));
     ghost.renderOrder = 10;
     ghost.visible = false;
     scene.add(opaque, ghost);
@@ -552,6 +646,7 @@ export function createViewer(canvas, hooks = {}) {
     }
     const layer = { key, kind, recs, geom, pos, index, opaque, ghost, tex, visible: true, tris: index.length / 3 };
     layers.set(key, layer);
+    applyHeat(layer);
     if (key === 'shell') {
       bodyBox = geom.boundingBox.clone();
       torsoMid = torsoMidTable(pos, bodyBox);
@@ -596,6 +691,13 @@ export function createViewer(canvas, hooks = {}) {
           const matchHit = ui.partMatch && (base.includes(ui.partMatch) || String(r.part || '').includes(ui.partMatch));
           hi = (ui.part || ui.partMatch) ? ((partHit || matchHit) ? 255 : 160) : 190;
         }
+        // Sub-muscle strips identify parts by their mapped English names.
+        // Keep this correction in the heatmap texture so normal rendering is unchanged.
+        const heatData = L.tex.heat.image.data;
+        const mappedPartHit = sel.has(u.key) && ui.part && (r.part === ui.part || r.en === ui.part);
+        heatData[r.mid * 4 + 1] = mappedPartHit ? 255 : hi;
+        // Explicitly ghosted covering muscles must still reveal the selected deep muscle.
+        heatData[r.mid * 4 + 2] = ghost && ui.ghost.has(u.key) ? 255 : 0;
         r.hidden = !visible;
         r.ghosted = visible && ghost === true;
         if (r.ghosted) anyGhost = true;
@@ -605,6 +707,7 @@ export function createViewer(canvas, hooks = {}) {
         d[r.mid * 4 + 3] = forced ? 255 : 0;
       }
       L.tex.state.needsUpdate = true;
+      L.tex.heat.needsUpdate = true;
       const layerDraw = L.visible || L.recs.some((r) => !r.hidden);
       L.opaque.visible = layerDraw;
       L.ghost.visible = layerDraw && anyGhost;
@@ -867,6 +970,7 @@ export function createViewer(canvas, hooks = {}) {
       L.ghost.material.dispose();
       L.tex.state.dispose();
       L.tex.fib.dispose();
+      L.tex.heat.dispose();
     }
     envTex.dispose();
     pmrem.dispose();
@@ -875,7 +979,47 @@ export function createViewer(canvas, hooks = {}) {
 
   return {
     renderer, camera, controls, layers, units, ui,
-    loadLayer, setLayerVisible, applyState, requestRender, setInsets,
+    loadLayer, setLayerVisible, applyState, requestRender, setInsets, setHeatmap,
+    setTopInset: (top) => setInsets(top, insets.bottom),
+    heatmapInfo: () => {
+      const meshes = [];
+      for (const L of layers.values()) {
+        for (const r of L.recs) {
+          const code = heat.on.value > 0.5 && L.kind === 'muscle' ? L.tex.heat.image.data[r.mid * 4] : 0;
+          const tier = code ? code - 1 : null;
+          meshes.push({
+            name: r.name, id: r.id, side: r.side, kind: L.kind, layer: L.key,
+            tier,
+            color: tier == null ? null : `#${heat.colors.value[tier].getHexString()}`,
+            selection: L.tex.heat.image.data[r.mid * 4 + 1],
+            ghost: Boolean(r.ghosted),
+          });
+        }
+      }
+      return { active: heat.on.value > 0.5, meshes };
+    },
+    /** Read-only fingerprint of the rendered canvas, used to verify exact restoration. */
+    renderHash: () => {
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const w = gl.drawingBufferWidth;
+      const h = gl.drawingBufferHeight;
+      const px = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      let hash = 2166136261;
+      for (let i = 0; i < px.length; i++) hash = Math.imul(hash ^ px[i], 16777619);
+      return `${w}x${h}:${hash >>> 0}`;
+    },
+    pixelAt: (x, y) => {
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const rect = canvas.getBoundingClientRect();
+      const px = new Uint8Array(4);
+      const gx = Math.floor(((x - rect.left) / rect.width) * gl.drawingBufferWidth);
+      const gy = gl.drawingBufferHeight - 1 - Math.floor(((y - rect.top) / rect.height) * gl.drawingBufferHeight);
+      gl.readPixels(gx, gy, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      return [...px];
+    },
     pickAt, select, focusKeys, setRegion, preset, currentSide, cameraState, screenPointOf,
     setForceShow: (ids) => {
       ui.forceShow.clear();

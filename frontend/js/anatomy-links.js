@@ -209,3 +209,50 @@ export function chemLinksFor(rec, appMap, chemIds) {
   }
   return out;
 }
+
+/** App regions trained by one model mesh. Bones and unmapped meshes return []. */
+export function meshTrainingRegions(name, { map, appMap, sidecar } = {}) {
+  const node = map?.nodes?.[name];
+  if (!node?.id) return [];
+  const base = String(name).replace(/\.(l|r)$/, '');
+  const direct = appRegionsFor(appMap, node.id, node.part || null);
+  if (direct.length) return direct;
+  const out = new Set();
+  for (const spec of Object.values(sidecar?.regions || {})) {
+    for (const it of spec.items || []) {
+      if (it.overview || !it.regions?.length) continue;
+      const ids = it.muscleIds || (it.muscleId ? [it.muscleId] : []);
+      if (!ids.includes(node.id)) continue;
+      if (it.part && it.part !== base && it.part !== node.part) continue;
+      if (it.partMatch && !base.includes(it.partMatch) && !String(node.part || '').includes(it.partMatch)) continue;
+      for (const r of it.regions) out.add(r);
+    }
+  }
+  return [...out];
+}
+
+/** App regions for the muscle, sub-muscle, or region shown in the bottom sheet. */
+export function selectionTrainingRegions({ sel, strip, stripKey, rec, map, appMap, sidecar } = {}) {
+  if (!sel && !strip) return [];
+  if (sel?.unit?.kind === 'bone' || rec?.kind === 'bone') return [];
+  const item = strip?.items?.find((it) => it.key === stripKey);
+  if (item?.overview) return [...(sidecar?.regions?.[strip.group]?.overviewRegions || item.regions || [])];
+  if (item) {
+    if (item.regions?.length) return [...item.regions];
+    const ids = item.muscleIds || (item.muscleId ? [item.muscleId] : []);
+    return [...new Set(ids.flatMap((id) => appRegionsFor(appMap, id, item.part || null)))];
+  }
+  const id = sel?.recId || rec?.id || sel?.unit?.id;
+  if (!id) return [];
+  if (sel?.part) {
+    const name = [sel.part, `${sel.part}.l`, `${sel.part}.r`].find((n) => map?.nodes?.[n]?.id === id);
+    if (name) return meshTrainingRegions(name, { map, appMap, sidecar });
+  }
+  const direct = appRegionsFor(appMap, id);
+  if (direct.length) return direct;
+  const out = new Set();
+  for (const [name, node] of Object.entries(map?.nodes || {})) {
+    if (node.id === id) for (const r of meshTrainingRegions(name, { map, appMap, sidecar })) out.add(r);
+  }
+  return [...out];
+}

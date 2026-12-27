@@ -8,13 +8,16 @@ import {
   formatMuscleColDate,
   isCustomMuscleId,
   regionLeafId,
+  regionOfLeaf,
+  daysBetweenKeys,
   MARK_MAIN,
   TARGET_MAX,
-} from './muscle-tree.js?v=401';
+} from './muscle-tree.js?v=402';
 import {
   libraryExerciseByName,
   resolveMoveMuscles,
-} from './muscle-map.js?v=401';
+  mapRegionsOf,
+} from './muscle-map.js?v=402';
 
 export const VOLUME_DAYS = 7;
 
@@ -83,6 +86,31 @@ function liveTarget(entry) {
   return { n, unit };
 }
 
+function primaryMoveRegions(name) {
+  const lib = libraryExerciseByName(name);
+  const resolved = lib
+    ? { p: [...(lib.p || [])], s: [...(lib.s || [])] }
+    : resolveMoveMuscles({ name }, '');
+  return resolved;
+}
+
+/** Parse one stored set entry; empty values are cleared sets / deletion tombstones. */
+function loggedSet(k, entry) {
+  const v = entry?.v;
+  if (!v) return null;
+  const bar = k.indexOf('|');
+  if (bar < 0) return null;
+  const rowId = k.slice(0, bar);
+  const dateKey = k.slice(bar + 1);
+  return { rowId, dateKey, v };
+}
+
+function loggedSetCount(v) {
+  const parsed = parseSetSpec(v);
+  if (!parsed.length) return 0;
+  return parsed.reduce((sum, s) => sum + (s.count || 1), 0);
+}
+
 function buildMoveGroupMap(groups) {
   /** @type {Map<string, Set<string>>} */
   const byName = new Map();
@@ -99,10 +127,7 @@ function buildMoveGroupMap(groups) {
     groupsForMove(name) {
       const cached = byName.get(name);
       if (cached) return cached;
-      const lib = libraryExerciseByName(name);
-      const resolved = lib
-        ? { p: [...(lib.p || [])], s: [...(lib.s || [])] }
-        : resolveMoveMuscles({ name }, '');
+      const resolved = primaryMoveRegions(name);
       const ids = new Set();
       for (const rid of resolved.p || []) {
         const gs = regionToGroups.get(rid);
@@ -255,16 +280,11 @@ export function groupVolumes(tree, todayKey, { mode = '7d' } = {}) {
 
   const sets = t.sets || {};
   for (const [k, entry] of Object.entries(sets)) {
-    const v = entry?.v;
-    if (!v) continue;
-    const bar = k.indexOf('|');
-    if (bar < 0) continue;
-    const rowId = k.slice(0, bar);
-    const dateKey = k.slice(bar + 1);
+    const logged = loggedSet(k, entry);
+    if (!logged) continue;
+    const { rowId, dateKey, v } = logged;
     if (!inWindow(dateKey, win, todayKey)) continue;
-    const parsed = parseSetSpec(v);
-    if (!parsed.length) continue;
-    const setCount = parsed.reduce((sum, s) => sum + (s.count || 1), 0);
+    const setCount = loggedSetCount(v);
     if (!(setCount > 0)) continue;
 
     let gids = null;
@@ -359,5 +379,101 @@ export function groupVolumes(tree, todayKey, { mode = '7d' } = {}) {
     tileSub,
     tileAria,
     sub,
+  };
+}
+
+function validDateKey(key) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return false;
+  const d = new Date(`${key}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === key;
+}
+
+/** Today in Asia/Bangkok, independent of the device time zone. */
+export function bangkokToday(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now);
+  const get = (type) => parts.find((p) => p.type === type)?.value || '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+/**
+ * Per-region logged sets and training history, using the same primary-muscle
+ * resolution and visible rows as groupVolumes(). Each entry is kept once.
+ */
+export function regionVolumes(tree, todayKey, { mode = '7d' } = {}) {
+  const win = volumeWindow(todayKey, mode);
+  if (!win) return { window: null, today: todayKey, entries: [], marks: [], regions: {} };
+  const t = normalizeMuscleTree(tree);
+  const layout = toMuscleLayout(t).tree;
+  const groups = muscleTableGroups(layout);
+  const visible = new Set(groups.flatMap((g) => g.keys));
+  const custom = new Map(layout.nodes.filter((n) => isCustomMuscleId(n.id)).map((n) => [n.id, n]));
+  const moves = new Map();
+
+  const expand = (ids) => [...new Set(ids.filter((id) => visible.has(id)).flatMap((id) => {
+    if (isCustomMuscleId(id)) {
+      const n = custom.get(id);
+      return n ? [...(n.p || [])].flatMap(mapRegionsOf) : [];
+    }
+    return mapRegionsOf(id);
+  }))];
+
+  const entries = [];
+  for (const [k, entry] of Object.entries(t.sets || {})) {
+    const logged = loggedSet(k, entry);
+    if (!logged) continue;
+    const { rowId, dateKey, v } = logged;
+    if (!validDateKey(dateKey) || dateKey > todayKey) continue;
+    if (entry.deleted || entry.deletedAt) continue;
+    const count = loggedSetCount(v);
+    if (!(count > 0)) continue;
+    let primary;
+    if (rowId.startsWith('m:')) {
+      const name = rowId.slice(2);
+      if (!moves.has(name)) moves.set(name, expand(primaryMoveRegions(name).p || []));
+      primary = moves.get(name);
+    } else {
+      const rid = regionOfLeaf(rowId) || (isCustomMuscleId(rowId) ? rowId : '');
+      primary = rid ? expand([rid]) : [];
+    }
+    if (!primary.length) continue;
+    entries.push({ key: k, date: dateKey, count, regions: [...primary], recent: inWindow(dateKey, win, todayKey) });
+  }
+
+  const marks = [];
+  for (const [rid, byDate] of regionMarks(layout)) {
+    if (!visible.has(rid)) continue;
+    const regions = expand([rid]);
+    if (!regions.length) continue;
+    for (const [date, mark] of byDate) {
+      if (mark !== MARK_MAIN || !validDateKey(date) || date > todayKey) continue;
+      marks.push({ date, regions });
+    }
+  }
+
+  const result = { window: win, today: todayKey, entries, marks, regions: {} };
+  const all = new Set([...entries, ...marks].flatMap((e) => e.regions));
+  for (const rid of all) result.regions[rid] = summarizeRegions(result, [rid]);
+  return result;
+}
+
+/** Aggregate several app regions, counting a compound exercise's sets only once. */
+export function summarizeRegions(volume, regions) {
+  const want = new Set(regions || []);
+  let sets = 0;
+  let last = '';
+  for (const e of volume?.entries || []) {
+    if (!e.regions.some((r) => want.has(r))) continue;
+    if (e.recent) sets += e.count;
+    if (e.date > last) last = e.date;
+  }
+  for (const m of volume?.marks || []) {
+    if (m.date > last && m.regions.some((r) => want.has(r))) last = m.date;
+  }
+  return {
+    sets,
+    last: last || null,
+    daysSince: last ? daysBetweenKeys(last, volume.today) : null,
   };
 }

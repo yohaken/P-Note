@@ -5,7 +5,7 @@
 import {
   loadChemData, buildSearchIndex, searchIndex, displayName,
   EVIDENCE_LABELS, EDGE_LABELS, CATEGORY_FALLBACK, ChemLoadError,
-} from './chem-data.js?v=401';
+} from './chem-data.js?v=402';
 
 const UI = {
   loading: 'กำลังโหลดข้อมูล…',
