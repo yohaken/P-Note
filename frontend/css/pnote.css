@@ -4644,15 +4644,11 @@ select.notify-select {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(20, 32, 24, 0.28);
-  pointer-events: none;
+  background: transparent;
+  pointer-events: none !important;
   transition: opacity 0.15s ease;
 }
 
-.sync-saved-overlay.is-busy {
-  pointer-events: auto;
-  background: rgba(20, 32, 24, 0.38);
-}
 
 .sync-saved-overlay[hidden] {
   display: none !important;
@@ -19530,3 +19526,30 @@ body #auth-overlay .auth-relink-cancel {
   cursor: pointer;
 }
 body #auth-overlay .auth-relink-cancel[hidden] { display: none !important; }
+
+/* ========== Build 406 — local preview while media uploads ========== */
+.xp-media-preview {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0.4rem 0;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, #c5d4c9);
+}
+
+/* Build 406 — quiet sync dot on the settings gear, only while unsynced */
+body.calorie-only #board-topbar .topbar-actions { position: relative; }
+body.calorie-only #board-topbar #sync-status-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+body.calorie-only #board-topbar #sync-status-btn:not([data-state="pending"]):not([data-state="offline"]) {
+  visibility: hidden;
+}
+#sync-status-btn .sync-status-glyph { width: 8px; height: 8px; }

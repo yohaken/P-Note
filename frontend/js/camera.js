@@ -7,7 +7,7 @@ import {
   normalizeCameraFacing,
   normalizeCameraQuality,
   normalizeCameraSaveToDevice,
-} from './settings.js?v=405';
+} from './settings.js?v=406';
 
 /**
  * @typedef {{

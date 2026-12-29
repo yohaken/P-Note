@@ -3,7 +3,7 @@
  * Meals are "kcal,protein" cells; derived columns are computed, not stored.
  */
 
-import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=405';
+import { nowIso, nowMs, compareStamp, newerStampIso, stampMs, clampStampMs } from './clock.js?v=406';
 import {
   cellKey,
   CARDIO_NAME_RE,
@@ -20,19 +20,19 @@ import {
   normalizeMuscleTree,
   setMoveLogNames,
   toMuscleLayout,
-} from './muscle-tree.js?v=405';
+} from './muscle-tree.js?v=406';
 import {
   compactLogbookForStorage,
   mergeLogbook,
   normalizeLogbook,
-} from './logbook.js?v=405';
+} from './logbook.js?v=406';
 import {
   MEASURE_FIELDS,
   validMt,
   bodyMeasureInfo,
   formatMeasureAt,
   carryStampForField,
-} from './measure-time.js?v=405';
+} from './measure-time.js?v=406';
 import {
   BODY_AVG_WINDOWS,
   DEFAULT_VISIBLE_AVG_WINDOWS,
@@ -40,13 +40,13 @@ import {
   computeRollingBodyStats,
   normalizeBodyFatEst,
   parseMealCell,
-} from './body-stats.js?v=405';
+} from './body-stats.js?v=406';
 import {
   formatCompactNumber,
   formatCompactSigned,
   formatFullNumber,
   formatTitleNumber,
-} from './format-num.js?v=405';
+} from './format-num.js?v=406';
 
 export { parseMealCell };
 export { formatCompactNumber, formatCompactSigned, formatFullNumber, formatTitleNumber };
@@ -1070,7 +1070,19 @@ const DAY_KEY_FMT = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 });
 
+const DATE_KEY_CACHE = new Map();
+
 export function toDateKey(date) {
+  if (typeof date === 'string') {
+    const hit = DATE_KEY_CACHE.get(date);
+    if (hit !== undefined) return hit;
+    const d = new Date(date);
+    if (Number.isNaN(d.getTime())) return toDateKey(new Date(nowMs()));
+    const key = DAY_KEY_FMT.format(d);
+    if (DATE_KEY_CACHE.size > 4000) DATE_KEY_CACHE.clear();
+    DATE_KEY_CACHE.set(date, key);
+    return key;
+  }
   const d = arguments.length === 0
     ? new Date(nowMs())
     : (date instanceof Date ? date : new Date(date));
@@ -1698,7 +1710,8 @@ export function normalizeMeals(raw) {
     .map((s) => String(s ?? '').trim().slice(0, 32));
   let lastUsed = -1;
   cells.forEach((c, i) => {
-    if (!parseMealCell(c).empty) lastUsed = i;
+    // parseMealCell marks every non-blank string as present.
+    if (c) lastUsed = i;
   });
   const need = Math.min(MAX_MEAL_SLOTS, Math.max(MIN_MEAL_SLOTS, lastUsed + 2));
   const out = [];
@@ -1766,12 +1779,19 @@ export function expandMealsForEdit(raw) {
 
 /** Shared column count for table header across all days. */
 export function mealColumnCount(calorie) {
-  const sheet = normalizeCalorie(calorie);
+  // Column count only depends on meal cells, so skip a full sheet normalize.
+  rememberTreeCardioLabels(treeMoveIndex(normalizeMuscleTree(calorie?.muscleTree)));
+  const days = Array.isArray(calorie?.days) ? calorie.days : [];
   let maxUsed = 0;
-  for (const d of sheet.days) {
-    (d.meals || []).forEach((c, i) => {
-      if (!parseMealCell(c).empty) maxUsed = Math.max(maxUsed, i + 1);
-    });
+  for (const d of days) {
+    if (!d || typeof d !== 'object' || !Array.isArray(d.meals)) continue;
+    const n = Math.min(d.meals.length, MAX_MEAL_SLOTS);
+    for (let i = n - 1; i >= maxUsed; i -= 1) {
+      if (String(d.meals[i] ?? '').trim().slice(0, 32)) {
+        maxUsed = i + 1;
+        break;
+      }
+    }
   }
   return Math.min(MAX_MEAL_SLOTS, Math.max(MIN_MEAL_SLOTS, maxUsed + 1));
 }
@@ -1796,10 +1816,21 @@ export function compactStamp(s) {
 }
 
 /** Inverse of compactStamp — always yields canonical ISO (or "+" / "" / garbage as-is). */
+const EXPAND_STAMP_CACHE = new Map();
+
 export function expandStamp(s) {
   const raw = String(s ?? '');
   if (!raw) return '';
   if (raw === '+') return '+';
+  const hit = EXPAND_STAMP_CACHE.get(raw);
+  if (hit !== undefined) return hit;
+  const out = expandStampUncached(raw);
+  if (EXPAND_STAMP_CACHE.size > 20000) EXPAND_STAMP_CACHE.clear();
+  EXPAND_STAMP_CACHE.set(raw, out);
+  return out;
+}
+
+function expandStampUncached(raw) {
   if (raw.charAt(0) === '~') {
     const ms = parseInt(raw.slice(1), 36);
     if (!Number.isFinite(ms) || ms <= 0) return raw;
@@ -2007,11 +2038,15 @@ export function normalizeCalorie(raw) {
   const muscleTree = normalizeMuscleTree(src.muscleTree);
   const moveIndex = treeMoveIndex(muscleTree);
   rememberTreeCardioLabels(moveIndex);
+  const markDates = markedTreeDates(muscleTree);
   const days = (Array.isArray(src.days) ? src.days : [])
     .filter((d) => d && typeof d === 'object')
-    .map((d) => reconcileTreeExercises(normalizeDayRow(d, defaultBase), muscleTree, moveIndex))
+    .map((d) => {
+      const row = normalizeDayRow(d, defaultBase);
+      return reconcileTreeExercises(row, muscleTree, moveIndex, markDates.has(row.date));
+    })
     // Newest first — easier to log today at the top.
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    .sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0));
   return {
     version: CALORIE_PAYLOAD_VERSION,
     // Do NOT fabricate "now" — existing sheets without a stamp must merge as
@@ -2128,7 +2163,17 @@ function resolveAliasCell(cell, tree, moveIndex, dateKey) {
   return formatExerciseCell(p.burn, leaf.label);
 }
 
-function reconcileTreeExercises(day, tree, moveIndex) {
+/** Date keys that have at least one positive muscle-table cell. */
+function markedTreeDates(tree) {
+  const dates = new Set();
+  const cells = tree.cells || {};
+  for (const key in cells) {
+    if (cells[key] > 0) dates.add(key.slice(key.lastIndexOf('|') + 1));
+  }
+  return dates;
+}
+
+function reconcileTreeExercises(day, tree, moveIndex, hasMarks = true) {
   if (!day?.date || !moveIndex.size) return day;
   const deadLabels = tombstonedExerciseLabels(day.exAt);
   // A 0-kcal "group · move" cell whose move left the tree (renamed/removed) carries nothing.
@@ -2141,7 +2186,7 @@ function reconcileTreeExercises(day, tree, moveIndex) {
   });
   // Table slots stay even when exAt has a tomb — a fresh cell mark is the
   // re-add path; orphan day-cell copies are dropped via keepBesideSlots.
-  const slots = muscleSlotsForDate(tree, day.date);
+  const slots = hasMarks ? muscleSlotsForDate(tree, day.date) : [];
   let exercises;
   if (slots.length) {
     // The table is the source of truth for dates it has marks on.

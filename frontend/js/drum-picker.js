@@ -23,7 +23,7 @@ import {
   holdInteraction,
   releaseInteraction,
   wheelMounted,
-} from './interaction-gate.js?v=405';
+} from './interaction-gate.js?v=406';
 
 const ITEM_H = 40;
 const ROWS = 7;

@@ -12,14 +12,14 @@ import {
   renderBodyPairHtml,
   renderBodySvg,
   restRemaining,
-} from './muscle-map.js?v=405';
-import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=405';
-import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=405';
-import { searchExercises } from './muscle-samples.js?v=405';
+} from './muscle-map.js?v=406';
+import { regionRestMap, moveSetsRowKey } from './muscle-tree.js?v=406';
+import { lastSessionsByRow, guideLastText } from './muscle-progress.js?v=406';
+import { searchExercises } from './muscle-samples.js?v=406';
 import {
   parseYoutubeVideoId,
   youtubeNocookieEmbedUrl,
-} from './settings.js?v=405';
+} from './settings.js?v=406';
 
 const FAV_GROUP = 'fav';
 const SEARCH_LIMIT = 60;
@@ -60,6 +60,8 @@ let linkDraft = '';
 let linkError = '';
 let mediaBusy = false;
 let mediaBusyText = '';
+/** Local preview of the image currently uploading: { id, url }. */
+let mediaPreview = null;
 let mediaError = '';
 let mediaToken = 0;
 let embedMountSeq = 0;
@@ -117,6 +119,18 @@ function mediaFor(id) {
   } catch {
     return null;
   }
+}
+
+function syncMediaPreview() {
+  const busyEl = els.body?.querySelector?.('[data-xp-media-busy]');
+  if (!busyEl) return;
+  els.body.querySelector('.xp-media-preview')?.remove();
+  if (!mediaPreview || mediaPreview.id !== detailId) return;
+  const img = document.createElement('img');
+  img.className = 'xp-media-preview';
+  img.alt = 'รูปที่กำลังอัปโหลด';
+  img.src = mediaPreview.url;
+  busyEl.after(img);
 }
 
 function detailHtml(e, tree, favs) {
@@ -354,6 +368,7 @@ function patchDetailInPlace(e, favs) {
 
   busyEl.textContent = mediaBusy ? (mediaBusyText || 'กำลังอัปโหลด…') : '';
   busyEl.hidden = !mediaBusy;
+  syncMediaPreview();
   errEl.textContent = mediaError || '';
   errEl.hidden = !mediaError;
   ytErrEl.textContent = ytError || '';
@@ -440,6 +455,7 @@ function paint() {
   if (detail) {
     void loadCuesIntoDetail(detail);
     void fillMediaSrcs();
+    syncMediaPreview();
   }
 }
 
@@ -482,7 +498,7 @@ async function loadCuesIntoDetail(exercise) {
     return;
   }
   try {
-    const mod = await import(`./exercise-cues.js?v=405`);
+    const mod = await import(`./exercise-cues.js?v=406`);
     if (token !== cuesToken) return;
     const steps = await mod.loadExerciseInstructions(fedbId);
     if (token !== cuesToken) return;
@@ -624,6 +640,10 @@ async function onMediaFilePicked(file) {
   mediaBusy = true;
   mediaBusyText = 'กำลังอัปโหลด…';
   mediaError = '';
+  const preview = String(file.type || '').startsWith('image/')
+    ? { id: detailId, url: URL.createObjectURL(file) }
+    : null;
+  mediaPreview = preview;
   paint();
   try {
     const res = await deps.uploadMediaFile?.(detailId, file, {
@@ -640,6 +660,8 @@ async function onMediaFilePicked(file) {
     console.warn('media upload failed', err);
     mediaError = 'อัปโหลดไม่สำเร็จ';
   } finally {
+    if (preview) URL.revokeObjectURL(preview.url);
+    if (mediaPreview === preview) mediaPreview = null;
     mediaBusy = false;
     mediaBusyText = '';
     paint();

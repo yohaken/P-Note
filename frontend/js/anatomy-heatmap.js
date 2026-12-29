@@ -2,10 +2,10 @@
  * anatomy.html weekly training heatmap. Reads the active account's local workout log.
  * Read-only: no storage writes, no Firebase, no network requests.
  */
-import { STORAGE_KEYS } from './config.js?v=405';
-import { store, ACTIVE_SPACE, SHARED_SPACE_ID, ACTIVE_SPACE_KEY, readActiveSpace } from './account-scope.js?v=405';
-import { regionVolumes, summarizeRegions, bangkokToday } from './muscle-volume.js?v=405';
-import { meshTrainingRegions, selectionTrainingRegions } from './anatomy-links.js?v=405';
+import { STORAGE_KEYS } from './config.js?v=406';
+import { store, ACTIVE_SPACE, SHARED_SPACE_ID, ACTIVE_SPACE_KEY, readActiveSpace } from './account-scope.js?v=406';
+import { regionVolumes, summarizeRegions, bangkokToday } from './muscle-volume.js?v=406';
+import { meshTrainingRegions, selectionTrainingRegions } from './anatomy-links.js?v=406';
 
 export const HEAT_COLORS = Object.freeze({
   light: Object.freeze(['#a7b0b8', '#2878d0', '#e5a400', '#d93636']),

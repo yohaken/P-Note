@@ -1,9 +1,9 @@
-import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=405';
-import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=405';
-import { initGridSortable, initLongPressTap } from './sortable.js?v=405';
-import { CONFIG, STORAGE_KEYS } from './config.js?v=405';
-import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=405';
-import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=405';
+import { loadNotes, saveNotes, peekLocalNotesVersion, exportNotesBlob, isCloudPending, markCloudPending, isQuotaError } from './local.js?v=406';
+import { attachNoteCardInteractions, positionContextMenu, clearUiTextSelection } from './context-menu.js?v=406';
+import { initGridSortable, initLongPressTap } from './sortable.js?v=406';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=406';
+import { hasAnyNotes, hasCloudContent, tryAutoImport, importFromText, mergeNotesByUpdatedAt, localNeedsRemotePush } from './import-data.js?v=406';
+import { nowIso, getClockOffsetMs, nowMs as clockNowMs, nowMs } from './clock.js?v=406';
 import {
   getAllowedUser,
   handleAuthRedirect,
@@ -20,7 +20,7 @@ import {
   setAuthToastHandler,
   getAuthProvider,
   REJECTED_ACCOUNT_MSG,
-} from './auth.js?v=405';
+} from './auth.js?v=406';
 import {
   addTag,
   addNotepad,
@@ -65,7 +65,7 @@ import {
   toggleNoteTag,
   updateNote,
   updateNoteInData,
-} from './notes.js?v=405';
+} from './notes.js?v=406';
 import {
   addDayFromLast,
   calorieDayFingerprint,
@@ -153,19 +153,19 @@ import {
   lifestyleKcalFromMinutes,
   isLifestyleBurnLabel,
   mealSlotTimeLabel,
-} from './calorie.js?v=405';
+} from './calorie.js?v=406';
 import {
   MEASURE_FIELDS,
   MEASURE_FIELD_LABELS,
   bodyMeasureInfo,
   formatMeasureAt,
   measureTimeToIso,
-} from './measure-time.js?v=405';
+} from './measure-time.js?v=406';
 import {
   mountEntryDate,
   entryDateRelativeLabel,
   formatEntryDateChip,
-} from './entry-date.js?v=405';
+} from './entry-date.js?v=406';
 import {
   addMuscleCategory,
   addMuscleChild,
@@ -246,7 +246,7 @@ import {
   labelKey,
   setMuscleTarget,
   TARGET_MAX,
-} from './muscle-tree.js?v=405';
+} from './muscle-tree.js?v=406';
 import {
   musclePhotoKeys,
   musclePhotosFor,
@@ -255,9 +255,11 @@ import {
   onMusclePhotosChange,
   compressPhoto,
   uploadMusclePhoto,
+  beginLocalMusclePhoto,
+  endLocalMusclePhoto,
   deleteMusclePhoto,
   musclePhotoUrl,
-} from './muscle-photos.js?v=405';
+} from './muscle-photos.js?v=406';
 import {
   ALL_EXERCISES,
   EQUIPMENT_TH,
@@ -281,18 +283,18 @@ import {
   mapRegionsOf,
   exerciseByLinkId,
   exerciseDbRow,
-} from './muscle-map.js?v=405';
-import { parseExerciseHash } from './exercise-link.js?v=405';
-import { zoneInfo } from './muscle-zones.js?v=405';
-import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=405';
-import { progressCue } from './muscle-progress.js?v=405';
-import { mountHealthTrends } from './trends-403.js?v=405';
-import { groupVolumes } from './muscle-volume.js?v=405';
-import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=405';
-import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=405';
-import { mountDrumPicker } from './drum-picker.js?v=405';
-import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=405';
-import { mountQuickAddPad } from './quick-add-pad.js?v=405';
+} from './muscle-map.js?v=406';
+import { parseExerciseHash } from './exercise-link.js?v=406';
+import { zoneInfo } from './muscle-zones.js?v=406';
+import { suggestToday, countdownLabel, readinessText } from './muscle-suggest.js?v=406';
+import { progressCue } from './muscle-progress.js?v=406';
+import { mountHealthTrends } from './trends-403.js?v=406';
+import { groupVolumes } from './muscle-volume.js?v=406';
+import { sampleListModel, sampleById, sampleMeta } from './muscle-samples.js?v=406';
+import { initExercisePicker, openExercisePicker, openExerciseDetail, refreshExercisePicker } from './exercise-picker.js?v=406';
+import { mountDrumPicker } from './drum-picker.js?v=406';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=406';
+import { mountQuickAddPad } from './quick-add-pad.js?v=406';
 import {
   completeOrAdvanceNote,
   countNotesByRecurrence,
@@ -333,14 +335,14 @@ import {
   yearLabel,
   notesOnDate,
   dateKeyFromDate,
-} from './schedule.js?v=405';
-import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=405';
+} from './schedule.js?v=406';
+import { densityToCssUnit, loadSettings, normalizeNotifyPrefs, normalizeGeminiModel, normalizeFilterOrder, normalizeAiProfile, normalizeAiTagRules, normalizeCameraQuality, normalizeCameraFacing, normalizeCameraSaveToDevice, normalizePriorityColors, normalizeDueColors, normalizeCalorieTones, normalizeCalorieTrendDays, calorieToneCssVars, normalizeCardDisplay, DEFAULT_CARD_DISPLAY, DEFAULT_PRIORITY_COLORS, DEFAULT_DUE_COLORS, DEFAULT_CALORIE_TONES, FIXED_UI, saveSettings, settingsForCloud, mergeSettingsFromCloud, thicknessStyleVars, dockScaleToCss, dockOffsetYToLiftPx, touchRecentNotepadId, ACK_NOTE_PAGES, ACK_NOTE_TEXT_MAX, ACK_NOTES_MAX, normalizeAckNotes, ackNotesForPage, normalizeCalorieMealPins, mealPinKey, upsertCalorieMealPin, removeCalorieMealPin, normalizeExerciseFavs, normalizeExerciseMedia, migrateLegacyExerciseFavs, clearLegacyExerciseFavsKey, parseYoutubeVideoId } from './settings.js?v=406';
 import {
   APP_ICON_OPTIONS,
   applyAppIcon,
   appIconSrc,
   normalizeAppIconId,
-} from './app-icons.js?v=405';
+} from './app-icons.js?v=406';
 import {
   allIcons,
   bestIconForLabel,
@@ -349,33 +351,33 @@ import {
   normalizeIconId,
   normalizePriorityIcons,
   suggestIconsForLabel,
-} from './icons.js?v=405';
+} from './icons.js?v=406';
 import {
   getFilesStatus,
   uploadFileToCloud,
   getDownloadUrl,
   deleteCloudFile,
-} from './files.js?v=405';
+} from './files.js?v=406';
 import {
   listAccounts,
   spaceForUser,
   store,
-} from './account-scope.js?v=405';
+} from './account-scope.js?v=406';
 
 /** Lazy modules — loaded on first use to speed first paint. */
 let geminiModPromise = null;
 let cameraModPromise = null;
 let userContextModPromise = null;
 function loadGeminiMod() {
-  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=405');
+  if (!geminiModPromise) geminiModPromise = import('./gemini.js?v=406');
   return geminiModPromise;
 }
 function loadCameraMod() {
-  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=405');
+  if (!cameraModPromise) cameraModPromise = import('./camera.js?v=406');
   return cameraModPromise;
 }
 function loadUserContextMod() {
-  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=405');
+  if (!userContextModPromise) userContextModPromise = import('./user-context.js?v=406');
   return userContextModPromise;
 }
 
@@ -399,7 +401,7 @@ function refreshUserContextLazy(data) {
     .then((m) => m.refreshUserContext(data))
     .catch(() => ({ md: '', tagCount: 0, noteCount: 0 }));
 }
-import { DEFAULT_BAR_LAYOUT } from './bars.js?v=405';
+import { DEFAULT_BAR_LAYOUT } from './bars.js?v=406';
 import {
   fetchRemoteNotes,
   fetchLegacySpaceForMigration,
@@ -412,11 +414,11 @@ import {
   SHARED_SPACE_ID,
   ACTIVE_SPACE,
   __probeAnchorClock,
-} from './remote.js?v=405';
-import { normalizeNotesData } from './notes.js?v=405';
-import { SaveManager } from './sync.js?v=405';
-import { emptyDeletions } from './deletions.js?v=405';
-import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=405';
+} from './remote.js?v=406';
+import { normalizeNotesData } from './notes.js?v=406';
+import { SaveManager } from './sync.js?v=406';
+import { emptyDeletions } from './deletions.js?v=406';
+import { NOTE_APP_VERSION, getAppBuild, formatAppBuildLabel, formatAppBuiltAt } from './version.js?v=406';
 import {
   loadPendingWrites,
   savePendingWrites,
@@ -428,7 +430,7 @@ import {
   makeSetExerciseMediaOp,
   isSettingsPendingOp,
   markPendingOpsApplied,
-} from './pending-writes.js?v=405';
+} from './pending-writes.js?v=406';
 import {
   diffLogbookToPendingOps,
   healCalorieLogbookFromShadow,
@@ -441,11 +443,11 @@ import {
   upsertLabEntry,
   upsertStockEntry,
   bangkokTimeHM,
-} from './logbook.js?v=405';
+} from './logbook.js?v=406';
 import {
   nextDoses as nextDosesFn,
   stockStatus as stockStatusFn,
-} from './hormone-schedule.js?v=405';
+} from './hormone-schedule.js?v=406';
 import {
   clearHormoneCalendarLoadingFallback,
   initHormoneView,
@@ -454,12 +456,12 @@ import {
   refreshHormoneDueBadge,
   refreshTodayHormoneChip,
   syncHormoneLocalReminders,
-} from './hormone-view.js?v=405';
+} from './hormone-view.js?v=406';
 import {
   calibrateBodyFatMult,
   computeRollingBodyStats,
   normalizeBodyFatEst,
-} from './body-stats.js?v=405';
+} from './body-stats.js?v=406';
 
 const state = {
   notesData: {
@@ -1290,7 +1292,8 @@ function refreshPendingSyncBadge() {
     return;
   }
   if (state.cloudHydrated) {
-    setSyncStatus('ok', 'พร้อมใส่ข้อมูล');
+    if (isCloudPending()) setSyncStatus('offline', 'ซิงค์ไม่สำเร็จ · เก็บในเครื่องชั่วคราว');
+    else setSyncStatus('ok', 'พร้อมใส่ข้อมูล');
   }
 }
 
@@ -1385,6 +1388,7 @@ function applyFirstCloudSnapshot(remoteRaw) {
   }
   state.online = true;
   state.cloudHydrated = true;
+  if (!pendingFlushInFlight) state.syncBusy = false;
   lastRemoteCalorie = remote.calorie || null;
   state.syncBaseUpdatedAt = state.notesData?.updatedAt || remote?.updatedAt || null;
   saveNotes(state.notesData);
@@ -1802,66 +1806,27 @@ function startSyncRetryLoop() {
 }
 
 /**
- * Confirm toast for user-initiated cloud writes only.
- * Background re-push / watch echoes must stay silent — sync runs behind the scenes.
+ * Confirm user-initiated saves right after the local write.
+ * Cloud pushes, retries and watch echoes stay silent — sync runs behind the scenes.
  */
-let syncToastArmed = false;
-let syncToastLastShownAt = 0;
-let syncPopupMode = null; // 'busy' | 'done' | null
-const SYNC_TOAST_COOLDOWN_MS = 2500;
-
-function armSyncToast() {
-  syncToastArmed = true;
-}
-
 function hideSyncSavedPopup() {
   if (syncSavedTimer) {
     clearTimeout(syncSavedTimer);
     syncSavedTimer = null;
   }
-  syncPopupMode = null;
   if (!els.syncSavedOverlay) return;
   els.syncSavedOverlay.hidden = true;
   els.syncSavedOverlay.setAttribute('hidden', '');
-  els.syncSavedOverlay.classList.remove('is-busy');
 }
 
-/** Sticky sync popup while reading/writing Firestore (cloud-first). */
-function showSyncBusyPopup(message = 'กำลังซิงค์คลาวด์…') {
-  if (!els.syncSavedOverlay || !els.syncSavedMsg) return;
-  if (syncSavedTimer) {
-    clearTimeout(syncSavedTimer);
-    syncSavedTimer = null;
-  }
-  syncPopupMode = 'busy';
-  els.syncSavedMsg.textContent = message;
-  els.syncSavedOverlay.classList.add('is-busy');
-  els.syncSavedOverlay.hidden = false;
-  els.syncSavedOverlay.removeAttribute('hidden');
-}
+/** Brief non-blocking confirm after a local save. */
+let syncPopupThisTurn = false;
 
-/**
- * Brief confirm after Firestore read/write.
- * @param {{ force?: boolean }} opts force=true skips the user-gesture arm (e.g. after open sync).
- */
-function showSyncSavedPopup(message = 'อัปเดตแล้ว', { force = false } = {}) {
+function showSyncSavedPopup(message = 'อัปเดตแล้ว') {
   if (!els.syncSavedOverlay || !els.syncSavedMsg) return;
-  if (!force && !syncToastArmed && syncPopupMode !== 'busy') return;
-  const now = Date.now();
-  // Cooldown only for repeated done toasts — busy→done always allowed.
-  if (
-    syncPopupMode !== 'busy'
-    && !els.syncSavedOverlay.hidden
-    && now - syncToastLastShownAt < SYNC_TOAST_COOLDOWN_MS
-  ) {
-    syncToastArmed = false;
-    return;
-  }
-  syncToastArmed = false;
-  syncPopupMode = 'done';
-  syncToastLastShownAt = now;
+  syncPopupThisTurn = true;
+  setTimeout(() => { syncPopupThisTurn = false; }, 0);
   els.syncSavedMsg.textContent = message;
-  els.syncSavedOverlay.classList.remove('is-busy');
   els.syncSavedOverlay.hidden = false;
   els.syncSavedOverlay.removeAttribute('hidden');
   if (syncSavedTimer) clearTimeout(syncSavedTimer);
@@ -1869,6 +1834,21 @@ function showSyncSavedPopup(message = 'อัปเดตแล้ว', { force 
     syncSavedTimer = null;
     hideSyncSavedPopup();
   }, 1100);
+}
+
+/** Write memory to disk now, confirm, and hand the cloud push to SaveManager. */
+function saveNotesLocalFirst() {
+  try {
+    saveNotes(state.notesData);
+    showSyncSavedPopup();
+  } catch (err) {
+    console.warn('local save failed', err);
+    if (isQuotaError(err)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
+  }
+  saveManager.saveNow(() => state.notesData).catch((err) => {
+    console.warn('note save failed', err);
+    autosave();
+  });
 }
 
 /** Allow local edits when PIN unlocked; cloud hydrate is non-blocking. */
@@ -2305,6 +2285,8 @@ function setStatus(message, opts = {}) {
     return;
   }
   if (statusTimer) clearTimeout(statusTimer);
+  // One confirmation per save: a descriptive action toast replaces the popup.
+  if (syncPopupThisTurn) hideSyncSavedPopup();
   undoHandler = typeof opts.undo === 'function' ? opts.undo : null;
   if (undoHandler) {
     lastUndoAction = { run: undoHandler, label: text };
@@ -2872,8 +2854,9 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
   const muscleTree = nextCalorie?.muscleTree && nextCalorie.muscleTree !== prevTree
     ? stampMuscleTreeChanges(prevTree, nextCalorie.muscleTree)
     : nextCalorie?.muscleTree;
+  // normalizeCalorie normalizes logbook below.
   const logbook = nextCalorie?.logbook != null
-    ? normalizeLogbook(nextCalorie.logbook)
+    ? nextCalorie.logbook
     : prevCalorie?.logbook;
   const freqMeals = guardFreqList(
     prevCalorie?.freqMeals,
@@ -2904,9 +2887,11 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
     calorie: stamped,
     updatedAt: now,
   };
-  // Local-first: disk sync from memory immediately, then paint from memory.
+  // Local-first: disk sync from memory immediately, confirm, then paint from memory.
+  let savedLocal = false;
   try {
     saveNotes(state.notesData);
+    savedLocal = true;
     writeLogbookShadow(stamped.logbook);
   } catch (e) {
     if (isQuotaError(e)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
@@ -2928,13 +2913,13 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
           saveNotes(state.notesData);
         }
       } catch (e) {
+        savedLocal = false;
         if (isQuotaError(e)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
       }
     }
     refreshPendingSyncBadge();
   } else {
     // Cloud queue resolves getNotesData() at write time (never a stale snap).
-    armSyncToast();
     if (immediate) {
       void saveManager.saveNow(() => state.notesData).catch(() => false);
     } else {
@@ -2942,7 +2927,8 @@ function persistCalorie(nextCalorie, { status = '', fullRender = false, immediat
     }
   }
 
-  // Quiet status → sync dot only; cloud confirm shows "อัปเดตแล้ว" popup.
+  // Confirm from the local write; status adds detail (quiet ones → sync dot).
+  if (savedLocal) showSyncSavedPopup();
   if (status) setStatus(status);
   if (!isCalorieMode()) return true;
   if (state.caloriePane === 'health') {
@@ -3090,8 +3076,7 @@ function paintTdeePreview(sheet) {
 }
 
 /**
- * Save Settings profile/goals — Firestore is source of truth.
- * Popup confirms after cloud write (onCloudSaved), not local disk alone.
+ * Save Settings profile/goals locally; cloud sync follows in the background.
  */
 function flushCalorieProfileFromUi({ status = '', force = false } = {}) {
   const sheet = ensureCaloriePayload();
@@ -3285,13 +3270,11 @@ async function persistHomePins(pins) {
   } catch (e) {
     if (isQuotaError(e)) setStatus('พื้นที่เครื่องเต็ม — ข้อมูลยังไม่ถูกบันทึก', { forceToast: true, ms: 6000 });
   }
-  try {
-    armSyncToast();
-    // Cloud push is background; toast arms once for this user gesture.
-    await saveManager.saveNow(() => state.notesData);
-  } catch {
-    setStatus('ซิงค์ไม่สำเร็จ', { forceToast: true, ms: 2000 });
-  }
+  // Callers show their own confirm toast; cloud push stays in the background.
+  saveManager.saveNow(() => state.notesData).catch(() => {
+    markCloudPending();
+    refreshPendingSyncBadge();
+  });
   // Clear legacy local-only copy so devices don't re-migrate stale pins.
   if (!state.settings) state.settings = loadSettings();
   if (Array.isArray(state.settings.calorieHomePins) && state.settings.calorieHomePins.length) {
@@ -7375,7 +7358,7 @@ const mphotoView = { rowId: '', index: 0, noteDate: '' };
 /* Row/day notes ("4 sets × 10"): stored in muscleTree.cellNotes, synced with the rest of the log. */
 /** Unsaved text by "rowId|date", kept across repaints until saved or discarded. */
 const mnoteDrafts = new Map();
-/** Last save result by key: 'saving' | 'cloud' | 'local'. */
+/** Last save result by key: 'cloud' | 'local'. */
 const mnoteSaveState = new Map();
 
 const mnoteKey = (rowId, date) => `${rowId}|${date}`;
@@ -7559,14 +7542,13 @@ function syncSetsUi() {
     let msg = '';
     let cls = '';
     if (dirty) [msg, cls] = ['ยังไม่บันทึก', 'is-dirty'];
-    else if (st === 'saving') msg = 'กำลังบันทึก…';
-    else if (st === 'cloud') [msg, cls] = ['บันทึกแล้ว · ซิงค์ขึ้นคลาวด์', 'is-ok'];
+    else if (st === 'cloud') [msg, cls] = ['บันทึกแล้ว', 'is-ok'];
     else if (st === 'local') [msg, cls] = ['บันทึกในเครื่องแล้ว · จะซิงค์เมื่อต่อเน็ต', 'is-warn'];
     if (status) {
       status.textContent = msg;
       status.className = `mnote-status sets-status${cls ? ` ${cls}` : ''}`;
     }
-    if (btn) btn.disabled = !dirty || st === 'saving';
+    if (btn) btn.disabled = !dirty;
   });
 }
 
@@ -7620,27 +7602,7 @@ function paintSetsEditor() {
       : `บันทึกเซ็ต · ${formatDateDisplay(date)}`;
   }
   const realRow = !String(rowKey).startsWith('m:');
-  let photo = '';
-  if (realRow) {
-    const all = musclePhotosFor(rowKey);
-    const dayPhotos = all.filter((p) => p.date === date);
-    const thumbs = dayPhotos.length
-      ? `<div class="sets-photo-thumbs">${dayPhotos.map((p, i) =>
-          `<button type="button" class="sets-photo-thumb" data-mphoto-open="${escapeHtml(rowKey)}" data-mphoto-date="${escapeHtml(date)}" aria-label="ดูรูปวันที่ ${escapeHtml(formatDateDisplay(date))}${dayPhotos.length > 1 ? ` · รูปที่ ${i + 1}` : ''}">
-            <img alt="" data-mphoto-path="${escapeHtml(p.storagePath)}">
-            <span class="sets-photo-thumb-loading">…</span>
-          </button>`).join('')}</div>`
-      : '';
-    const viewAll = all.some((p) => p.date !== date)
-      ? `<button type="button" class="btn btn-secondary" data-mphoto-open="${escapeHtml(rowKey)}">ดูรูปทั้งหมด</button>`
-      : '';
-    photo = `<div class="sets-photo-row">
-        ${thumbs}
-        <button type="button" class="btn btn-secondary" data-sets-photo="camera">📷 ถ่าย</button>
-        <button type="button" class="btn btn-secondary" data-sets-photo="album">🖼 อัลบั้ม</button>
-        ${viewAll}
-      </div>`;
-  }
+  const photo = realRow ? setsPhotoRowHtml(rowKey, date) : '';
   const skip = skippable
     ? `<button type="button" class="btn btn-secondary" data-sets-skip>ข้าม</button>`
     : '';
@@ -7655,7 +7617,38 @@ function paintSetsEditor() {
   if (realRow) void loadSetsPhotoThumbs(rowKey, date);
 }
 
-/** Mount / remount the sets-sheet date control; locks while upload/save is busy. */
+function setsPhotoRowHtml(rowKey, date) {
+  const all = musclePhotosFor(rowKey);
+  const dayPhotos = all.filter((p) => p.date === date);
+  const thumbs = dayPhotos.length
+    ? `<div class="sets-photo-thumbs">${dayPhotos.map((p, i) =>
+        `<button type="button" class="sets-photo-thumb" data-mphoto-open="${escapeHtml(rowKey)}" data-mphoto-date="${escapeHtml(date)}" aria-label="ดูรูปวันที่ ${escapeHtml(formatDateDisplay(date))}${dayPhotos.length > 1 ? ` · รูปที่ ${i + 1}` : ''}">
+          <img alt="" data-mphoto-path="${escapeHtml(p.storagePath)}">
+          <span class="sets-photo-thumb-loading">…</span>
+        </button>`).join('')}</div>`
+    : '';
+  const viewAll = all.some((p) => p.date !== date)
+    ? `<button type="button" class="btn btn-secondary" data-mphoto-open="${escapeHtml(rowKey)}">ดูรูปทั้งหมด</button>`
+    : '';
+  return `<div class="sets-photo-row">
+        ${thumbs}
+        <button type="button" class="btn btn-secondary" data-sets-photo="camera">📷 ถ่าย</button>
+        <button type="button" class="btn btn-secondary" data-sets-photo="album">🖼 อัลบั้ม</button>
+        ${viewAll}
+      </div>`;
+}
+
+/** Refresh just the photo row so open set drafts and focus stay put. */
+function repaintSetsPhotoRow() {
+  if (!setsSheetCtx || setsSheetCtx.list || els.muscleSetsOverlay?.hidden) return;
+  const row = els.muscleSetsBody?.querySelector('.sets-photo-row');
+  if (!row) return;
+  const { rowKey, date } = setsSheetCtx;
+  row.outerHTML = setsPhotoRowHtml(rowKey, date);
+  void loadSetsPhotoThumbs(rowKey, date);
+}
+
+/** Mount / remount the sets-sheet date control; locks while upload is busy. */
 function mountSetsEntryDate(dateKey) {
   destroySetsEntryDate();
   const host = els.muscleSetsBody?.querySelector?.('#sets-entry-date-host');
@@ -7672,9 +7665,7 @@ function mountSetsEntryDate(dateKey) {
 
 function syncSetsEntryDateLock() {
   if (!setsEntryDateCtl) return;
-  const key = setsSheetCtx ? setsKey(setsSheetCtx.rowKey, setsSheetCtx.date) : '';
-  const saving = key && setsSaveState.get(key) === 'saving';
-  setsEntryDateCtl.setDisabled(Boolean(saving || mphotoUpBusy()));
+  setsEntryDateCtl.setDisabled(mphotoUpBusy());
 }
 
 /**
@@ -7830,23 +7821,26 @@ async function closeMuscleSetsSheet({ discard = false } = {}) {
 
 async function saveExSets(key, { force = false } = {}) {
   if (force) markSetsEdited(key);
-  if (!setsDirty(key) || setsSaveState.get(key) === 'saving') return true;
+  if (!setsDirty(key)) return true;
   if (!requireSyncReady()) return false;
   const tree = muscleLayoutForEdit();
   if (!tree) return false;
   const [rowKey, date] = key.split('|');
   const v = encodeSetSpec(setsDrafts.get(key) || []);
-  setsSaveState.set(key, 'saving');
-  syncSetsUi();
-  syncSetsEntryDateLock();
-  const ok = await persistMuscleTree(setExSets(tree, rowKey, date, v), { status: '' });
+  const ok = persistMuscleTree(setExSets(tree, rowKey, date, v), { status: '' });
   setsDrafts.set(key, expandSetList(parseSetSpec(v)));
   setsPrefillClean.delete(key);
-  setsSaveState.set(key, ok ? 'cloud' : 'local');
+  setsSaveState.set(key, ok && navigator.onLine ? 'cloud' : 'local');
   syncSetsUi();
   syncSetsEntryDateLock();
-  paintMuscleSheet();
+  repaintMuscleAfterPersist();
   return true;
+}
+
+/** persistCalorie already repaints the muscle pane. */
+function repaintMuscleAfterPersist() {
+  if (isCalorieMode() && state.caloriePane === 'muscle') return;
+  paintMuscleSheet();
 }
 
 /**
@@ -7890,21 +7884,18 @@ async function deleteSetAt(key, i) {
   setsDelConfirm = null;
   setsSaveState.delete(key);
   if (wasSaved) {
-    setsSaveState.set(key, 'saving');
-    syncSetsUi();
-    syncSetsEntryDateLock();
     let next = setExSets(tree, rowKey, date, encodeSetSpec(draft));
     if (moveName) {
       next = setMoveLogNames(next, date, namesNow.filter((n) => moveSetsRowKey(n) !== rowKey));
     }
-    const ok = await persistMuscleTree(next, { status: '' });
+    const ok = persistMuscleTree(next, { status: '' });
     // A newer delete/undo may have replaced the draft while this one saved.
     if (setsDrafts.get(key) === draft) setsDrafts.set(key, expandSetList(parseSetSpec(encodeSetSpec(draft))));
     setsPrefillClean.delete(key);
-    setsSaveState.set(key, ok ? 'cloud' : 'local');
+    setsSaveState.set(key, ok && navigator.onLine ? 'cloud' : 'local');
     syncSetsUi();
     syncSetsEntryDateLock();
-    paintMuscleSheet();
+    repaintMuscleAfterPersist();
   }
   paintSetsEditorInPlace(key);
   setStatus('ลบเซ็ตแล้ว', {
@@ -7938,8 +7929,6 @@ async function restoreSetAt(snap) {
   setsDelConfirm = null;
   setsSaveState.delete(snap.key);
   if (snap.wasSaved) {
-    setsSaveState.set(snap.key, 'saving');
-    syncSetsUi();
     let next = setExSets(tree, rowKey, date, encodeSetSpec(draft));
     if (snap.moveName) {
       const curNames = moveLogNames(next, date);
@@ -7949,13 +7938,13 @@ async function restoreSetAt(snap) {
         next = setMoveLogNames(next, date, names);
       }
     }
-    const ok = await persistMuscleTree(next, { status: '' });
+    const ok = persistMuscleTree(next, { status: '' });
     if (setsDrafts.get(snap.key) === draft) setsDrafts.set(snap.key, expandSetList(parseSetSpec(encodeSetSpec(draft))));
     setsPrefillClean.delete(snap.key);
-    setsSaveState.set(snap.key, ok ? 'cloud' : 'local');
+    setsSaveState.set(snap.key, ok && navigator.onLine ? 'cloud' : 'local');
     syncSetsUi();
     syncSetsEntryDateLock();
-    paintMuscleSheet();
+    repaintMuscleAfterPersist();
   }
   paintSetsEditorInPlace(snap.key);
   setStatus('คืนเซ็ตแล้ว', { forceToast: true, ms: 2200 });
@@ -8002,7 +7991,7 @@ function onSetsStep(rowKey, date, index, field, dir) {
   }
   setsDrafts.set(key, draft);
   markSetsEdited(key);
-  if (setsSaveState.get(key) !== 'saving') setsSaveState.delete(key);
+  setsSaveState.delete(key);
   paintSetsEditorInPlace(key);
 }
 
@@ -8064,14 +8053,13 @@ function syncMuscleNoteUi() {
     let msg = '';
     let cls = '';
     if (dirty) [msg, cls] = ['ยังไม่บันทึก', 'is-dirty'];
-    else if (st === 'saving') msg = 'กำลังบันทึก…';
-    else if (st === 'cloud') [msg, cls] = ['✓ บันทึกแล้ว · ซิงค์ขึ้นคลาวด์', 'is-ok'];
+    else if (st === 'cloud') [msg, cls] = ['✓ บันทึกแล้ว', 'is-ok'];
     else if (st === 'local') [msg, cls] = ['บันทึกในเครื่องแล้ว · จะซิงค์เมื่อต่อเน็ต', 'is-warn'];
     if (status) {
       status.textContent = msg;
       status.className = `mnote-status${cls ? ` ${cls}` : ''}`;
     }
-    if (btn) btn.disabled = !dirty || st === 'saving';
+    if (btn) btn.disabled = !dirty;
   });
 }
 
@@ -8081,23 +8069,21 @@ function onMuscleNoteInput(e) {
   const key = input?.closest('.mnote')?.dataset.mnoteKey;
   if (!key) return;
   mnoteDrafts.set(key, input.value);
-  if (mnoteSaveState.get(key) !== 'saving') mnoteSaveState.delete(key);
+  mnoteSaveState.delete(key);
   syncMuscleNoteUi();
 }
 
 /** @returns {Promise<boolean>} false when nothing could be saved (sync not ready) */
 async function saveMuscleNote(key) {
-  if (!mnoteDirty(key) || mnoteSaveState.get(key) === 'saving') return true;
+  if (!mnoteDirty(key)) return true;
   if (!requireSyncReady()) return false;
   const tree = muscleLayoutForEdit();
   if (!tree) return false;
   const [rowId, date] = key.split('|');
   const text = mnoteDrafts.get(key).trim();
   mnoteDrafts.delete(key);
-  mnoteSaveState.set(key, 'saving');
-  syncMuscleNoteUi();
-  const ok = await persistMuscleTree(setCellNote(tree, rowId, date, text), { status: '' });
-  mnoteSaveState.set(key, ok ? 'cloud' : 'local');
+  const ok = persistMuscleTree(setCellNote(tree, rowId, date, text), { status: '' });
+  mnoteSaveState.set(key, ok && navigator.onLine ? 'cloud' : 'local');
   syncMuscleNoteUi();
   return true;
 }
@@ -8161,7 +8147,11 @@ function showMusclePhotoPrompt(rowId, date) {
 
 /** Must run inside a tap so iOS opens the camera / photo library. */
 function pickMusclePhoto(rowId, date, source = 'camera') {
-  if (mphotoUp && (mphotoUp.phase === 'uploading' || mphotoUp.phase === 'verifying')) return;
+  if (mphotoUpBusy()) {
+    // A background upload is still running — bring its progress back.
+    if (mphotoUp.background) showMusclePhotoUploadSheet();
+    return;
+  }
   mphotoTarget = { rowId, date, source };
   hideMusclePhotoPrompt();
   const input = document.getElementById(source === 'album' ? 'mphoto-album-input' : 'mphoto-input');
@@ -8180,6 +8170,14 @@ function mphotoUpBusy() {
   return mphotoUp?.phase === 'uploading' || mphotoUp?.phase === 'verifying';
 }
 
+function showMusclePhotoUploadSheet() {
+  if (!mphotoUp) return;
+  mphotoUp.background = false;
+  const overlay = document.getElementById('mphoto-up-overlay');
+  if (overlay) overlay.hidden = false;
+  paintMusclePhotoUpload();
+}
+
 function releaseMusclePhotoUpload() {
   if (mphotoUp?.url) URL.revokeObjectURL(mphotoUp.url);
   mphotoUp = null;
@@ -8192,18 +8190,22 @@ async function onMusclePhotoPicked(file) {
   if (!overlay) return;
   releaseMusclePhotoUpload();
   const job = { ...target, phase: 'preparing', blob: null, url: '', progress: 0, error: '', controller: null, photo: null };
+  job.url = URL.createObjectURL(file);
   mphotoUp = job;
   overlay.hidden = false;
   paintMusclePhotoUpload();
   try {
     const blob = await compressPhoto(file);
     if (mphotoUp !== job) return;
+    URL.revokeObjectURL(job.url);
     job.blob = blob;
     job.url = URL.createObjectURL(blob);
     job.phase = 'preview';
   } catch (err) {
     console.warn('muscle photo decode failed', err);
     if (mphotoUp !== job) return;
+    URL.revokeObjectURL(job.url);
+    job.url = '';
     job.phase = 'error';
     job.error = 'เปิดรูปนี้ไม่ได้ · ลองเลือกรูป JPG/PNG หรือถ่ายใหม่';
   }
@@ -8226,6 +8228,7 @@ async function startMusclePhotoUpload() {
   job.progress = 0;
   job.error = '';
   paintMusclePhotoUpload();
+  beginLocalMusclePhoto({ rowId: job.rowId, date: job.date, url: job.url });
   try {
     const { photo, verified } = await uploadMusclePhoto(job.blob, job, {
       signal: job.controller.signal,
@@ -8257,8 +8260,21 @@ async function startMusclePhotoUpload() {
     }
   } finally {
     if (mphotoUp === job) job.controller = null;
+    endLocalMusclePhoto();
   }
-  paintMusclePhotoUpload();
+  if (mphotoUp !== job) return;
+  if (!job.background) {
+    paintMusclePhotoUpload();
+    return;
+  }
+  if (job.phase === 'done') {
+    releaseMusclePhotoUpload();
+    syncSetsEntryDateLock();
+    setStatus(job.verified ? 'อัปโหลดรูปขึ้นคลาวด์แล้ว' : 'อัปโหลดรูปแล้ว', { forceToast: true, ms: 1800 });
+    return;
+  }
+  // Failed in the background: reopen so the photo can be retried.
+  showMusclePhotoUploadSheet();
 }
 
 function syncMusclePhotoUploadProgress() {
@@ -8277,7 +8293,7 @@ function paintMusclePhotoUpload() {
   if (!body || !job) return;
   const label = musclePhotoRowLabel(job.rowId);
   if (title) title.textContent = `เพิ่มรูป · ${label} · ${formatDateDisplay(job.date)}`;
-  if (closeBtn) closeBtn.textContent = job.phase === 'uploading' ? 'ยกเลิก' : 'ปิด';
+  if (closeBtn) closeBtn.textContent = 'ปิด';
   const busy = mphotoUpBusy();
   const preview = job.url
     ? `<div class="mphoto-frame is-loaded${busy ? ' is-busy' : ''}"><img src="${escapeHtml(job.url)}" alt="พรีวิวรูป ${escapeHtml(label)}"></div>`
@@ -8299,7 +8315,8 @@ function paintMusclePhotoUpload() {
         <div class="mphoto-up-track"><div class="mphoto-up-bar${verifying ? ' is-verify' : ''}" id="mphoto-up-bar" style="width:${pct}%"></div></div>
         <p class="mphoto-up-status" role="status">${verifying ? 'อัปโหลดแล้ว · กำลังตรวจว่ารูปอยู่บนคลาวด์…' : `กำลังอัปโหลด… <span id="mphoto-up-pct">${pct}%</span>`}</p>
       </div>`;
-    if (!verifying) actions = '<button type="button" class="btn btn-secondary" data-mphoto-up="cancel">ยกเลิกการอัปโหลด</button>';
+    actions = `${verifying ? '' : '<button type="button" class="btn btn-secondary" data-mphoto-up="cancel">ยกเลิกการอัปโหลด</button>'}
+      <button type="button" class="btn btn-primary" data-mphoto-up="background">ทำต่อเบื้องหลัง</button>`;
   } else if (job.phase === 'done') {
     status = job.verified
       ? '<p class="mphoto-up-status is-ok" role="status">✓ บันทึกแล้ว · ซิงค์ขึ้นคลาวด์เรียบร้อย ดูได้ทุกเครื่อง</p>'
@@ -8328,8 +8345,10 @@ function paintMusclePhotoUpload() {
 
 async function closeMusclePhotoUpload({ keepNote = false } = {}) {
   const overlay = document.getElementById('mphoto-up-overlay');
-  if (mphotoUp?.phase === 'uploading') {
-    mphotoUp.controller?.abort();
+  if (mphotoUpBusy()) {
+    mphotoUp.background = true;
+    if (overlay) overlay.hidden = true;
+    setStatus('เพิ่มรูปแล้ว · กำลังอัปโหลดเบื้องหลัง', { forceToast: true, ms: 1600 });
     return;
   }
   if (!keepNote && !(await settleMuscleNotes())) return;
@@ -8345,7 +8364,7 @@ function onMusclePhotoUploadClick(e) {
   if (act === 'upload') void startMusclePhotoUpload();
   else if (act === 'cancel') mphotoUp.controller?.abort();
   else if (act === 'change') pickMusclePhoto(mphotoUp.rowId, mphotoUp.date, mphotoUp.source);
-  else if (act === 'close') void closeMusclePhotoUpload();
+  else if (act === 'close' || act === 'background') void closeMusclePhotoUpload();
   else if (act === 'view') {
     const { rowId, photo } = mphotoUp;
     void closeMusclePhotoUpload({ keepNote: true });
@@ -8448,7 +8467,7 @@ async function paintMusclePhotoViewer() {
   body.innerHTML = `
     <figure class="mphoto-figure">
       ${frame}
-      <figcaption>${escapeHtml(when(entry))}${idx === 0 ? ' · ล่าสุด' : ''} · ${idx + 1}/${list.length}</figcaption>
+      <figcaption>${escapeHtml(when(entry))}${idx === 0 ? ' · ล่าสุด' : ''} · ${idx + 1}/${list.length}${photo?.local ? ' · กำลังอัปโหลด' : ''}</figcaption>
     </figure>
     <div class="mphoto-nav">
       <button type="button" class="btn btn-secondary" data-mphoto-step="-1"${idx === 0 ? ' disabled' : ''}>‹ ใหม่กว่า</button>
@@ -8456,7 +8475,7 @@ async function paintMusclePhotoViewer() {
     </div>
     ${list.length > 1 ? `<div class="mphoto-chips">${dates}</div>` : ''}
     ${muscleNoteHtml(rowId, entry.date, 'mphoto')}
-    <div class="mphoto-actions">${takeBtn}${photo ? `<button type="button" class="btn btn-secondary mphoto-del" data-mphoto-del="${escapeHtml(photo.storagePath)}">ลบรูปนี้</button>` : ''}</div>`;
+    <div class="mphoto-actions">${takeBtn}${photo && !photo.local ? `<button type="button" class="btn btn-secondary mphoto-del" data-mphoto-del="${escapeHtml(photo.storagePath)}">ลบรูปนี้</button>` : ''}</div>`;
   syncMuscleNoteUi();
   syncSetsUi();
   body.querySelector('.mphoto-chip.is-on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -8712,6 +8731,7 @@ function onMusclePhotosChanged() {
   if (els.muscleScroll?.offsetParent) paintMuscleSheet();
   if (els.muscleRegionOverlay && !els.muscleRegionOverlay.hidden) paintMuscleRegionSheet();
   if (els.mphotoOverlay && !els.mphotoOverlay.hidden) repaintMusclePhotoViewer();
+  repaintSetsPhotoRow();
 }
 
 /** Repainting replaces the note box, which would drop the keyboard mid-typing; wait until it's left. */
@@ -9831,10 +9851,12 @@ async function uploadExerciseMediaFile(exerciseId, file, opts = {}) {
       at: nowIso(),
     };
     if (!item.storagePath) return { ok: false, error: 'อัปโหลดไม่สำเร็จ' };
-    items.push(item);
+    if (isImage) exerciseMediaLocalUrls.set(item.storagePath, URL.createObjectURL(uploadFile));
+    // Re-read: other edits may have landed while the upload ran.
+    const latest = getExerciseMediaEntry(id) || {};
     const next = {
-      ...(entry.yt ? { yt: entry.yt } : {}),
-      items,
+      ...(latest.yt ? { yt: latest.yt } : {}),
+      items: [...(Array.isArray(latest.items) ? latest.items : []), item],
       at: nowIso(),
     };
     return persistExerciseMediaEntry(id, next);
@@ -9854,11 +9876,14 @@ async function removeExerciseMediaItem(exerciseId, itemId) {
   const victim = items.find((it) => it.id === dropId);
   const nextItems = items.filter((it) => it.id !== dropId);
   if (victim?.storagePath) {
-    try {
-      await deleteCloudFile(victim.storagePath);
-    } catch (err) {
-      console.warn('exercise media delete cloud failed', err);
+    const local = exerciseMediaLocalUrls.get(victim.storagePath);
+    if (local) {
+      URL.revokeObjectURL(local);
+      exerciseMediaLocalUrls.delete(victim.storagePath);
     }
+    deleteCloudFile(victim.storagePath).catch((err) => {
+      console.warn('exercise media delete cloud failed', err);
+    });
   }
   if (!nextItems.length && !entry.yt) {
     return persistExerciseMediaEntry(id, null);
@@ -9907,9 +9932,12 @@ function addExerciseMediaLink(exerciseId, url) {
   });
 }
 
+const exerciseMediaLocalUrls = new Map();
+
 async function resolveExerciseMediaUrl(storagePath) {
   const path = String(storagePath || '').trim();
   if (!path) return '';
+  if (exerciseMediaLocalUrls.has(path)) return exerciseMediaLocalUrls.get(path);
   try {
     return await getDownloadUrl(path);
   } catch (err) {
@@ -9933,7 +9961,6 @@ function queueOrPushSettingsChange(op) {
     refreshPendingSyncBadge();
     return;
   }
-  armSyncToast();
   void (async () => {
     try {
       const spaceId = state.spaceId || getSpaceId();
@@ -14982,11 +15009,7 @@ async function applyImportedNotes(text, { merge } = {}) {
   if (!ok) return false;
   state.notesData = next;
   state.syncBaseUpdatedAt = next.updatedAt || null;
-  try {
-    await saveManager.saveNow(() => state.notesData);
-  } catch {
-    saveNotes(state.notesData);
-  }
+  saveNotesLocalFirst();
   renderNotesList();
   renderTagManager();
   refreshNoteNotifications();
@@ -14994,8 +15017,6 @@ async function applyImportedNotes(text, { merge } = {}) {
   if (!state.authUser) {
     setStatus(useMerge ? 'รวมแล้วในเครื่อง · ล็อกอินเพื่อบันทึกคลาวด์' : 'นำเข้าแล้วในเครื่อง · ล็อกอินเพื่อบันทึกคลาวด์');
     setAuthOverlayVisible(true, { relink: false, pinMode: false });
-  } else if (state.online !== false) {
-    setStatus(useMerge ? 'รวมสำรองแล้ว · บันทึกคลาวด์แล้ว' : 'นำเข้าแทนที่แล้ว · บันทึกคลาวด์แล้ว');
   } else {
     setStatus(useMerge ? 'รวมสำรองแล้ว' : 'นำเข้าแทนที่แล้ว');
   }
@@ -15975,12 +15996,7 @@ async function confirmAiNoteDraft() {
       state.notesData = updateNoteInData(data, note);
       state.draftNoteId = null;
       closeAiNoteModal();
-      try {
-        await saveManager.saveNow(() => state.notesData);
-      } catch (err) {
-        console.warn('note save failed', err);
-        autosave();
-      }
+      saveNotesLocalFirst();
       renderNotesList();
       renderTagFilterBar();
       renderTagManager();
@@ -16011,12 +16027,7 @@ async function confirmAiNoteDraft() {
     };
     state.draftNoteId = null;
     closeAiNoteModal();
-    try {
-      await saveManager.saveNow(() => state.notesData);
-    } catch (err) {
-      console.warn('note save failed', err);
-      autosave();
-    }
+    saveNotesLocalFirst();
     renderNotesList();
     renderTagFilterBar();
     renderTagManager();
@@ -16652,7 +16663,11 @@ async function bootstrapData() {
     // that would duplicate appendMeal slots. Ops replay only onto cloud base.
 
     saveManager.configure({
-      onStatus: (message) => setStatus(message),
+      onStatus: (message) => {
+        // Cloud failures live on the quiet sync dot (onCloudFailed).
+        if (message === 'ซิงค์ไม่สำเร็จ') return;
+        setStatus(message);
+      },
       remotePush: async (data) => {
         if (!state.authUser) {
           throw new Error('Not signed in');
@@ -16668,24 +16683,13 @@ async function bootstrapData() {
           void flushPendingWritesToCloud();
           throw new Error('Pending queue owns this write');
         }
+        if (!pendingWriteCount()) setSyncStatus('busy', 'กำลังซิงค์');
         return safePushRemote(data);
       },
-      onCloudBatchStart: () => {
-        if (syncToastArmed) {
-          showSyncBusyPopup('กำลังบันทึกคลาวด์…');
-        }
-      },
       onCloudSaved: () => {
-        if (state.syncReady) showSyncSavedPopup('อัปเดตแล้ว');
-        else hideSyncSavedPopup();
         refreshPendingSyncBadge();
       },
       onCloudFailed: () => {
-        if (syncToastArmed || syncPopupMode === 'busy') {
-          showSyncSavedPopup('ซิงค์ไม่สำเร็จ', { force: true });
-        } else {
-          hideSyncSavedPopup();
-        }
         state.online = false;
         markCloudPending();
         setSyncStatus('offline', 'ซิงค์ไม่สำเร็จ · เก็บในเครื่องชั่วคราว');
@@ -17139,7 +17143,7 @@ async function init({ fromBoot = false } = {}) {
   document.getElementById('mphoto-up-body')?.addEventListener('input', onMuscleNoteInput);
   document.getElementById('mphoto-up-close')?.addEventListener('click', () => { void closeMusclePhotoUpload(); });
   document.getElementById('mphoto-up-backdrop')?.addEventListener('click', () => {
-    if (mphotoUp?.phase !== 'uploading') void closeMusclePhotoUpload();
+    void closeMusclePhotoUpload();
   });
   onMusclePhotosChange(onMusclePhotosChanged);
   els.muscleBodyCard?.addEventListener('click', (e) => {

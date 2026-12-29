@@ -1,16 +1,16 @@
-import { STORAGE_KEYS } from './config.js?v=405';
-import { initFirebase, getDb, auth } from './firebase.js?v=405';
-import { nowIso, setClockOffset } from './clock.js?v=405';
-import { emptyDeletions, normalizeDeletions } from './deletions.js?v=405';
-import { notesDataForCloudPush } from './import-data.js?v=405';
-import { compactCalorieForStorage } from './calorie.js?v=405';
+import { STORAGE_KEYS } from './config.js?v=406';
+import { initFirebase, getDb, auth } from './firebase.js?v=406';
+import { nowIso, setClockOffset } from './clock.js?v=406';
+import { emptyDeletions, normalizeDeletions } from './deletions.js?v=406';
+import { notesDataForCloudPush } from './import-data.js?v=406';
+import { compactCalorieForStorage } from './calorie.js?v=406';
 import {
   ACTIVE_SPACE,
   SHARED_SPACE_ID,
   SPACE_RE,
   spaceForUser,
   store,
-} from './account-scope.js?v=405';
+} from './account-scope.js?v=406';
 import {
   doc,
   getDoc,
@@ -363,6 +363,8 @@ export async function pushRemoteNotesMerged(spaceId, resolveMerged) {
     const payload = toFirestorePayload(decision.data, {
       settingsSync: decision.settingsSync,
     });
+    const delayMs = Number(hook.pushDelayMs);
+    if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
     if (typeof hook.commitRemote === 'function') {
       hook.commitRemote(id, payload);
     }

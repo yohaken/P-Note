@@ -1,6 +1,6 @@
-import { CONFIG } from './config.js?v=405';
-import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=405';
-import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=405';
+import { CONFIG } from './config.js?v=406';
+import { saveNotes, markCloudPending, clearCloudPending } from './local.js?v=406';
+import { isInteractionBusy, runWhenIdle } from './interaction-gate.js?v=406';
 
 export class SaveManager {
   constructor() {
@@ -40,6 +40,8 @@ export class SaveManager {
   }
 
   scheduleSave(getNotesData) {
+    // A queued save that has not started will cover this edit.
+    if (this._waiting && typeof getNotesData === 'function') return;
     this.showTypingStatus();
     clearTimeout(this._debounceTimer);
     this._debounceTimer = setTimeout(() => {
@@ -61,14 +63,24 @@ export class SaveManager {
    * @returns {Promise<boolean>} true when this save reached the cloud
    */
   saveNow(getNotesData) {
+    // A queued save that has not started yet will read this edit too.
+    if (this._waiting && typeof getNotesData === 'function') {
+      this._waiting.getNotesData = getNotesData;
+      return this.queue;
+    }
     const startingBatch = this._inflight === 0;
     this._inflight += 1;
     if (startingBatch) {
       this._batchHadCloudSuccess = false;
       try { this.onCloudBatchStart(); } catch { /* ignore */ }
     }
+    const job = { getNotesData };
+    this._waiting = typeof getNotesData === 'function' ? job : null;
     this.queue = this.queue
-      .then(() => this._performSave(getNotesData))
+      .then(() => {
+        if (this._waiting === job) this._waiting = null;
+        return this._performSave(job.getNotesData);
+      })
       .catch(() => {
         this.onStatus('บันทึกไม่สำเร็จ');
         try { this.onCloudFailed('บันทึกไม่สำเร็จ'); } catch { /* ignore */ }

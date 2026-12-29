@@ -75,13 +75,13 @@ function runStatic() {
       if (meta) metas.push(meta);
       for (const m of s.matchAll(/\?v=(\d+)/g)) {
         versions += 1;
-        if (m[1] !== '405') stale.push(`${path.relative(ROOT, fp)}:${m[0]}`);
+        if (m[1] !== '406') stale.push(`${path.relative(ROOT, fp)}:${m[0]}`);
       }
     }
   };
   walk(path.join(ROOT, 'frontend'));
-  check(metas.length >= 4 && metas.every((m) => m === '405'), 'all HTML build metadata is 405', metas);
-  check(versions > 0 && stale.length === 0, 'all frontend asset versions are 405', stale);
+  check(metas.length >= 4 && metas.every((m) => m === '406'), 'all HTML build metadata is 406', metas);
+  check(versions > 0 && stale.length === 0, 'all frontend asset versions are 406', stale);
 }
 
 let baseUrl = '';

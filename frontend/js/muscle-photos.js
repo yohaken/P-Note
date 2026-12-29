@@ -3,11 +3,11 @@
  * muscle row and day. Images live in Cloud Storage under the row/day path; the index is a
  * listing of that prefix cached in localStorage, so the synced Firestore payload is untouched.
  */
-import { CONFIG } from './config.js?v=405';
-import { auth } from './firebase.js?v=405';
-import { getSpaceId } from './remote.js?v=405';
-import { getDownloadUrl } from './files.js?v=405';
-import { store } from './account-scope.js?v=405';
+import { CONFIG } from './config.js?v=406';
+import { auth } from './firebase.js?v=406';
+import { getSpaceId } from './remote.js?v=406';
+import { getDownloadUrl } from './files.js?v=406';
+import { store } from './account-scope.js?v=406';
 
 const INDEX_KEY = 'pnote_mphoto_index';
 
@@ -141,20 +141,51 @@ export function onMusclePhotosChange(fn) {
   return () => listeners.delete(fn);
 }
 
+/** In-memory preview of an upload still in flight; never written to the index. */
+let localUpload = null;
+/** Local blob URLs by storagePath so a just-added photo paints without a fetch. */
+const localUrls = new Map();
+const LOCAL_PATH = 'local-upload';
+
+function notify() {
+  listeners.forEach((fn) => { try { fn(); } catch { /* ignore */ } });
+}
+
+function visiblePhotos() {
+  return localUpload ? sortPhotos([localUpload, ...index]) : index;
+}
+
+/** Show a photo locally while it uploads. Release with endLocalMusclePhoto. */
+export function beginLocalMusclePhoto({ rowId, date, url }) {
+  // Sort ahead of the day's stored photos so tapping the day shows this one.
+  const latest = index.reduce((m, p) => (p.date === date ? Math.max(m, Number(p.at) || 0) : m), 0);
+  localUpload = { storagePath: LOCAL_PATH, rowId, date, at: Math.max(Date.now(), latest + 1), local: true };
+  localUrls.set(LOCAL_PATH, url);
+  notify();
+}
+
+export function endLocalMusclePhoto() {
+  localUrls.delete(LOCAL_PATH);
+  if (!localUpload) return;
+  localUpload = null;
+  notify();
+}
+
 /** Photos of one row, newest first (all rows when rowId is empty). */
 export function musclePhotosFor(rowId) {
-  return rowId ? index.filter((p) => p.rowId === rowId) : [...index];
+  const list = visiblePhotos();
+  return rowId ? list.filter((p) => p.rowId === rowId) : [...list];
 }
 
 export function hasMusclePhoto(rowId, date) {
-  return index.some((p) => p.rowId === rowId && (!date || p.date === date));
+  return visiblePhotos().some((p) => p.rowId === rowId && (!date || p.date === date));
 }
 
 /** Set of row ids with at least one photo, and of "rowId|date" keys. */
 export function musclePhotoKeys() {
   const rows = new Set();
   const cells = new Set();
-  index.forEach((p) => {
+  visiblePhotos().forEach((p) => {
     rows.add(p.rowId);
     cells.add(`${p.rowId}|${p.date}`);
   });
@@ -262,6 +293,9 @@ export async function uploadMusclePhoto(blob, { rowId, date }, { onStage, onProg
     maxBytes: Number(meta.maxBytes) || undefined,
   });
   const photo = { storagePath: meta.storagePath, rowId, date, at: meta.at || Date.now(), size: blob.size };
+  localUrls.set(photo.storagePath, URL.createObjectURL(blob));
+  localUpload = null;
+  localUrls.delete(LOCAL_PATH);
   pendingAdds.set(photo.storagePath, photo);
   setIndex([photo, ...index.filter((p) => p.storagePath !== photo.storagePath)]);
   onStage?.('verify');
@@ -290,8 +324,14 @@ export async function deleteMusclePhoto(storagePath) {
   pendingAdds.delete(storagePath);
   pendingDeletes.add(storagePath);
   setIndex(index.filter((p) => p.storagePath !== storagePath));
+  const local = localUrls.get(storagePath);
+  if (local) {
+    URL.revokeObjectURL(local);
+    localUrls.delete(storagePath);
+  }
 }
 
 export function musclePhotoUrl(storagePath) {
-  return getDownloadUrl(storagePath);
+  const local = localUrls.get(storagePath);
+  return local ? Promise.resolve(local) : getDownloadUrl(storagePath);
 }

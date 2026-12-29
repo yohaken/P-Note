@@ -12,12 +12,12 @@ import {
   daysBetweenKeys,
   MARK_MAIN,
   TARGET_MAX,
-} from './muscle-tree.js?v=405';
+} from './muscle-tree.js?v=406';
 import {
   libraryExerciseByName,
   resolveMoveMuscles,
   mapRegionsOf,
-} from './muscle-map.js?v=405';
+} from './muscle-map.js?v=406';
 
 export const VOLUME_DAYS = 7;
 

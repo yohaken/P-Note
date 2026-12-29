@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="pnote-build" content="405">
+  <meta name="pnote-build" content="406">
   <meta name="pnote-built" content="2026-12-07T12:00:00+07:00">
   <meta name="theme-color" content="#ECF3EE">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://firestore.googleapis.com">
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-  <script src="js/cache-bootstrap.js?v=405"></script>
+  <script src="js/cache-bootstrap.js?v=406"></script>
   <script>
     /* Apply saved brand icon before paint (favicon + logos + install manifest). */
     (function earlyAppIcon() {
@@ -34,7 +34,7 @@
           if (IDS.indexOf(cand) >= 0) id = cand;
         }
       } catch (e) {}
-      var src = 'icons/app/' + id + '-192.png?v=405';
+      var src = 'icons/app/' + id + '-192.png?v=406';
       function setLink(rel, href, type) {
         var el = document.querySelector('link[rel="' + rel + '"]');
         if (!el) {
@@ -47,7 +47,7 @@
       }
       setLink('icon', src, 'image/png');
       setLink('apple-touch-icon', src);
-      setLink('manifest', 'manifests/' + id + '.json?v=405');
+      setLink('manifest', 'manifests/' + id + '.json?v=406');
       window.__pnoteEarlyIconId = id;
       window.__pnoteEarlyIconSrc = src;
       document.addEventListener('DOMContentLoaded', function () {
@@ -57,19 +57,19 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="css/pnote.css?v=405">
-  <link rel="modulepreload" href="js/boot.js?v=405">
-  <link rel="modulepreload" href="js/list-paint.js?v=405">
-  <link rel="modulepreload" href="js/settings.js?v=405">
-  <link rel="modulepreload" href="js/config.js?v=405">
-  <link rel="modulepreload" href="js/clock.js?v=405">
-  <link rel="modulepreload" href="js/bars.js?v=405">
-  <link rel="modulepreload" href="js/icons.js?v=405">
-  <link rel="modulepreload" href="js/app-icons.js?v=405">
-  <link rel="modulepreload" href="js/app.js?v=405">
-  <link rel="modulepreload" href="js/calorie.js?v=405">
-  <link rel="modulepreload" href="js/local.js?v=405">
-  <link rel="modulepreload" href="js/firebase.js?v=405">
+  <link rel="stylesheet" href="css/pnote.css?v=406">
+  <link rel="modulepreload" href="js/boot.js?v=406">
+  <link rel="modulepreload" href="js/list-paint.js?v=406">
+  <link rel="modulepreload" href="js/settings.js?v=406">
+  <link rel="modulepreload" href="js/config.js?v=406">
+  <link rel="modulepreload" href="js/clock.js?v=406">
+  <link rel="modulepreload" href="js/bars.js?v=406">
+  <link rel="modulepreload" href="js/icons.js?v=406">
+  <link rel="modulepreload" href="js/app-icons.js?v=406">
+  <link rel="modulepreload" href="js/app.js?v=406">
+  <link rel="modulepreload" href="js/calorie.js?v=406">
+  <link rel="modulepreload" href="js/local.js?v=406">
+  <link rel="modulepreload" href="js/firebase.js?v=406">
   <style>
     .title-version {
       font-size: 0.55rem;
@@ -161,7 +161,7 @@
     <header id="board-topbar" class="topbar topbar-thin">
       <div class="topbar-title">
         <div class="calorie-app-title" id="calorie-app-title">
-          <img class="app-logo" src="icons/app/leaf-192.png?v=405" width="16" height="16" alt="" aria-hidden="true">
+          <img class="app-logo" src="icons/app/leaf-192.png?v=406" width="16" height="16" alt="" aria-hidden="true">
           <span class="mode-switch-name">แคลโน้ต</span>
           <span class="mode-switch-ver" id="calorie-app-ver"></span>
           <script>
@@ -179,6 +179,9 @@
         <h1 id="app-title" class="sr-only">แคลโน้ต</h1>
       </div>
       <div class="topbar-actions">
+        <span id="sync-status-btn" class="sync-status-btn" data-state="idle" role="status" aria-label="สถานะซิงค์">
+          <span class="sync-status-glyph" aria-hidden="true"></span>
+        </span>
         <button id="settings-btn" class="btn btn-icon topbar-gear" type="button" aria-label="ตั้งค่า" title="ตั้งค่า">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         </button>
@@ -969,7 +972,7 @@
 
     <div id="auth-overlay" class="auth-overlay" data-auth-mode="google">
       <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-copy">
-        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=405" width="36" height="36" alt="">แคลโน้ต</p>
+        <p class="auth-brand"><img class="app-logo app-logo-lg" src="icons/app/leaf-192.png?v=406" width="36" height="36" alt="">แคลโน้ต</p>
         <h2 id="auth-title" class="auth-title">เข้าสู่ระบบ</h2>
         <p class="auth-copy" id="auth-copy">เข้าสู่ระบบด้วย Google เพื่อซิงค์ข้อมูลทุกอุปกรณ์</p>
         <p class="auth-nudge" id="auth-nudge">ใช้ Google เพื่อให้ระบบจดจำการเข้าสู่ระบบ</p>
@@ -1156,7 +1159,7 @@
       </div>
     </div>
   </nav>
-  <script type="module" src="js/boot.js?v=405"></script>
-  <script src="js/update-watch.js?v=405"></script>
+  <script type="module" src="js/boot.js?v=406"></script>
+  <script src="js/update-watch.js?v=406"></script>
 </body>
 </html>
