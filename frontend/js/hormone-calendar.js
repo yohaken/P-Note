@@ -6,7 +6,7 @@ import {
   listLiveEntriesForType,
   listLiveMedTypes,
   listLiveTypesByTpl,
-} from './logbook.js?v=406';
+} from './logbook.js?v=407';
 import {
   addDays,
   bangkokDateKey,
@@ -21,8 +21,12 @@ import {
   nextLabDue,
   planOwnerType,
   planStatus,
+  stockStatus,
   weekday,
-} from './hormone-schedule.js?v=406';
+} from './hormone-schedule.js?v=407';
+
+/** Banner when a tracked med has this many items left, or fewer. */
+export const STOCK_ALERT_MAX = 2;
 
 export const WEEKDAY_TH_SHORT = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 export const MONTH_TH_LONG = [
@@ -349,6 +353,48 @@ export function nextDueDatesFromAnchor(type, logbook, opts = {}) {
 
 export function latestDoseOn(logbook, typeId) {
   return latestDoseDate(logbook, typeId);
+}
+
+/**
+ * Low-stock copy. 3+ items → empty. 2 or 1 → ใกล้หมด. 0 or below → หมดสต๊อก.
+ * Examples: "⚠️ Testoviron เหลือ 2 ชิ้น — ใกล้หมด", "เหลือ 1 ชิ้น", "หมดสต๊อก".
+ */
+export function stockAlertMessage(name, ampsLeft) {
+  const n = Number(ampsLeft);
+  if (!Number.isFinite(n) || n > STOCK_ALERT_MAX) return '';
+  const label = String(name || '').trim() || 'ยา';
+  if (n <= 0) return `⚠️ ${label} หมดสต๊อก`;
+  const shown = Number.isInteger(n) ? String(n) : String(Math.round(n * 1000) / 1000);
+  return `⚠️ ${label} เหลือ ${shown} ชิ้น — ใกล้หมด`;
+}
+
+export function stockAlertLevel(ampsLeft) {
+  const n = Number(ampsLeft);
+  if (!Number.isFinite(n) || n > STOCK_ALERT_MAX) return '';
+  return n <= 0 ? 'out' : 'low';
+}
+
+/** Tracked meds at 2, 1, or 0 items. Uses the existing stock ledger. */
+export function listStockAlerts(logbook, opts = {}) {
+  const alerts = [];
+  for (const t of listLiveMedTypes(logbook)) {
+    const st = stockStatus(logbook, t, opts);
+    if (!st.qtyTracked) continue;
+    const text = stockAlertMessage(t.name, st.ampsLeft);
+    if (!text) continue;
+    alerts.push({
+      typeId: t.id,
+      name: t.name,
+      ampsLeft: st.ampsLeft,
+      level: stockAlertLevel(st.ampsLeft),
+      text,
+    });
+  }
+  return alerts;
+}
+
+export function hasStockAlert(logbook, opts = {}) {
+  return listStockAlerts(logbook, opts).length > 0;
 }
 
 export { isDoseEntry, bangkokDateKey };

@@ -12,7 +12,7 @@ import {
   PMREMGenerator, NeutralToneMapping, SRGBColorSpace, RGBAFormat, FloatType, UnsignedByteType,
   NearestFilter, Spherical, OrbitControls, GLTFLoader, RoomEnvironment, MeshoptDecoder,
 } from '../vendor/three/r187/three-anatomy.min.js';
-import { fiberFrame } from './anatomy-fiber.js?v=406';
+import { fiberFrame } from './anatomy-fiber.js?v=407';
 
 const STATE_W = 256;
 const FOV = 30;

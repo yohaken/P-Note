@@ -46,7 +46,7 @@ import {
   upsertSymptomEntry,
   WEEKDAY_TH,
   dueItems,
-} from './logbook.js?v=406';
+} from './logbook.js?v=407';
 import {
   activeDoseMg,
   activePhase,
@@ -80,8 +80,8 @@ import {
   upcomingDoses,
   upsertPhaseInMed,
   weekday,
-} from './hormone-schedule.js?v=406';
-import { bodyMeasureInfo } from './measure-time.js?v=406';
+} from './hormone-schedule.js?v=407';
+import { bodyMeasureInfo } from './measure-time.js?v=407';
 import {
   buildLabTable,
   compareToPrevious,
@@ -89,19 +89,21 @@ import {
   LAB_DISCLAIMER,
   parseLabValue,
   suggestedLabResultDate,
-} from './lab-results.js?v=406';
-import { nowMs } from './clock.js?v=406';
-import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=406';
+} from './lab-results.js?v=407';
+import { nowMs } from './clock.js?v=407';
+import { bindCalorieChartScrub, renderSeriesChartSvg } from './calorie.js?v=407';
 import {
   buildMonthModel,
   canShiftMonth,
   daySheetItems,
   emptyDayCopy,
+  hasStockAlert,
+  listStockAlerts,
   parseYearMonth,
   relativeDayChip,
   shiftYearMonth,
-} from './hormone-calendar.js?v=406';
-import { STORAGE_KEYS } from './config.js?v=406';
+} from './hormone-calendar.js?v=407';
+import { STORAGE_KEYS } from './config.js?v=407';
 import {
   localReminderCapabilityCopy,
   notificationSupported,
@@ -109,8 +111,8 @@ import {
   requestNotificationPermission,
   sendTestHealthReminder,
   syncLocalHealthReminders,
-} from './note-notify.js?v=406';
-import { store } from './account-scope.js?v=406';
+} from './note-notify.js?v=407';
+import { store } from './account-scope.js?v=407';
 
 /** @type {null | {
  *   getLogbook: () => object,
@@ -166,6 +168,8 @@ const LAB_COLS_OLDER = 60;
 const LAB_INTERVAL_WEEKS = [4, 6, 8, 10, 12];
 const LAB_ORPHAN_CAT = '_orphan';
 let stockTypeId = null;
+/** Draft fields on the stock adjuster; survive a force repaint after save. */
+let stockDraft = { date: '', note: '', setQty: '', addQty: '' };
 let symptomRef = null;
 let symptomTypeId = null;
 /** Dose date for the symptom sheet (backdated doses must not stamp "today"). */
@@ -427,6 +431,19 @@ export function refreshHormoneDueBadge() {
   } else if (badge) {
     badge.remove();
   }
+  const stockLow = hasStockAlert(lb);
+  btn.classList.toggle('has-stock-alert', stockLow);
+  let stockBadge = btn.querySelector('.hormone-stock-badge');
+  if (stockLow) {
+    if (!stockBadge) {
+      stockBadge = document.createElement('span');
+      stockBadge.className = 'hormone-stock-badge';
+      stockBadge.setAttribute('aria-hidden', 'true');
+      btn.appendChild(stockBadge);
+    }
+  } else if (stockBadge) {
+    stockBadge.remove();
+  }
 }
 
 /** Chip on บันทึก today card for due/overdue doses. */
@@ -470,7 +487,7 @@ function renderShell(lb) {
   if (uiMode === 'plan-list') return renderPlanList(lb);
   if (uiMode === 'plan-form') return renderPlanForm(lb);
 
-  const seg = renderSegments();
+  const seg = renderSegments(lb);
   let body = '';
   if (segment === 'meds') body = renderMedsPane(lb);
   else if (segment === 'calendar') body = renderCalendarPane(lb);
@@ -484,13 +501,22 @@ function renderShell(lb) {
       <h2 class="hormone-title">ฮอร์โมน</h2>
       <button type="button" class="btn btn-icon hormone-hit hormone-head-gear" id="hormone-remind-btn" aria-label="ตั้งค่าแจ้งเตือน" title="ตั้งค่าแจ้งเตือน"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </header>
+    ${renderStockAlertBanners(lb, 'tab')}
     ${seg}
     ${body}
     <p class="hormone-disclaimer">ข้อมูลส่วนตัว ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์</p>
   </div>`;
 }
 
-function renderSegments() {
+function renderStockAlertBanners(lb, where, typeId = '') {
+  const alerts = listStockAlerts(lb).filter((a) => !typeId || a.typeId === typeId);
+  if (!alerts.length) return '';
+  return `<div class="hormone-stock-banners" data-stock-banner-where="${escapeAttr(where)}">
+    ${alerts.map((a) => `<button type="button" class="hormone-stock-banner hormone-hit is-${escapeAttr(a.level)}" data-hormone-stock="${escapeAttr(a.typeId)}" data-stock-alert="${escapeAttr(a.level)}">${escapeHtml(a.text)}</button>`).join('')}
+  </div>`;
+}
+
+function renderSegments(lb) {
   const items = [
     ['meds', 'ยา'],
     ['calendar', 'ปฏิทิน'],
@@ -499,10 +525,14 @@ function renderSegments() {
     ['overview', 'ภาพรวม'],
     ['other', 'อื่นๆ'],
   ];
+  const stockLow = hasStockAlert(lb);
   return `<div class="hormone-seg hormone-main-seg" role="tablist" aria-label="หมวดฮอร์โมน">
     ${items.map(([id, label]) => {
       const on = segment === id;
-      return `<button type="button" class="hormone-seg-btn hormone-hit${on ? ' is-on' : ''}" data-hormone-seg="${id}" role="tab" aria-selected="${on ? 'true' : 'false'}">${label}</button>`;
+      const badge = id === 'stock' && stockLow
+        ? '<span class="hormone-stock-badge" aria-hidden="true"></span>'
+        : '';
+      return `<button type="button" class="hormone-seg-btn hormone-hit${on ? ' is-on' : ''}${id === 'stock' && stockLow ? ' has-stock-alert' : ''}" data-hormone-seg="${id}" role="tab" aria-selected="${on ? 'true' : 'false'}">${label}${badge}</button>`;
     }).join('')}
   </div>`;
 }
@@ -812,6 +842,7 @@ function renderHormoneHero(lb, meds) {
     : '';
 
   return `<section class="hormone-hero" aria-label="สรุปฮอร์โมน">
+    ${renderStockAlertBanners(lb, 'hero', t.id)}
     <div class="hormone-hero-top">
       <span class="hormone-hero-name">${escapeHtml(t.name)}</span>
       <span class="hormone-hero-status${first?.overdue ? ' is-overdue' : ''}">${escapeHtml(status || '')}</span>
@@ -2385,6 +2416,36 @@ function renderLabMarkerSheet(lb) {
   </div>`;
 }
 
+function stockAdjustHistory(lb, typeId) {
+  return listLiveEntriesForType(lb, typeId)
+    .filter((e) => e.kind === 'stock')
+    .slice(0, 8);
+}
+
+function stockAdjustLabel(entry) {
+  const v = entry?.v || {};
+  if (v.recount || v.reset || v.นับใหม่) {
+    const n = v.amps ?? v.qty;
+    return n != null ? `ตั้งจำนวน ${n}` : 'ตั้งจำนวน';
+  }
+  const n = Number(v.amps ?? v.qty);
+  if (Number.isFinite(n) && n > 0) return `เพิ่มของเข้า ${n}`;
+  if (Number.isFinite(n) && n < 0) return `ลด ${Math.abs(n)}`;
+  if (v.note) return String(v.note);
+  return 'ปรับสต็อก';
+}
+
+function readStockDraftFromDom() {
+  const dateEl = document.getElementById('hormone-stock-date');
+  if (!dateEl) return;
+  stockDraft = {
+    date: String(dateEl.value || '').slice(0, 10),
+    note: String(document.getElementById('hormone-stock-note')?.value || ''),
+    setQty: String(document.getElementById('hormone-stock-set')?.value || ''),
+    addQty: String(document.getElementById('hormone-stock-amps')?.value || ''),
+  };
+}
+
 function renderStockForm(lb) {
   const t = lb.types[stockTypeId];
   if (!t || t.del) {
@@ -2392,30 +2453,59 @@ function renderStockForm(lb) {
     return renderShell(lb);
   }
   const st = stockStatus(lb, t);
-  return `<div class="hormone-pane hormone-form-pane">
+  const dateVal = stockDraft.date || bangkokDateKey();
+  const hist = stockAdjustHistory(lb, t.id);
+  const histHtml = hist.length
+    ? hist.map((e) => {
+      const bits = [
+        formatThaiDate(e.d, { withWeekday: false }),
+        stockAdjustLabel(e),
+        e.v?.note && stockAdjustLabel(e) !== e.v.note ? e.v.note : '',
+      ].filter(Boolean).join(' · ');
+      return `<div class="hormone-stock-hist-row">
+        <span>${escapeHtml(bits)}</span>
+        <button type="button" class="btn btn-secondary hormone-hit hormone-stock-undo" data-stock-undo="${escapeAttr(e.id)}">เลิกทำ</button>
+      </div>`;
+    }).join('')
+    : '<p class="hormone-empty-sm">ยังไม่มีประวัติการปรับ</p>';
+  return `<div class="hormone-pane hormone-form-pane hormone-stock-adjust">
     <header class="hormone-head">
       <button type="button" class="btn btn-secondary hormone-hit" id="hormone-form-back">‹ กลับ</button>
       <h2 class="hormone-title">สต็อก · ${escapeHtml(t.name)}</h2>
     </header>
-    <p class="hormone-empty-sm">${st.qtyTracked ? `คงเหลือ ${escapeHtml(String(st.ampsLeft))}` : 'ยังไม่นับจำนวน'}</p>
+    ${renderStockAlertBanners(lb, 'adjust', t.id)}
+    <p class="hormone-stock-left" id="hormone-stock-left">${st.qtyTracked ? `คงเหลือ ${escapeHtml(String(st.ampsLeft))} ชิ้น` : 'ยังไม่นับจำนวน'}</p>
+    <div class="hormone-stock-step" role="group" aria-label="ปรับทีละชิ้น">
+      <button type="button" class="btn btn-secondary hormone-hit hormone-stock-step-btn" id="hormone-stock-minus" data-stock-delta="-1">−1</button>
+      <button type="button" class="btn btn-secondary hormone-hit hormone-stock-step-btn" id="hormone-stock-plus" data-stock-delta="1">+1</button>
+    </div>
     <form id="hormone-stock-form" class="hormone-form" novalidate>
       <label class="hormone-field">
+        <span>ตั้งจำนวน</span>
+        <input id="hormone-stock-set" type="number" inputmode="decimal" step="any" min="0" value="${escapeAttr(stockDraft.setQty)}" placeholder="เช่น 6">
+      </label>
+      <button type="button" class="btn btn-secondary hormone-hit" id="hormone-stock-recount">ตั้งจำนวน</button>
+      <label class="hormone-field">
+        <span>เพิ่มของเข้า</span>
+        <input id="hormone-stock-amps" type="number" inputmode="decimal" step="any" min="0" value="${escapeAttr(stockDraft.addQty)}" placeholder="จำนวนที่ได้รับ">
+      </label>
+      <label class="hormone-field">
         <span>วันที่</span>
-        <input id="hormone-stock-date" type="date" required value="${escapeAttr(bangkokDateKey())}">
+        <input id="hormone-stock-date" type="date" required value="${escapeAttr(dateVal)}">
       </label>
       <label class="hormone-field">
-        <span>จำนวน (แอมป์/เม็ด) — ไม่บังคับ</span>
-        <input id="hormone-stock-amps" type="number" inputmode="decimal" step="any" value="" placeholder="เว้นว่างได้">
-      </label>
-      <label class="hormone-field">
-        <span>โน้ต</span>
-        <input id="hormone-stock-note" type="text" maxlength="200">
+        <span>โน้ต (ไม่บังคับ)</span>
+        <input id="hormone-stock-note" type="text" maxlength="200" value="${escapeAttr(stockDraft.note)}">
       </label>
       <div class="hormone-form-actions">
-        <button type="submit" class="btn btn-primary hormone-hit" data-stock-mode="add">เติมสต็อก</button>
-        <button type="button" class="btn btn-secondary hormone-hit" id="hormone-stock-recount">นับใหม่</button>
+        <button type="submit" class="btn btn-primary hormone-hit" data-stock-mode="add">เพิ่มของเข้า</button>
       </div>
     </form>
+    <section class="hormone-stock-hist" aria-label="ประวัติการปรับสต็อก">
+      <h3 class="hormone-hist-title">ประวัติการปรับ</h3>
+      ${histHtml}
+      <button type="button" class="btn btn-secondary hormone-hit" id="hormone-stock-undo-last"${hist.length ? '' : ' disabled'}>เลิกทำรายการล่าสุด</button>
+    </section>
   </div>`;
 }
 
@@ -2759,6 +2849,7 @@ function closeToList({ fromPopstate = false } = {}) {
   labMarkerFrom = null;
   labFocusMarker = null;
   stockTypeId = null;
+  stockDraft = { date: '', note: '', setQty: '', addQty: '' };
   symptomRef = null;
   symptomTypeId = null;
   symptomDateKey = null;
@@ -2849,6 +2940,11 @@ function onSheetClick(e) {
     '#hormone-lab-mk-remove',
     '#hormone-stock-all-btn',
     '#hormone-stock-recount',
+    '#hormone-stock-plus',
+    '#hormone-stock-minus',
+    '#hormone-stock-undo-last',
+    '[data-stock-undo]',
+    '[data-stock-delta]',
     '#hormone-sym-skip',
     '#hormone-sym-delete',
     '#hormone-cal-today',
@@ -3074,6 +3170,7 @@ function onSheetClick(e) {
   }
   if (t.hasAttribute('data-hormone-stock')) {
     stockTypeId = t.getAttribute('data-hormone-stock');
+    stockDraft = { date: bangkokDateKey(), note: '', setQty: '', addQty: '' };
     uiMode = 'stock-form';
     paintHormoneSheet({ force: true });
     return;
@@ -3207,6 +3304,22 @@ function onSheetClick(e) {
   }
   if (t.id === 'hormone-stock-recount') {
     saveStockForm({ recount: true });
+    return;
+  }
+  if (t.id === 'hormone-stock-plus' || t.getAttribute('data-stock-delta') === '1') {
+    adjustStockBy(1);
+    return;
+  }
+  if (t.id === 'hormone-stock-minus' || t.getAttribute('data-stock-delta') === '-1') {
+    adjustStockBy(-1);
+    return;
+  }
+  if (t.id === 'hormone-stock-undo-last') {
+    undoStockAdjust();
+    return;
+  }
+  if (t.hasAttribute('data-stock-undo')) {
+    undoStockAdjust(t.getAttribute('data-stock-undo'));
     return;
   }
   if (t.id === 'hormone-sym-skip') {
@@ -3662,6 +3775,10 @@ function onSheetInput(e) {
   else if (el?.id === 'hormone-dose-mg') doseMgManuallyEdited = true;
   else if (el?.id === 'hormone-lab-result-date') refreshLabResultHints();
   else if (el?.classList?.contains('lab-range-inp')) updateLabRangeWarn();
+  else if (el?.id === 'hormone-stock-date' || el?.id === 'hormone-stock-note'
+    || el?.id === 'hormone-stock-set' || el?.id === 'hormone-stock-amps') {
+    readStockDraftFromDom();
+  }
 }
 
 function readDrugForm() {
@@ -4036,36 +4153,109 @@ function deleteLabResult() {
   closeToList();
 }
 
-function saveStockForm({ recount = false } = {}) {
+function stockFormMeta() {
+  readStockDraftFromDom();
+  const d = String(stockDraft.date || document.getElementById('hormone-stock-date')?.value || bangkokDateKey()).slice(0, 10);
+  const note = String(stockDraft.note || document.getElementById('hormone-stock-note')?.value || '').trim();
+  return { dateKey: d, note };
+}
+
+function persistStockAdjust(next, status) {
+  const ok = api.persistLogbook(next, { status });
+  if (ok === false) return false;
+  stockDraft = { ...stockDraft, setQty: '', addQty: '', note: '' };
+  paintHormoneSheet({ force: true });
+  return true;
+}
+
+function adjustStockBy(delta) {
   if (!api?.persistLogbook || !stockTypeId) return;
-  const d = String(document.getElementById('hormone-stock-date')?.value || bangkokDateKey()).slice(0, 10);
-  const ampsRaw = String(document.getElementById('hormone-stock-amps')?.value || '').trim();
-  const amps = ampsRaw === '' ? null : Number(ampsRaw);
-  const note = String(document.getElementById('hormone-stock-note')?.value || '').trim();
-  if (recount && ampsRaw === '') {
-    focusInvalid(document.getElementById('hormone-stock-amps'), 'ใส่จำนวนที่นับได้');
+  const n = Number(delta);
+  if (!Number.isFinite(n) || n === 0) return;
+  const { dateKey, note } = stockFormMeta();
+  const lb = normalizeLogbook(api.getLogbook());
+  const t = lb.types[stockTypeId];
+  if (!t || t.del) return;
+  const st = stockStatus(lb, t);
+  // First −1 / +1 on an untracked med starts the ledger at 0, then applies the delta.
+  let next = lb;
+  if (!st.qtyTracked) {
+    next = upsertStockEntry(next, {
+      typeId: stockTypeId,
+      dateKey,
+      amps: 0,
+      recount: true,
+      note: '',
+      at: nowMs(),
+    });
+  }
+  next = upsertStockEntry(next, {
+    typeId: stockTypeId,
+    dateKey,
+    amps: n,
+    recount: false,
+    note,
+    at: nowMs() + 1,
+  });
+  persistStockAdjust(next, n > 0 ? `เพิ่มสต็อก ${n} ชิ้น` : `ลดสต็อก ${Math.abs(n)} ชิ้น`);
+}
+
+function undoStockAdjust(entryId = '') {
+  if (!api?.persistLogbook || !stockTypeId) return;
+  const lb = normalizeLogbook(api.getLogbook());
+  const hist = stockAdjustHistory(lb, stockTypeId);
+  const id = String(entryId || hist[0]?.id || '').trim();
+  if (!id) {
+    hint('ไม่มีรายการให้เลิกทำ');
     return;
   }
+  const next = tombstoneLogbookEntry(lb, id, nowMs());
+  persistStockAdjust(next, 'เลิกทำการปรับสต็อกแล้ว');
+}
+
+function saveStockForm({ recount = false } = {}) {
+  if (!api?.persistLogbook || !stockTypeId) return;
+  const { dateKey, note } = stockFormMeta();
+  const setRaw = String(document.getElementById('hormone-stock-set')?.value || '').trim();
+  const ampsRaw = String(document.getElementById('hormone-stock-amps')?.value || '').trim();
+  if (recount) {
+    const raw = setRaw !== '' ? setRaw : ampsRaw;
+    const counted = raw === '' ? null : Number(raw);
+    if (raw === '' || !Number.isFinite(counted)) {
+      focusInvalid(document.getElementById('hormone-stock-set'), 'ใส่จำนวนที่นับได้');
+      return;
+    }
+    const lb = normalizeLogbook(api.getLogbook());
+    const next = upsertStockEntry(lb, {
+      typeId: stockTypeId,
+      dateKey,
+      amps: counted,
+      recount: true,
+      note,
+      at: nowMs(),
+    });
+    persistStockAdjust(next, `ตั้งจำนวนเป็น ${counted} ชิ้น`);
+    return;
+  }
+  const amps = ampsRaw === '' ? null : Number(ampsRaw);
   if (ampsRaw !== '' && !Number.isFinite(amps)) {
     focusInvalid(document.getElementById('hormone-stock-amps'), 'จำนวนไม่ถูกต้อง');
     return;
   }
-  if (amps == null && !note && !recount) {
-    focusInvalid(document.getElementById('hormone-stock-note'), 'ใส่จำนวนหรือโน้ต');
+  if (amps == null && !note) {
+    focusInvalid(document.getElementById('hormone-stock-amps'), 'ใส่จำนวนที่ได้รับ');
     return;
   }
   const lb = normalizeLogbook(api.getLogbook());
   const next = upsertStockEntry(lb, {
     typeId: stockTypeId,
-    dateKey: d,
+    dateKey,
     amps,
-    recount,
+    recount: false,
     note,
     at: nowMs(),
   });
-  const ok = api.persistLogbook(next, { status: recount ? 'นับใหม่แล้ว' : 'เติมสต็อกแล้ว' });
-  if (ok === false) return;
-  closeToList();
+  persistStockAdjust(next, amps != null ? `เพิ่มของเข้า ${amps} ชิ้น` : 'เก็บโน้ตสต็อกแล้ว');
 }
 
 function saveSymptomForm() {

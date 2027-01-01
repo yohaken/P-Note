@@ -19553,3 +19553,111 @@ body.calorie-only #board-topbar #sync-status-btn:not([data-state="pending"]):not
   visibility: hidden;
 }
 #sync-status-btn .sync-status-glyph { width: 8px; height: 8px; }
+
+/* Build 407 — hormone stock alerts and adjuster */
+.hormone-stock-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.hormone-stock-banner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: #B42318;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+body.light .hormone-stock-banner,
+body:not(.light) .hormone-stock-banner {
+  background: #B42318;
+  color: #FFFFFF;
+}
+.hormone-hero .hormone-stock-banners {
+  margin: 0 0 12px;
+}
+.hormone-hero .hormone-stock-banner {
+  background: #B42318;
+  color: #FFFFFF;
+}
+#dock-calorie-hormone-btn .hormone-stock-badge,
+.hormone-seg-btn .hormone-stock-badge {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #E11D2E;
+  box-shadow: 0 0 0 2px var(--bg);
+  pointer-events: none;
+}
+.hormone-seg-btn.has-stock-alert {
+  position: relative;
+}
+#dock-calorie-hormone-btn.has-stock-alert .hormone-stock-badge {
+  background: #E11D2E;
+}
+.hormone-stock-adjust .hormone-stock-left {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+.hormone-stock-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hormone-stock-step-btn {
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.hormone-stock-hist {
+  margin-top: 16px;
+}
+.hormone-stock-hist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+.hormone-stock-hist-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hormone-stock-undo,
+#hormone-stock-undo-last,
+#hormone-stock-recount {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+}
+#hormone-stock-undo-last {
+  width: 100%;
+  margin-top: 8px;
+}
+#calorie-hormone-sheet .hormone-stock-banner {
+  font-size: 14px;
+  line-height: 20px;
+}
